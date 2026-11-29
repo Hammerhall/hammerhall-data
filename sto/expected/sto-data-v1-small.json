@@ -28,7 +28,7 @@
     "name": "airports.tsv.gz",
     "release": "air-data-v1",
     "license": "MIT, Copyright (c) 2025 Postgres Professional",
-    "sha256_tsv": "7473494a65e9af17527beebb9d8c632739b079c4b26eb377b65cd5bbde16f62e"
+    "sha256_tsv": "97cc510bc0c24e7eb14abf0c44b9f0cae875e4bcec66cf8cf46e2d0eca89aa10"
    }
   ],
   "format": {

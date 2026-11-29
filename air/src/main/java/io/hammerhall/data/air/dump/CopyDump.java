@@ -23,6 +23,14 @@ import java.util.zip.GZIPInputStream;
  * {@code COPY bookings.<таблица> (<поля>) FROM stdin;} … {@code \.} отдаются посетителю строка за строкой, sha256
  * файла (байтов на диске, до распаковки) считается в том же проходе. Распакованное на диск не пишется, в памяти — одна
  * строка. Порядок блоков — любой; блоки других схем пропускаются; остальной SQL (SET, CREATE, ALTER) не разбирается.
+ *
+ * <p>Выгрузка может быть <b>частями</b> — файл, разрезанный по байтам ({@code split -b}: {@code …sql.gz.part-000},
+ * {@code …part-001}, …): части читаются подряд как один поток (как {@code cat} частей по порядку), sha256 — у каждой
+ * части своя. Одна часть — обычный файл.
+ *
+ * <p>Строки вне блоков COPY — SQL и команды psql — пропускаются, какими бы они ни были: так и пара команд
+ * &#92;restrict КЛЮЧ / &#92;unrestrict КЛЮЧ (pg_dump 16.10 и новее), и &#92;connect, и {@code SET transaction_timeout = 0}
+ * (pg_dump 17) ничего не меняют. Внутри блока COPY такая строка была бы строкой данных (так её прочёл бы и psql).
  */
 public final class CopyDump {
     /** Заголовок блока — как у сборки {@code air-data-v1}: схема {@code bookings}, поля — в скобках через запятую. */
@@ -46,39 +54,158 @@ public final class CopyDump {
         Block begin(String table, List<String> columns) throws IOException;
     }
 
+    /** Часть выгрузки: имя файла, размер, sha256 байтов на диске. */
+    public record Part(String file, long bytes, String sha256) {
+    }
+
     /**
-     * Итог прохода: sha256 и размер файла, строк в блоках по таблицам (в порядке блоков в выгрузке), полей с
+     * Итог прохода: части (sha256 и размер каждой), строк в блоках по таблицам (в порядке блоков в выгрузке), полей с
      * экранированием по таблицам (их значения разобраны так же, как остальные, но в выпуске их быть не должно).
      */
-    public record Result(String sha256, long bytes, Map<String, Long> rows, Map<String, Long> escaped) {
+    public record Result(List<Part> parts, Map<String, Long> rows, Map<String, Long> escaped) {
+        public Result {
+            parts = List.copyOf(parts);
+        }
+
+        /** Байтов во всех частях. */
+        public long bytes() {
+            long n = 0;
+            for (Part p : parts) n += p.bytes();
+            return n;
+        }
+
+        /** sha256 выгрузки из одной части; частей несколько — ошибка (у каждой своя сумма: {@link #parts}). */
+        public String sha256() {
+            if (parts.size() != 1) throw new IllegalStateException("выгрузка из " + parts.size() + " частей: sha256 — у каждой своя");
+            return parts.getFirst().sha256();
+        }
+
+        /** sha256 частей по порядку. */
+        public List<String> sha256s() {
+            List<String> out = new ArrayList<>();
+            for (Part p : parts) out.add(p.sha256());
+            return out;
+        }
     }
 
     public static Result read(Path file, Visitor visitor) throws IOException {
-        MessageDigest sha;
-        try {
-            sha = MessageDigest.getInstance("SHA-256");
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException(e);
-        }
+        return read(List.of(file), visitor);
+    }
+
+    /** Выгрузка из частей {@code parts} — по порядку, одним потоком; одна часть — обычный файл. */
+    public static Result read(List<Path> parts, Visitor visitor) throws IOException {
+        if (parts.isEmpty()) throw new IllegalArgumentException("нет частей выгрузки");
         Map<String, Long> rows = new LinkedHashMap<>();
         Map<String, Long> escaped = new LinkedHashMap<>();
-        long size;
-        try (InputStream disk = Files.newInputStream(file);
-             BufferedInputStream raw = new BufferedInputStream(new DigestInputStream(disk, sha), 1 << 16)) {
+        String where = parts.size() == 1 ? parts.getFirst().toString()
+                : parts.getFirst() + " (и ещё частей: " + (parts.size() - 1) + ")";
+        try (Parts disk = new Parts(parts);
+             BufferedInputStream raw = new BufferedInputStream(disk, 1 << 16)) {
             raw.mark(2);
             int b0 = raw.read(), b1 = raw.read();
             raw.reset();
             boolean gz = b0 == 0x1f && b1 == 0x8b;
-            InputStream text = gz ? new GZIPInputStream(raw, 1 << 16) : raw;
-            new Lines(text, visitor, rows, escaped, file).run();
-            // хвост за последним членом gzip (если есть) — тоже в сумму: sha256 — всего файла
+            if (!gz && parts.size() > 1) {
+                throw new IOException(where + ": выгрузка частями — это разрезанный .sql.gz, а первая часть не начинается с "
+                        + "заголовка gzip: части не по порядку (как cat …part-000 …part-001 …)?");
+            }
+            try {
+                InputStream text = gz ? new GZIPInputStream(raw, 1 << 16) : raw;
+                new Lines(text, visitor, rows, escaped, where).run();
+            } catch (java.util.zip.ZipException | java.io.EOFException e) {
+                throw new IOException(where + ": поток gzip повреждён или оборван" + (parts.size() > 1
+                        ? " — не все части или не по порядку (как cat …part-000 …part-001 …)" : "") + ": " + e, e);
+            }
+            // хвост за последним членом gzip (если есть) — тоже в сумму: sha256 — всех байтов каждой части
             byte[] tmp = new byte[1 << 16];
             while (raw.read(tmp) >= 0) {
                 // только досчитать сумму
             }
-            size = Files.size(file);
+            return new Result(disk.finish(), rows, escaped);
         }
-        return new Result(HexFormat.of().formatHex(sha.digest()), size, rows, escaped);
+    }
+
+    /** Части подряд одним потоком; у каждой — своя sha256 и размер, считаются по мере чтения. */
+    private static final class Parts extends InputStream {
+        private final List<Path> files;
+        private final List<Part> done = new ArrayList<>();
+        private int index = -1;
+        private InputStream cur;
+        private MessageDigest sha;
+        private long bytes;
+
+        Parts(List<Path> files) throws IOException {
+            this.files = List.copyOf(files);
+            for (Path f : this.files) if (!Files.isRegularFile(f)) throw new IOException("нет файла выгрузки " + f);
+            advance();
+        }
+
+        private void advance() throws IOException {
+            if (cur != null) {
+                cur.close();
+                cur = null;
+                done.add(new Part(files.get(index).getFileName().toString(), bytes, HexFormat.of().formatHex(sha.digest())));
+            }
+            if (++index >= files.size()) return;
+            try {
+                sha = MessageDigest.getInstance("SHA-256");
+            } catch (NoSuchAlgorithmException e) {
+                throw new IllegalStateException(e);
+            }
+            bytes = 0;
+            cur = new DigestInputStream(Files.newInputStream(files.get(index)), sha);
+        }
+
+        @Override
+        public int read() throws IOException {
+            byte[] b = new byte[1];
+            int n = read(b, 0, 1);
+            return n < 0 ? -1 : b[0] & 0xff;
+        }
+
+        @Override
+        public int read(byte[] b, int off, int len) throws IOException {
+            if (len == 0) return 0;
+            while (cur != null) {
+                int n = cur.read(b, off, len);
+                if (n > 0) {
+                    bytes += n;
+                    return n;
+                }
+                if (n < 0) advance();
+            }
+            return -1;
+        }
+
+        /**
+         * Сколько можно прочесть без ожидания; на границе частей — 1, если части ещё есть: {@link GZIPInputStream}
+         * ищет следующий член gzip, только если {@code available() > 0}, а граница члена может прийтись на границу частей.
+         */
+        @Override
+        public int available() throws IOException {
+            if (cur == null) return 0;
+            int a = cur.available();
+            return a > 0 ? a : index < files.size() - 1 ? 1 : 0;
+        }
+
+        /** Все части дочитаны: их размеры и суммы; размер прочитанного не совпал с размером файла — ошибка. */
+        List<Part> finish() throws IOException {
+            if (cur != null || done.size() != files.size()) throw new IllegalStateException("части дочитаны не до конца");
+            for (int i = 0; i < files.size(); i++) {
+                long size = Files.size(files.get(i));
+                if (size != done.get(i).bytes()) {
+                    throw new IOException(files.get(i) + ": прочитано " + done.get(i).bytes() + " байт, а размер файла — "
+                            + size + ": файл менялся во время чтения");
+                }
+            }
+            return List.copyOf(done);
+        }
+
+        @Override
+        public void close() throws IOException {
+            if (cur != null) cur.close();
+            cur = null;
+        }
     }
 
     /** Разбор строк: вне блока — поиск заголовка COPY, в блоке — строки до {@code \.}. */
@@ -86,13 +213,13 @@ public final class CopyDump {
         private final InputStream in;
         private final Visitor visitor;
         private final Map<String, Long> rows, escaped;
-        private final Path file;
+        private final String file;
         private byte[] buf = new byte[1 << 20];
         private int len, pos;
         private long line;
         private final CopyRow row = new CopyRow();
 
-        Lines(InputStream in, Visitor visitor, Map<String, Long> rows, Map<String, Long> escaped, Path file) {
+        Lines(InputStream in, Visitor visitor, Map<String, Long> rows, Map<String, Long> escaped, String file) {
             this.in = in;
             this.visitor = visitor;
             this.rows = rows;

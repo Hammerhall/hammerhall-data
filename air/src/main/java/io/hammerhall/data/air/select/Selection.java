@@ -21,7 +21,8 @@ import java.util.function.Consumer;
  *       (рейс без такой версии в счёт первого вылета не идёт);</li>
  *   <li>первый вылет брони — самый ранний плановый вылет среди перелётов всех её билетов
  *       ({@code arg_min(departure_airport, scheduled_departure)});</li>
- *   <li>доля и {@code u} — {@link Seasonality}; бронь остаётся при {@code u < доля};</li>
+ *   <li>доля и {@code u} — {@link Seasonality} (регион — по стране аэропорта первого вылета, нет её в модели — по
+ *       подрегиону ООН страны); бронь остаётся при {@code u < доля};</li>
  *   <li>профиль меньше {@code full} — из оставшихся броней ещё отбор по отдельному хешу номера брони:
  *       {@code unit(seed, «air.small», fnv64(book_ref)) < scale} (у {@code small} scale = 0,01).</li>
  * </ol>
@@ -35,7 +36,7 @@ public final class Selection {
     /** Итоги отбора — в журнал и манифест. */
     public record Stats(long bookings, long withFirstDeparture, long withoutFirstDeparture, long keptByModel,
                         long inProfile, long tickets, long ties, long outsideModel, long flightsWithoutRoute,
-                        long flightsWithTwoRoutes) {
+                        long flightsWithTwoRoutes, long regionBySubregion) {
     }
 
     private LongSet books;
@@ -156,7 +157,7 @@ public final class Selection {
         Network.Airport[] info = new Network.Airport[codes.size()];
         for (int i = 0; i < codes.size(); i++) info[i] = net.airports().get(codes.get(i));
         Longs keptModel = new Longs(), keptProfile = new Longs(), withFirst = new Longs();
-        long ties = 0, outside = 0;
+        long ties = 0, outside = 0, bySubregion = 0;
         for (int g = 0; g < nT; ) {
             int g2 = g;
             long book = bk[g], m = NONE;
@@ -173,12 +174,13 @@ public final class Selection {
                 int a = (int) (m & 0xffff);
                 Network.Airport ap = info[a];
                 String ref = KeyCodec.decode(book);
-                if (ap == null || Seasonality.region(ap.country()) == null) {
+                if (ap == null || Seasonality.region(ap.country(), ap.countryCode(), ap.subregion()) == null) {
                     outside++;
                 } else {
+                    if (Seasonality.region(ap.country()) == null) bySubregion++;
                     if (zone[a] == null) zone[a] = ZoneId.of(ap.timezone());
                     LocalDate local = Instant.ofEpochSecond(dep).atZone(zone[a]).toLocalDate();
-                    if (Seasonality.keep(ref, ap.country(), local)) {
+                    if (Seasonality.keep(ref, ap.country(), ap.countryCode(), ap.subregion(), local)) {
                         keptModel.add(book);
                         if (scale >= 1.0 || sample.unit(RandomStreams.fnv64(ref)) < scale) keptProfile.add(book);
                     }
@@ -212,13 +214,13 @@ public final class Selection {
         LongSet tickets = new LongSet(tk.length);
         for (long x : tk) tickets.add(x);
         Stats st = new Stats(bookCodes.length, first.length, bookCodes.length - matched, keptModel.size(), prof.length,
-                tickets.size(), ties, outside, noRoute, twoRoutes);
+                tickets.size(), ties, outside, noRoute, twoRoutes, bySubregion);
         log.accept(String.format(Locale.ROOT, "отбор: броней %d, с первым вылетом %d (без него — %d), оставлено моделью %d"
                         + " (%.1f %%), в профиле %d, билетов %d; ничьих первого вылета из разных аэропортов %d, первый"
-                        + " вылет вне стран модели %d; рейсов без версии маршрута %d, с двумя версиями %d",
+                        + " вылет вне модели %d, регион по подрегиону %d; рейсов без версии маршрута %d, с двумя версиями %d",
                 st.bookings(), st.withFirstDeparture(), st.withoutFirstDeparture(), st.keptByModel(),
                 st.bookings() == 0 ? 0.0 : 100.0 * st.keptByModel() / st.bookings(), st.inProfile(), st.tickets(),
-                st.ties(), st.outsideModel(), st.flightsWithoutRoute(), st.flightsWithTwoRoutes()));
+                st.ties(), st.outsideModel(), st.regionBySubregion(), st.flightsWithoutRoute(), st.flightsWithTwoRoutes()));
         return new Selection(books, tickets, st);
     }
 }

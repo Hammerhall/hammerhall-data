@@ -1,5 +1,10 @@
 %% air-data-v1 — ER-диаграмма; сгенерировано из описания схемы
 erDiagram
+    markets {
+        text code PK "Код рынка: EUR, NAM, LAM, FEA, ASI, PAC, AFR"
+        text name_en "Название по-английски"
+        text name_ru "Название по-русски"
+    }
     airports {
         text airport_code PK "Код аэропорта ИАТА"
         text name_en "Название по-английски"
@@ -11,6 +16,10 @@ erDiagram
         decimal longitude "Долгота, градусы"
         decimal latitude "Широта, градусы"
         text timezone "Часовой пояс (IANA)"
+        text country_code "Страна — ISO 3166-1 alpha-3 (countries.code набора «Мир»): код alpha-2 страны аэропорта из справочника генератора → alpha-3 по «Миру»; NULL — страны нет в «Мире»"
+        text market FK "Рынок страны — по части света и подрегиону ООН страны «Мира»; NULL — страны нет в «Мире» или она вне рынков"
+        int city_id "Город набора «Мир» (wld-data-v1, cities.id) той же страны: с тем же названием (city_en = cities.name или city_ru = cities.name_ru, без учёта регистра и диакритики) — ближайший не дальше 50 км, иначе ближайший город страны не дальше 50 км; связь мягкая, без внешнего ключа; NULL — такого нет"
+        decimal city_km "Расстояние до города city_id по большому кругу, км, до 0,1"
     }
     airplanes {
         text airplane_code PK "Код модели ИАТА"
@@ -69,6 +78,7 @@ erDiagram
         int boarding_no "Номер посадки по порядку; NULL — посадки ещё не было"
         moment boarding_time "Момент посадки; NULL — посадки ещё не было"
     }
+    markets |o--o{ airports : "market"
     airplanes ||--o{ seats : "airplane_code"
     airports ||--o{ routes : "departure_airport"
     airports ||--o{ routes : "arrival_airport"

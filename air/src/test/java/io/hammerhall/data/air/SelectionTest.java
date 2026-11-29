@@ -40,13 +40,18 @@ class SelectionTest {
 
     @BeforeAll
     static void build() throws IOException {
-        String dump = TinyDump.path().toString();
         full = tmp.resolve("full");
         small = tmp.resolve("small");
         small2 = tmp.resolve("small2");
-        rf = Cli.run(new AirDataset(), Map.of("profile", "full", "out", full.toString(), "dump", dump));
-        rs = Cli.run(new AirDataset(), Map.of("profile", "small", "out", small.toString(), "dump", dump));
-        Cli.run(new AirDataset(), Map.of("profile", "small", "out", small2.toString(), "dump", dump));
+        rf = Cli.run(TinyDump.oneFile(), opts("full", full));
+        rs = Cli.run(TinyDump.oneFile(), opts("small", small));
+        Cli.run(TinyDump.oneFile(), opts("small", small2));
+    }
+
+    /** Опции прогона на крошечной выгрузке одним файлом ({@link TinyDump#oneFile()}) и крошечном «Мире». */
+    static Map<String, String> opts(String profile, Path out) throws IOException {
+        return Map.of("profile", profile, "out", out.toString(), "dump", TinyDump.path().toString(),
+                "cities", TinyDump.cities().toString(), "countries", TinyDump.countries().toString());
     }
 
     static List<String[]> rows(Path dir, String table) throws IOException {
@@ -65,8 +70,23 @@ class SelectionTest {
         return s;
     }
 
-    /** Отбор, посчитанный прямо по модели TinyDump: первый вылет брони → страна, местная дата → доля → u. */
+    /** Отбор, посчитанный прямо по модели TinyDump: первый вылет брони → страна и её подрегион, местная дата → доля → u. */
     static Set<String> expectedKept() throws IOException {
+        TinyDump.Model m = TinyDump.model();
+        Set<String> kept = new TreeSet<>();
+        for (Map.Entry<String, TinyDump.Flight> e : firstDeparture().entrySet()) {
+            TinyDump.Airport a = m.airports().get(e.getValue().depAirport());
+            if (Seasonality.region(a.country(), a.countryCode(), a.subregion()) == null) continue;
+            if (Seasonality.keep(e.getKey(), a.country(), a.countryCode(), a.subregion(),
+                    TinyDump.local(e.getValue().dep(), a.zone()))) {
+                kept.add(e.getKey());
+            }
+        }
+        return kept;
+    }
+
+    /** Первый вылет каждой брони (самый ранний плановый вылет среди перелётов её билетов). */
+    static Map<String, TinyDump.Flight> firstDeparture() throws IOException {
         TinyDump.Model m = TinyDump.model();
         Map<Integer, TinyDump.Flight> fl = new HashMap<>();
         for (TinyDump.Flight f : m.flights()) fl.put(f.id(), f);
@@ -79,12 +99,7 @@ class SelectionTest {
                 if (cur == null || f.dep() < cur.dep()) first.put(t.book(), f);
             }
         }
-        Set<String> kept = new TreeSet<>();
-        for (Map.Entry<String, TinyDump.Flight> e : first.entrySet()) {
-            TinyDump.Airport a = m.airports().get(e.getValue().depAirport());
-            if (Seasonality.keep(e.getKey(), a.country(), TinyDump.local(e.getValue().dep(), a.zone()))) kept.add(e.getKey());
-        }
-        return kept;
+        return first;
     }
 
     @Test
@@ -104,6 +119,17 @@ class SelectionTest {
         assertEquals((long) want.size(), m.get("bookings_kept"));
         assertTrue(want.size() > 1000 && want.size() < TinyDump.model().bookings().size() - 200,
                 "модель и отбрасывает, и оставляет: " + want.size());
+        long bySubregion = ((Number) m.get("bookings_region_by_subregion")).longValue();
+        assertTrue(bySubregion > 100, "регион по подрегиону — у броней из Испании, Бразилии, Вьетнама и др.: " + bySubregion);
+        // первый вылет из страны вне модели (Антарктида — подрегиона нет в модели, Нидерландские Антилы — нет в «Мире»): не остаётся
+        Set<String> outside = new TreeSet<>();
+        for (Map.Entry<String, TinyDump.Flight> e : firstDeparture().entrySet()) {
+            String dep = e.getValue().depAirport();
+            if (dep.equals("TNM") || dep.equals("CUR")) outside.add(e.getKey());
+        }
+        assertTrue(outside.size() > 50, "броней с первым вылетом вне модели: " + outside.size());
+        outside.retainAll(have);
+        assertEquals(Set.of(), outside);
     }
 
     @Test
@@ -170,9 +196,15 @@ class SelectionTest {
             long a = Long.parseLong(bk.get(i - 1)[1]), b = Long.parseLong(bk.get(i)[1]);
             assertTrue(a < b || a == b && bk.get(i - 1)[0].compareTo(bk.get(i)[0]) < 0);
         }
-        // маршрут: период — секунды, дни — без скобок, длительность — минуты
-        String[] r = rows(full, "routes").getFirst();
+        // маршрут: период — секунды, дни — без скобок, длительность — минуты; номер бывает пятизначным
+        List<String[]> rt = rows(full, "routes");
+        String[] r = rt.getFirst();
         assertEquals("1,2,3,4,5,6,7", r[6]);
         assertEquals("1759276800", r[1]);
+        assertEquals(2, rt.stream().filter(x -> x[0].equals(TinyDump.FIVE_DIGIT_ROUTE)).count(), "пятизначный номер — как есть");
+        assertEquals(60, rows(full, "flights").stream().filter(x -> x[1].equals(TinyDump.FIVE_DIGIT_ROUTE)).count());
+        // рынки — все семь, строки по коду
+        assertEquals(List.of("AFR", "ASI", "EUR", "FEA", "LAM", "NAM", "PAC"),
+                rows(full, "markets").stream().map(x -> x[0]).toList());
     }
 }

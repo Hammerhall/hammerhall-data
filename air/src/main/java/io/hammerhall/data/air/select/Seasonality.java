@@ -19,8 +19,13 @@ import java.util.Map;
  *       {@code md5_number(book_ref) % 2^32});</li>
  *   <li>доля — 1.0, если местная дата первого вылета брони попадает в праздничное окно её региона или страны, иначе
  *       {@code месяц[регион][месяц] × день_недели[ISO-день]}; страна — страна аэропорта первого вылета, регион — по
- *       {@link #REGION}; страны нет в {@link #REGION} — бронь не остаётся (в сборке это внутреннее соединение).</li>
+ *       {@link #REGION}, а страны там нет — по коду страны аэропорта ({@code airports.country_code},
+ *       {@link #REGION_BY_COUNTRY_CODE}), иначе по подрегиону ООН страны в наборе «Мир» ({@code countries.region},
+ *       {@link #REGION_BY_SUBREGION}); нет и подрегиона в таблице — бронь не остаётся.</li>
  * </ul>
+ * Регионы и их числа — те же, что у первого выпуска, где сеть была из 17 стран {@link #REGION}; по подрегиону решаются
+ * страны, которых модель не знает: у них — месяц и праздничные окна региона (окна, заданные для одной страны, — только
+ * у неё).
  * Числа модели — строками, как в манифесте выпуска ({@code 0.84}, {@code 1.0}); в счёте — те же {@code double}, что
  * у Python и DuckDB.
  */
@@ -40,6 +45,34 @@ public final class Seasonality {
                 {"India", "IN"}, {"Nepal", "IN"}, {"Russia", "RU"}, {"Chile", "SH"}, {"New Zealand", "SH"}};
         for (String[] p : pairs) r.put(p[0], p[1]);
         REGION = Collections.unmodifiableMap(r);
+    }
+
+    /** Код страны (ISO 3166-1 alpha-3) → регион: исключения из {@link #REGION_BY_SUBREGION}. */
+    public static final Map<String, String> REGION_BY_COUNTRY_CODE = Map.of("BLR", "RU");
+
+    /**
+     * Подрегион ООН страны ({@code countries.region} набора «Мир») → регион для стран, которых нет в {@link #REGION}:
+     * Европа и Западная Азия — как Европа; Африка — как Европа, кроме юга Африки — как южное полушарие; Северная и
+     * Центральная Америка и Карибы — как США и Канада; Южная Америка и Океания — как южное полушарие (Чили и Новая
+     * Зеландия); Восточная и Юго-Восточная Азия — как Китай; Южная и Центральная Азия — как Индия. Подрегиона здесь нет —
+     * страна вне модели.
+     */
+    public static final Map<String, String> REGION_BY_SUBREGION;
+
+    static {
+        Map<String, String> r = new LinkedHashMap<>();
+        String[][] pairs = {
+                {"Northern Europe", "EU"}, {"Western Europe", "EU"}, {"Southern Europe", "EU"}, {"Eastern Europe", "EU"},
+                {"Western Asia", "EU"},
+                {"Northern Africa", "EU"}, {"Western Africa", "EU"}, {"Middle Africa", "EU"}, {"Eastern Africa", "EU"},
+                {"Southern Africa", "SH"},
+                {"Northern America", "NA"}, {"Central America", "NA"}, {"Caribbean", "NA"},
+                {"South America", "SH"},
+                {"Australasia", "SH"}, {"Melanesia", "SH"}, {"Micronesian Region", "SH"}, {"Polynesia", "SH"},
+                {"Eastern Asia", "CN"}, {"Southeast Asia", "CN"},
+                {"Southern Asia", "IN"}, {"Central Asia", "IN"}};
+        for (String[] p : pairs) r.put(p[0], p[1]);
+        REGION_BY_SUBREGION = Collections.unmodifiableMap(r);
     }
 
     //                                  янв     фев     мар     апр     май     июн     июл     авг     сен     окт     ноя     дек
@@ -105,9 +138,24 @@ public final class Seasonality {
         for (int d = 1; d <= 7; d++) WEEKDAY[d] = Double.parseDouble(WEEKDAY_TEXT[d - 1]);
     }
 
-    /** Регион страны или {@code null} — страны нет в модели (бронь не остаётся). */
+    /** Регион страны или {@code null} — страны нет в {@link #REGION}. */
     public static String region(String country) {
         return country == null ? null : REGION.get(country);
+    }
+
+    /**
+     * Регион страны: по {@link #REGION}, иначе по коду страны ({@link #REGION_BY_COUNTRY_CODE}), иначе по подрегиону
+     * ООН ({@link #REGION_BY_SUBREGION}); {@code null} — страны нет в модели (бронь не остаётся).
+     *
+     * @param country     страна по-английски, как в выгрузке
+     * @param countryCode код страны ISO 3166-1 alpha-3 ({@code airports.country_code}) или {@code null}
+     * @param subregion   подрегион ООН страны в «Мире» ({@code countries.region}) или {@code null}
+     */
+    public static String region(String country, String countryCode, String subregion) {
+        String r = region(country);
+        if (r == null && countryCode != null) r = REGION_BY_COUNTRY_CODE.get(countryCode);
+        if (r == null && subregion != null) r = REGION_BY_SUBREGION.get(subregion);
+        return r;
     }
 
     /** Праздник ли местная дата для региона или страны. */
@@ -118,9 +166,17 @@ public final class Seasonality {
         return false;
     }
 
-    /** Доля для страны и местной даты первого вылета; страны нет в модели — {@code NaN}. */
+    /** Доля для страны и местной даты первого вылета; страны нет в {@link #REGION} — {@code NaN}. */
     public static double share(String country, LocalDate d) {
-        String region = region(country);
+        return share(country, null, null, d);
+    }
+
+    /**
+     * Доля для страны (с её кодом и подрегионом, {@link #region(String, String, String)}) и местной даты первого
+     * вылета; нет в модели — {@code NaN}.
+     */
+    public static double share(String country, String countryCode, String subregion, LocalDate d) {
+        String region = region(country, countryCode, subregion);
         if (region == null) return Double.NaN;
         if (holiday(region, country, d)) return 1.0;
         return MONTH.get(region)[d.getMonthValue()] * WEEKDAY[d.getDayOfWeek().getValue()];
@@ -138,13 +194,22 @@ public final class Seasonality {
         return (double) u / 4294967296.0;
     }
 
-    /** Остаётся ли бронь: {@code u < доля}; страны нет в модели — нет. */
+    /** Остаётся ли бронь: {@code u < доля}; страны нет в {@link #REGION} — нет. */
     public static boolean keep(String bookRef, String country, LocalDate localDate) {
-        double share = share(country, localDate);
+        return keep(bookRef, country, null, null, localDate);
+    }
+
+    /** Остаётся ли бронь: {@code u < доля}; страны нет в модели — нет. */
+    public static boolean keep(String bookRef, String country, String countryCode, String subregion, LocalDate localDate) {
+        double share = share(country, countryCode, subregion, localDate);
         return !Double.isNaN(share) && unit(bookRef) < share;
     }
 
-    /** Поле {@code selection} манифеста — описание модели, как у выпуска {@code air-data-v1}. */
+    /**
+     * Поле {@code selection} манифеста — описание модели, как у первого выпуска {@code air-data-v1}, и регион для стран,
+     * которых нет в {@code region}: по коду страны ({@code region_by_country_code}), иначе по подрегиону ООН
+     * ({@code region_by_subregion}).
+     */
     public static Map<String, Object> manifest() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("unit", "booking");
@@ -152,6 +217,8 @@ public final class Seasonality {
         m.put("share", "holiday ? 1.0 : month[region][month] * weekday[isodow]");
         m.put("by", "country, local date and weekday of the first departure of the booking");
         m.put("region", new LinkedHashMap<>(REGION));
+        m.put("region_by_country_code", new LinkedHashMap<>(REGION_BY_COUNTRY_CODE));
+        m.put("region_by_subregion", new LinkedHashMap<>(REGION_BY_SUBREGION));
         Map<String, Object> month = new LinkedHashMap<>();
         for (String[] row : MONTH_TEXT) {
             List<Object> v = new ArrayList<>();

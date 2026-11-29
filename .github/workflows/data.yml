@@ -91,6 +91,9 @@ jobs:
     env:
       CODE: ${{ needs.dataset.outputs.code }}
       VERSION: ${{ needs.dataset.outputs.version }}
+      # куча — из паспорта (full.xmx): тесты набора и small читают настоящие входы — у авиа small тоже держит ключи
+      # всех билетов и перелётов выгрузки
+      JAVA_XMX: ${{ needs.dataset.outputs.xmx }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -227,6 +230,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+      - name: Рабочая папка — на /mnt (на / у раннера ≈ 14 ГБ — выгрузке авиа, full и сортировке не хватит)
+        run: |
+          sudo mkdir -p /mnt/work /mnt/tmp && sudo chown -R "$(id -u):$(id -g)" /mnt/work /mnt/tmp
+          ln -s /mnt/work work
+          echo "JAVA_OPTS=-Djava.io.tmpdir=/mnt/tmp -Ddata.tmpdir=/mnt/tmp" >> "$GITHUB_ENV"
+          df -h / /mnt
       - name: Входы набора (паспорт)
         env:
           GH_TOKEN: ${{ github.token }}

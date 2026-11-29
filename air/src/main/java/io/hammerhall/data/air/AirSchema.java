@@ -16,12 +16,16 @@ import static io.hammerhall.data.core.schema.ColType.TEXT;
  * Схема {@code air-data-v1} — единственное описание таблиц набора «Авиаперевозки». Поля, их порядок и порядок строк —
  * те же, что у выпуска, собранного прежней сборкой на Python: тот же вход даёт те же {@code sha256_tsv}. Значения —
  * из выгрузки демобазы как есть; преобразованы только время (секунды Unix), JSON-поля ({@code en} / {@code ru}),
- * координаты, период маршрута, дни недели и длительность (минуты).
+ * координаты, период маршрута, дни недели и длительность (минуты). Сверх выгрузки у аэропорта — страна, рынок и город
+ * набора «Мир» ({@code wld-data-v1}): код страны ISO 3166-1 alpha-3 ({@code country_code}), рынок ({@code market} →
+ * {@code markets}), город ({@code city_id} — id города «Мира», {@code cities.id} = geonameid; связь между наборами
+ * мягкая, без внешнего ключа) и расстояние до него ({@code city_km}).
  *
  * <p>{@code verbatimSource()} — у полей, чьё содержание взято из выгрузки без изменений (названия, города и страны,
  * модели, коды, номера броней и билетов, документы и имена пассажиров, места, классы, статусы, суммы; JSON-поле,
  * точка и массив только разобраны на части): это не наши слова, и проверка внутренних имён выпуска их значения
- * пропускает. Без пометки — поля, которые сборка вычисляет: моменты (секунды Unix) и длительность в минутах.
+ * пропускает. Без пометки — поля, которые сборка вычисляет: моменты (секунды Unix), длительность в минутах, страна,
+ * рынок и город аэропорта; названия рынков — слова набора.
  */
 public final class AirSchema {
     private AirSchema() {
@@ -29,17 +33,30 @@ public final class AirSchema {
 
     public static final String VERSION = "air-data-v1";
     /** Порядок таблиц — порядок файлов в манифесте выпуска. */
-    public static final List<String> TABLES = List.of("airports", "airplanes", "seats", "routes", "flights",
+    public static final List<String> TABLES = List.of("markets", "airports", "airplanes", "seats", "routes", "flights",
             "bookings", "tickets", "segments", "boarding_passes");
     public static final String[] FARES = {"Economy", "Comfort", "Business"};
     public static final String[] STATUSES = {"Scheduled", "On Time", "Delayed", "Boarding", "Departed", "Arrived",
             "Cancelled"};
-    private static final String SRC = "demo-20250901-2y";
+    private static final String SRC = "demo-20250901-730d";
+    /** Поля аэропорта сверх выгрузки: код страны генератора, страны и города «Мира». */
+    private static final String SRC_WLD = SRC + ", справочник аэропортов генератора и «Мир» (wld-data-v1), правило набора";
+    /** Рынки — те же, что у маршрутной сети генератора выгрузки. */
+    private static final String SRC_MARKETS = "рынки сети генератора, правило набора";
+    /** Город аэропорта — не дальше стольких километров. */
+    static final int CITY_KM = (int) io.hammerhall.data.air.world.World.MAX_KM;
 
     public static Schema build() {
         Schema s = new Schema("air", VERSION)
-                .group("network", "Сеть: аэропорты, самолёты, маршруты, рейсы")
+                .group("network", "Сеть: рынки, аэропорты, самолёты, маршруты, рейсы")
                 .group("sales", "Продажи: брони, билеты, перелёты, посадочные талоны");
+
+        s.add(Table.of("markets", "network", "Рынки авиаперевозок: крупные части света, по которым строится маршрутная сеть")
+                .title("Рынки").rows("7")
+                .col("code", TEXT, "Код рынка: EUR, NAM, LAM, FEA, ASI, PAC, AFR").source(SRC_MARKETS)
+                .col("name_en", TEXT, "Название по-английски").source(SRC_MARKETS)
+                .col("name_ru", TEXT, "Название по-русски").source(SRC_MARKETS)
+                .pk("code"));
 
         s.add(Table.of("airports", "network", "Аэропорты мира (в маршрутной сети — часть из них)").title("Аэропорты")
                 .rows("≈ 5,5 тыс.")
@@ -53,7 +70,19 @@ public final class AirSchema {
                 .col("longitude", DECIMAL, "Долгота, градусы").scale(9, 6).source(SRC).verbatimSource()
                 .col("latitude", DECIMAL, "Широта, градусы").scale(9, 6).source(SRC).verbatimSource()
                 .col("timezone", TEXT, "Часовой пояс (IANA)").source(SRC).verbatimSource()
-                .pk("airport_code"));
+                .col("country_code", TEXT, "Страна — ISO 3166-1 alpha-3 (countries.code набора «Мир»): код alpha-2 страны "
+                        + "аэропорта из справочника генератора → alpha-3 по «Миру»; NULL — страны нет в «Мире»")
+                .nullable().source(SRC_WLD)
+                .col("market", TEXT, "Рынок страны — по части света и подрегиону ООН страны «Мира»; NULL — страны нет в "
+                        + "«Мире» или она вне рынков").ref("markets").nullable().source(SRC_WLD)
+                .col("city_id", INT, "Город набора «Мир» (wld-data-v1, cities.id) той же страны: с тем же названием "
+                        + "(city_en = cities.name или city_ru = cities.name_ru, без учёта регистра и диакритики) — ближайший не дальше "
+                        + CITY_KM + " км, иначе ближайший город страны не дальше " + CITY_KM + " км; связь мягкая, без "
+                        + "внешнего ключа; NULL — такого нет").nullable().source(SRC_WLD)
+                .col("city_km", DECIMAL, "Расстояние до города city_id по большому кругу, км, до 0,1").scale(4, 1).nullable()
+                .source(SRC_WLD)
+                .pk("airport_code")
+                .check("city_km", "city_km BETWEEN 0 AND " + CITY_KM));
 
         s.add(Table.of("airplanes", "network", "Модели самолётов парка").title("Самолёты").rows("10")
                 .col("airplane_code", TEXT, "Код модели ИАТА").source(SRC).verbatimSource()

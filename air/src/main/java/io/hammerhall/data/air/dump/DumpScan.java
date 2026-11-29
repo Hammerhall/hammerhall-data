@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Первый проход по выгрузке: sha256 файла; справочники и рейсы — целиком (текстом, по нужным полям); у броней — число
+ * Первый проход по выгрузке: sha256 файла (у выгрузки частями — каждой части); справочники и рейсы — целиком (текстом, по нужным полям); у броней — число
  * и максимум текста {@code book_date}; у билетов и перелётов — только ключи (коды {@code long}): кто чей, чтобы
  * найти первый вылет каждой брони. Посадочные талоны в этом проходе не разбираются. Порядок блоков — любой.
  *
@@ -59,17 +59,18 @@ public final class DumpScan {
     }
 
     /** Все ли таблицы {@link #COLUMNS} были в выгрузке. */
-    static void requireAll(CopyDump.Result r, Path file) throws IOException {
+    static void requireAll(CopyDump.Result r, List<Path> parts) throws IOException {
         List<String> missing = new ArrayList<>();
         for (String t : COLUMNS.keySet()) if (!r.rows().containsKey(t)) missing.add(t);
-        if (!missing.isEmpty()) throw new IOException("нет таблиц " + missing + " в " + file);
+        if (!missing.isEmpty()) throw new IOException("нет таблиц " + missing + " в " + parts);
     }
 
-    public static DumpScan pass1(Path file) throws IOException {
+    /** Первый проход по выгрузке из частей {@code parts} (по порядку; одна часть — обычный файл). */
+    public static DumpScan pass1(List<Path> parts) throws IOException {
         DumpScan s = new DumpScan();
         Longs books = new Longs(), tCode = new Longs(), tBook = new Longs(), sTicket = new Longs(), sFlight = new Longs();
         byte[][] last = {null};
-        s.result = CopyDump.read(file, (table, header) -> {
+        s.result = CopyDump.read(parts, (table, header) -> {
             List<String> want = COLUMNS.get(table);
             if (want == null) return null;
             int[] c = resolve(table, header, want);
@@ -107,7 +108,7 @@ public final class DumpScan {
                 }
             }
         });
-        requireAll(s.result, file);
+        requireAll(s.result, parts);
         s.lastBooking = last[0] == null ? null : new String(last[0], StandardCharsets.UTF_8);
         s.bookCodes = books.take();
         s.ticketCode = tCode.take();

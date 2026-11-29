@@ -80,11 +80,11 @@ public final class SalesModule implements Module {
         for (String t : tables()) {
             sorters.put(t, new RowSorter(t, RowFormat.comparator(ctx.schema().table(t)), RUN_ROWS, tmpDir, spiller));
         }
-        DumpScan first = source.scan(ctx.config().input("dump"));
-        Path file = source.path();
+        DumpScan first = source.scan(ctx.config());
+        List<Path> parts = source.paths();
         ctx.log("выгрузка: второй проход (брони, билеты, перелёты, посадочные талоны отбора)…");
         try {
-            CopyDump.Result r = CopyDump.read(file, (table, header) -> {
+            CopyDump.Result r = CopyDump.read(parts, (table, header) -> {
                 List<String> want = DumpScan.COLUMNS.get(table);
                 if (want == null || !sorters.containsKey(table)) return null;
                 int[] c = DumpScan.COLUMNS.get(table).stream().mapToInt(header::indexOf).toArray();
@@ -119,9 +119,9 @@ public final class SalesModule implements Module {
                 };
             });
             for (RowSorter s : sorters.values()) s.await();
-            if (!r.sha256().equals(first.result.sha256())) {
-                throw new IOException("выгрузка " + file + " изменилась между проходами (sha256 " + first.result.sha256()
-                        + " → " + r.sha256() + ")");
+            if (!r.sha256s().equals(first.result.sha256s())) {
+                throw new IOException("выгрузка " + parts + " изменилась между проходами (sha256 " + first.result.sha256s()
+                        + " → " + r.sha256s() + ")");
             }
             StringBuilder sb = new StringBuilder();
             for (Map.Entry<String, RowSorter> e : sorters.entrySet()) {

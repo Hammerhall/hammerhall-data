@@ -4,7 +4,17 @@
 -- Деньги — numeric(14,2), рубли; пустое поле TSV — NULL.
 
 -- ======================================================================
--- Сеть: аэропорты, самолёты, маршруты, рейсы
+-- Сеть: рынки, аэропорты, самолёты, маршруты, рейсы
+
+CREATE TABLE markets (
+    code    text NOT NULL,
+    name_en text NOT NULL,
+    name_ru text NOT NULL
+);
+COMMENT ON TABLE markets IS 'Рынки авиаперевозок: крупные части света, по которым строится маршрутная сеть';
+COMMENT ON COLUMN markets.code IS 'Код рынка: EUR, NAM, LAM, FEA, ASI, PAC, AFR';
+COMMENT ON COLUMN markets.name_en IS 'Название по-английски';
+COMMENT ON COLUMN markets.name_ru IS 'Название по-русски';
 
 CREATE TABLE airports (
     airport_code text NOT NULL,
@@ -16,7 +26,11 @@ CREATE TABLE airports (
     country_ru   text NOT NULL,
     longitude    numeric(9,6) NOT NULL,
     latitude     numeric(9,6) NOT NULL,
-    timezone     text NOT NULL
+    timezone     text NOT NULL,
+    country_code text,
+    market       text,
+    city_id      integer,
+    city_km      numeric(4,1)
 );
 COMMENT ON TABLE airports IS 'Аэропорты мира (в маршрутной сети — часть из них)';
 COMMENT ON COLUMN airports.airport_code IS 'Код аэропорта ИАТА';
@@ -29,6 +43,10 @@ COMMENT ON COLUMN airports.country_ru IS 'Страна по-русски';
 COMMENT ON COLUMN airports.longitude IS 'Долгота, градусы';
 COMMENT ON COLUMN airports.latitude IS 'Широта, градусы';
 COMMENT ON COLUMN airports.timezone IS 'Часовой пояс (IANA)';
+COMMENT ON COLUMN airports.country_code IS 'Страна — ISO 3166-1 alpha-3 (countries.code набора «Мир»): код alpha-2 страны аэропорта из справочника генератора → alpha-3 по «Миру»; NULL — страны нет в «Мире»';
+COMMENT ON COLUMN airports.market IS 'Рынок страны — по части света и подрегиону ООН страны «Мира»; NULL — страны нет в «Мире» или она вне рынков';
+COMMENT ON COLUMN airports.city_id IS 'Город набора «Мир» (wld-data-v1, cities.id) той же страны: с тем же названием (city_en = cities.name или city_ru = cities.name_ru, без учёта регистра и диакритики) — ближайший не дальше 50 км, иначе ближайший город страны не дальше 50 км; связь мягкая, без внешнего ключа; NULL — такого нет';
+COMMENT ON COLUMN airports.city_km IS 'Расстояние до города city_id по большому кругу, км, до 0,1';
 
 CREATE TABLE airplanes (
     airplane_code text NOT NULL,

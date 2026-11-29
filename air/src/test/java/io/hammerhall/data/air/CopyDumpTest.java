@@ -97,6 +97,19 @@ class CopyDumpTest {
         }
     }
 
+    /** Команды psql новых pg_dump (\\restrict, \\unrestrict, \\connect) и SET transaction_timeout — вне блоков, мимо. */
+    @Test
+    void newPgDumpLinesAreSkipped() throws IOException {
+        String dump = "\\restrict AbC123\nSET transaction_timeout = 0;\n\\unrestrict AbC123\n\\connect demo\n"
+                + "\\restrict AbC123\n" + DUMP + "\n\\unrestrict AbC123\n";
+        @SuppressWarnings("unchecked")
+        Map<String, Long>[] rows = new Map[1];
+        List<Seen> s = read(gz("r.sql.gz", dump), rows);
+        assertEquals(List.of("tickets", "bookings"), s.stream().map(Seen::table).toList());
+        assertEquals(Map.of("tickets", 3L, "bookings", 2L), rows[0]);
+        assertEquals("Anna\tTab", s.get(0).rows().get(0).get(2));
+    }
+
     @Test
     void keysAndNumbersWithoutStrings() throws IOException {
         Path f = gz("k.sql.gz", "COPY bookings.segments (ticket_no, flight_id) FROM stdin;\n0005432000001\t-17\n\\.\n");
