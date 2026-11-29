@@ -2,7 +2,8 @@
 # Входы набора по паспорту (inputs=…, input.<имя>.*): каждый — из выпуска этого репозитория (release: gh release
 # download) или по ссылке (url: curl), затем сверка с эталонной суммой (sha256_tsv — содержимого разжатого .tsv.gz,
 # sha256 — файла). Путь ко входу — в переменную <КОД>_<ИМЯ> ($GITHUB_ENV, без него — на экран; на Windows — D:/…):
-# её читают генератор и тесты.
+# её читают генератор и тесты. Каждый вход — в своей подпапке ПАПКА/<имя>: у двух входов может быть одно имя файла
+# (города «Мира» и города «Кременъ» — оба cities.tsv.gz).
 # Запуск: tools/ci/inputs.sh КОД ПАПКА   (gh — для release, curl — для url; Python — PYTHON, по умолчанию python)
 set -euo pipefail
 . "$(dirname "$0")/passport.sh"
@@ -19,10 +20,11 @@ for NAME in $(passport "$CODE" inputs); do
   WANT_TSV="$(passport "$CODE" "input.$NAME.sha256_tsv")"
   WANT_RAW="$(passport "$CODE" "input.$NAME.sha256")"
   [[ "$FILE" =~ ^[A-Za-z0-9._-]+$ ]] || fail "$CODE/dataset.properties: input.$NAME.file=«$FILE» — нужно имя файла"
+  mkdir -p "$DIR/$NAME"
   if [ -n "$RELEASE" ]; then
-    gh release download "$RELEASE" --repo "$GITHUB_REPOSITORY" --pattern "$FILE" --dir "$DIR"
+    gh release download "$RELEASE" --repo "$GITHUB_REPOSITORY" --pattern "$FILE" --dir "$DIR/$NAME"
   elif [ -n "$URL" ]; then
-    curl -fsSL --retry 5 --retry-delay 3 -o "$DIR/$FILE" "$URL"
+    curl -fsSL --retry 5 --retry-delay 3 -o "$DIR/$NAME/$FILE" "$URL"
   else
     fail "$CODE/dataset.properties: у входа $NAME нет ни input.$NAME.release, ни input.$NAME.url"
   fi
@@ -33,7 +35,7 @@ for NAME in $(passport "$CODE" inputs); do
   else
     fail "$CODE/dataset.properties: у входа $NAME нет эталонной суммы (input.$NAME.sha256_tsv или input.$NAME.sha256)"
   fi
-  P="$DIR/$FILE"
+  P="$DIR/$NAME/$FILE"
   [ "$WIN" = 1 ] && P="$(cygpath -m "$P")"
   HAVE="$("$PY" -X utf8 -I -c '
 import gzip, hashlib, sys

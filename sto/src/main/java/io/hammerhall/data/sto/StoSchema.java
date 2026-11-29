@@ -123,10 +123,12 @@ public final class StoSchema {
                 .pk("product_id", "valid_from").index("valid_from")
                 .check("period", "valid_to IS NULL OR valid_to > valid_from").check("price", "price > 0"));
 
-        s.add(Table.of("promotions", "catalog", "Акции: скидки, промокоды, «n+m», комплекты; периоды пересекаются")
+        s.add(Table.of("promotions", "catalog",
+                        "Акции: скидки, промокоды, «n+m», комплекты, подарок кодом; периоды пересекаются")
                 .title("Акции").rows("≈ 3 тыс.")
                 .col("id", INT, "Акция")
-                .col("kind", TEXT, "Механика").values("percent", "amount", "n_plus_m", "bundle", "promocode")
+                .col("kind", TEXT, "Механика; gift — подарок кодом активации без скидки")
+                .values("percent", "amount", "n_plus_m", "bundle", "promocode", "gift")
                 .col("name_ru", TEXT, "Название по-русски")
                 .col("name_en", TEXT, "Название по-английски")
                 .col("event", TEXT, "Торговое событие календаря; NULL — обычная акция").nullable().values(EVENTS)
@@ -141,7 +143,8 @@ public final class StoSchema {
                 .col("stackable", BOOL, "Суммируется с другими суммируемыми акциями")
                 .pk("id").unique("promo_code").index("valid_from")
                 .check("period", "valid_to > valid_from")
-                .check("one_discount", "kind = 'n_plus_m' OR (discount_pct IS NULL) <> (discount_amount IS NULL)"));
+                .check("one_discount", "kind = 'n_plus_m' OR kind = 'gift' AND discount_pct IS NULL AND discount_amount IS NULL"
+                        + " OR kind <> 'gift' AND (discount_pct IS NULL) <> (discount_amount IS NULL)"));
 
         s.add(Table.of("promotion_targets", "catalog",
                         "На что действует акция: товар или категория (с поддеревом); у акции без строк — весь заказ")
@@ -416,6 +419,27 @@ public final class StoSchema {
                 .col("decision", TEXT, "Решение").nullable().values("refund", "replace", "repair", "rejected")
                 .col("refund", MONEY, "Возвращено, руб.").nullable()
                 .pk("id").fk(java.util.List.of("order_id", "line_no"), "order_items"));
+
+        s.add(Table.of("activation_codes", "orders",
+                        "Коды активации подписки «Свартальвхейма»: на каждую единицу приставки или подарочной карты бренда "
+                                + "и на телевизор акции gift; выдаётся с заказом, гасится возвратом")
+                .title("Коды активации").rows("≈ 44 тыс.")
+                .col("id", INT, "Код (по моменту выдачи)")
+                .col("code", TEXT, "Код: XXXX-XXXX-XXXX-XXXX")
+                .col("order_id", INT, "Заказ")
+                .col("line_no", SMALLINT, "Строка заказа")
+                .col("customer_id", INT, "Клиент, которому выдан код (в личном кабинете — «Мои коды»)").ref("customers")
+                .col("kind", TEXT, "Откуда код").values("box", "gift_card", "promo_gift")
+                .col("plan_code", TEXT, "Тариф подписки (код тарифа «Свартальвхейма»)").values("standard")
+                .col("months", SMALLINT, "Месяцев подписки")
+                .col("promo_id", INT, "Акция gift (только promo_gift)").nullable().ref("promotions")
+                .col("issued_at", MOMENT, "Выдан — с получением заказа")
+                .col("valid_to", MOMENT, "Активировать до (исключая): год от выдачи")
+                .col("cancelled_at", MOMENT, "Погашен — возврат товара с возвратом денег").nullable()
+                .pk("id").unique("code").fk(java.util.List.of("order_id", "line_no"), "order_items").index("customer_id")
+                .check("months", "months IN (3, 6, 12)")
+                .check("valid", "valid_to > issued_at AND (cancelled_at IS NULL OR cancelled_at > issued_at)")
+                .check("promo", "(kind = 'promo_gift') = (promo_id IS NOT NULL)"));
 
         s.add(Table.of("reviews", "orders", "Отзывы о товарах; текст — из шаблонов фраз").title("Отзывы")
                 .rows("≈ 1,6 млн")

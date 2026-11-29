@@ -14,10 +14,11 @@ import static io.hammerhall.data.core.schema.ColType.SMALLINT;
 import static io.hammerhall.data.core.schema.ColType.TEXT;
 
 /**
- * Таблицы синтетики «Свартальвхейм» — онлайн-кинотеатр и его сообщество вокруг настоящих фильмов набора: 19 таблиц в
+ * Таблицы синтетики «Свартальвхейм» — онлайн-кинотеатр и его сообщество вокруг настоящих фильмов набора: 21 таблица в
  * трёх группах (сервис, зрители, сообщество). Всё, что касается людей сервиса и их действий, выдумано генератором;
  * {@code movie_id} — фильм профиля ({@code movies}), {@code city_id} — город World ({@code wld-data-v1}
- * {@code cities.id} = geonameid) мягкой ссылкой, без внешнего ключа. Моменты — секунды Unix (UTC), деньги — рубли.
+ * {@code cities.id} = geonameid) мягкой ссылкой, без внешнего ключа; {@code activations.code} — код магазина «Кременъ»
+ * ({@code sto-data-v1} {@code activation_codes.code}) мягкой ссылкой. Моменты — секунды Unix (UTC), деньги — рубли.
  * {@link #addTo} дописывает таблицы в схему набора после таблиц кино.
  */
 public final class SiteSchema {
@@ -26,7 +27,7 @@ public final class SiteSchema {
 
     /** Таблицы модуля {@code site} — в порядке описания. */
     public static final List<String> TABLES = List.of("plans", "plan_prices", "promo_codes", "users", "devices",
-            "subscriptions", "payments", "catalog", "purchases", "views", "ratings", "reviews", "review_votes", "watchlist",
+            "subscriptions", "activations", "activation_attempts", "payments", "catalog", "purchases", "views", "ratings", "reviews", "review_votes", "watchlist",
             "follows", "collections", "collection_items", "tags", "movie_tags");
 
     public static final String[] QUALITIES = {"SD", "HD", "FHD", "UHD"};
@@ -42,7 +43,8 @@ public final class SiteSchema {
     public static final String[] ACCESS = {"subscription", "rent_buy", "free"};
     public static final String[] SOURCES = {"subscription", "rent", "buy", "free"};
     public static final String[] PROMO_KINDS = {"trial_days", "discount_pct"};
-    public static final String WLD = "wld-data-v1";
+    public static final String[] ATTEMPT_RESULTS = {"ok", "unknown_code", "already_used", "cancelled", "expired"};
+    public static final String WLD = "wld-data-v1", STO = "sto-data-v1";
 
     public static void addTo(Schema s) {
         s.group("service", "Сервис: тарифы и цены, промокоды, каталог «Свартальвхейма»")
@@ -113,23 +115,27 @@ public final class SiteSchema {
                 .col("user_id", INT, "Пользователь").ref("users")
                 .col("kind", TEXT, "Вид").values(DEVICE_KINDS)
                 .col("os", TEXT, "Операционная система").values(OS)
+                .col("model", TEXT, "Модель: у приставок «Свартальвхейма» из магазина «Кременъ» — Svartalfheim Box или Box Pro; "
+                        + "у прочих не известна").values("Svartalfheim Box", "Svartalfheim Box Pro").nullable()
                 .col("first_seen_at", MOMENT, "Первое появление")
                 .col("last_seen_at", MOMENT, "Последнее появление (на срез выпуска)")
                 .pk("id")
                 .index("user_id")
-                .check("seen", "last_seen_at >= first_seen_at"));
+                .check("seen", "last_seen_at >= first_seen_at")
+                .check("model_kind", "model IS NULL OR kind = 'set_top_box'"));
 
-        s.add(Table.of("subscriptions", "viewers", "Подписки: тариф, пробный период, текущий оплаченный период, состояние на "
-                        + "срез; подписки пользователя не пересекаются")
+        s.add(Table.of("subscriptions", "viewers", "Подписки: тариф, пробный период (или период по коду активации магазина), "
+                        + "текущий оплаченный период, состояние на срез; подписки пользователя не пересекаются")
                 .title("Подписки")
                 .col("id", INT, "Подписка — по началу")
                 .col("user_id", INT, "Пользователь").ref("users")
                 .col("plan_id", INT, "Тариф").ref("plans")
                 .col("started_at", MOMENT, "Начало (у подписок, шедших на начало окна, — настоящее, раньше окна)")
-                .col("trial_ends_at", MOMENT, "Конец пробного периода; пусто — без пробного").nullable()
+                .col("trial_ends_at", MOMENT, "Конец пробного периода (7 или 14 дней) или периода, оплаченного кодом активации "
+                        + "(activations, 3–12 месяцев); первое списание — с него; пусто — без пробного").nullable()
                 .col("ends_at", MOMENT, "Конец доступа: конец текущего оплаченного периода (у идущей — после среза) или "
                         + "момент окончания")
-                .col("status", TEXT, "Состояние на срез").values(SUB_STATUS)
+                .col("status", TEXT, "Состояние на срез (trial — и период по коду активации)").values(SUB_STATUS)
                 .col("auto_renew", BOOL, "Продлевается сама")
                 .col("cancelled_at", MOMENT, "Отменена (или истекла после трёх неудачных списаний)").nullable()
                 .col("cancel_reason", TEXT, "Причина отмены").values(CANCEL_REASONS).nullable()
@@ -137,6 +143,34 @@ public final class SiteSchema {
                 .index("user_id")
                 .check("trial", "trial_ends_at IS NULL OR (trial_ends_at >= started_at AND trial_ends_at <= ends_at)")
                 .check("ends", "ends_at >= started_at"));
+
+        s.add(Table.of("activations", "viewers", "Активации кодов магазина «Кременъ» (приставка, подарочная карта, акция "
+                        + "«Телевизор + 3 месяца»): код открывает подписку «Стандарт» на месяцы кода, без списаний")
+                .title("Активации кодов")
+                .col("id", INT, "Активация — по моменту")
+                .col("code", TEXT, "Код — activation_codes.code набора sto-data-v1; мягкая ссылка").source(STO)
+                .col("user_id", INT, "Пользователь").ref("users")
+                .col("activated_at", MOMENT, "Активирован")
+                .col("months", SMALLINT, "Месяцев подписки по коду")
+                .col("subscription_id", INT, "Подписка из кода (trial_ends_at — конец оплаченного кодом периода)").ref("subscriptions")
+                .col("device_id", INT, "Устройство, на котором введён код (у приставки — она сама)").ref("devices")
+                .pk("id")
+                .unique("code")
+                .unique("subscription_id")
+                .index("user_id")
+                .check("months", "months IN (3, 6, 12)"));
+
+        s.add(Table.of("activation_attempts", "viewers", "Попытки ввести код активации: удачные (те же, что активации) и "
+                        + "неудачные — нет такого кода, уже использован, погашен возвратом товара, просрочен")
+                .title("Попытки активации")
+                .col("id", INT, "Попытка — по моменту")
+                .col("code", TEXT, "Введённый код (как набран)")
+                .col("user_id", INT, "Пользователь").ref("users")
+                .col("attempted_at", MOMENT, "Попытка")
+                .col("result", TEXT, "Итог").values(ATTEMPT_RESULTS)
+                .pk("id")
+                .index("code")
+                .index("user_id"));
 
         s.add(Table.of("payments", "viewers", "Оплаты: списания за подписку и покупки фильмов, неудачные попытки, возвраты")
                 .title("Оплаты")

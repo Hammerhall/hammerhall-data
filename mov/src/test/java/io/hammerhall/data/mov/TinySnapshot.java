@@ -1,6 +1,7 @@
 package io.hammerhall.data.mov;
 
 import io.hammerhall.data.core.gen.Cli;
+import io.hammerhall.data.core.gen.Dataset;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -82,7 +83,75 @@ public final class TinySnapshot {
         Path real = Cli.inputPath(new MovDataset(), MovDataset.SOURCE, Map.of());
         if (!Files.isRegularFile(real) || real.equals(file)) System.setProperty("mov.source", path().toString());
         Path cities = Cli.inputPath(new MovDataset(), MovDataset.CITIES, Map.of());
-        if (!Files.isRegularFile(cities) || cities.equals(citiesFile)) System.setProperty("mov.cities", citiesPath().toString());
+        boolean tinyWorld = !Files.isRegularFile(cities) || cities.equals(citiesFile);
+        if (tinyWorld) System.setProperty("mov.cities", citiesPath().toString());
+        // входы «Кременъ» и авиа: нет какого-то — или «Мир» крошечный (городов кинотеатра в нём нет) — все крошечные
+        boolean all = true;
+        for (Dataset.Input in : List.of(MovDataset.CODES, MovDataset.CUSTOMERS, MovDataset.STORE_CITIES, MovDataset.AIRPORTS)) {
+            all &= Files.isRegularFile(Cli.inputPath(new MovDataset(), in, Map.of()));
+        }
+        if (tinyWorld || !all) for (Map.Entry<String, String> e : storeInputs().entrySet()) System.setProperty("mov." + e.getKey(), e.getValue());
+    }
+
+    private static Map<String, String> store;
+
+    /**
+     * Крошечные входы «Кременъ» и авиа ({@code --codes}, {@code --customers}, {@code --store_cities}, {@code --airports}):
+     * два города магазина — Москва и Санкт-Петербург через аэропорты SVO и LED (города кинотеатра — по аэропорту, без
+     * координат «Мира»), 40 клиентов, 600 кодов за окно (приставки, карты, коды акции; часть погашена).
+     */
+    static synchronized Map<String, String> storeInputs() throws IOException {
+        if (store != null) return store;
+        Path dir = Files.createTempDirectory("mov-tiny-store-");
+        dir.toFile().deleteOnExit();
+        Map<String, String> out = new LinkedHashMap<>();
+        out.put("store_cities", tinyFile(dir.resolve("store_cities"), "cities.tsv.gz", String.join("\n",
+                "id\tname_ru\tlat\tlon\tairport_code",
+                "1\tМосква\t55.7558\t37.6173\tSVO",
+                "2\tСанкт-Петербург\t59.9386\t30.3141\tLED") + "\n"));
+        out.put("airports", tinyFile(dir, "airports.tsv.gz", String.join("\n",
+                "airport_code\tcountry_code\tcity_id",
+                "LED\tRUS\t498817",
+                "SVO\tRUS\t524901",
+                "XXX\tUSA\t") + "\n"));
+        StringBuilder cu = new StringBuilder("id\tgender\tbirth_year\tcity_id\tis_b2b\n");
+        for (int i = 1; i <= 40; i++) cu.append(i).append('\t').append(i % 2 == 0 ? "f" : "m").append('\t').append(1950 + i)
+                .append('\t').append(1 + i % 2).append('\t').append(i == 40 ? "t" : "f").append('\n');
+        out.put("customers", tinyFile(dir, "customers.tsv.gz", cu.toString()));
+        StringBuilder co = new StringBuilder("id\tcode\torder_id\tline_no\tcustomer_id\tkind\tplan_code\tmonths\tpromo_id\tissued_at\tvalid_to\tcancelled_at\n");
+        io.hammerhall.data.core.random.Rng r = new io.hammerhall.data.core.random.Rng(20261129);
+        long from = 1759276800L, step = 86_400L;
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (int i = 1; i <= 600; i++) {
+            String kind = new String[]{"box", "gift_card", "promo_gift"}[i % 3];
+            int months = kind.equals("gift_card") ? new int[]{3, 6, 12}[i % 9 / 3] : kind.equals("box") && i % 5 == 0 ? 12 : 3;
+            long issued = from + i * step + r.nextInt(80_000);
+            String code;
+            do {
+                StringBuilder sb = new StringBuilder();
+                for (int k = 0; k < 16; k++) {
+                    if (k > 0 && k % 4 == 0) sb.append('-');
+                    sb.append("23456789ABCDEFGHJKLMNPQRSTUVWXYZ".charAt(r.nextInt(32)));
+                }
+                code = sb.toString();
+            } while (!seen.add(code));
+            co.append(i).append('\t').append(code).append('\t').append(1000 + i).append("\t1\t").append(1 + i % 40).append('\t')
+                    .append(kind).append("\tstandard\t").append(months).append('\t').append(kind.equals("promo_gift") ? "7" : "")
+                    .append('\t').append(issued).append('\t').append(issued + 365 * step).append('\t')
+                    .append(i % 25 == 0 ? String.valueOf(issued + 5 * step) : "").append('\n');
+        }
+        out.put("codes", tinyFile(dir, "activation_codes.tsv.gz", co.toString()));
+        store = out;
+        return out;
+    }
+
+    private static String tinyFile(Path dir, String name, String text) throws IOException {
+        Files.createDirectories(dir);
+        dir.toFile().deleteOnExit();
+        Path f = dir.resolve(name);
+        Files.write(f, gz(text));
+        f.toFile().deleteOnExit();
+        return f.toString();
     }
 
     /** Путь к крошечным городам «Мира» ({@link #CITIES}, {@code cities.tsv.gz}; пишется один раз на JVM). */

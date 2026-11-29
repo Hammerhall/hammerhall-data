@@ -44,7 +44,7 @@ class SiteAuditTest {
     static void build() throws IOException {
         root = Files.createTempDirectory("mov-site-audit-");
         base = root.resolve("base");
-        SiteOnlyDataset d = new SiteOnlyDataset(StubInput.build(11, false));
+        SiteOnlyDataset d = new SiteOnlyDataset(StubInput.build(11, false), StubInput.codes(3, 45_000));
         Release.Result r = SiteOnlyDataset.run(d, "small", base, null);
         assertTrue(r.ok(), SiteReleaseTest.failures(r));
         inputs = d.site.auditInputs();
@@ -179,9 +179,33 @@ class SiteAuditTest {
         fails(corrupt("subscriptions", t -> {
             String[] r = t.find(x -> !x[4].isEmpty());
             r[4] = String.valueOf(Long.parseLong(r[3]) + 10 * 86400);
-        }), "site: подписка — пробный 7 или 14 дней, состояние на срез согласовано с моментами");
+        }), "site: подписка — пробный 7 или 14 дней (по коду — месяцы кода), состояние на срез согласовано с моментами");
         fails(corrupt("subscriptions", t -> t.find(x -> x[6].equals("cancelled"))[7] = "t"),
-                "site: подписка — пробный 7 или 14 дней, состояние на срез согласовано с моментами");
+                "site: подписка — пробный 7 или 14 дней (по коду — месяцы кода), состояние на срез согласовано с моментами");
+    }
+
+    @Test
+    @DisplayName("Коды магазина: активация — код магазина, в срок, один раз, своя подписка и устройство; попытки — по коду")
+    void activations() throws IOException {
+        T a = base("activations");
+        assertTrue(a.rows.size() > 100, "активаций " + a.rows.size());
+        fails(corrupt("activations", t -> t.rows.getFirst()[t.col("code")] = "2222-2222-2222-2222"),
+                "site: код активации — код магазина «Кременъ» (sto-data-v1), месяцев — как у магазина");
+        fails(corrupt("activations", t -> t.rows.get(1)[t.col("months")] = t.rows.get(1)[t.col("months")].equals("3") ? "6" : "3"),
+                "site: код активации — код магазина «Кременъ» (sto-data-v1), месяцев — как у магазина");
+        fails(corrupt("activations", t -> t.rows.get(2)[t.col("code")] = t.rows.get(3)[t.col("code")]),
+                "site: код активирован один раз, у пользователя — одна активация");
+        fails(corrupt("activations", t -> t.rows.get(4)[t.col("subscription_id")] = t.rows.get(5)[t.col("subscription_id")]),
+                "site: активация открывает первую подписку пользователя — «Стандарт» с момента активации");
+        fails(corrupt("activations", t -> t.rows.get(6)[t.col("device_id")] = "1"),
+                "site: код введён на устройстве пользователя; приставка — set_top_box своей модели; модель — только у приставок из активаций");
+        fails(corrupt("activation_attempts", t -> t.find(r -> r[t.col("result")].equals("ok"))[t.col("result")] = "expired"),
+                "site: попытки активации: удачная — та же, что активация; нет кода, использован, погашен, просрочен — по коду");
+        fails(corrupt("activation_attempts", t -> t.find(r -> r[t.col("result")].equals("unknown_code"))[t.col("code")]
+                        = a.rows.getFirst()[a.col("code")]),
+                "site: попытки активации: удачная — та же, что активация; нет кода, использован, погашен, просрочен — по коду");
+        fails(corrupt("devices", t -> t.find(r -> r[t.col("kind")].equals("phone"))[t.col("model")] = "Svartalfheim Box"),
+                "site: ограничения DDL (CHECK) соблюдены");
     }
 
     @Test

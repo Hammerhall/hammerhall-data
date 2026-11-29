@@ -67,7 +67,17 @@ final class OrderSim implements StockEngine.Listener {
     private final RandomStreams.Stream stFirst, stRepeat, stRepeatN, stBasket, stCreate, stPay, stFate, stShip, stAfter,
             stReturn, stReview, stSnow, stPvz, stBrowseN, stPlant;
     private final Ids.Sequence orderIds, paymentIds, shipmentIds, returnIds, reviewIds;
-    final TableSink sOrders, sItems, sLog, sPayments, sShipments, sReturns, sReviews;
+    final TableSink sOrders, sItems, sLog, sPayments, sShipments, sReturns, sReviews, sCodes;
+    /** Коды активации «Свартальвхейма» — копятся до конца (≈ 0,1 млн), пишутся по моменту выдачи. */
+    private final RandomStreams.Stream stCodes;
+    private final List<Promotions.Promotion> gifts = new ArrayList<>();
+    private final List<Code> codes = new ArrayList<>();
+    int stCodesBox, stCodesCard, stCodesGift, stCodesCancelled;
+
+    /** Код активации: выдан с получением заказа, погашен возвратом с возвратом денег ({@code cancelled = -1} — нет). */
+    private record Code(long issued, int order, int customer, int line, int unit, String code, String kind, int months,
+                        int promo, long cancelled) {
+    }
 
     // ---------------------------------------------------------------- события
 
@@ -225,6 +235,9 @@ final class OrderSim implements StockEngine.Listener {
         sShipments = sinks[4];
         sReturns = sinks[5];
         sReviews = sinks[6];
+        sCodes = sinks[7];
+        stCodes = ctx.stream("orders.activation");
+        for (Promotions.Promotion p : w.promos.all()) if (p.kind().equals("gift")) gifts.add(p);
     }
 
     long cutoff() {
@@ -1272,6 +1285,8 @@ final class OrderSim implements StockEngine.Listener {
             };
             double pr = 1.25 * base * (s == null ? 1 : s.returnFactor()) * (late ? 1.5 : 1) * (o.b2b ? 0.6 : 1);
             boolean defectSeller = s != null && s.quality() != Market.Quality.NORMAL;
+            int refundQty = 0;
+            long refundAt = -1;
             if (r.chance(Math.min(0.6, pr))) {
                 String reason = reason(r, late, defectSeller);
                 double lag = switch (reason) {
@@ -1298,6 +1313,10 @@ final class OrderSim implements StockEngine.Listener {
                 else dec = u < 0.93 ? "refund" : "rejected";
                 long decided = recv + 2 * HOUR + (long) (r.uniform(0, 3) * DAY);
                 long refund = dec.equals("refund") ? Money.mulDiv(l.net(), q, l.qty) : 0;
+                if (dec.equals("refund")) {
+                    refundQty = q;
+                    refundAt = decided;
+                }
                 boolean resell = (cond.equals("new") || cond.equals("opened"))
                         && !reason.equals("defect") && !reason.equals("damaged_in_delivery");
                 Ret ret = new Ret(l, q, reason, cond, dec, req, recv, decided, refund, resell);
@@ -1307,6 +1326,7 @@ final class OrderSim implements StockEngine.Listener {
                     lastRefund = Math.max(lastRefund, decided);
                 }
             }
+            issueCodes(o, l, p, delivered, refundQty, refundAt);
             // отзыв
             Rng v = stReview.at(o.key, l.lineNo);
             double pv = 0.145 * (l.unit >= 10_000_00 ? 1.3 : 1) * (o.b2b ? 0.35 : 1) * (late ? 1.2 : 1);
@@ -1323,6 +1343,68 @@ final class OrderSim implements StockEngine.Listener {
             }
         }
         if (fullReturns == o.lines.length && lastRefund > 0) o.log(Order.RETURNED, lastRefund);
+    }
+
+    private static final String CODE_ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+    /**
+     * Коды активации строки доставленного заказа: приставка или подарочная карта «Свартальвхейма» — код на единицу
+     * (месяцы — из товара); телевизор магазина, заказанный в окно акции {@code gift}, — код на единицу (3 месяца). Код —
+     * от seed и ключа строки (стабилен при продлении); выдан с получением; возврат с возвратом денег гасит коды первых
+     * возвращённых единиц.
+     */
+    private void issueCodes(Order o, Order.Line l, Catalog.Product p, long delivered, int refundQty, long refundAt) {
+        if (delivered >= cutoff) return;
+        int months = Catalog.subscriptionMonths(p);
+        String kind;
+        int promo = 0;
+        if (months > 0) {
+            kind = p.kind.code.equals("gift_card") ? "gift_card" : "box";
+        } else {
+            if (l.seller != 0 || gifts.isEmpty()) return;
+            for (Promotions.Promotion g : gifts) {
+                if (g.activeAt(o.created) && Promotions.appliesTo(g, p, w.cat)) {
+                    promo = g.id();
+                    break;
+                }
+            }
+            if (promo == 0) return;
+            kind = "promo_gift";
+            months = io.hammerhall.data.sto.catalog.PricingModule.GIFT_MONTHS;
+        }
+        for (int u = 0; u < l.qty; u++) {
+            Rng r = stCodes.at(o.key, l.lineNo * 1000L + u);
+            StringBuilder sb = new StringBuilder(19);
+            for (int i = 0; i < 16; i++) {
+                if (i > 0 && i % 4 == 0) sb.append('-');
+                sb.append(CODE_ABC.charAt(r.nextInt(CODE_ABC.length())));
+            }
+            long cancelled = u < refundQty && refundAt >= 0 && refundAt < cutoff ? refundAt : -1;
+            codes.add(new Code(delivered, o.id, o.customer, l.lineNo, u, sb.toString(), kind, months, promo, cancelled));
+            switch (kind) {
+                case "box" -> stCodesBox++;
+                case "gift_card" -> stCodesCard++;
+                default -> stCodesGift++;
+            }
+            if (cancelled >= 0) stCodesCancelled++;
+        }
+    }
+
+    private void writeCodes() {
+        codes.sort((a, b) -> a.issued != b.issued ? Long.compare(a.issued, b.issued) : a.order != b.order
+                ? Integer.compare(a.order, b.order) : a.line != b.line ? Integer.compare(a.line, b.line) : Integer.compare(a.unit, b.unit));
+        try {
+            for (int i = 0; i < codes.size(); i++) {
+                Code c = codes.get(i);
+                long validTo = c.issued + 365 * DAY;
+                sCodes.add(i + 1, c.code, c.order, (short) c.line, c.customer, c.kind, "standard", (short) c.months,
+                        c.promo == 0 ? null : c.promo, c.issued, validTo, c.cancelled < 0 ? null : c.cancelled);
+                audit.code(c.code, c.order, c.line, c.customer, c.kind, c.months, c.promo, c.issued, validTo, c.cancelled);
+            }
+        } catch (IOException ex) {
+            throw new UncheckedIOException(ex);
+        }
+        codes.clear();
     }
 
     private static String reason(Rng r, boolean late, boolean badSeller) {
@@ -1436,6 +1518,7 @@ final class OrderSim implements StockEngine.Listener {
             flushNext++;
         }
         queue.clear();
+        writeCodes();
     }
 
     private void write(Order o) {
@@ -1482,9 +1565,10 @@ final class OrderSim implements StockEngine.Listener {
                         + "оформлении %d, ждали поступления %d; со склада %d, из РЦ %d, с хаба %d, через склад последней мили %d; "
                         + "отмен до сборки %d (не оплачено %d, передумал %d, не дождался %d, продавец %d); доставлено %d; "
                         + "отгрузок %d, платежей %d, возвратов %d, отзывов %d; ожидалось повторных %.0f; заложено: переходы %d, "
-                        + "двойные %d, проверка карт %d",
+                        + "двойные %d, проверка карт %d; коды активации: приставки %d, карты %d, акция %d, погашено %d",
                 stIntents, stFailed, stOrders, stLines, stLines1p, stLinesFbo, stLinesFbs, stRemoved, stWaited, stFromCity,
                 stFromDc, stFromHub, stCrossDock, stCancelled, stUnpaid, stCustCancel, stGaveUp, stSellerCancel, stDelivered,
-                stShipments, stPayments, stReturns, stReviews, expectedRepeat, stPlantedBad, stPlantedDouble, stPlantedCard);
+                stShipments, stPayments, stReturns, stReviews, expectedRepeat, stPlantedBad, stPlantedDouble, stPlantedCard,
+                stCodesBox, stCodesCard, stCodesGift, stCodesCancelled);
     }
 }

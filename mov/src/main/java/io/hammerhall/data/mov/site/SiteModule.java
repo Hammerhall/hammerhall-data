@@ -24,6 +24,7 @@ import io.hammerhall.data.mov.source.SnapshotSource;
 
 import java.io.IOException;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -42,8 +43,9 @@ import static io.hammerhall.data.core.check.Aggregate.sum;
 
 /**
  * Модуль {@code site} — синтетика «Свартальвхейм» (онлайн-кинотеатр и сообщество вокруг настоящих фильмов профиля):
- * 19 таблиц {@link SiteSchema}. Идёт после {@code cinema}; вход — {@link SiteInput} из собранного кино. Порядок: тарифы
- * и цены → промокоды → теги → каталог → пользователи → жизнь каждого пользователя ({@link Life}: устройства, подписки и
+ * 21 таблица {@link SiteSchema}. Идёт после {@code cinema}; вход — {@link SiteInput} из собранного кино и коды активации
+ * магазина «Кременъ» ({@link StoreCodes}, {@link Activations}). Порядок: тарифы
+ * и цены → промокоды → теги → каталог → планы кодов → пользователи → жизнь каждого пользователя ({@link Life}: устройства, подписки и
  * списания, прокат и покупки, просмотры, оценки, рецензии, список, теги, подборки) → подписки на людей и голоса
  * ({@link Social}) → тексты рецензий по порядку времени. {@code id} — по моменту появления (сущности упорядочены по
  * моменту, пользователю и номеру у пользователя).
@@ -58,6 +60,7 @@ public final class SiteModule implements Module {
 
     private final List<String> requires;
     private final Function<GenContext, SiteInput> input;
+    private final Function<GenContext, StoreCodes> codes;
     private final SiteTexts texts;
     private SiteAudit.Inputs auditIn;
 
@@ -67,8 +70,15 @@ public final class SiteModule implements Module {
      * @param texts    тексты людей сервиса
      */
     public SiteModule(List<String> requires, Function<GenContext, SiteInput> input, SiteTexts texts) {
+        this(requires, input, ctx -> StoreCodes.NONE, texts);
+    }
+
+    /** @param codes коды активации магазина «Кременъ» (вход набора) */
+    public SiteModule(List<String> requires, Function<GenContext, SiteInput> input, Function<GenContext, StoreCodes> codes,
+                      SiteTexts texts) {
         this.requires = List.copyOf(requires);
         this.input = input;
+        this.codes = codes;
         this.texts = texts;
     }
 
@@ -79,7 +89,26 @@ public final class SiteModule implements Module {
 
     /** В наборе: после {@code cinema}, вход — из собранного кино и снимка ({@link SiteInput#of}). */
     public static SiteModule ofCinema(SnapshotSource source) {
-        return new SiteModule(List.of("cinema"), ctx -> SiteInput.of(ctx.get(CinemaModule.CINEMA), source.loaded()), defaultTexts());
+        return ofCinema(source, ctx -> StoreCodes.NONE);
+    }
+
+    /** То же с кодами активации магазина «Кременъ» (вход набора — прочитан в {@code readInputs}). */
+    public static SiteModule ofCinema(SnapshotSource source, Function<GenContext, StoreCodes> codes) {
+        return new SiteModule(List.of("cinema"), ctx -> SiteInput.of(ctx.get(CinemaModule.CINEMA), source.loaded()), codes,
+                defaultTexts());
+    }
+
+    /** Справочник городов кинотеатра: id городов World по порядку справочника. */
+    public static int[] viewerCityIds() {
+        return Cities.load().id.clone();
+    }
+
+    /** Страны городов справочника (ISO 3166-1 alpha-3) — по порядку {@link #viewerCityIds}. */
+    public static String[] viewerCityCountries() {
+        Cities c = Cities.load();
+        String[] out = new String[c.size()];
+        for (int i = 0; i < out.length; i++) out[i] = SiteRules.COUNTRIES[c.country[i]];
+        return out;
     }
 
     /** Поле манифеста о синтетике: имя, срез, масштаб аудитории, доля каталога, тексты; {@code null} — модуль не шёл. */
@@ -94,6 +123,8 @@ public final class SiteModule implements Module {
         m.put("catalog_share_by_2031", String.valueOf(Catalog.SHARE));
         m.put("catalog_movies", (long) s.catalogMovies());
         m.put("texts", s.texts());
+        m.put("store_codes_of_profile", s.codes());
+        m.put("activations", s.activations());
         return m;
     }
 
@@ -119,7 +150,7 @@ public final class SiteModule implements Module {
 
     /** Итоги прогона: число строк по таблицам, заложенное, время — в журнал, манифест и тесты. */
     public record Stats(long cutoff, double audienceShare, int movies, int catalogMovies, Map<String, Long> rows,
-                        String texts) {
+                        String texts, long codes, long activations) {
     }
 
     @Override
@@ -179,8 +210,13 @@ public final class SiteModule implements Module {
         }
         rows.put("catalog", ctx.close("catalog").rows());
 
+        // ---- коды магазина: кто и когда активирует (пользователи из кодов — часть аудитории)
+        StoreCodes store = codes.apply(ctx);
+        Set<String> profileCodes = new HashSet<>();
+        List<Activations.Plan> plans = Activations.plan(store, cities, st, share, profileCodes);
+
         // ---- пользователи
-        Audience aud = Audience.build(st, cities, promos, texts, share, cutoff);
+        Audience aud = Audience.build(st, cities, promos, texts, share, cutoff, plans);
         s = ctx.streamSink("users");
         for (int u = 0; u < aud.n; u++) {
             s.add(u + 1, aud.login[u], aud.displayName[u], aud.gender[u] == 1 ? "F" : "M", aud.birthYear[u],
@@ -192,7 +228,7 @@ public final class SiteModule implements Module {
         long t1 = System.nanoTime();
 
         // ---- жизнь пользователей: оценки, список, теги — по пользователю сразу
-        Life life = new Life(in, cat, aud, cities, promos, tagNames.size(), st, w0, cutoff);
+        Life life = new Life(in, cat, aud, cities, promos, plans, tagNames.size(), st, w0, cutoff);
         TableSink ratings = ctx.streamSink("ratings"), watch = ctx.streamSink("watchlist"), mtags = ctx.streamSink("movie_tags");
         Map<Long, int[]> finalRating = new HashMap<>();
         long noView = 0;
@@ -248,7 +284,7 @@ public final class SiteModule implements Module {
         int id = 0;
         for (Device d : devices) {
             d.id = ++id;
-            s.add(d.id, d.user + 1, SiteSchema.DEVICE_KINDS[d.kind], SiteSchema.OS[d.os], d.at, Math.max(d.at, d.last));
+            s.add(d.id, d.user + 1, SiteSchema.DEVICE_KINDS[d.kind], SiteSchema.OS[d.os], d.model, d.at, Math.max(d.at, d.last));
         }
         rows.put("devices", ctx.close("devices").rows());
         List<Sub> subs = life.subs;
@@ -262,6 +298,7 @@ public final class SiteModule implements Module {
                     x.autoRenew, c ? x.cancelledAt : null, c && x.reason >= 0 ? SiteSchema.CANCEL_REASONS[x.reason] : null);
         }
         rows.put("subscriptions", ctx.close("subscriptions").rows());
+        long nActivations = writeActivations(ctx, life, aud, plans, store, cutoff, w0, share, rows);
         List<Purchase> purs = new ArrayList<>();
         for (Purchase p : life.purchases) if (p.at < Math.min(aud.deletedAt[p.user], cutoff)) purs.add(p);
         purs.sort(Events.BY_TIME);
@@ -405,15 +442,113 @@ public final class SiteModule implements Module {
         long t4 = System.nanoTime();
 
 
-        Stats stats = new Stats(cutoff, share, in.movies().size(), catalogMovies, rows, texts.getClass().getSimpleName());
+        Stats stats = new Stats(cutoff, share, in.movies().size(), catalogMovies, rows, texts.getClass().getSimpleName(),
+                plans.size(), nActivations);
         ctx.put(STATS, stats);
-        auditIn = new SiteAudit.Inputs(in, cities, w0, cutoff, ctx.profile(), tagNames.size());
+        auditIn = new SiteAudit.Inputs(in, cities, w0, cutoff, ctx.profile(), tagNames.size(), store, profileCodes);
         ctx.log(String.format(Locale.ROOT, "site: срез %s, аудитория %.4f full, фильмов %,d, в каталоге %,d (окон %,d); "
                         + "пользователей %,d", Instant.ofEpochSecond(cutoff), share, in.movies().size(), catalogMovies, cat.n, aud.n));
         ctx.log(String.format(Locale.ROOT, "site: подготовка %.1f с, жизнь пользователей %.1f с, запись событий %.1f с, "
                         + "сообщество %.1f с; рецензий с повтором текста %d, просмотров на срезе %d, оценок без просмотра %d, "
                         + "скрытых рецензий удалённых %d, рецензий с изменённой оценкой %d", (t1 - t0) / 1e9, (t2 - t1) / 1e9,
                 (t3 - t2) / 1e9, (t4 - t3) / 1e9, retries, truncated, noView, hiddenDeleted, changed));
+    }
+
+    /**
+     * Активации кодов магазина и попытки ввода: активация — по моменту, попытки — удачная (та же, что активация),
+     * опечатка, повтор своего и чужого кода, погашенный и просроченный код, перебор выдуманных кодов. Заложено: принят
+     * погашенный код ({@code activation_after_cancel}), покупатель-активатор в другом городе ({@code activator_moved}),
+     * перебор ({@code code_bruteforce}).
+     */
+    private static long writeActivations(GenContext ctx, Life life, Audience aud, List<Activations.Plan> plans, StoreCodes store,
+                                         long cutoff, long w0, double share, Map<String, Long> rows) throws IOException {
+        List<Events.Activation> acts = new ArrayList<>();
+        for (Events.Activation a : life.activations) if (a.at < Math.min(aud.deletedAt[a.user], cutoff) && a.sub.id > 0) acts.add(a);
+        acts.sort(Events.BY_TIME);
+        TableSink s = ctx.streamSink("activations");
+        int id = 0;
+        for (Events.Activation a : acts) {
+            a.id = ++id;
+            s.add(a.id, a.plan.code.code(), a.user + 1, a.at, (short) a.plan.code.months(), a.sub.id, a.device.id);
+            if (a.plan.seam) ctx.planted().add("activation_after_cancel", a.id);
+        }
+        rows.put("activations", ctx.close("activations").rows());
+        for (Activations.Plan p : plans) {
+            if (p.user >= 0 && p.buyer && p.moved && aud.regAt[p.user] < cutoff) ctx.planted().add("activator_moved", p.user + 1);
+        }
+        // попытки
+        RandomStreams st = ctx.streams();
+        RandomStreams.Stream shared = st.stream("site.activations.shared"), brute = st.stream("site.activations.brute");
+        List<Events.Attempt> att = new ArrayList<>();
+        for (Activations.Plan p : plans) {
+            if (p.user < 0) continue;
+            int u = p.user;
+            attempt(att, u, 0, p.at, p.code.code(), p.result);
+            if (p.typoAt >= 0) attempt(att, u, 1, p.typoAt, p.typoCode, Activations.UNKNOWN);
+            if (p.againAt >= 0) attempt(att, u, 2, p.againAt, p.code.code(), Activations.USED);
+            if (p.sharedAt >= 0 && p.sharedAt < cutoff) {
+                int v = userAt(aud, p.sharedAt, shared.at(p.sharedKey), u);
+                if (v >= 0) attempt(att, v, 1_000_000 + u, p.sharedAt, p.code.code(), Activations.USED);
+            }
+        }
+        long bruteCases = 0;
+        for (LocalDate d = SiteRules.mskDate(w0); SiteRules.mskMidnight(d) < cutoff; d = d.plusDays(1)) {
+            Rng r = brute.at(d.toEpochDay());
+            if (!r.chance(Activations.BRUTE_PER_DAY * share)) continue;
+            long t = SiteRules.mskMidnight(d) + SiteRules.secondOfDay(r, SiteRules.weekendOrHoliday(d));
+            int u = userAt(aud, t, r, -1);
+            if (u < 0) continue;
+            int n = r.between(Activations.BRUTE_MIN, Activations.BRUTE_MAX);
+            for (int i = 0; i < n; i++) {
+                String c = Activations.random(r);
+                while (store.exists(c)) c = Activations.random(r);
+                attempt(att, u, 2_000_000 + i, t, c, Activations.UNKNOWN);
+                t += 4 + r.nextInt(40);
+            }
+            ctx.planted().add("code_bruteforce", u + 1);
+            bruteCases++;
+        }
+        List<Events.Attempt> out = new ArrayList<>();
+        for (Events.Attempt a : att) if (a.at < Math.min(aud.deletedAt[a.user], cutoff) && a.at > aud.regAt[a.user]) out.add(a);
+        out.sort(Events.BY_TIME);
+        s = ctx.streamSink("activation_attempts");
+        id = 0;
+        for (Events.Attempt a : out) s.add(++id, a.code, a.user + 1, a.at, Activations.RESULTS[a.result]);
+        rows.put("activation_attempts", ctx.close("activation_attempts").rows());
+        ctx.log(String.format(Locale.ROOT, "site: кодов «Кременъ» на входе %,d, у пользователей профиля %,d, активаций %,d, "
+                + "попыток %,d (перебор — случаев %d)", store.codes().size(), plans.stream().filter(p -> p.user >= 0).count(),
+                acts.size(), out.size(), bruteCases));
+        return acts.size();
+    }
+
+    private static void attempt(List<Events.Attempt> out, int user, int seq, long at, String code, byte result) {
+        Events.Attempt a = new Events.Attempt();
+        a.user = user;
+        a.seq = seq;
+        a.at = at;
+        a.code = code;
+        a.result = result;
+        out.add(a);
+    }
+
+    /**
+     * Пользователь, уже зарегистрированный к моменту {@code t} и не удалённый (не {@code not}): случайный из
+     * зарегистрированных раньше — от числа их, не от аудитории целиком (продление окна выбор не меняет); {@code -1} —
+     * не нашёлся за 8 попыток.
+     */
+    static int userAt(Audience aud, long t, Rng r, int not) {
+        int lo = 0, hi = aud.n;
+        while (lo < hi) {
+            int mid = (lo + hi) >>> 1;
+            if (aud.regAt[mid] < t) lo = mid + 1;
+            else hi = mid;
+        }
+        if (lo == 0) return -1;
+        for (int tries = 0; tries < 8; tries++) {
+            int j = r.nextInt(lo);
+            if (j != not && aud.deletedAt[j] > t) return j;
+        }
+        return -1;
     }
 
     /**
@@ -523,6 +658,11 @@ public final class SiteModule implements Module {
                 countEq("subscriptions", "status", "active"), countEq("subscriptions", "status", "trial"),
                 countEq("subscriptions", "status", "cancelled"), countEq("subscriptions", "status", "expired"),
                 countEq("subscriptions", "status", "switched"),
+                countEq("devices", "model", Activations.BOX_MODEL), countEq("devices", "model", Activations.BOX_PRO_MODEL),
+                sum("activations", "months"), max("activations", "activated_at"),
+                countEq("activation_attempts", "result", "ok"), countEq("activation_attempts", "result", "unknown_code"),
+                countEq("activation_attempts", "result", "already_used"), countEq("activation_attempts", "result", "cancelled"),
+                countEq("activation_attempts", "result", "expired"),
                 sum("payments", "amount_rub"), countEq("payments", "status", "failed"), countEq("payments", "status", "refunded"),
                 countEq("catalog", "access", "rent_buy"), countEq("catalog", "access", "free"), nulls("catalog", "removed_at"),
                 sum("purchases", "price_rub"), countEq("purchases", "kind", "buy"),

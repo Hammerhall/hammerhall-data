@@ -33,6 +33,7 @@ class MovReleaseTest {
         opt.put("out", out.toString());
         opt.put("source", TinySnapshot.path().toString());
         opt.put("cities", TinySnapshot.citiesPath().toString());
+        opt.putAll(TinySnapshot.storeInputs());
         return Cli.run(d, opt);
     }
 
@@ -166,10 +167,16 @@ class MovReleaseTest {
         List<Map<String, Object>> inputs = (List<Map<String, Object>>) a.get("inputs");
         Map<String, Object> in = inputs.getFirst();
         assertEquals(MovDataset.SNAPSHOT + ".zip", in.get("name"), "имя — из fetch.json, не из имени файла");
-        assertEquals(2, inputs.size());
+        assertEquals(6, inputs.size());
         assertEquals("cities.tsv.gz", inputs.get(1).get("name"));
         assertEquals("wld-data-v1", inputs.get(1).get("release"));
         assertEquals(5L, inputs.get(1).get("rows"));
+        // входы «Кременъ» и авиа — по порядку паспорта, с числом строк (крошечные: 600 кодов, 40 клиентов, 2 города, 3 аэропорта)
+        assertEquals(List.of("codes", "customers", "store_cities", "airports"),
+                inputs.subList(2, 6).stream().map(x -> x.get("input")).toList());
+        assertEquals(List.of(600L, 40L, 2L, 3L), inputs.subList(2, 6).stream().map(x -> x.get("rows")).toList());
+        assertEquals(List.of("sto-data-v1", "sto-data-v1", "sto-data-v1", "air-data-v1"),
+                inputs.subList(2, 6).stream().map(x -> x.get("release")).toList());
         assertEquals(Map.of("geonames", 2L, "nearest", 3L, "none", 4L, "country", 1L), f.get("places_city"));
         assertEquals(Map.of("excluded_country", 1L, "in_excluded_country", 1L, "listed", 1L), f.get("places_excluded"));
         assertEquals(Map.of("movies", 1L, "roles_not_taken", 3L, "actors_dropped", 2L, "people_dropped", 1L), f.get("documentaries"));
@@ -203,6 +210,7 @@ class MovReleaseTest {
         opt.put("profile", "full");
         opt.put("source", TinySnapshot.path().toString());
         opt.put("cities", TinySnapshot.citiesPath().toString());
+        opt.putAll(TinySnapshot.storeInputs());
         opt.put("out", tmp.resolve("x").toString());
         assertTrue(Cli.run(d, opt).ok());
         opt.put("out", tmp.resolve("y").toString());
@@ -263,13 +271,15 @@ class MovReleaseTest {
         Path other = TinySnapshot.with(tmp, Map.of("fetch.json",
                 TinySnapshot.utf8("{\"snapshot\":\"mov-source-20990101\",\"fetched_at\":\"2099-01-01T00:00:00Z\"}")));
         MovDataset d = new MovDataset(TinySnapshot.EXCLUSIONS);
-        Map<String, String> opt = Map.of("profile", "small", "out", tmp.resolve("o").toString(), "source", other.toString(),
-                "cities", TinySnapshot.citiesPath().toString());
+        Map<String, String> opt = new LinkedHashMap<>(Map.of("profile", "small", "out", tmp.resolve("o").toString(),
+                "source", other.toString(), "cities", TinySnapshot.citiesPath().toString()));
+        opt.putAll(TinySnapshot.storeInputs());
         assertThrows(IllegalStateException.class, () -> Cli.run(d, Cli.config(d, opt), true));
         assertTrue(Cli.run(d, opt).ok());
         assertTrue(MovDataset.SOURCE.sha256().matches("[0-9a-f]{64}"), "sha256 снимка — 64 знака hex (заглушка — нули)");
-        assertThrows(IllegalArgumentException.class, () -> Cli.run(d, Cli.config(d, Map.of("profile", "small", "to", "2020-01-01",
-                "out", tmp.resolve("t").toString(), "source", other.toString(), "cities", TinySnapshot.citiesPath().toString())), false),
-                "--to не поддерживается");
+        Map<String, String> early = new LinkedHashMap<>(opt);
+        early.put("to", "2020-01-01");
+        early.put("out", tmp.resolve("t").toString());
+        assertThrows(IllegalArgumentException.class, () -> Cli.run(d, Cli.config(d, early), false), "--to не поддерживается");
     }
 }

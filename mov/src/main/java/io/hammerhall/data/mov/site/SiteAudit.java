@@ -32,8 +32,12 @@ final class SiteAudit {
     private SiteAudit() {
     }
 
-    /** Что самопроверке известно, кроме таблиц: фильмы профиля, справочник городов, окно и срез, профиль. */
-    record Inputs(SiteInput in, Cities cities, long w0, long cutoff, Profile profile, int tags) {
+    /**
+     * Что самопроверке известно, кроме таблиц: фильмы профиля, справочник городов, окно и срез, профиль, коды магазина
+     * «Кременъ» (вход) и коды профиля (та же доля, что у аудитории).
+     */
+    record Inputs(SiteInput in, Cities cities, long w0, long cutoff, Profile profile, int tags, StoreCodes codes,
+                  Set<String> profileCodes) {
     }
 
     static final long DAY = SiteRules.DAY;
@@ -42,7 +46,8 @@ final class SiteAudit {
     // ---------------------------------------------------------------- цели узоров (своё: по модели генератора)
     static final double EVENING = 0.535, EVENING_HALF = 0.02;
     static final double WEEKEND = 1.42, WEEKEND_HALF = 0.10;
-    static final double NEW_YEAR = 1.62, NEW_YEAR_HALF = 0.15;
+    /** Каникулы к началу декабря: с подарками и приставками «Кременъ» аудитория за декабрь растёт — выше модели сезона. */
+    static final double NEW_YEAR = 1.78, NEW_YEAR_HALF = 0.15;
     static final double JULY = 0.86, JULY_HALF = 0.06;
     static final double NOVELTY_MIN = 1.6;
     static final double MARCH = 2.0, MARCH_HALF = 0.3, DOWNGRADE_MIN = 2.0;
@@ -56,10 +61,17 @@ final class SiteAudit {
     static final double CORR_LO = 0.6, CORR_HI = 0.8, CORR_LO_MEDIUM = 0.25;
     static final double DIVERGE_LO = 0.01, DIVERGE_HI = 0.04;
     static final double PARETO = 0.50, PARETO_HALF = 0.08, FOLLOW_CORR = 0.25;
-    /** Из списка «посмотреть» потом смотрят — по профилю (small, medium, full): в small каталог мал, выбор теснее. */
-    static final double[] WATCHED = {0.35, 0.30, 0.29};
+    /**
+     * Из списка «посмотреть» потом смотрят — по профилю (small, medium, full): в small каталог мал, выбор теснее; с
+     * активаторами кодов «Кременъ» (у всех — подписка с первого дня) — на 3–4 пункта выше.
+     */
+    static final double[] WATCHED = {0.39, 0.34, 0.32};
     static final double WATCHED_HALF = 0.02;
     static final double FAMILY_DEVICES = 1.3, BASIC_DEVICES_MAX = 1.15, FAMILY_CONCURRENT = 0.15;
+    /** Подписка по коду → платная; доля активированных кодов по виду (приставка, карта, акция) — по модели. */
+    static final double CODE_CONVERSION = 0.52, CODE_CONVERSION_HALF = 0.04;
+    static final double[] ACTIVATED = Activations.P_ACT;
+    static final double ACTIVATED_HALF = 0.04;
 
     // ================================================================ таблицы
 
@@ -68,6 +80,7 @@ final class SiteAudit {
         int nu;
         long[] uReg, uDel;
         int[] uCity, uRef, uPromo, uBirth;
+        byte[] uGender;
         byte[] uChannel;
         String[] uLogin, uName;
         // промокоды
@@ -79,6 +92,18 @@ final class SiteAudit {
         int nd;
         int[] dUser;
         long[] dFirst, dLast;
+        byte[] dKind;
+        String[] dModel;
+        // активации кодов и попытки
+        int na;
+        String[] aCode;
+        int[] aUser, aMonths, aSub, aDev;
+        long[] aAt;
+        int nt;
+        String[] tCode;
+        int[] tUser;
+        long[] tAt;
+        byte[] tResult;
         // подписки
         int ns;
         int[] sUser, sPlan;
@@ -163,6 +188,7 @@ final class SiteAudit {
         d.uRef = new int[1024];
         d.uPromo = new int[1024];
         d.uBirth = new int[1024];
+        d.uGender = new byte[1024];
         d.uChannel = new byte[1024];
         d.uLogin = new String[1024];
         d.uName = new String[1024];
@@ -174,6 +200,7 @@ final class SiteAudit {
             d.uRef = grow(d.uRef, n);
             d.uPromo = grow(d.uPromo, n);
             d.uBirth = grow(d.uBirth, n);
+            d.uGender = grow(d.uGender, n);
             d.uChannel = grow(d.uChannel, n);
             d.uLogin = grow(d.uLogin, n);
             d.uName = grow(d.uName, n);
@@ -181,6 +208,7 @@ final class SiteAudit {
             d.uLogin[n] = f[1];
             d.uName[n] = f[2];
             d.uBirth[n] = Tsv.i(f[4]);
+            d.uGender[n] = (byte) ("F".equals(f[3]) ? 1 : 0);
             d.uCity[n] = Tsv.i(f[5]);
             d.uReg[n] = Tsv.num(f[6]);
             d.uChannel[n] = (byte) idx(SiteSchema.CHANNELS, f[7]);
@@ -192,15 +220,59 @@ final class SiteAudit {
         d.dUser = new int[1024];
         d.dFirst = new long[1024];
         d.dLast = new long[1024];
-        Tsv.read(dir, "devices", "id\tuser_id\tkind\tos\tfirst_seen_at\tlast_seen_at", f -> {
+        d.dKind = new byte[1024];
+        d.dModel = new String[1024];
+        Tsv.read(dir, "devices", "id\tuser_id\tkind\tos\tmodel\tfirst_seen_at\tlast_seen_at", f -> {
             int n = d.nd;
             d.dUser = grow(d.dUser, n);
             d.dFirst = grow(d.dFirst, n);
             d.dLast = grow(d.dLast, n);
+            d.dKind = grow(d.dKind, n);
+            d.dModel = grow(d.dModel, n);
             d.dUser[n] = Tsv.i(f[1]);
-            d.dFirst[n] = Tsv.num(f[4]);
-            d.dLast[n] = Tsv.num(f[5]);
+            d.dKind[n] = (byte) idx(SiteSchema.DEVICE_KINDS, f[2]);
+            d.dModel[n] = f[4].isEmpty() ? null : f[4];
+            d.dFirst[n] = Tsv.num(f[5]);
+            d.dLast[n] = Tsv.num(f[6]);
             d.nd++;
+        });
+        d.aCode = new String[1024];
+        d.aUser = new int[1024];
+        d.aMonths = new int[1024];
+        d.aSub = new int[1024];
+        d.aDev = new int[1024];
+        d.aAt = new long[1024];
+        Tsv.read(dir, "activations", "id\tcode\tuser_id\tactivated_at\tmonths\tsubscription_id\tdevice_id", f -> {
+            int n = d.na;
+            d.aCode = grow(d.aCode, n);
+            d.aUser = grow(d.aUser, n);
+            d.aMonths = grow(d.aMonths, n);
+            d.aSub = grow(d.aSub, n);
+            d.aDev = grow(d.aDev, n);
+            d.aAt = grow(d.aAt, n);
+            d.aCode[n] = f[1];
+            d.aUser[n] = Tsv.i(f[2]);
+            d.aAt[n] = Tsv.num(f[3]);
+            d.aMonths[n] = Tsv.i(f[4]);
+            d.aSub[n] = Tsv.i(f[5]);
+            d.aDev[n] = Tsv.i(f[6]);
+            d.na++;
+        });
+        d.tCode = new String[1024];
+        d.tUser = new int[1024];
+        d.tAt = new long[1024];
+        d.tResult = new byte[1024];
+        Tsv.read(dir, "activation_attempts", "id\tcode\tuser_id\tattempted_at\tresult", f -> {
+            int n = d.nt;
+            d.tCode = grow(d.tCode, n);
+            d.tUser = grow(d.tUser, n);
+            d.tAt = grow(d.tAt, n);
+            d.tResult = grow(d.tResult, n);
+            d.tCode[n] = f[1];
+            d.tUser[n] = Tsv.i(f[2]);
+            d.tAt[n] = Tsv.num(f[3]);
+            d.tResult[n] = (byte) idx(SiteSchema.ATTEMPT_RESULTS, f[4]);
+            d.nt++;
         });
         d.sUser = new int[1024];
         d.sPlan = new int[1024];
@@ -470,6 +542,8 @@ final class SiteAudit {
         java.util.function.Predicate<String> internal = PublicNames::isInternal;
         /** Подписки пользователя (индексы по началу), просмотры пользователя (по времени). */
         final int[][] subsOf, viewsOf;
+        /** Подписка → активация (индекс) или {@code -1}. */
+        final int[] actOfSub;
 
         Run(Data d, Inputs x, Planted planted, CheckReport r) {
             this.d = d;
@@ -483,6 +557,9 @@ final class SiteAudit {
             };
             subsOf = group(d.sUser, d.ns, d.nu);
             viewsOf = group(d.vUser, d.nv, d.nu);
+            actOfSub = new int[d.ns];
+            Arrays.fill(actOfSub, -1);
+            for (int i = 0; i < d.na; i++) if (d.aSub[i] >= 1 && d.aSub[i] <= d.ns) actOfSub[d.aSub[i] - 1] = i;
         }
 
         /** Индексы строк по пользователю (id с 1), в порядке строк. */
@@ -501,10 +578,10 @@ final class SiteAudit {
         }
 
         void all() {
-            Runnable[] parts = {this::ddl, this::users, this::devices, this::subscriptions, this::payments, this::catalog,
+            Runnable[] parts = {this::ddl, this::users, this::devices, this::subscriptions, this::activations, this::payments, this::catalog,
                     this::purchases, this::views, this::concurrency, this::ratings, this::reviews, this::votesAndFollows,
                     this::watchAndCollections, this::time, this::texts, this::patterns};
-            String[] names = {"ограничения DDL", "пользователи", "устройства", "подписки", "оплаты", "каталог", "покупки",
+            String[] names = {"ограничения DDL", "пользователи", "устройства", "подписки", "коды активации", "оплаты", "каталог", "покупки",
                     "просмотры", "одновременность", "оценки", "рецензии", "голоса и подписки на людей", "список и подборки",
                     "время", "тексты", "узоры"};
             for (int i = 0; i < parts.length; i++) {
@@ -526,7 +603,11 @@ final class SiteAudit {
                 if ((d.uChannel[i] == Audience.REFERRAL) != (d.uRef[i] > 0)) v.add("user " + (i + 1) + ": referral");
                 if (d.uDel[i] >= 0 && d.uDel[i] <= d.uReg[i]) v.add("user " + (i + 1) + ": deleted");
             }
-            for (int i = 0; i < d.nd; i++) if (d.dLast[i] < d.dFirst[i]) v.add("device " + (i + 1));
+            for (int i = 0; i < d.nd; i++) {
+                if (d.dLast[i] < d.dFirst[i]) v.add("device " + (i + 1));
+                if (d.dModel[i] != null && d.dKind[i] != 4) v.add("device " + (i + 1) + ": model");
+            }
+            for (int i = 0; i < d.na; i++) if (d.aMonths[i] != 3 && d.aMonths[i] != 6 && d.aMonths[i] != 12) v.add("activation " + (i + 1) + ": months");
             for (int i = 0; i < d.ns; i++) {
                 if (d.sEnds[i] < d.sStart[i]) v.add("subscription " + (i + 1) + ": ends");
                 if (d.sTrial[i] >= 0 && (d.sTrial[i] < d.sStart[i] || d.sTrial[i] > d.sEnds[i])) v.add("subscription " + (i + 1) + ": trial");
@@ -614,7 +695,14 @@ final class SiteAudit {
                     if (d.sTrial[i] >= 0) {
                         long len = d.sTrial[i] - d.sStart[i];
                         boolean cut = d.sReason[i] == 7;
-                        if (!cut && len != 7 * DAY && len != 14 * DAY) state.add("subscription " + (i + 1) + ": пробных " + len / (double) DAY + " дн.");
+                        int a = actOfSub[i];
+                        if (a >= 0) {
+                            if (!cut && d.sTrial[i] != SiteRules.plusMonths(d.sStart[i], d.aMonths[a])) {
+                                state.add("subscription " + (i + 1) + ": период по коду не " + d.aMonths[a] + " мес.");
+                            }
+                        } else if (!cut && len != 7 * DAY && len != 14 * DAY) {
+                            state.add("subscription " + (i + 1) + ": пробных " + len / (double) DAY + " дн.");
+                        }
                     }
                     byte st = d.sStatus[i];
                     boolean open = st == 0 || st == 1;
@@ -638,7 +726,7 @@ final class SiteAudit {
                 }
             }
             overlap.report(r, "site: подписки пользователя не пересекаются", "подписок " + d.ns);
-            state.report(r, "site: подписка — пробный 7 или 14 дней, состояние на срез согласовано с моментами",
+            state.report(r, "site: подписка — пробный 7 или 14 дней (по коду — месяцы кода), состояние на срез согласовано с моментами",
                     "подписок " + d.ns);
         }
 
@@ -752,6 +840,149 @@ final class SiteAudit {
             once.report(r, "site: за период подписки — одна оплата (кроме заложенных двойных списаний)", "двойных списаний заложено "
                     + planted.count("double_charge"));
             purchase.report(r, "site: оплата покупки — её сумма, пользователь и момент, одна на покупку", "покупок " + d.nb);
+        }
+
+        // ------------------------------------------------------------ коды активации «Кременъ»
+
+        void activations() {
+            Map<String, StoreCodes.Code> byCode = new HashMap<>();
+            for (StoreCodes.Code c : x.codes().codes()) byCode.put(c.code(), c);
+            V ref = new V(), when = new V(), once = new V(), sub = new V(), dev = new V(), att = new V(), who = new V();
+            Map<String, Integer> actOf = new HashMap<>();
+            Set<Integer> users = new HashSet<>();
+            for (int i = 0; i < d.na; i++) {
+                String id = "activation " + (i + 1);
+                StoreCodes.Code c = byCode.get(d.aCode[i]);
+                if (actOf.put(d.aCode[i], i) != null) once.add(id + ": код второй раз");
+                if (!users.add(d.aUser[i])) once.add(id + ": у пользователя вторая активация");
+                if (c == null) {
+                    ref.add(id + ": кода нет у магазина");
+                    continue;
+                }
+                if (c.months() != d.aMonths[i]) ref.add(id + ": месяцев " + d.aMonths[i] + ", у магазина " + c.months());
+                long t = d.aAt[i];
+                if (t <= c.issued() || t >= c.validTo()) when.add(id + ": активирован вне срока кода");
+                if (c.cancelled() >= 0 && t >= c.cancelled() && !planted.has("activation_after_cancel", i + 1)) {
+                    when.add(id + ": активирован погашенный код");
+                }
+                int u = d.aUser[i];
+                if (u < 1 || u > d.nu || d.uReg[u - 1] > t) {
+                    who.add(id + ": пользователь позже активации");
+                    continue;
+                }
+                if (d.uChannel[u - 1] != Audience.PARTNER || d.uPromo[u - 1] > 0) who.add(id + ": канал пользователя не partner");
+                int s = d.aSub[i] - 1;
+                if (s < 0 || s >= d.ns || d.sUser[s] != u || d.sStart[s] != t || d.sPlan[s] != Plans.of(2, 1).id() || d.sTrial[s] < 0) {
+                    sub.add(id + ": подписка " + (s + 1) + " не из кода");
+                } else if (subsOf[u].length == 0 || subsOf[u][0] != s) {
+                    sub.add(id + ": подписка из кода — не первая у пользователя");
+                }
+                int dv = d.aDev[i] - 1;
+                if (dv < 0 || dv >= d.nd || d.dUser[dv] != u || d.dFirst[dv] > t) dev.add(id + ": устройство не пользователя или позже");
+                else if (c.kind() == StoreCodes.BOX) {
+                    String want = c.months() == 12 ? Activations.BOX_PRO_MODEL : Activations.BOX_MODEL;
+                    if (d.dKind[dv] != 4 || !want.equals(d.dModel[dv])) dev.add(id + ": приставка — не устройство " + want);
+                }
+            }
+            Set<Integer> boxDevices = new HashSet<>();
+            for (int i = 0; i < d.na; i++) {
+                StoreCodes.Code c = byCode.get(d.aCode[i]);
+                if (c != null && c.kind() == StoreCodes.BOX) boxDevices.add(d.aDev[i]);
+            }
+            Set<Integer> boxUsers = new HashSet<>();
+            for (int i = 0; i < d.nt; i++) {
+                StoreCodes.Code c = byCode.get(d.tCode[i]);
+                if (c != null && c.kind() == StoreCodes.BOX && d.tResult[i] != Activations.USED) boxUsers.add(d.tUser[i]);
+            }
+            for (int i = 0; i < d.nd; i++) {
+                if (d.dModel[i] == null) continue;
+                // приставка — у активатора её кода; у неудачной попытки (погашен, просрочен) приставка тоже есть
+                if (!boxDevices.contains(i + 1) && !boxUsers.contains(d.dUser[i])) dev.add("device " + (i + 1) + ": модель без кода приставки");
+            }
+            // попытки: удачная — та же, что активация; неудачные — по итогу
+            int[] okOf = new int[d.na];
+            for (int i = 0; i < d.nt; i++) {
+                String id = "attempt " + (i + 1);
+                if (i > 0 && d.tAt[i] < d.tAt[i - 1]) att.add(id + ": id не по моменту");
+                int u = d.tUser[i];
+                if (u < 1 || u > d.nu || d.uReg[u - 1] >= d.tAt[i]) att.add(id + ": до регистрации пользователя");
+                StoreCodes.Code c = byCode.get(d.tCode[i]);
+                Integer a = actOf.get(d.tCode[i]);
+                boolean ok = switch (d.tResult[i]) {
+                    case Activations.OK -> a != null && d.aUser[a] == u && d.aAt[a] == d.tAt[i] && ++okOf[a] == 1;
+                    case Activations.UNKNOWN -> c == null;
+                    case Activations.USED -> a != null && d.aAt[a] < d.tAt[i];
+                    case Activations.CANCELLED -> c != null && c.cancelled() >= 0 && c.cancelled() <= d.tAt[i] && a == null;
+                    case Activations.EXPIRED -> c != null && d.tAt[i] >= c.validTo() && a == null
+                            && (c.cancelled() < 0 || c.cancelled() > d.tAt[i]);
+                    default -> false;
+                };
+                if (!ok) att.add(id + ": «" + SiteSchema.ATTEMPT_RESULTS[Math.max(0, d.tResult[i])] + "» не по коду и активациям");
+            }
+            for (int a = 0; a < d.na; a++) if (okOf[a] != 1) att.add("activation " + (a + 1) + ": удачных попыток " + okOf[a]);
+            ref.report(r, "site: код активации — код магазина «Кременъ» (sto-data-v1), месяцев — как у магазина", "активаций " + d.na
+                    + ", кодов на входе " + x.codes().codes().size());
+            when.report(r, "site: код активирован после выдачи и до срока, погашенный — не принят (кроме заложенных)",
+                    "заложено принятых погашенных " + planted.count("activation_after_cancel"));
+            once.report(r, "site: код активирован один раз, у пользователя — одна активация", "активаций " + d.na);
+            who.report(r, "site: активирует новый пользователь канала partner без промокода, зарегистрированный до активации",
+                    "активаций " + d.na);
+            sub.report(r, "site: активация открывает первую подписку пользователя — «Стандарт» с момента активации", "активаций " + d.na);
+            dev.report(r, "site: код введён на устройстве пользователя; приставка — set_top_box своей модели; модель — только у приставок "
+                    + "из активаций", "устройств " + d.nd);
+            att.report(r, "site: попытки активации: удачная — та же, что активация; нет кода, использован, погашен, просрочен — по коду",
+                    "попыток " + d.nt);
+            people();
+        }
+
+        /**
+         * Общие люди: покупатель-активатор — тот же пол, год рождения и город, что у клиента магазина (кроме заложенного
+         * переезда). Кто из активаторов — покупатель, в таблицах не сказано: проверяется, что заложенный переезд — у
+         * пользователя с кодом и что совпавших много (у приставок и кодов акции — большинство).
+         */
+        void people() {
+            Map<String, StoreCodes.Code> byCode = new HashMap<>();
+            for (StoreCodes.Code c : x.codes().codes()) byCode.put(c.code(), c);
+            long same = 0, box = 0;
+            V v = new V();
+            for (int i = 0; i < d.na; i++) {
+                StoreCodes.Code c = byCode.get(d.aCode[i]);
+                int u = d.aUser[i];
+                if (c == null || u < 1 || u > d.nu) continue;
+                boolean match = d.uBirth[u - 1] == c.birthYear() && d.uGender[u - 1] == c.gender();
+                if (c.kind() != StoreCodes.GIFT_CARD) {
+                    box++;
+                    if (match && d.uCity[u - 1] == c.city()) same++;
+                }
+            }
+            for (int u = 1; u <= d.nu; u++) {
+                if (!planted.has("activator_moved", u)) continue;
+                boolean found = false;
+                for (int i = 0; i < d.na && !found; i++) found = d.aUser[i] == u;
+                for (int i = 0; i < d.nt && !found; i++) found = d.tUser[i] == u;
+                if (!found) v.add("user " + u + ": переезд заложен, а кода нет");
+            }
+            v.report(r, "site: заложенный переезд покупателя-активатора — у пользователя с кодом", "заложено " + planted.count("activator_moved"));
+            atLeast("site: узор — приставку и код акции активирует сам покупатель (пол, год, город — как у клиента магазина)",
+                    same / (double) Math.max(1, box), 0.70, box, 100, "совпали " + same + " из " + box);
+        }
+
+        /** Доля активированных кодов профиля по виду — по модели (только у кодов, выданных за 60 дней до среза и раньше). */
+        void codePatterns() {
+            long[] n = new long[3], act = new long[3];
+            Set<String> activated = new HashSet<>();
+            for (int i = 0; i < d.na; i++) activated.add(d.aCode[i]);
+            for (StoreCodes.Code c : x.codes().codes()) {
+                if (c.issued() >= x.cutoff() - 75 * DAY || c.cancelled() >= 0) continue;
+                if (!x.profileCodes().contains(c.code())) continue;
+                n[c.kind()]++;
+                if (activated.contains(c.code())) act[c.kind()]++;
+            }
+            String[] what = {"приставки", "подарочные карты", "коды акции"};
+            for (int k = 0; k < 3; k++) {
+                corridor("site: узор — активированы коды: " + what[k], act[k] / (double) Math.max(1, n[k]), ACTIVATED[k], ACTIVATED_HALF,
+                        n[k], 300, "кодов профиля " + n[k] + ", активировано " + act[k]);
+            }
         }
 
         // ------------------------------------------------------------ каталог и покупки
@@ -1014,6 +1245,8 @@ final class SiteAudit {
                 fact(v, "subscriptions.started_at", d.sStart[i], -1, cut);
                 fact(v, "subscriptions.cancelled_at", d.sCancel[i], w0, cut);
             }
+            for (int i = 0; i < d.na; i++) fact(v, "activations.activated_at", d.aAt[i], w0, cut);
+            for (int i = 0; i < d.nt; i++) fact(v, "activation_attempts.attempted_at", d.tAt[i], w0, cut);
             for (int i = 0; i < d.np; i++) {
                 fact(v, "payments.created_at", d.pAt[i], w0, cut);
                 fact(v, "payments.refunded_at", d.pRefund[i], w0, cut);
@@ -1241,10 +1474,15 @@ final class SiteAudit {
             // 4. пробный → платный
             Set<Integer> paidSubs = new HashSet<>();
             for (int i = 0; i < d.np; i++) if (d.pSub[i] > 0 && d.pStatus[i] != 1) paidSubs.add(d.pSub[i] - 1);
-            long trials = 0, conv = 0, rt = 0, rc = 0;
+            long trials = 0, conv = 0, rt = 0, rc = 0, codeSubs = 0, codeConv = 0;
             for (int s = 0; s < d.ns; s++) {
                 if (d.sTrial[s] < 0 || d.sTrial[s] >= cut - 4 * DAY || d.sReason[s] == 7) continue;
                 boolean c = paidSubs.contains(s);
+                if (actOfSub[s] >= 0) {
+                    codeSubs++;
+                    if (c) codeConv++;
+                    continue;
+                }
                 trials++;
                 if (c) conv++;
                 if (d.uChannel[d.sUser[s] - 1] == Audience.REFERRAL) {
@@ -1257,6 +1495,9 @@ final class SiteAudit {
                     "пробных " + trials + ", оплатили " + conv);
             atLeast("site: узор — у пришедших по приглашению конверсия выше", rr - cr + 1, 1 + REFERRAL_PLUS, rt, 300,
                     String.format(Locale.ROOT, "приглашённые %.3f (%d), все %.3f", rr, rt, cr));
+            corridor("site: узор — подписка по коду магазина → платная", codeConv / (double) Math.max(1, codeSubs), CODE_CONVERSION,
+                    CODE_CONVERSION_HALF, codeSubs, 300, "по коду " + codeSubs + ", оплатили " + codeConv);
+            codePatterns();
             // 6. оценки
             long[] hist = new long[11];
             for (int i = 0; i < d.nr; i++) if (d.rValue[i] >= 1 && d.rValue[i] <= 10) hist[d.rValue[i]]++;

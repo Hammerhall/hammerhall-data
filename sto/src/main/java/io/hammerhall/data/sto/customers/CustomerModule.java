@@ -71,7 +71,9 @@ public final class CustomerModule implements Module {
             Map.entry("Kitchen appliances", new double[]{0.6, 1.2}), Map.entry("Home appliances", new double[]{0.7, 1.1}),
             Map.entry("Beauty and health", new double[]{0.4, 1.3}), Map.entry("Smart home and lighting", new double[]{0.7, 0.6}),
             Map.entry("Tools", new double[]{1.0, 0.3}), Map.entry("Home and kitchen", new double[]{0.5, 1.1}),
-            Map.entry("Car electronics", new double[]{0.8, 0.2}));
+            Map.entry("Car electronics", new double[]{0.8, 0.2}),
+            // подарочные карты «Свартальвхейма» — покупка к поводу, а не любимый отдел
+            Map.entry("Gift cards", new double[]{0, 0}));
 
     static final String[] ORG_DESC = {"", "", "", " Сервис", " Строй", " Проект", " Инжиниринг", " Логистика", " Медиа",
             " Офис", " Системы", " Консалт", " Трейд", " Энерго", " Агро", " Мед", " Девелопмент", " Студия", " Групп",

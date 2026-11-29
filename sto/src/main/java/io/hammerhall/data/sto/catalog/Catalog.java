@@ -14,6 +14,19 @@ import java.util.TreeMap;
  */
 public final class Catalog {
 
+    /** Бренд онлайн-кинотеатра «Свартальвхейм» (набор Movie): приставки и подарочные карты с кодом активации. */
+    public static final String SVARTALFHEIM = "Svartalfheim";
+
+    /**
+     * Месяцев подписки «Свартальвхейма» в товаре (приставка или подарочная карта бренда), 0 — не его товар: на каждую
+     * проданную единицу — код активации.
+     */
+    public static int subscriptionMonths(Product p) {
+        if (!p.brand.name().equals(SVARTALFHEIM)) return 0;
+        SpecValue v = p.spec("subscription_months");
+        return v == null || v.num() == null ? 0 : (int) Math.round(v.num());
+    }
+
     /** Кто продаёт товар: только магазин, магазин и продавцы, только продавцы маркетплейса. */
     public enum Assortment {ONLY_1P, BOTH, ONLY_3P}
 

@@ -19,6 +19,10 @@ import java.util.regex.Pattern;
  * любимых жанров с весами, чувствительность к рейтингу, щедрость оценок, активность, роли: оценщик, рецензент, теги,
  * подборки, список «посмотреть», подписки на людей; размер семьи, склонность к подписке, срок интереса к сервису).
  * Индекс пользователя = {@code id − 1} (порядок регистрации); случайность — от суток регистрации и номера в сутках.
+ *
+ * <p>Пользователи из кодов «Кременъ» ({@link Activations}) — сверх кривой регистраций: магазин приводит новых зрителей
+ * (в декабре и январе — почти половина регистраций: подарки и приставки к Новому году). У активатора канал
+ * {@code partner}, без промокода; у покупателя-активатора — пол, год рождения и город покупателя.
  */
 final class Audience {
     static final int RATER = 1, REVIEWER = 2, TAGGER = 4, COLLECTOR = 8, WATCHLISTER = 16, EXTREME = 32, SOCIAL = 64,
@@ -34,6 +38,8 @@ final class Audience {
     int n;
     long[] key, regAt, deletedAt, lifeEnd;
     int[] city, referrer, promo;
+    /** План кода активации пользователя (индекс в списке планов) или {@code -1}. */
+    int[] plan;
     byte[] gender, channel, household, method;
     int[] flags;
     short[] birthYear;
@@ -50,6 +56,7 @@ final class Audience {
         city = new int[cap];
         referrer = new int[cap];
         promo = new int[cap];
+        plan = new int[cap];
         gender = new byte[cap];
         channel = new byte[cap];
         household = new byte[cap];
@@ -76,6 +83,7 @@ final class Audience {
         city = Arrays.copyOf(city, cap);
         referrer = Arrays.copyOf(referrer, cap);
         promo = Arrays.copyOf(promo, cap);
+        plan = Arrays.copyOf(plan, cap);
         gender = Arrays.copyOf(gender, cap);
         channel = Arrays.copyOf(channel, cap);
         household = Arrays.copyOf(household, cap);
@@ -130,46 +138,73 @@ final class Audience {
         return profileScale * Math.max(SiteRules.AUDIENCE_MIN_SHARE, Math.min(1.0, moviesFull / SiteRules.AUDIENCE_MOVIES));
     }
 
+    /** Первый номер в сутках у активаторов кодов (у прочих — с 0; в сутки их много меньше). */
+    static final int CODE_SLOT = 90_000;
+
     static Audience build(RandomStreams streams, Cities cities, List<Promos.Promo> promos, SiteTexts texts, double share,
                           long cutoff) {
+        return build(streams, cities, promos, texts, share, cutoff, List.of());
+    }
+
+    /** @param plans планы кодов по моменту регистрации ({@link Activations#plan}); пользователь — в {@link Activations.Plan#user} */
+    static Audience build(RandomStreams streams, Cities cities, List<Promos.Promo> promos, SiteTexts texts, double share,
+                          long cutoff, List<Activations.Plan> plans) {
         RandomStreams.Stream days = streams.stream("site.users.days"), st = streams.stream("site.users"),
                 lg = streams.stream("site.users.login"), nm = streams.stream("site.users.name");
         Audience a = new Audience(1024);
         Set<String> logins = new HashSet<>();
         int[] uses = new int[promos.size() + 1];
+        int pi = 0;
         for (LocalDate d = SiteRules.SERVICE_START; SiteRules.mskMidnight(d) < cutoff; d = d.plusDays(1)) {
-            long day = d.toEpochDay(), mid = SiteRules.mskMidnight(d);
+            long day = d.toEpochDay(), mid = SiteRules.mskMidnight(d), next = SiteRules.mskMidnight(d.plusDays(1));
+            int p0 = pi;
+            while (pi < plans.size() && plans.get(pi).regAt < next) pi++;
+            int m = pi - p0;
             int k = days.at(day).poisson(share * regRate(d));
-            if (k == 0) continue;
-            long[] at = new long[k];
-            Integer[] ord = new Integer[k];
-            for (int i = 0; i < k; i++) {
-                at[i] = mid + SiteRules.secondOfDay(st.at(day, 1_000_000L + i), true);
-                ord[i] = i;
-            }
+            if (k + m == 0) continue;
+            long[] at = new long[k + m];
+            Integer[] ord = new Integer[k + m];
+            for (int i = 0; i < k; i++) at[i] = mid + SiteRules.secondOfDay(st.at(day, 1_000_000L + i), true);
+            for (int j = 0; j < m; j++) at[k + j] = plans.get(p0 + j).regAt;
+            for (int i = 0; i < k + m; i++) ord[i] = i;
             Arrays.sort(ord, (x, y) -> at[x] != at[y] ? Long.compare(at[x], at[y]) : Integer.compare(x, y));
-            for (int oi = 0; oi < k; oi++) {
+            for (int oi = 0; oi < k + m; oi++) {
                 int i = ord[oi];
                 if (at[i] >= cutoff) continue;
                 if (a.n == a.key.length) a.grow();
                 int u = a.n++;
-                a.key[u] = day * 100_000L + i;
+                int slot = i < k ? i : CODE_SLOT + (i - k);
+                Activations.Plan p = i < k ? null : plans.get(p0 + i - k);
+                a.key[u] = day * 100_000L + slot;
                 a.regAt[u] = at[i];
-                a.traits(u, st.at(day, i), cities, promos, uses, d);
+                a.plan[u] = p == null ? -1 : p0 + i - k;
+                if (p != null) p.user = u;
+                a.traits(u, st.at(day, slot), cities, promos, uses, d, p);
                 a.names(u, lg, nm, texts, logins);
             }
         }
         return a;
     }
 
-    private void traits(int u, Rng r, Cities cities, List<Promos.Promo> promos, int[] uses, LocalDate d) {
-        long t = regAt[u];
+    private void traits(int u, Rng r, Cities cities, List<Promos.Promo> promos, int[] uses, LocalDate d, Activations.Plan cp) {
+                long t = regAt[u];
         gender[u] = (byte) (r.chance(0.52) ? 1 : 0);
         int age = (int) Math.min(75, 16 + Math.round(r.logNormal(15, 0.55)));
         birthYear[u] = (short) (d.getYear() - age);
         city[u] = cities.pick(r);
+        if (cp != null) {
+            // активатор кода: покупатель — его пол, год и город; получатель подарка — чаще в городе покупателя
+            if (cp.gender >= 0) {
+                gender[u] = cp.gender;
+                birthYear[u] = cp.birthYear;
+                age = d.getYear() - cp.birthYear;
+            }
+            if (cp.city >= 0) city[u] = cp.city;
+            for (int tries = 0; cp.city == -2 && city[u] == cp.buyerCity && tries < 20; tries++) city[u] = cities.pick(r);
+        }
         double ch = r.nextDouble();
         int c = ch < 0.45 ? ORGANIC : ch < 0.75 ? ADS : ch < 0.85 ? PARTNER : REFERRAL;
+        if (cp != null) c = PARTNER;
         referrer[u] = -1;
         if (c == REFERRAL) {
             for (int tries = 0; tries < 8 && u > 0 && referrer[u] < 0; tries++) {
@@ -252,7 +287,7 @@ final class Audience {
             case REFERRAL -> 0.05;
             default -> 0.12;
         };
-        if (r.chance(pp)) {
+        if (r.chance(pp) && cp == null) {
             List<Promos.Promo> ok = new ArrayList<>();
             for (Promos.Promo p : promos) {
                 if (p.from().isAfter(d)) break;

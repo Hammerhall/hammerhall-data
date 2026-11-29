@@ -347,3 +347,5 @@
     Автомобильные пылесосы | Car vacuum cleaners | car_vacuum
     Пуско-зарядные устройства | Jump starters | jump_starter
     Автомобильные компрессоры | Tyre inflators | compressor
+  Подарочные карты | Gift cards
+    Подарочные карты на подписки | Subscription gift cards | gift_card

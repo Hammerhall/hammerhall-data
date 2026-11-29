@@ -109,3 +109,4 @@ model_year	Год выпуска модели	Model year			num
 net_weight_g	Вес нетто	Net weight	g	г	num
 vendor_code	Артикул производителя	Manufacturer part number			text
 body_material	Материал корпуса	Body material			text
+subscription_months	Срок подписки	Subscription term	mo	мес.	num

@@ -133,6 +133,9 @@ public final class CatalogModule implements Module {
         drafts.add(new Draft("Ognivo", "RU", "budget",
                 List.of("accessories", "lighting", "household", "appliances_small", "smart"), 0.6, true));
         drafts.add(new Draft("Kresalo", "RU", "budget", List.of("tools", "car", "climate", "furniture"), 0.6, true));
+        // бренд онлайн-кинотеатра «Свартальвхейм» (набор Movie): только свои приставки и подарочные карты — вес 0,
+        // случайным линейкам вида не достаётся (planSvartalfheim)
+        drafts.add(new Draft(Catalog.SVARTALFHEIM, "RU", "mid", List.of("tv"), 0.0, false));
         drafts.sort(Comparator.comparing(Draft::name));
         List<Brand> out = new ArrayList<>();
         for (int i = 0; i < drafts.size(); i++) {
@@ -375,7 +378,7 @@ public final class CatalogModule implements Module {
         double refWindow = (LocalDate.of(2027, 10, 30).toEpochDay() - LocalDate.of(2025, 10, 1).toEpochDay()) / 30.44;
         for (CategoryTree.Node node : tree.kindNodes()) {
             Kind k = kinds.kind(node.kind);
-            if (k.isCompat()) continue;
+            if (k.isCompat() || k.target == 0) continue; // вид без плана (подарочные карты) — только свои товары
             double cadence = k.cadenceMonths;
             double life = cadence + 5;
             double gensInWindow = (refWindow + life) / cadence;
@@ -474,6 +477,92 @@ public final class CatalogModule implements Module {
         return out;
     }
 
+    /**
+     * Свои товары «Свартальвхейма» — приставки с месяцами подписки внутри и подарочные карты на подписку (тариф
+     * «Стандарт»): фиксированные линейки без случайности — цена, запуск, характеристики, популярность заданы. Только
+     * магазин (1P), без снятия в горизонте. Код активации на каждую проданную единицу — модуль заказов.
+     */
+    record SvartLine(String key, String kind, String line, double priceRub, double priceUpRub, LocalDate launch,
+                     int months, double pop, String resolution, int ramGb, int storageGb, int weightG, int[] packMm,
+                     int warranty) {
+    }
+
+    /** Повышение цен «Свартальвхейма» — вместе с тарифами кинотеатра (≈ 10 %), с полуночи по Москве. */
+    static final LocalDate SVART_PRICE_UP = LocalDate.of(2026, 3, 1);
+
+    /** Линейка «Свартальвхейма» товара или {@code null}. */
+    static SvartLine svartLine(Product p) {
+        if (!p.brand.name().equals(Catalog.SVARTALFHEIM)) return null;
+        for (SvartLine sl : SVART_LINES) if (p.planKey.startsWith("svartalfheim/" + sl.key() + "/")) return sl;
+        throw new IllegalStateException(p + ": нет линейки «Свартальвхейма»");
+    }
+
+    static final List<SvartLine> SVART_LINES = List.of(
+            new SvartLine("box", "tv_box", "Box", 6990, 7690, LocalDate.of(2025, 4, 14), 3, 36, "3840×2160", 2, 16, 380,
+                    new int[]{160, 160, 70}, 12),
+            new SvartLine("box_pro", "tv_box", "Box Pro", 11990, 12990, LocalDate.of(2025, 11, 3), 12, 11, "3840×2160", 4, 64, 450,
+                    new int[]{170, 170, 80}, 12),
+            new SvartLine("card_3", "gift_card", "Standard 3M", 1290, 1390, LocalDate.of(2024, 11, 1), 3, 75, null, 0, 0, 20,
+                    new int[]{150, 100, 5}, 0),
+            new SvartLine("card_6", "gift_card", "Standard 6M", 2490, 2690, LocalDate.of(2024, 11, 1), 6, 48, null, 0, 0, 20,
+                    new int[]{150, 100, 5}, 0),
+            new SvartLine("card_12", "gift_card", "Standard 12M", 4490, 4890, LocalDate.of(2024, 11, 1), 12, 28, null, 0, 0, 20,
+                    new int[]{150, 100, 5}, 0));
+
+    static List<GenDraft> planSvartalfheim(Kinds kinds, CategoryTree tree, List<Brand> brands) {
+        Brand brand = null;
+        for (Brand b : brands) if (b.name().equals(Catalog.SVARTALFHEIM)) brand = b;
+        if (brand == null) throw new IllegalStateException("нет бренда " + Catalog.SVARTALFHEIM);
+        List<GenDraft> out = new ArrayList<>();
+        for (SvartLine sl : SVART_LINES) {
+            Kind k = kinds.kind(sl.kind());
+            CategoryTree.Node node = null;
+            for (CategoryTree.Node n : tree.kindNodes()) if (n.kind.equals(sl.kind())) node = n;
+            if (node == null) throw new IllegalStateException("нет категории вида " + sl.kind());
+            GenDraft gd = new GenDraft();
+            gd.kind = k;
+            gd.kindNode = node;
+            gd.brand = brand;
+            gd.generation = 1;
+            gd.planKey = "svartalfheim/" + sl.key() + "/1";
+            gd.modelLine = sl.line();
+            gd.display = sl.line();
+            gd.launch = sl.launch();
+            gd.basePrice = sl.priceRub();
+            gd.weight = sl.weightG();
+            gd.length = sl.packMm()[0];
+            gd.width = sl.packMm()[1];
+            gd.height = sl.packMm()[2];
+            gd.warranty = sl.warranty();
+            gd.linePop = sl.pop();
+            gd.assortment = Assortment.ONLY_1P;
+            for (Spec sp : k.specs) {
+                if (sp.level != Level.GEN && sp.level != Level.LINE) continue;
+                Object want = switch (sp.key) {
+                    case "resolution" -> sl.resolution();
+                    case "ram_gb" -> (double) sl.ramGb();
+                    case "storage_gb" -> (double) sl.storageGb();
+                    case "subscription_months" -> (double) sl.months();
+                    default -> throw new IllegalStateException(sl.key() + ": нет значения характеристики " + sp.key);
+                };
+                SpecValue v = null;
+                for (int i = 0; i < sp.cardinality(); i++) {
+                    SpecValue c = valueAt(sp, i);
+                    if (want instanceof Double d ? c.num() != null && c.num().equals(d) : want.equals(c.textRu())) v = c;
+                }
+                if (v == null) throw new IllegalStateException(sl.key() + ": значения " + want + " нет у " + sp.key);
+                gd.common.put(sp.key, v);
+            }
+            if (!gd.common.containsKey("subscription_months")) {
+                gd.common.put("subscription_months", new SpecValue("subscription_months", null, null, (double) sl.months()));
+            }
+            int idx = Arrays.asList(MFG_RU).indexOf(sl.kind().equals("gift_card") ? "Россия" : "Китай");
+            gd.common.put("country_of_origin", new SpecValue("country_of_origin", MFG_RU[idx], MFG_EN[idx], null));
+            out.add(gd);
+        }
+        return out;
+    }
+
     static Assortment assortment(Rng r, Kind k, Brand b) {
         if (b.privateLabel()) return Assortment.ONLY_1P;
         double u = r.nextDouble();
@@ -561,7 +650,7 @@ public final class CatalogModule implements Module {
             "appliances_small", "climate", "beauty", "smart", "tools", "car", "furniture", "emobility", "accessories");
     private static final Set<String> NO_COLOR = Set.of("memory_card", "ssd_m2", "ssd_sata", "ram", "hdd", "psu", "lens",
             "cartridge", "paper", "battery", "battery_rech", "led_bulb", "smart_bulb", "flash", "glass", "film",
-            "vacuum_acc", "brush_heads", "tool_battery", "camera_battery", "remote", "antenna", "net_adapter");
+            "vacuum_acc", "brush_heads", "tool_battery", "camera_battery", "remote", "antenna", "net_adapter", "gift_card");
     private static final String[][] BODY = {{"пластик", "plastic"}, {"металл", "metal"}, {"стекло и металл", "glass and metal"}};
     private static final String[][] NEUTRAL = {{"чёрный", "black"}, {"белый", "white"}, {"серый", "grey"},
             {"серебристый", "silver"}};
@@ -912,6 +1001,13 @@ public final class CatalogModule implements Module {
         for (GenDraft gd : devices) expand(ctx, gd, tree, kinds.keys(), all);
         planCompat(ctx, kinds, tree, brands, devices, all);
         all.addAll(planBundles(ctx, kinds, all));
+        // свои товары «Свартальвхейма» — после комплектов: в комплекты и аксессуары они не входят
+        for (GenDraft gd : planSvartalfheim(kinds, tree, brands)) {
+            List<Product> one = new ArrayList<>();
+            expand(ctx, gd, tree, kinds.keys(), one);
+            for (Product p : one) p.launchPriceKop = Math.round(gd.basePrice * 100); // ровно по прайсу бренда
+            all.addAll(one);
+        }
         all.sort(Comparator.comparing((Product p) -> p.launchedOn).thenComparing(p -> p.planKey));
         for (int i = 0; i < all.size(); i++) {
             Product p = all.get(i);

@@ -49,6 +49,8 @@ final class Life {
     /** Доля отмен, которые — переход на тариф ниже: в марте 2026 и в прочие месяцы. */
     static final double SWITCH_MARCH = 0.35, SWITCH_OTHER = 0.06;
     static final double P_RETURN = 0.5;
+    /** Подписка по коду активации → платная: {@code 0,30 + 0,30 × склонность к подписке} (≈ 0,52 у канала partner). */
+    static final double CODE_CONVERT = 0.30, CODE_CONVERT_PROP = 0.30;
     /** Неудачное списание по способу (карта, СБП, кошелёк, телефон); у «хрупких» карт — {@link #FAIL_FRAGILE}. */
     static final double[] FAIL = {0.045, 0.03, 0.04, 0.08};
     static final double FAIL_FRAGILE = 0.35;
@@ -92,17 +94,26 @@ final class Life {
     final List<Review> reviews = new ArrayList<>();
     final List<Collection> collections = new ArrayList<>();
     final List<Intent> intents = new ArrayList<>();
+    /** Активации кодов магазина (подписка из кода, устройство ввода). */
+    final List<Events.Activation> activations = new ArrayList<>();
     /** Ключи заложенного: оценки без просмотра (пользователь, фильм). */
     final List<long[]> noViewRatings = new ArrayList<>();
 
     private final Cities cities;
+    private final List<Activations.Plan> plans;
     private final List<Promos.Promo> promoList;
     private final int tagCount;
     private final RandomStreams.Stream tagSt;
 
     Life(SiteInput in, Catalog cat, Audience aud, Cities cities, List<Promos.Promo> promos, int tagCount, RandomStreams st,
          long w0, long cutoff) {
+        this(in, cat, aud, cities, promos, List.of(), tagCount, st, w0, cutoff);
+    }
+
+    Life(SiteInput in, Catalog cat, Audience aud, Cities cities, List<Promos.Promo> promos, List<Activations.Plan> plans,
+         int tagCount, RandomStreams st, long w0, long cutoff) {
         this.in = in;
+        this.plans = plans;
         this.cat = cat;
         this.aud = aud;
         this.cities = cities;
@@ -288,6 +299,8 @@ final class Life {
         int h = aud.household[u];
         int k = 1 + r.poisson(0.35 + 0.45 * (h - 1));
         long t = aud.regAt[u];
+        Activations.Plan p = aud.plan[u] >= 0 ? plans.get(aud.plan[u]) : null;
+        boolean box = p != null && p.code.kind() == StoreCodes.BOX;
         for (int i = 0; i < k; i++) {
             if (i > 0) t += (long) (r.exponential(300.0 / h) * SiteRules.DAY) + SiteRules.HOUR;
             Device d = new Device();
@@ -305,6 +318,12 @@ final class Life {
                 case 3 -> (byte) (y < 0.75 ? 3 : y < 0.95 ? 4 : 5);
                 default -> (byte) (y < 0.70 ? 8 : 9);
             };
+            if (i == 0 && box) {
+                // приставка «Свартальвхейма»: на ней регистрируются и вводят код (Android TV)
+                d.kind = 4;
+                d.os = 8;
+                d.model = p.code.months() == 12 ? Activations.BOX_PRO_MODEL : Activations.BOX_MODEL;
+            }
             d.retire = i == k - 1 ? Long.MAX_VALUE : t + (long) ((200 + r.exponential(900)) * SiteRules.DAY);
             d.last = t;
             myDev.add(d);
@@ -336,7 +355,13 @@ final class Life {
         Promos.Promo promo = null; // промокод пользователя (вид и значение) — из модуля
         if (aud.promo[u] >= 0) promo = promoList.get(aud.promo[u]);
         double a1 = r.nextDouble(), a2 = r.nextDouble(), a3 = r.nextDouble(), a4 = r.nextDouble();
-        if (regAt < w0) {
+        Activations.Plan code = aud.plan[u] >= 0 ? plans.get(aud.plan[u]) : null;
+        int codeMonths = 0;
+        if (code != null && code.result == Activations.OK) {
+            // код активации: подписка «Стандарт» на месяцы кода — с момента активации
+            next = code.at;
+            codeMonths = code.code.months();
+        } else if (regAt < w0) {
             if (aud.lifeEnd[u] > w0 && aud.deletedAt[u] > w0 && a1 < P_PRE_ACTIVE * aud.subProp[u]) {
                 prehistory = true;
                 long back = (long) Math.min(w0 - regAt - SiteRules.HOUR, (1 + r.exponential(420)) * SiteRules.DAY);
@@ -358,13 +383,24 @@ final class Life {
             Rng rs = subSt.at(key, seqSub);
             int t = tier > 0 ? tier : tierFor(rs);
             boolean yearly = trialDays == 0 && tier <= 0 && rs.chance(P_YEARLY);
-            Plans.Plan plan = Plans.of(t, yearly ? 12 : 1);
+            Plans.Plan plan = codeMonths > 0 ? Plans.of(2, 1) : Plans.of(t, yearly ? 12 : 1);
             // тариф, которого ещё не было, — с его ввода (у шедших на начало окна)
             long intro = SiteRules.mskMidnight(plan.introduced()) + 10 * SiteRules.HOUR;
             if (next < intro) next = Math.max(intro, regAt + SiteRules.HOUR);
             if (next >= end) break;
             int discount = firstEver && promo != null && promo.kind() == Promos.DISCOUNT ? promo.value() : 0;
-            long[] res = runSub(next, plan, trialDays, discount, prehistory, rs);
+            long[] res = runSub(next, plan, trialDays, codeMonths, discount, prehistory, rs);
+            if (codeMonths > 0) {
+                Events.Activation e = new Events.Activation();
+                e.at = next;
+                e.user = u;
+                e.seq = 0;
+                e.plan = code;
+                e.sub = mySub.getLast();
+                e.device = myDev.getFirst();
+                activations.add(e);
+                codeMonths = 0;
+            }
             prehistory = false;
             firstEver = false;
             trialDays = 0;
@@ -387,7 +423,7 @@ final class Life {
      * Возврат: {@code [вид, момент, ступень]} — вид 0 — идёт на конце пользователя, 1 — переход на ступень ниже с
      * момента, 2 — закончилась в момент.
      */
-    private long[] runSub(long startedAt, Plans.Plan plan, int trialDays, int discount, boolean prehistory, Rng rs) {
+    private long[] runSub(long startedAt, Plans.Plan plan, int trialDays, int codeMonths, int discount, boolean prehistory, Rng rs) {
         Sub s = new Sub();
         s.at = startedAt;
         s.user = u;
@@ -397,13 +433,16 @@ final class Life {
         subs.add(s);
         mySub.add(s);
         long chargeAt;
-        double conv = CONVERT[aud.channel[u]] * (0.55 + 0.75 * aud.subProp[u]);
+        double conv = codeMonths > 0 ? CODE_CONVERT + CODE_CONVERT_PROP * aud.subProp[u]
+                : CONVERT[aud.channel[u]] * (0.55 + 0.75 * aud.subProp[u]);
         double convDraw = rs.nextDouble(), cancelFrac = rs.uniform(0.2, 0.97);
         byte trialReason = (byte) rs.nextInt(5);
-        if (trialDays > 0) {
-            s.trialEnd = startedAt + trialDays * SiteRules.DAY;
+        // период до первого списания: пробный (дни) или оплаченный кодом магазина (месяцы)
+        long free = codeMonths > 0 ? SiteRules.plusMonths(startedAt, codeMonths) - startedAt : trialDays * SiteRules.DAY;
+        if (free > 0) {
+            s.trialEnd = startedAt + free;
             if (convDraw >= conv) {
-                long cAt = startedAt + (long) (trialDays * SiteRules.DAY * cancelFrac);
+                long cAt = startedAt + (long) (free * cancelFrac);
                 if (cAt >= end) return running(s, ST_TRIAL, s.trialEnd);
                 finish(s, ST_CANCELLED, cAt, s.trialEnd, trialReason);
                 return new long[]{2, s.trialEnd, 0};
@@ -431,7 +470,7 @@ final class Life {
                     boolean fail = rp.chance(failP());
                     if (at >= end) {
                         // на конце пользователя: период до списания идёт до ps, во время повторов — доступ до pe
-                        if (ps >= end) return running(s, trialDays > 0 && k == 0 ? ST_TRIAL : ST_ACTIVE, ps);
+                        if (ps >= end) return running(s, free > 0 && k == 0 ? ST_TRIAL : ST_ACTIVE, ps);
                         return running(s, ST_ACTIVE, pe);
                     }
                     long amount = Plans.priceKop(plan.id(), SiteRules.mskDate(at));

@@ -108,6 +108,8 @@ public final class PricingModule implements Module {
             return byDate.computeIfAbsent(d, x -> {
                 List<Product> out = new ArrayList<>();
                 for (Product p : cat.products()) {
+                    // товары «Свартальвхейма» — по прайсу бренда: целью акций по товарам и подъёмов цен не бывают
+                    if (p.brand.name().equals(Catalog.SVARTALFHEIM)) continue;
                     if (!p.launchedOn.isAfter(x) && (p.discontinuedPlan == null || p.discontinuedPlan.isAfter(x.plusDays(7)))) {
                         out.add(p);
                     }
@@ -216,6 +218,7 @@ public final class PricingModule implements Module {
             for (CategoryTree.Node n : tree.nodes()) {
                 if (n.level >= 3 && n.level <= 4 && depts.contains(n.departmentId) && counts[n.id] >= 15) catCand.add(n);
             }
+            if (GIFT_EVENTS.contains(w.event())) out.add(giftDraft(ek, w.event().code, from, to, tree));
             Rng r = es.at(ek);
             String yy = String.format(Locale.ROOT, "%02d", w.year() % 100);
             int nCat = r.between(4, 8), nProd = r.between(6, 12), nAmount = r.between(1, 3), nCode = r.between(1, 2);
@@ -403,6 +406,29 @@ public final class PricingModule implements Module {
 
     private static boolean sellsOn(Product p, LocalDate d) {
         return !p.launchedOn.isAfter(d) && (p.discontinuedPlan == null || p.discontinuedPlan.isAfter(d.plusDays(7)));
+    }
+
+    /** События, в которые к телевизору от 43" — 3 месяца «Свартальвхейма» в подарок (код активации, без скидки). */
+    static final Set<RuCalendar.SalesEvent> GIFT_EVENTS = Set.of(RuCalendar.SalesEvent.ELEVEN_ELEVEN,
+            RuCalendar.SalesEvent.BLACK_FRIDAY, RuCalendar.SalesEvent.NEW_YEAR);
+    /** Месяцев подписки в подарке акции {@code gift}. */
+    public static final int GIFT_MONTHS = 3;
+
+    /**
+     * Акция {@code gift}: телевизоры от 43" (листы видов {@code tv}, {@code tv_oled} с порогом диагонали от 43 и «остальное»)
+     * — 3 месяца тарифа «Стандарт» «Свартальвхейма» кодом активации; скидки нет, с другими акциями суммируется.
+     */
+    private static Draft giftDraft(String ek, String event, long from, long to, CategoryTree tree) {
+        Draft d = base(ek + "/gift", "gift", event, from, to);
+        d.stackable = true;
+        d.nameRu = "Телевизор + 3 месяца «Свартальвхейма» в подарок";
+        d.nameEn = "TV + 3 months of Svartalfheim free";
+        for (CategoryTree.Node n : tree.kindNodes()) {
+            if (!n.kind.equals("tv") && !n.kind.equals("tv_oled")) continue;
+            for (CategoryTree.Band b : n.bands) if (b.other() || b.max() != null && b.max() >= 43) d.targets.add(new Target(null, b.node().id));
+        }
+        if (d.targets.isEmpty()) throw new IllegalStateException("акция gift без целей");
+        return d;
     }
 
     private static Draft base(String key, String kind, String event, long from, long to) {
@@ -596,7 +622,12 @@ public final class PricingModule implements Module {
                 fee = Tax.techFeeKop(p.kind.feeClass, Tax.TECH_FEE_FROM);
             }
             double[] reg = p.bundle ? new double[]{0.15, -0.05} : regime(p, tree);
-            List<long[]> full = path(ctx, p, launchPrice, bumps.getOrDefault(p.id, List.of()), tree, fee, reg[0], reg[1]);
+            CatalogModule.SvartLine sl = CatalogModule.svartLine(p);
+            // «Свартальвхейм»: цена по прайсу бренда — без шума, уценок и подъёмов; одно повышение — с тарифами кинотеатра
+            List<long[]> full = sl != null
+                    ? List.of(new long[]{period.businessMidnight(p.launchedOn), launchPrice},
+                    new long[]{period.businessMidnight(CatalogModule.SVART_PRICE_UP), Math.round(sl.priceUpRub() * 100)})
+                    : path(ctx, p, launchPrice, bumps.getOrDefault(p.id, List.of()), tree, fee, reg[0], reg[1]);
             long stop = p.discontinuedOn != null ? period.businessMidnight(p.discontinuedOn) : Long.MAX_VALUE;
             List<long[]> win = new ArrayList<>();
             for (int i = 0; i < full.size(); i++) {
@@ -756,6 +787,9 @@ public final class PricingModule implements Module {
                 }
                 case "promocode" -> {
                     if (p.promoCode() == null || hasPct == hasAmt) pv.add(p.id() + ": промокод");
+                }
+                case "gift" -> {
+                    if (hasPct || hasAmt || p.event() == null) pv.add(p.id() + ": подарок");
                 }
                 default -> pv.add(p.id() + ": вид " + p.kind());
             }

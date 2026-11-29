@@ -270,3 +270,4 @@ car_stereo	Автомагнитола	car stereo	car	6990	0.5	1200	250x200x120	1
 car_vacuum	Автомобильный пылесос	car vacuum cleaner	car	2990	0.5	1500	400x150x150	12	36	100	BASE	p3=0.4	power_w={60|100|120};cordless=yn:0.5
 jump_starter	Пуско-зарядное устройство	jump starter	car	6990	0.5	1200	250x150x100	12	36	100	HEATING	p3=0.4	battery_mah={8000|12000|16000|20000}
 compressor	Автомобильный компрессор	tyre inflator	car	2990	0.5	1500	250x200x150	12	36	100	BASE	p3=0.4	pressure_bar={7|10}
+gift_card	Подарочная карта	Gift card	accessories	2490	0	20	150x100x5	0	36	0	GIFTS	p3=0	subscription_months={3|6|12}

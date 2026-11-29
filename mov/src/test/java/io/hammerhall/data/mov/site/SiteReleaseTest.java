@@ -46,10 +46,11 @@ class SiteReleaseTest {
     static void build() throws IOException {
         root = Files.createTempDirectory("mov-site-");
         SiteInput in = StubInput.build(7, true);
-        da = new SiteOnlyDataset(in);
+        StoreCodes codes = StubInput.codes(5, 45_000);
+        da = new SiteOnlyDataset(in, codes);
         ra = SiteOnlyDataset.run(da, "small", root.resolve("a"), null);
-        rb = SiteOnlyDataset.run(new SiteOnlyDataset(in), "small", root.resolve("b"), null);
-        rs = SiteOnlyDataset.run(new SiteOnlyDataset(in), "small", root.resolve("short"), "2027-03-31");
+        rb = SiteOnlyDataset.run(new SiteOnlyDataset(in, codes), "small", root.resolve("b"), null);
+        rs = SiteOnlyDataset.run(new SiteOnlyDataset(in, codes), "small", root.resolve("short"), "2027-03-31");
         a = root.resolve("a");
         b = root.resolve("b");
         shortRun = root.resolve("short");
@@ -82,7 +83,7 @@ class SiteReleaseTest {
     }
 
     @Test
-    @DisplayName("Самопроверка проходит; все 19 таблиц записаны; заложенные отклонения §6 — на месте")
+    @DisplayName("Самопроверка проходит; все 21 таблица записана; заложенные отклонения §6 — на месте; коды магазина активированы")
     void selfCheckPasses() throws IOException {
         assertTrue(ra.ok(), "самопроверка:\n" + failures(ra));
         assertTrue(rs.ok(), "самопроверка короткого:\n" + failures(rs));
@@ -95,6 +96,8 @@ class SiteReleaseTest {
         assertTrue(checks >= 40, "проверок site: " + checks);
         assertTrue(lines(a, "views").size() > 5_000, "просмотров мало");
         assertTrue(lines(a, "reviews").size() > 50, "рецензий мало");
+        assertTrue(lines(a, "activations").size() > 150, "активаций мало: " + lines(a, "activations").size());
+        assertTrue(lines(a, "activation_attempts").size() > lines(a, "activations").size(), "попыток не больше активаций");
     }
 
     @Test

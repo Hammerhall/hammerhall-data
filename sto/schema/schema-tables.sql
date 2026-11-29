@@ -138,9 +138,9 @@ CREATE TABLE promotions (
     valid_to         timestamptz NOT NULL,
     stackable        boolean NOT NULL
 );
-COMMENT ON TABLE promotions IS 'Акции: скидки, промокоды, «n+m», комплекты; периоды пересекаются';
+COMMENT ON TABLE promotions IS 'Акции: скидки, промокоды, «n+m», комплекты, подарок кодом; периоды пересекаются';
 COMMENT ON COLUMN promotions.id IS 'Акция';
-COMMENT ON COLUMN promotions.kind IS 'Механика: percent, amount, n_plus_m, bundle, promocode';
+COMMENT ON COLUMN promotions.kind IS 'Механика; gift — подарок кодом активации без скидки: percent, amount, n_plus_m, bundle, promocode, gift';
 COMMENT ON COLUMN promotions.name_ru IS 'Название по-русски';
 COMMENT ON COLUMN promotions.name_en IS 'Название по-английски';
 COMMENT ON COLUMN promotions.event IS 'Торговое событие календаря; NULL — обычная акция: eleven_eleven, black_friday, new_year, winter_sale, feb23, mar8, may_holidays, summer_sale, back_to_school';
@@ -598,6 +598,34 @@ COMMENT ON COLUMN returns.reason IS 'Причина: defect, not_as_described, c
 COMMENT ON COLUMN returns.condition IS 'Состояние товара: new, opened, used, damaged';
 COMMENT ON COLUMN returns.decision IS 'Решение: refund, replace, repair, rejected';
 COMMENT ON COLUMN returns.refund IS 'Возвращено, руб.';
+
+CREATE TABLE activation_codes (
+    id           integer NOT NULL,
+    code         text NOT NULL,
+    order_id     integer NOT NULL,
+    line_no      smallint NOT NULL,
+    customer_id  integer NOT NULL,
+    kind         text NOT NULL,
+    plan_code    text NOT NULL,
+    months       smallint NOT NULL,
+    promo_id     integer,
+    issued_at    timestamptz NOT NULL,
+    valid_to     timestamptz NOT NULL,
+    cancelled_at timestamptz
+);
+COMMENT ON TABLE activation_codes IS 'Коды активации подписки «Свартальвхейма»: на каждую единицу приставки или подарочной карты бренда и на телевизор акции gift; выдаётся с заказом, гасится возвратом';
+COMMENT ON COLUMN activation_codes.id IS 'Код (по моменту выдачи)';
+COMMENT ON COLUMN activation_codes.code IS 'Код: XXXX-XXXX-XXXX-XXXX';
+COMMENT ON COLUMN activation_codes.order_id IS 'Заказ';
+COMMENT ON COLUMN activation_codes.line_no IS 'Строка заказа';
+COMMENT ON COLUMN activation_codes.customer_id IS 'Клиент, которому выдан код (в личном кабинете — «Мои коды»)';
+COMMENT ON COLUMN activation_codes.kind IS 'Откуда код: box, gift_card, promo_gift';
+COMMENT ON COLUMN activation_codes.plan_code IS 'Тариф подписки (код тарифа «Свартальвхейма»): standard';
+COMMENT ON COLUMN activation_codes.months IS 'Месяцев подписки';
+COMMENT ON COLUMN activation_codes.promo_id IS 'Акция gift (только promo_gift)';
+COMMENT ON COLUMN activation_codes.issued_at IS 'Выдан — с получением заказа (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN activation_codes.valid_to IS 'Активировать до (исключая): год от выдачи (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN activation_codes.cancelled_at IS 'Погашен — возврат товара с возвратом денег (в TSV — секунды Unix, UTC)';
 
 CREATE TABLE reviews (
     id          integer NOT NULL,

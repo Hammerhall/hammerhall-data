@@ -61,7 +61,7 @@ import static io.hammerhall.data.core.check.Aggregate.sum;
 public final class OrderModule implements Module {
     public static final String NAME = "orders";
     public static final List<String> TABLES = List.of("sessions", "session_events", "orders", "order_items",
-            "order_status_log", "payments", "shipments", "returns", "reviews");
+            "order_status_log", "payments", "shipments", "returns", "reviews", "activation_codes");
 
     private StockEngine engine;
     private OrderAudit audit;
@@ -92,7 +92,8 @@ public final class OrderModule implements Module {
         StockEngine e = StockEngine.open(ctx, fc, fbo);
         TableSink sessions = ctx.streamSink("sessions"), events = ctx.streamSink("session_events");
         TableSink[] sinks = {ctx.streamSink("orders"), ctx.streamSink("order_items"), ctx.streamSink("order_status_log"),
-                ctx.streamSink("payments"), ctx.streamSink("shipments"), ctx.streamSink("returns"), ctx.streamSink("reviews")};
+                ctx.streamSink("payments"), ctx.streamSink("shipments"), ctx.streamSink("returns"), ctx.streamSink("reviews"),
+                ctx.streamSink("activation_codes")};
         long cutoff = World.dayStart(e.lastDay().plusDays(1));
         OrderAudit a = new OrderAudit(w, cutoff);
         Sessions ss = new Sessions(w, sessions, events, a);
@@ -147,6 +148,8 @@ public final class OrderModule implements Module {
                 sum("shipments", "boxes"),
                 countEq("returns", "reason", "defect"), countEq("returns", "decision", "refund"), sum("returns", "qty"),
                 sum("reviews", "score"), countEq("reviews", "score", "1"), countEq("reviews", "score", "5"),
+                countEq("activation_codes", "kind", "box"), countEq("activation_codes", "kind", "gift_card"),
+                countEq("activation_codes", "kind", "promo_gift"), sum("activation_codes", "months"),
                 countEq("sessions", "device", "app"), countEq("sessions", "source", "search"), min("sessions", "started_at"),
                 max("sessions", "ended_at"),
                 countEq("session_events", "kind", "view"), countEq("session_events", "kind", "add_to_cart"),

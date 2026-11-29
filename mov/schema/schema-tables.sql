@@ -399,6 +399,7 @@ CREATE TABLE devices (
     user_id       integer NOT NULL,
     kind          text NOT NULL,
     os            text NOT NULL,
+    model         text,
     first_seen_at timestamptz NOT NULL,
     last_seen_at  timestamptz NOT NULL
 );
@@ -407,6 +408,7 @@ COMMENT ON COLUMN devices.id IS 'Устройство — по первому п
 COMMENT ON COLUMN devices.user_id IS 'Пользователь';
 COMMENT ON COLUMN devices.kind IS 'Вид: tv, phone, tablet, browser, set_top_box';
 COMMENT ON COLUMN devices.os IS 'Операционная система: android, ios, ipados, windows, macos, linux, tizen, webos, android_tv, tvos';
+COMMENT ON COLUMN devices.model IS 'Модель: у приставок «Свартальвхейма» из магазина «Кременъ» — Svartalfheim Box или Box Pro; у прочих не известна: Svartalfheim Box, Svartalfheim Box Pro';
 COMMENT ON COLUMN devices.first_seen_at IS 'Первое появление (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN devices.last_seen_at IS 'Последнее появление (на срез выпуска) (в TSV — секунды Unix, UTC)';
 
@@ -422,17 +424,49 @@ CREATE TABLE subscriptions (
     cancelled_at  timestamptz,
     cancel_reason text
 );
-COMMENT ON TABLE subscriptions IS 'Подписки: тариф, пробный период, текущий оплаченный период, состояние на срез; подписки пользователя не пересекаются';
+COMMENT ON TABLE subscriptions IS 'Подписки: тариф, пробный период (или период по коду активации магазина), текущий оплаченный период, состояние на срез; подписки пользователя не пересекаются';
 COMMENT ON COLUMN subscriptions.id IS 'Подписка — по началу';
 COMMENT ON COLUMN subscriptions.user_id IS 'Пользователь';
 COMMENT ON COLUMN subscriptions.plan_id IS 'Тариф';
 COMMENT ON COLUMN subscriptions.started_at IS 'Начало (у подписок, шедших на начало окна, — настоящее, раньше окна) (в TSV — секунды Unix, UTC)';
-COMMENT ON COLUMN subscriptions.trial_ends_at IS 'Конец пробного периода; пусто — без пробного (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN subscriptions.trial_ends_at IS 'Конец пробного периода (7 или 14 дней) или периода, оплаченного кодом активации (activations, 3–12 месяцев); первое списание — с него; пусто — без пробного (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN subscriptions.ends_at IS 'Конец доступа: конец текущего оплаченного периода (у идущей — после среза) или момент окончания (в TSV — секунды Unix, UTC)';
-COMMENT ON COLUMN subscriptions.status IS 'Состояние на срез: trial, active, cancelled, expired, switched';
+COMMENT ON COLUMN subscriptions.status IS 'Состояние на срез (trial — и период по коду активации): trial, active, cancelled, expired, switched';
 COMMENT ON COLUMN subscriptions.auto_renew IS 'Продлевается сама';
 COMMENT ON COLUMN subscriptions.cancelled_at IS 'Отменена (или истекла после трёх неудачных списаний) (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN subscriptions.cancel_reason IS 'Причина отмены: price, content, pause, technical, other, payment_failed, plan_change, account_deleted';
+
+CREATE TABLE activations (
+    id              integer NOT NULL,
+    code            text NOT NULL,
+    user_id         integer NOT NULL,
+    activated_at    timestamptz NOT NULL,
+    months          smallint NOT NULL,
+    subscription_id integer NOT NULL,
+    device_id       integer NOT NULL
+);
+COMMENT ON TABLE activations IS 'Активации кодов магазина «Кременъ» (приставка, подарочная карта, акция «Телевизор + 3 месяца»): код открывает подписку «Стандарт» на месяцы кода, без списаний';
+COMMENT ON COLUMN activations.id IS 'Активация — по моменту';
+COMMENT ON COLUMN activations.code IS 'Код — activation_codes.code набора sto-data-v1; мягкая ссылка';
+COMMENT ON COLUMN activations.user_id IS 'Пользователь';
+COMMENT ON COLUMN activations.activated_at IS 'Активирован (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN activations.months IS 'Месяцев подписки по коду';
+COMMENT ON COLUMN activations.subscription_id IS 'Подписка из кода (trial_ends_at — конец оплаченного кодом периода)';
+COMMENT ON COLUMN activations.device_id IS 'Устройство, на котором введён код (у приставки — она сама)';
+
+CREATE TABLE activation_attempts (
+    id           integer NOT NULL,
+    code         text NOT NULL,
+    user_id      integer NOT NULL,
+    attempted_at timestamptz NOT NULL,
+    result       text NOT NULL
+);
+COMMENT ON TABLE activation_attempts IS 'Попытки ввести код активации: удачные (те же, что активации) и неудачные — нет такого кода, уже использован, погашен возвратом товара, просрочен';
+COMMENT ON COLUMN activation_attempts.id IS 'Попытка — по моменту';
+COMMENT ON COLUMN activation_attempts.code IS 'Введённый код (как набран)';
+COMMENT ON COLUMN activation_attempts.user_id IS 'Пользователь';
+COMMENT ON COLUMN activation_attempts.attempted_at IS 'Попытка (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN activation_attempts.result IS 'Итог: ok, unknown_code, already_used, cancelled, expired';
 
 CREATE TABLE payments (
     id              integer NOT NULL,

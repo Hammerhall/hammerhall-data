@@ -5,7 +5,9 @@ import io.hammerhall.data.core.random.Rng;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.TreeSet;
 
 /**
@@ -29,6 +31,64 @@ final class StubInput {
 
     static SiteInput build(long seed, boolean series) {
         return build(seed, series, MOVIES, MOVIES_FULL);
+    }
+
+    /**
+     * Выдуманные коды магазина «Кременъ» — похожие на {@code full} выпуска: {@code n} кодов за окно (приставки ≈ 20 %,
+     * карты ≈ 31 %, коды акции ≈ 49 % — в ноябре — январе), погашено ≈ 3 %; покупатели — пол, год рождения 1950–2005,
+     * город — российский город справочника кинотеатра, ≈ 3 % — организации; покупатель с кодами — у ≈ 10 % по два кода.
+     */
+    static StoreCodes codes(long seed, int n) {
+        Rng r = new Rng(seed);
+        Cities cities = Cities.load();
+        List<Integer> ru = new ArrayList<>();
+        for (int i = 0; i < cities.size(); i++) if (SiteRules.COUNTRIES[cities.country[i]].equals("RUS")) ru.add(cities.id[i]);
+        long from = SiteRules.mskMidnight(LocalDate.of(2025, 10, 1)), to = SiteRules.mskMidnight(LocalDate.of(2027, 8, 31));
+        List<long[]> when = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            double k = r.nextDouble();
+            byte kind = k < 0.20 ? StoreCodes.BOX : k < 0.51 ? StoreCodes.GIFT_CARD : StoreCodes.PROMO_GIFT;
+            long t;
+            if (kind == StoreCodes.PROMO_GIFT) {
+                LocalDate d = r.chance(0.5) ? LocalDate.of(2025, 11, 10) : LocalDate.of(2026, 11, 10);
+                t = SiteRules.mskMidnight(d) + (long) (r.nextDouble() * 70 * SiteRules.DAY);
+            } else {
+                t = from + (long) (r.nextDouble() * (to - from));
+            }
+            when.add(new long[]{t, kind, i});
+        }
+        when.sort((x, y) -> Long.compare(x[0], y[0]));
+        Set<String> seen = new HashSet<>();
+        List<StoreCodes.Code> out = new ArrayList<>();
+        int customer = 0;
+        byte g = 0;
+        short year = 1980;
+        int city = ru.getFirst();
+        boolean b2b = false;
+        for (int i = 0; i < n; i++) {
+            long[] w = when.get(i);
+            byte kind = (byte) w[1];
+            if (i == 0 || !r.chance(0.10)) {
+                customer = 1 + r.nextInt(2_000_000);
+                g = (byte) (r.chance(0.5) ? 1 : 0);
+                year = (short) r.between(1950, 2005);
+                city = ru.get(r.nextInt(ru.size()));
+                b2b = r.chance(0.03);
+            }
+            int months = switch (kind) {
+                case StoreCodes.BOX -> r.chance(0.2) ? 12 : 3;
+                case StoreCodes.GIFT_CARD -> new int[]{3, 6, 12}[r.nextInt(3)];
+                default -> 3;
+            };
+            String code;
+            do {
+                code = Activations.random(r);
+            } while (!seen.add(code));
+            long cancelled = r.chance(0.03) ? w[0] + (long) ((1 + r.nextDouble() * 20) * SiteRules.DAY) : -1;
+            out.add(new StoreCodes.Code(i + 1, code, 1000 + i, customer, kind, months, w[0], w[0] + 365 * SiteRules.DAY, cancelled,
+                    g, year, b2b, city, r.chance(0.8)));
+        }
+        return new StoreCodes(out);
     }
 
     static SiteInput build(long seed, boolean series, int n, int moviesFull) {

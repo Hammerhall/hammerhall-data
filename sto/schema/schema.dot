@@ -55,6 +55,7 @@ digraph schema {
     "payments" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>payments</B><BR/>Платежи</TD></TR></TABLE>>];
     "shipments" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>shipments</B><BR/>Отгрузки</TD></TR></TABLE>>];
     "returns" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>returns</B><BR/>Возвраты</TD></TR></TABLE>>];
+    "activation_codes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>activation_codes</B><BR/>Коды активации</TD></TR></TABLE>>];
     "reviews" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>reviews</B><BR/>Отзывы</TD></TR></TABLE>>];
   }
   subgraph "cluster_site" {
@@ -94,6 +95,9 @@ digraph schema {
   "orders" -> "payments";
   "orders" -> "shipments";
   "order_items" -> "returns";
+  "customers" -> "activation_codes";
+  "promotions" -> "activation_codes" [style=dashed];
+  "order_items" -> "activation_codes";
   "orders" -> "reviews";
   "products" -> "reviews";
   "customers" -> "reviews";

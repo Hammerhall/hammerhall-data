@@ -138,13 +138,17 @@ public final class Cli {
 
     /**
      * Путь ко входу: {@code --имя ПУТЬ} → {@code -D<код>.<имя>=ПУТЬ} → переменная {@link #envName} →
-     * {@code <папка набора>/work/<файл>}.
+     * {@code <папка набора>/work/<файл>}; если у двух входов набора одно имя файла — {@code work/<имя>/<файл>}.
      */
     public static Path inputPath(Dataset d, Dataset.Input in, Map<String, String> opt) {
         String v = opt.get(in.name());
         if (v == null || v.isBlank()) v = System.getProperty(d.code() + "." + in.name());
         if (v == null || v.isBlank()) v = System.getenv(envName(d, in));
-        return v != null && !v.isBlank() ? Path.of(v) : dataDir(d).resolve("work").resolve(in.file());
+        if (v != null && !v.isBlank()) return Path.of(v);
+        // у двух входов одно имя файла (города «Мира» и «Кременъ») — каждый в своей подпапке, как у tools/ci/inputs.sh
+        long same = d.inputs().stream().filter(x -> x.file().equals(in.file())).count();
+        Path work = dataDir(d).resolve("work");
+        return same > 1 ? work.resolve(in.name()).resolve(in.file()) : work.resolve(in.file());
     }
 
     /** Пути ко всем входам набора (как у {@code generate}, без опций командной строки). */

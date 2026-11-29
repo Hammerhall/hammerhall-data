@@ -63,6 +63,8 @@ digraph schema {
     "users" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>users</B><BR/>Пользователи</TD></TR></TABLE>>];
     "devices" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>devices</B><BR/>Устройства</TD></TR></TABLE>>];
     "subscriptions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>subscriptions</B><BR/>Подписки</TD></TR></TABLE>>];
+    "activations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>activations</B><BR/>Активации кодов</TD></TR></TABLE>>];
+    "activation_attempts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>activation_attempts</B><BR/>Попытки активации</TD></TR></TABLE>>];
     "payments" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>payments</B><BR/>Оплаты</TD></TR></TABLE>>];
     "purchases" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>purchases</B><BR/>Покупки</TD></TR></TABLE>>];
     "views" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>views</B><BR/>Просмотры</TD></TR></TABLE>>];
@@ -115,6 +117,10 @@ digraph schema {
   "users" -> "devices";
   "users" -> "subscriptions";
   "plans" -> "subscriptions";
+  "users" -> "activations";
+  "subscriptions" -> "activations";
+  "devices" -> "activations";
+  "users" -> "activation_attempts";
   "users" -> "payments";
   "subscriptions" -> "payments" [style=dashed];
   "purchases" -> "payments" [style=dashed];

@@ -29,6 +29,7 @@ import java.util.Map;
 final class SiteOnlyDataset implements Dataset {
     final SiteInput input;
     final SiteTexts texts;
+    final StoreCodes codes;
     SiteModule site;
 
     SiteOnlyDataset(SiteInput input) {
@@ -36,8 +37,17 @@ final class SiteOnlyDataset implements Dataset {
     }
 
     SiteOnlyDataset(SiteInput input, SiteTexts texts) {
+        this(input, texts, StoreCodes.NONE);
+    }
+
+    SiteOnlyDataset(SiteInput input, StoreCodes codes) {
+        this(input, new StubTexts(), codes);
+    }
+
+    SiteOnlyDataset(SiteInput input, SiteTexts texts, StoreCodes codes) {
         this.input = input;
         this.texts = texts;
+        this.codes = codes;
     }
 
     /** Выпуск профиля в папку; {@code to} — конец окна или {@code null}. */
@@ -86,7 +96,7 @@ final class SiteOnlyDataset implements Dataset {
 
     @Override
     public List<Module> modules() {
-        site = new SiteModule(List.of("cinema"), ctx -> input, texts);
+        site = new SiteModule(List.of("cinema"), ctx -> input, ctx -> codes, texts);
         return List.of(new MoviesOnly(input), site);
     }
 

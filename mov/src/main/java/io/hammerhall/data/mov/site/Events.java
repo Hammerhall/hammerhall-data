@@ -31,6 +31,8 @@ final class Events {
         byte kind, os;
         long retire;
         long last;
+        /** Модель (у приставок «Свартальвхейма») или {@code null}. */
+        String model;
     }
 
     static final class Sub extends Ev {
@@ -83,6 +85,19 @@ final class Events {
         int genre;
         boolean open;
         final List<long[]> items = new ArrayList<>();
+    }
+
+    /** Активация кода магазина: план, подписка из кода, устройство ввода. */
+    static final class Activation extends Ev {
+        Activations.Plan plan;
+        Sub sub;
+        Device device;
+    }
+
+    /** Попытка ввести код: набранный код, итог. */
+    static final class Attempt extends Ev {
+        String code;
+        byte result;
     }
 
     /** Намерение подписаться на кого-то: момент, кто, номер намерения. */

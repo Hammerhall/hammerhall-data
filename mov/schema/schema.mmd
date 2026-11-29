@@ -190,6 +190,7 @@ erDiagram
         int user_id FK "Пользователь"
         text kind "Вид"
         text os "Операционная система"
+        text model "Модель: у приставок «Свартальвхейма» из магазина «Кременъ» — Svartalfheim Box или Box Pro; у прочих не известна"
         moment first_seen_at "Первое появление"
         moment last_seen_at "Последнее появление (на срез выпуска)"
     }
@@ -198,12 +199,28 @@ erDiagram
         int user_id FK "Пользователь"
         int plan_id FK "Тариф"
         moment started_at "Начало (у подписок, шедших на начало окна, — настоящее, раньше окна)"
-        moment trial_ends_at "Конец пробного периода; пусто — без пробного"
+        moment trial_ends_at "Конец пробного периода (7 или 14 дней) или периода, оплаченного кодом активации (activations, 3–12 месяцев); первое списание — с него; пусто — без пробного"
         moment ends_at "Конец доступа: конец текущего оплаченного периода (у идущей — после среза) или момент окончания"
-        text status "Состояние на срез"
+        text status "Состояние на срез (trial — и период по коду активации)"
         bool auto_renew "Продлевается сама"
         moment cancelled_at "Отменена (или истекла после трёх неудачных списаний)"
         text cancel_reason "Причина отмены"
+    }
+    activations {
+        int id PK "Активация — по моменту"
+        text code "Код — activation_codes.code набора sto-data-v1; мягкая ссылка"
+        int user_id FK "Пользователь"
+        moment activated_at "Активирован"
+        smallint months "Месяцев подписки по коду"
+        int subscription_id FK "Подписка из кода (trial_ends_at — конец оплаченного кодом периода)"
+        int device_id FK "Устройство, на котором введён код (у приставки — она сама)"
+    }
+    activation_attempts {
+        int id PK "Попытка — по моменту"
+        text code "Введённый код (как набран)"
+        int user_id FK "Пользователь"
+        moment attempted_at "Попытка"
+        text result "Итог"
     }
     payments {
         int id PK "Оплата — по моменту"
@@ -342,6 +359,10 @@ erDiagram
     users ||--o{ devices : "user_id"
     users ||--o{ subscriptions : "user_id"
     plans ||--o{ subscriptions : "plan_id"
+    users ||--o{ activations : "user_id"
+    subscriptions ||--o{ activations : "subscription_id"
+    devices ||--o{ activations : "device_id"
+    users ||--o{ activation_attempts : "user_id"
     users ||--o{ payments : "user_id"
     subscriptions |o--o{ payments : "subscription_id"
     purchases |o--o{ payments : "purchase_id"

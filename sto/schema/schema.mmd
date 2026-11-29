@@ -60,7 +60,7 @@ erDiagram
     }
     promotions {
         int id PK "Акция"
-        text kind "Механика"
+        text kind "Механика; gift — подарок кодом активации без скидки"
         text name_ru "Название по-русски"
         text name_en "Название по-английски"
         text event "Торговое событие календаря; NULL — обычная акция"
@@ -289,6 +289,20 @@ erDiagram
         text decision "Решение"
         money refund "Возвращено, руб."
     }
+    activation_codes {
+        int id PK "Код (по моменту выдачи)"
+        text code "Код: XXXX-XXXX-XXXX-XXXX"
+        int order_id FK "Заказ"
+        smallint line_no FK "Строка заказа"
+        int customer_id FK "Клиент, которому выдан код (в личном кабинете — «Мои коды»)"
+        text kind "Откуда код"
+        text plan_code "Тариф подписки (код тарифа «Свартальвхейма»)"
+        smallint months "Месяцев подписки"
+        int promo_id FK "Акция gift (только promo_gift)"
+        moment issued_at "Выдан — с получением заказа"
+        moment valid_to "Активировать до (исключая): год от выдачи"
+        moment cancelled_at "Погашен — возврат товара с возвратом денег"
+    }
     reviews {
         int id PK "Отзыв"
         int order_id FK "Заказ"
@@ -366,6 +380,9 @@ erDiagram
     carriers ||--o{ shipments : "carrier_id"
     delivery_zones |o--o{ shipments : "zone_id"
     order_items ||--o{ returns : "order_id, line_no"
+    customers ||--o{ activation_codes : "customer_id"
+    promotions |o--o{ activation_codes : "promo_id"
+    order_items ||--o{ activation_codes : "order_id, line_no"
     orders ||--o{ reviews : "order_id"
     products ||--o{ reviews : "product_id"
     customers ||--o{ reviews : "customer_id"

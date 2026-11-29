@@ -10,16 +10,20 @@ import io.hammerhall.data.sto.geo.Geo;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Самопроверка заказов по тому, что записано в таблицы (значения строк), своими структурами: суммы заказа и строк,
  * НДС на дату, цены строк (магазин — по истории цен, продавец — по предложению на момент), журнал статусов (по времени
  * и по машине состояний; поля заказа — последние моменты своих статусов), платежи сходятся с суммой, возврат не
  * больше оплаченного, доставка не раньше отгрузки, отзыв после получения, сессии и события по времени, моменты —
- * внутри периода и до конца фактов. Заложенные нарушения ({@code ctx.planted()}) — пропускаются ровно они.
+ * внутри периода и до конца фактов; коды активации «Свартальвхейма» — по коду на единицу. Заложенные нарушения ({@code ctx.planted()}) — пропускаются ровно они.
  */
 final class OrderAudit {
     /** Допустимые переходы: из статуса → в статусы (индексы {@code StoSchema.ORDER_STATUSES}). */
@@ -63,10 +67,14 @@ final class OrderAudit {
     // отложенные: возвраты, отзывы
     private final List<long[]> rets = new ArrayList<>();
     private final List<int[]> revs = new ArrayList<>();
+    // коды активации: (заказ, строка) → {кодов, погашено}
+    private final Map<Long, int[]> codeLines = new HashMap<>();
+    private final Set<String> codeSeen = new HashSet<>();
+    private static final Pattern CODE = Pattern.compile("[2-9A-HJ-NP-Z]{4}(-[2-9A-HJ-NP-Z]{4}){3}");
 
     private final Map<String, long[]> counts = new LinkedHashMap<>();
     private final Map<String, List<String>> examples = new LinkedHashMap<>();
-    long orders, lines, payments, shipments, returns, reviews, sessions, events;
+    long orders, lines, payments, shipments, returns, reviews, sessions, events, codes;
 
     static final String C_SUMS = "заказы: сумма = Σ строк − скидки + доставка, НДС строк и заказа — по ставке на дату";
     static final String C_PRICE = "строки: цена — магазина по истории цен или предложения продавца на момент заказа";
@@ -79,6 +87,9 @@ final class OrderAudit {
     static final String C_SHIP = "отгрузки: зона — склада и перевозчика отгрузки, статус — по моментам";
     static final String C_SESS = "сессии: события по порядку и по времени внутри сессии, заказ — внутри своей сессии";
     static final String C_QUERY = "поисковые запросы — без внутренних имён платформы";
+    static final String C_CODE = "коды активации: по коду на единицу приставки и карты «Свартальвхейма» и телевизора акции gift "
+            + "в полученном заказе; выдан с получением, клиенту заказа, на год; погашено не больше возвращённого с деньгами; "
+            + "коды не повторяются";
 
     OrderAudit(World w, long cutoff) {
         this.w = w;
@@ -98,7 +109,7 @@ final class OrderAudit {
         this.start = w.period.startEpoch();
         this.cutoff = cutoff;
         this.end = w.period.endEpochExclusive();
-        for (String c : List.of(C_SUMS, C_PRICE, C_LOG, C_TIME, C_DELIVERY, C_PAY, C_RET, C_REV, C_SHIP, C_SESS, C_QUERY)) {
+        for (String c : List.of(C_SUMS, C_PRICE, C_LOG, C_TIME, C_DELIVERY, C_PAY, C_RET, C_REV, C_SHIP, C_SESS, C_QUERY, C_CODE)) {
             counts.put(c, new long[1]);
             examples.put(c, new ArrayList<>());
         }
@@ -299,6 +310,38 @@ final class OrderAudit {
         revs.add(new int[]{order, product, customer, (int) created});
     }
 
+    // ================================================================ коды активации
+
+    void code(String code, int order, int line, int customer, String kind, int months, int promo, long issued, long validTo,
+              long cancelled) {
+        codes++;
+        String at = "код заказа " + order + " строки " + line;
+        if (!CODE.matcher(code).matches()) bad(C_CODE, at + ": вид кода " + code);
+        if (!codeSeen.add(code)) bad(C_CODE, at + ": код повторяется");
+        if (order > maxOrder || oCreated[order] == 0 || line < 1 || line > oLines[order]) {
+            bad(C_CODE, at + ": нет строки");
+            return;
+        }
+        if (oCustomer[order] != customer) bad(C_CODE, at + ": клиент " + customer + ", у заказа " + oCustomer[order]);
+        // у заложенного неверного перехода (получен → оплачен → получен) поле заказа — второе получение, код — с первым
+        boolean twice = planted.has("invalid_status_transition", order);
+        if ((!twice && oDelivered[order] != issued) || (twice && issued > oDelivered[order]) || !fact(issued)) {
+            bad(C_CODE, at + ": выдан не с получением заказа");
+        }
+        if (validTo != issued + 365 * 86_400L) bad(C_CODE, at + ": срок не год");
+        if (cancelled >= 0 && (cancelled <= issued || !fact(cancelled))) bad(C_CODE, at + ": погашен в " + cancelled);
+        boolean okKind = switch (kind) {
+            case "box" -> months == 3 || months == 12;
+            case "gift_card" -> months == 3 || months == 6 || months == 12;
+            case "promo_gift" -> months == 3 && promo > 0;
+            default -> false;
+        };
+        if (!okKind || (promo > 0) != kind.equals("promo_gift")) bad(C_CODE, at + ": вид " + kind + ", месяцев " + months);
+        int[] c = codeLines.computeIfAbsent(((long) order << 8) | line, k -> new int[2]);
+        c[0]++;
+        if (cancelled >= 0) c[1]++;
+    }
+
     // ================================================================ сессии
 
     void session(int id, int customer, long s, long e) {
@@ -359,6 +402,28 @@ final class OrderAudit {
             for (int i = 0; i < oLines[o]; i++) if (lProduct[oLine0[o] + i] == x[1]) has = true;
             if (!has) bad(C_REV, "заказ " + o + ": товара " + x[1] + " нет в заказе");
         }
+        // коды: на каждую единицу строки — код; у товаров бренда — всегда, у телевизора — только по акции
+        Map<Long, Integer> refunded = new HashMap<>();
+        for (long[] x : rets) if (x[4] > 0) refunded.merge((x[0] << 8) | x[1], (int) x[2], Integer::sum);
+        for (int o = 1; o <= maxOrder; o++) {
+            if (oCreated[o] == 0 || planted.has("invalid_status_transition", o)) continue;
+            for (int i = 0; i < oLines[o]; i++) {
+                int li = oLine0[o] + i, line = i + 1;
+                long k = ((long) o << 8) | line;
+                int[] c = codeLines.get(k);
+                io.hammerhall.data.sto.catalog.Catalog.Product p = w.cat.product(lProduct[li]);
+                boolean brand = io.hammerhall.data.sto.catalog.Catalog.subscriptionMonths(p) > 0;
+                boolean delivered = oDelivered[o] >= 0;
+                if (c == null) {
+                    if (brand && delivered) bad(C_CODE, "заказ " + o + " строка " + line + ": товар бренда без кодов");
+                    continue;
+                }
+                if (!brand && !p.kind.code.startsWith("tv")) bad(C_CODE, "заказ " + o + " строка " + line + ": код к " + p.kind.code);
+                if (c[0] != lQty[li]) bad(C_CODE, "заказ " + o + " строка " + line + ": кодов " + c[0] + ", штук " + lQty[li]);
+                if (c[1] > refunded.getOrDefault(k, 0)) bad(C_CODE, "заказ " + o + " строка " + line + ": погашено " + c[1]
+                        + ", возвращено с деньгами " + refunded.getOrDefault(k, 0));
+            }
+        }
         // платежи сходятся
         for (int o = 1; o <= maxOrder; o++) {
             if (oCreated[o] == 0) continue;
@@ -390,6 +455,7 @@ final class OrderAudit {
                 case C_RET -> "возвратов " + returns;
                 case C_REV -> "отзывов " + reviews;
                 case C_SHIP -> "отгрузок " + shipments;
+                case C_CODE -> "кодов " + codes + ", строк с кодами " + codeLines.size();
                 default -> "сессий " + sessions + ", событий " + events;
             };
             r.expectNone("orders: " + e.getKey(), e.getValue()[0], examples.get(e.getKey()), what);

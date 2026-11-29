@@ -46,13 +46,23 @@ public final class WorldCities {
     }
 
     private final int[] ids;
+    /** Широта и долгота города по порядку {@link #ids}. */
+    private final double[] lat, lon;
     private final Map<String, Country> byCountry;
     private final String sha256Tsv;
 
-    private WorldCities(int[] ids, Map<String, Country> byCountry, String sha256Tsv) {
+    private WorldCities(int[] ids, double[] lat, double[] lon, Map<String, Country> byCountry, String sha256Tsv) {
         this.ids = ids;
+        this.lat = lat;
+        this.lon = lon;
         this.byCountry = byCountry;
         this.sha256Tsv = sha256Tsv;
+    }
+
+    /** Широта и долгота города; нет такого — {@code null}. */
+    public double[] coords(int id) {
+        int i = Arrays.binarySearch(ids, id);
+        return i < 0 ? null : new double[]{lat[i], lon[i]};
     }
 
     /** Городов. */
@@ -113,7 +123,7 @@ public final class WorldCities {
         }
         String name = gz.getFileName().toString();
         Map<String, List<double[]>> acc = new HashMap<>();
-        List<Integer> all = new ArrayList<>();
+        List<double[]> all = new ArrayList<>();
         try (InputStream raw = Files.newInputStream(gz);
              DigestInputStream in = new DigestInputStream(new GZIPInputStream(raw, 1 << 16), md);
              BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8.newDecoder()
@@ -139,12 +149,19 @@ public final class WorldCities {
                 } catch (NumberFormatException e) {
                     throw new IOException(name + ":" + line + ": id, широта, долгота — числа: " + s);
                 }
-                all.add(id);
+                all.add(new double[]{id, la, lo});
                 acc.computeIfAbsent(f[cCountry], k -> new ArrayList<>()).add(new double[]{la, lo, id});
             }
             in.transferTo(java.io.OutputStream.nullOutputStream());
         }
-        int[] ids = all.stream().mapToInt(Integer::intValue).sorted().toArray();
+        all.sort((a, b) -> Double.compare(a[0], b[0]));
+        int[] ids = new int[all.size()];
+        double[] lats = new double[ids.length], lons = new double[ids.length];
+        for (int i = 0; i < ids.length; i++) {
+            ids[i] = (int) all.get(i)[0];
+            lats[i] = all.get(i)[1];
+            lons[i] = all.get(i)[2];
+        }
         for (int i = 1; i < ids.length; i++) if (ids[i] == ids[i - 1]) throw new IOException(name + ": город дважды: " + ids[i]);
         Map<String, Country> byCountry = new HashMap<>();
         for (Map.Entry<String, List<double[]>> e : acc.entrySet()) {
@@ -160,6 +177,6 @@ public final class WorldCities {
             }
             byCountry.put(e.getKey(), new Country(id, la, lo));
         }
-        return new WorldCities(ids, byCountry, HexFormat.of().formatHex(md.digest()));
+        return new WorldCities(ids, lats, lons, byCountry, HexFormat.of().formatHex(md.digest()));
     }
 }

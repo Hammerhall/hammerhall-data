@@ -57,6 +57,7 @@ final class PromoCalc {
             Promotion p = all.get(i);
             if (p.validFrom() >= b || p.validTo() <= a) continue;
             if (p.kind().equals("promocode")) codes.add(p);
+            if (p.kind().equals("gift")) continue; // подарок кодом — не скидка: в расчёт строк не идёт
             for (Promotions.Target t : p.targets()) {
                 if (t.productId() != null) {
                     int pid = t.productId();
@@ -131,7 +132,8 @@ final class PromoCalc {
         for (int i = 0; i < n; i++) {
             lines[i].discount = 0;
             lines[i].promo = 0;
-            if (lines[i].seller != 0) {
+            // подарочная карта — номинал: скидок и промокодов на неё нет
+            if (lines[i].seller != 0 || cat.product(lines[i].product).kind.code.equals("gift_card")) {
                 cand[i] = new int[0];
                 continue;
             }

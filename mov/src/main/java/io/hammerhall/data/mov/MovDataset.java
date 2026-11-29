@@ -14,9 +14,11 @@ import io.hammerhall.data.mov.build.Places;
 import io.hammerhall.data.mov.build.Rank;
 import io.hammerhall.data.mov.build.Rules;
 import io.hammerhall.data.mov.site.SiteModule;
+import io.hammerhall.data.mov.site.StoreCodes;
 import io.hammerhall.data.mov.source.CitiesSource;
 import io.hammerhall.data.mov.source.SnapshotSource;
 import io.hammerhall.data.mov.source.SourceData;
+import io.hammerhall.data.mov.source.StoreSource;
 import io.hammerhall.data.mov.source.WorldCities;
 
 import java.io.IOException;
@@ -66,9 +68,26 @@ public final class MovDataset implements Dataset {
     /** Лицензия городов «Мира» (названия и координаты — GeoNames). */
     public static final String CITIES_LICENSE = "GeoNames (CC BY 4.0), via wld-data-v1";
 
+    /**
+     * Входы связки с магазином «Кременъ» ({@code sto-data-v1}): коды активации «Свартальвхейма», клиенты (пол, год,
+     * город покупателей кодов), города магазина (аэропорт города) — и аэропорты авиа ({@code air-data-v1}: город World
+     * аэропорта). Суммы содержимого — те же, что в паспорте ({@code input.<имя>.sha256_tsv}).
+     */
+    public static final String STO_RELEASE = "sto-data-v1", AIR_RELEASE = "air-data-v1";
+    public static final Input CODES = new Input("codes", "activation_codes.tsv.gz",
+            "0432ca70c82ab1f5103f71fa35ef27e27eaf9a233dbacc3d2b199f6709802553", null);
+    public static final Input CUSTOMERS = new Input("customers", "customers.tsv.gz",
+            "e6c33b7138f5ebc91955356e881d4919084524cfc3dc71a1ede83e54cc9a0a45", null);
+    public static final Input STORE_CITIES = new Input("store_cities", "cities.tsv.gz",
+            "d8bbfdf8b08a6df360922c55698e2789835b71f2d1da81c967c9ccd3a8931cee", null);
+    public static final Input AIRPORTS = new Input("airports", "airports.tsv.gz",
+            "97cc510bc0c24e7eb14abf0c44b9f0cae875e4bcec66cf8cf46e2d0eca89aa10", null);
+    static final String STO_LICENSE = "MIT, via sto-data-v1", AIR_LICENSE = "MIT, Copyright (c) 2025 Postgres Professional, via air-data-v1";
+
     private final SnapshotSource source = new SnapshotSource();
     private final CitiesSource cities = new CitiesSource();
     private final Exclusions exclusions;
+    private volatile StoreCodes storeCodes;
 
     public MovDataset() {
         this(Exclusions.DEFAULT);
@@ -130,7 +149,7 @@ public final class MovDataset implements Dataset {
 
     @Override
     public List<Module> modules() {
-        return List.of(new CinemaModule(source, cities, exclusions), SiteModule.ofCinema(source));
+        return List.of(new CinemaModule(source, cities, exclusions), SiteModule.ofCinema(source, ctx -> storeCodes()));
     }
 
     @Override
@@ -140,7 +159,14 @@ public final class MovDataset implements Dataset {
 
     @Override
     public List<Input> inputs() {
-        return List.of(SOURCE, CITIES);
+        return List.of(SOURCE, CITIES, CODES, CUSTOMERS, STORE_CITIES, AIRPORTS);
+    }
+
+    /** Коды магазина «Кременъ» этого прогона (после {@link #readInputs} — прочитаны). */
+    public StoreCodes storeCodes() {
+        StoreCodes c = storeCodes;
+        if (c == null) throw new IllegalStateException("коды «Кременъ» ещё не прочитаны");
+        return c;
     }
 
     /**
@@ -191,7 +217,33 @@ public final class MovDataset implements Dataset {
         ci.put("license", CITIES_LICENSE);
         ci.put("rows", (long) w.size());
         ci.put("sha256_tsv", w.sha256Tsv());
-        return List.of(in, ci);
+
+        StoreSource.Read sr = StoreSource.read(new StoreSource.Files4(cfg.input(CODES.name()), cfg.input(CUSTOMERS.name()),
+                cfg.input(STORE_CITIES.name()), cfg.input(AIRPORTS.name())), SiteModule.viewerCityIds(),
+                SiteModule.viewerCityCountries(), w);
+        List<Map<String, Object>> out = new java.util.ArrayList<>(List.of(in, ci));
+        for (Input x : List.of(CODES, CUSTOMERS, STORE_CITIES, AIRPORTS)) {
+            String sum = sr.sha256Tsv().get(x.name());
+            String rel = x == AIRPORTS ? AIR_RELEASE : STO_RELEASE;
+            String m = x.sha256Tsv().matches("0+")
+                    ? "в паспорте нет sha256_tsv входа " + x.name() + " (заглушка): сверить не с чем; у этого — " + sum
+                    : !x.sha256Tsv().equals(sum) ? x.file() + " (" + x.name() + "): sha256_tsv " + sum + ", в паспорте "
+                    + x.sha256Tsv() + " — не " + rel : null;
+            if (m != null) {
+                if (strict) throw new IllegalStateException(m);
+                System.out.println("ВНИМАНИЕ: " + m);
+            }
+            Map<String, Object> e = new LinkedHashMap<>();
+            e.put("name", x.file());
+            e.put("input", x.name());
+            e.put("release", rel);
+            e.put("license", x == AIRPORTS ? AIR_LICENSE : STO_LICENSE);
+            e.put("rows", sr.rows().get(x.name()));
+            e.put("sha256_tsv", sum);
+            out.add(e);
+        }
+        storeCodes = sr.codes();
+        return out;
     }
 
     /**
