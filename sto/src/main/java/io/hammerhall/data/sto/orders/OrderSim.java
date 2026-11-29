@@ -10,6 +10,7 @@ import io.hammerhall.data.core.time.RuCalendar;
 import io.hammerhall.data.sto.catalog.Catalog;
 import io.hammerhall.data.sto.catalog.Promotions;
 import io.hammerhall.data.sto.customers.Customers;
+import io.hammerhall.data.sto.customers.Production;
 import io.hammerhall.data.sto.geo.Geo;
 import io.hammerhall.data.sto.market.Market;
 import io.hammerhall.data.sto.stock.StockEngine;
@@ -20,7 +21,9 @@ import java.io.UncheckedIOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.PriorityQueue;
 
 import static io.hammerhall.data.sto.orders.World.DAY;
@@ -68,6 +71,10 @@ final class OrderSim implements StockEngine.Listener {
             stReturn, stReview, stSnow, stPvz, stBrowseN, stPlant;
     private final Ids.Sequence orderIds, paymentIds, shipmentIds, returnIds, reviewIds;
     final TableSink sOrders, sItems, sLog, sPayments, sShipments, sReturns, sReviews, sCodes;
+    /** Товары по виду — для закупок производящей компании кинотеатра. */
+    private final Map<String, List<Catalog.Product>> byKind = new HashMap<>();
+    private final RandomStreams.Stream stProd;
+    long stProduction;
     /** Коды активации «Свартальвхейма» — копятся до конца (≈ 0,1 млн), пишутся по моменту выдачи. */
     private final RandomStreams.Stream stCodes;
     private final List<Promotions.Promotion> gifts = new ArrayList<>();
@@ -238,6 +245,12 @@ final class OrderSim implements StockEngine.Listener {
         sCodes = sinks[7];
         stCodes = ctx.stream("orders.activation");
         for (Promotions.Promotion p : w.promos.all()) if (p.kind().equals("gift")) gifts.add(p);
+        stProd = ctx.stream("orders.production");
+        for (Production.Item i : Production.ITEMS) byKind.put(i.kind(), new ArrayList<>());
+        for (Catalog.Product p : w.cat.products()) {
+            List<Catalog.Product> l = byKind.get(p.kind.code);
+            if (l != null && !p.bundle) l.add(p);
+        }
     }
 
     long cutoff() {
@@ -260,6 +273,7 @@ final class OrderSim implements StockEngine.Listener {
         List<Intent> intents = new ArrayList<>();
         int[] first = cs.firstOrdersOn(d);
         for (int i = 0; i < first.length; i++) {
+            if (first[i] == cs.productionId()) continue; // заказы компании — по плану съёмок, ниже
             Intent it = new Intent((ed << 21) | i);
             it.customer = first[i];
             it.first = true;
@@ -278,6 +292,13 @@ final class OrderSim implements StockEngine.Listener {
             it.customer = c;
             it.t = -1;
             if (fill(it, r, d)) intents.add(it);
+        }
+        if (cs.production() != null) {
+            List<Production.Planned> plan = cs.production().on(d);
+            for (int j = 0; j < plan.size(); j++) {
+                Intent it = new Intent((ed << 21) | (3L << 19) | j);
+                if (production(it, plan.get(j), d)) intents.add(it);
+            }
         }
         intents.sort((a, b) -> a.t != b.t ? Long.compare(a.t, b.t) : Long.compare(a.key, b.key));
         stIntents += intents.size();
@@ -419,6 +440,57 @@ final class OrderSim implements StockEngine.Listener {
         it.cardTest = it.first && !it.b2b && stPlant.at(it.key).chance(0.0009);
         if (!basket(it, r, d)) return false;
         return deliver(it, r, d, city);
+    }
+
+    /**
+     * Заказ производящей компании по плану съёмок: с сайта с рабочего компьютера, расходники и малая техника по
+     * {@link Production#ITEMS} (штуки — от … до), курьером на площадку блока (или в офис). {@code false} — ничего из
+     * списка не продаётся.
+     */
+    private boolean production(Intent it, Production.Planned po, LocalDate d) {
+        Customers cs = w.cs;
+        Rng r = stProd.at(po.key());
+        it.customer = cs.productionId();
+        it.b2b = true;
+        it.first = po == cs.production().orders.getFirst();
+        it.t = po.t();
+        it.channel = Order.WEB;
+        it.device = 0;
+        it.source = 0;
+        it.tracked = false;
+        it.geoCity = cs.cityId(it.customer);
+        Rng rb = stBasket.at(it.key);
+        for (Production.Item item : Production.ITEMS) {
+            if (!r.chance(item.p()) && !(item.kind().equals("memory_card") && it.n == 0)) continue;
+            // из продающихся в этот день: список всех товаров вида зависит от конца периода, а выбор — нет
+            List<Catalog.Product> l = new ArrayList<>();
+            for (Catalog.Product p : byKind.get(item.kind())) if (p.aliveOn(d)) l.add(p);
+            for (int tries = 0; tries < 6 && !l.isEmpty(); tries++) {
+                Catalog.Product p = l.get(r.nextInt(l.size()));
+                if (it.indexOf(p.id) >= 0) break;
+                if (addLine(it, p.id, rb, d, false)) {
+                    it.qty[it.n - 1] = r.between(item.min(), item.max());
+                    break;
+                }
+            }
+        }
+        if (it.n == 0) return false;
+        // курьером на площадку
+        int addr = cs.productionAddress(po.site());
+        it.address = addr;
+        it.pickup = 0;
+        it.lat = cs.addressLat(addr);
+        it.lon = cs.addressLon(addr);
+        it.destCity = cs.addressCity(addr);
+        it.lmWh = e.network().warehouseId(e.network().nearestCity(it.lat, it.lon, d));
+        it.method = Order.COURIER;
+        if (!pickCarrier(it, new int[]{1, 2, 3}, r)) {
+            it.method = Order.POST;
+            pickCarrier(it, new int[]{6}, r);
+        }
+        it.lmCity = w.geo.warehouse(it.lmWh).city().id();
+        stProduction++;
+        return true;
     }
 
     private static byte source(Rng r, byte channel, String acquired) {
@@ -1565,10 +1637,10 @@ final class OrderSim implements StockEngine.Listener {
                         + "оформлении %d, ждали поступления %d; со склада %d, из РЦ %d, с хаба %d, через склад последней мили %d; "
                         + "отмен до сборки %d (не оплачено %d, передумал %d, не дождался %d, продавец %d); доставлено %d; "
                         + "отгрузок %d, платежей %d, возвратов %d, отзывов %d; ожидалось повторных %.0f; заложено: переходы %d, "
-                        + "двойные %d, проверка карт %d; коды активации: приставки %d, карты %d, акция %d, погашено %d",
+                        + "двойные %d, проверка карт %d; коды активации: приставки %d, карты %d, акция %d, погашено %d; заказов «Свартальвхейм Продакшн» %d",
                 stIntents, stFailed, stOrders, stLines, stLines1p, stLinesFbo, stLinesFbs, stRemoved, stWaited, stFromCity,
                 stFromDc, stFromHub, stCrossDock, stCancelled, stUnpaid, stCustCancel, stGaveUp, stSellerCancel, stDelivered,
                 stShipments, stPayments, stReturns, stReviews, expectedRepeat, stPlantedBad, stPlantedDouble, stPlantedCard,
-                stCodesBox, stCodesCard, stCodesGift, stCodesCancelled);
+                stCodesBox, stCodesCard, stCodesGift, stCodesCancelled, stProduction);
     }
 }

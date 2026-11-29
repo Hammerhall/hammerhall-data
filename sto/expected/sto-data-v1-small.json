@@ -152,23 +152,23 @@
   {
    "name": "purchase_orders.tsv.gz",
    "table": "purchase_orders",
-   "rows": 30066,
-   "sha256_tsv": "718e35e488889876ff94d2e527a45e76e044f96d91d149b138ae6f2f70f936e6",
-   "sha256_gz_reference": "299199307299ac3659adee7f9899232586abcc364471b734ba93776eb9542acd"
+   "rows": 30073,
+   "sha256_tsv": "b2bb31c761ed50fa9818007001c27bd0778d12ae192a7aaff0763c27f340df0b",
+   "sha256_gz_reference": "551e324b1b6ab5dbb281bc38843786eb1e908f09b4e1b1ea6c1500cc110b31c7"
   },
   {
    "name": "batches.tsv.gz",
    "table": "batches",
-   "rows": 155871,
-   "sha256_tsv": "454172173e81aa56d438c156321c09dec3882f04f2c141290636ddc574af55b3",
-   "sha256_gz_reference": "6e3df0f0bfd897cdf4dbe832dfd979f81d56741c0998dcba3db18fc7a257de6b"
+   "rows": 156065,
+   "sha256_tsv": "ee3e33d4afafad52f171f466fa78ba3bda91c36bc6e2202169e0745a3eb71e5a",
+   "sha256_gz_reference": "0884fdc1c3fdb20265c8092b5506818c6415cf3386fe543932c25d5e2b289ec2"
   },
   {
    "name": "stock_movements.tsv.gz",
    "table": "stock_movements",
-   "rows": 832008,
-   "sha256_tsv": "5b5c6aa7e747a887b7ac9e0846316fcef39154792399c320d7c8b66770348e25",
-   "sha256_gz_reference": "ee6c7e08bdce127810f682c1899c6aefe352414170d8e8c056eedf742c5cc7dd"
+   "rows": 833125,
+   "sha256_tsv": "ae7e957521af07912f05f59d9c8613308a7444e4fdd2ed280675a420fad4f165",
+   "sha256_gz_reference": "aa4abccea0bd7dafce8e848ac8f513ef455414525bb99ab73eeb1397699e4335"
   },
   {
    "name": "sellers.tsv.gz",
@@ -187,86 +187,86 @@
   {
    "name": "customers.tsv.gz",
    "table": "customers",
-   "rows": 20840,
-   "sha256_tsv": "a0e5189dba7d2a87bae952563b616239422eb97484a31aba8f41787380b5ab02",
-   "sha256_gz_reference": "d23ccce4ac8881f97f62474a6740b28b9b50c50429b8db5f9a0bad5e84fd5629"
+   "rows": 20841,
+   "sha256_tsv": "9c76de516af5d9ef8494ddfd0f1bec1a51cc6f6ac56997ca248a8872f948a546",
+   "sha256_gz_reference": "6f3d0ea1d23518ffcf5d9751e0f238ea12b692f942bab2d1f56b3b53bd5f5e1c"
   },
   {
    "name": "addresses.tsv.gz",
    "table": "addresses",
-   "rows": 24716,
-   "sha256_tsv": "bc5aef5a10299afb46096d61658497d82016b5fab0ae2c791c6a01e0ac76cb9d",
-   "sha256_gz_reference": "80bc22659da72ebdc6ec1c0c3c7eb253028b6fa2c4a00d9b051bd8f7da3d6040"
+   "rows": 24733,
+   "sha256_tsv": "631a655bec4653ae0690f8cfab9a4837f96042198ffcbcd3dcdbf8c8e150361a",
+   "sha256_gz_reference": "7f57a60d13289090bc085847767eff3a169fa42f47c5bc986c7fcc9256e11c58"
   },
   {
    "name": "orders.tsv.gz",
    "table": "orders",
-   "rows": 50211,
-   "sha256_tsv": "eb3b9f66041ce4411554d54729e4ca57ed0ca025d659f43179b4a64ddc07de82",
-   "sha256_gz_reference": "392a6751c9bdef877e8e481bc437690f9149708800ed3973c85d4b299ea45a85"
+   "rows": 50293,
+   "sha256_tsv": "207bce6befd9d460ed36154fb88ec0ad0ed9d48f0ebbf5c3b18a7d8399ede63d",
+   "sha256_gz_reference": "972eebd3ffe7d6063118ee6442fe41b15356e0b2fa9e6a3d29d075f67f7f27a8"
   },
   {
    "name": "order_items.tsv.gz",
    "table": "order_items",
-   "rows": 112609,
-   "sha256_tsv": "5c8505030123004c4b99845a7e81f3fd5819e5fc69427d1b7ca5032522525c9e",
-   "sha256_gz_reference": "a9660a1eda59e85ec5e6f2b506d2c575321d1e71a0ca0cfb48772e5dbde5dc34"
+   "rows": 112796,
+   "sha256_tsv": "464eec84e29edbec2ee1946a7908a0cfc744f9b50d56be927458419d7f6fbaa4",
+   "sha256_gz_reference": "6409e5581e17046af98f4d92487eb1f35de72733a37459ac8c1d89b2d4b9729b"
   },
   {
    "name": "order_status_log.tsv.gz",
    "table": "order_status_log",
-   "rows": 316302,
-   "sha256_tsv": "e45f8907231b90b4b45f2ae95de2d7541cf945b2581c4318d959b9ae21fc670e",
-   "sha256_gz_reference": "4635eb37bab40ba103b78ac58f7adb80920f43b2cf58c5774e052d9cb3d3e638"
+   "rows": 316744,
+   "sha256_tsv": "add82856a3e775bdb76c43167df55e8ba8217e0636cbbc956d4a0219350efa1d",
+   "sha256_gz_reference": "f3d35d61d06feb0a0539e41e7f7c18e4e31172c20097f00d95cd59225cfbc0b5"
   },
   {
    "name": "payments.tsv.gz",
    "table": "payments",
-   "rows": 61083,
-   "sha256_tsv": "930e6df1498685b5607e20a133f20a5c9c1aad25dd50caa011693ca3e2e33dcc",
-   "sha256_gz_reference": "fa054add6d9b1b2ddcd12b809ef47219a628788bcadb6ca8d606321609633b6b"
+   "rows": 61185,
+   "sha256_tsv": "4df4d442bdeadc5836b47245def69f7186aff80dbcb95ae40b00347af1a058f1",
+   "sha256_gz_reference": "54776b52dfb613884119b4b9ffd81726855556a5c80e46ca1d3d4be68825b97f"
   },
   {
    "name": "shipments.tsv.gz",
    "table": "shipments",
-   "rows": 58308,
-   "sha256_tsv": "05c05686291b1ee38087ad60f8d4a348bf19ce37ddd1d4448b8a5f71e0383bb6",
-   "sha256_gz_reference": "2cb01f14c8e9a7b85374fe735c3944e5b8d79e57265e6ec1d4a77f8a20b725f5"
+   "rows": 58395,
+   "sha256_tsv": "b9729e5a0a1c73a0526651baede806d2a079657610bee247e07b11ca219ada43",
+   "sha256_gz_reference": "f466b4addff916cf69dcae503ac7b412e0e32502ae17b647a4fbd61a9ec6d1ec"
   },
   {
    "name": "returns.tsv.gz",
    "table": "returns",
-   "rows": 4830,
-   "sha256_tsv": "1ee6a56f5392084da8979cbff76a6e10bb475efe0a889757408d5f4d2e6ddd81",
-   "sha256_gz_reference": "a8327bdbe385e9615389ff222a9de8a56d7640edcf7a801441b17aa45fbc8868"
+   "rows": 4829,
+   "sha256_tsv": "3a352e26685770221e1655e0be9e6ba87e586cc09b757833799a43b2bd9c82e1",
+   "sha256_gz_reference": "254897595a585ceec7c093c5b3f616c94338ea1bcd701b060ffb92974aa2bed5"
   },
   {
    "name": "activation_codes.tsv.gz",
    "table": "activation_codes",
    "rows": 448,
-   "sha256_tsv": "fe3acdc8640339db5400bfa25087ecb7dadb40053ab3c5a68f4d6e4468fc1ee2",
-   "sha256_gz_reference": "41021f7ce47cbb89a3cdb384b8f05470f61b3c8c333d57ac9bc8faf61e68d88c"
+   "sha256_tsv": "1dae4d9a753477152dca526fe6334db33459ce64090e94e1406b040695e983d3",
+   "sha256_gz_reference": "078112484f00802fd6929766cedc6b16ca34895ed567105b7bb018b6575e4bad"
   },
   {
    "name": "reviews.tsv.gz",
    "table": "reviews",
-   "rows": 16376,
-   "sha256_tsv": "5706196b1a88a3654e6bc12615866b01bf1566e96e65941f936024976a05486b",
-   "sha256_gz_reference": "a9dedc7b2e07d4a759581aeb16bae2efe8f5cabdf7a1d170d834995ad2c152c2"
+   "rows": 16389,
+   "sha256_tsv": "378c6ad4e7f9739b4c8a111ad5a5a754df137ede762b7aaadf9bef75a6daa28b",
+   "sha256_gz_reference": "86fdd879a4a88a97b7731d0a3d9eadd3089dcc33a8a1cf60009602c0021641fc"
   },
   {
    "name": "sessions.tsv.gz",
    "table": "sessions",
-   "rows": 60613,
-   "sha256_tsv": "6ae35952e4519adc7e4d94da2f68b4378b87841e91d5ee43326092fdbe59f1d3",
-   "sha256_gz_reference": "0f546361a7d88cdc65fb2b4e033a3caa6e2b4b88f4c0b37bb126decc2f30ed25"
+   "rows": 60602,
+   "sha256_tsv": "0b914b50ceb087d7267be1a3455e4f238cb1a24ab01e7ce115378098e80970db",
+   "sha256_gz_reference": "d03fc2f72aaa686f45a9c0ff355ca454173d910a6ec4f6d8baadae15d336b3f6"
   },
   {
    "name": "session_events.tsv.gz",
    "table": "session_events",
-   "rows": 127565,
-   "sha256_tsv": "5c9f3a203a35244f182ab412d9f0e556a75805a2340b9f5aa59ace14afe94c31",
-   "sha256_gz_reference": "ac0ff547540eb52ef715f300287732acbaa15791878b643edcdda4714d6c4c15"
+   "rows": 127556,
+   "sha256_tsv": "342383bb0eb609370c76700d3b143ccea969cd35037768e90f60aabb6f3b27cf",
+   "sha256_gz_reference": "c7fdafd44359bbff6809fd1bef86c449d896bc2541b8f7b1eb68923ffdfdc3e9"
   }
  ],
  "texts": [
@@ -752,32 +752,32 @@
    "table": "batches",
    "op": "nulls",
    "column": "po_id",
-   "value": 41084
+   "value": 41077
   },
   {
    "table": "batches",
    "op": "nulls",
    "column": "seller_id",
-   "value": 114787
+   "value": 114988
   },
   {
    "table": "batches",
    "op": "sum",
    "column": "unit_cost",
    "scale": 2,
-   "value": "2035922436.01"
+   "value": "2041308080.90"
   },
   {
    "table": "batches",
    "op": "nulls",
    "column": "received_at",
-   "value": 1779
+   "value": 1780
   },
   {
    "table": "stock_movements",
    "op": "nulls",
    "column": "cell_id",
-   "value": 259947
+   "value": 260391
   },
   {
    "table": "stock_movements",
@@ -789,13 +789,13 @@
    "table": "stock_movements",
    "op": "nulls",
    "column": "ref_type",
-   "value": 122099
+   "value": 122079
   },
   {
    "table": "stock_movements",
    "op": "nulls",
    "column": "ref_id",
-   "value": 122099
+   "value": 122079
   },
   {
    "table": "sellers",
@@ -826,49 +826,49 @@
    "table": "orders",
    "op": "nulls",
    "column": "address_id",
-   "value": 28245
+   "value": 28263
   },
   {
    "table": "orders",
    "op": "nulls",
    "column": "pickup_point_id",
-   "value": 21966
+   "value": 22030
   },
   {
    "table": "orders",
    "op": "nulls",
    "column": "session_id",
-   "value": 41261
+   "value": 41336
   },
   {
    "table": "orders",
    "op": "nulls",
    "column": "paid_at",
-   "value": 1196
+   "value": 1198
   },
   {
    "table": "orders",
    "op": "nulls",
    "column": "assembled_at",
-   "value": 2282
+   "value": 2299
   },
   {
    "table": "orders",
    "op": "nulls",
    "column": "shipped_at",
-   "value": 2515
+   "value": 2530
   },
   {
    "table": "orders",
    "op": "nulls",
    "column": "delivered_at",
-   "value": 4013
+   "value": 4031
   },
   {
    "table": "orders",
    "op": "nulls",
    "column": "cancelled_at",
-   "value": 46889
+   "value": 46963
   },
   {
    "table": "orders",
@@ -880,63 +880,63 @@
    "table": "orders",
    "op": "nulls",
    "column": "promo_code",
-   "value": 44269
+   "value": 44339
   },
   {
    "table": "orders",
    "op": "sum",
    "column": "items_amount",
    "scale": 2,
-   "value": "1647717655.60"
+   "value": "1655933815.00"
   },
   {
    "table": "orders",
    "op": "sum",
    "column": "discount_amount",
    "scale": 2,
-   "value": "48051046.41"
+   "value": "48428045.53"
   },
   {
    "table": "orders",
    "op": "sum",
    "column": "delivery_amount",
    "scale": 2,
-   "value": "1706550.00"
+   "value": "1705252.00"
   },
   {
    "table": "orders",
    "op": "sum",
    "column": "vat_amount",
    "scale": 2,
-   "value": "261905931.02"
+   "value": "263184911.12"
   },
   {
    "table": "orders",
    "op": "sum",
    "column": "total_amount",
    "scale": 2,
-   "value": "1601373159.19"
+   "value": "1609211021.47"
   },
   {
    "table": "orders",
    "op": "count_eq",
    "column": "status",
    "arg": "delivered",
-   "value": 45440
+   "value": 45508
   },
   {
    "table": "orders",
    "op": "count_eq",
    "column": "status",
    "arg": "cancelled",
-   "value": 3322
+   "value": 3330
   },
   {
    "table": "orders",
    "op": "count_eq",
    "column": "status",
    "arg": "returned",
-   "value": 758
+   "value": 754
   },
   {
    "table": "orders",
@@ -950,21 +950,21 @@
    "op": "count_eq",
    "column": "channel",
    "arg": "app",
-   "value": 20382
+   "value": 20391
   },
   {
    "table": "orders",
    "op": "count_eq",
    "column": "delivery_method",
    "arg": "pickup",
-   "value": 28245
+   "value": 28263
   },
   {
    "table": "orders",
    "op": "count_eq",
    "column": "delivery_method",
    "arg": "post",
-   "value": 5112
+   "value": 5113
   },
   {
    "table": "orders",
@@ -984,74 +984,74 @@
    "table": "order_items",
    "op": "nulls",
    "column": "seller_id",
-   "value": 84149
+   "value": 84286
   },
   {
    "table": "order_items",
    "op": "nulls",
    "column": "offer_id",
-   "value": 84149
+   "value": 84286
   },
   {
    "table": "order_items",
    "op": "sum",
    "column": "unit_price",
    "scale": 2,
-   "value": "1587112395.50"
+   "value": "1590246173.50"
   },
   {
    "table": "order_items",
    "op": "sum",
    "column": "discount",
    "scale": 2,
-   "value": "48051046.41"
+   "value": "48428045.53"
   },
   {
    "table": "order_items",
    "op": "sum",
    "column": "vat_amount",
    "scale": 2,
-   "value": "261601442.01"
+   "value": "262880647.33"
   },
   {
    "table": "order_items",
    "op": "nulls",
    "column": "warehouse_id",
-   "value": 13681
+   "value": 13722
   },
   {
    "table": "order_items",
    "op": "nulls",
    "column": "promo_id",
-   "value": 94137
+   "value": 94289
   },
   {
    "table": "order_items",
    "op": "sum",
    "column": "qty",
    "scale": 0,
-   "value": "126133"
+   "value": "127178"
   },
   {
    "table": "order_items",
    "op": "count_eq",
    "column": "vat_rate",
    "arg": "20",
-   "value": 13221
+   "value": 13253
   },
   {
    "table": "order_items",
    "op": "count_eq",
    "column": "vat_rate",
    "arg": "22",
-   "value": 83399
+   "value": 83523
   },
   {
    "table": "order_items",
    "op": "count_eq",
    "column": "vat_rate",
    "arg": "0",
-   "value": 9643
+   "value": 9657
   },
   {
    "table": "order_items",
@@ -1065,14 +1065,14 @@
    "op": "count_eq",
    "column": "status",
    "arg": "assembling",
-   "value": 48211
+   "value": 48281
   },
   {
    "table": "order_status_log",
    "op": "count_eq",
    "column": "status",
    "arg": "ready_for_pickup",
-   "value": 26771
+   "value": 26783
   },
   {
    "table": "order_status_log",
@@ -1085,126 +1085,126 @@
    "table": "payments",
    "op": "nulls",
    "column": "installments",
-   "value": 56671
+   "value": 56781
   },
   {
    "table": "payments",
    "op": "sum",
    "column": "amount",
    "scale": 2,
-   "value": "1539209589.24"
+   "value": "1546418426.75"
   },
   {
    "table": "payments",
    "op": "count_eq",
    "column": "method",
    "arg": "installment",
-   "value": 4997
+   "value": 4991
   },
   {
    "table": "payments",
    "op": "count_eq",
    "column": "method",
    "arg": "cash_on_delivery",
-   "value": 4805
+   "value": 4811
   },
   {
    "table": "payments",
    "op": "count_eq",
    "column": "status",
    "arg": "failed",
-   "value": 2672
+   "value": 2673
   },
   {
    "table": "payments",
    "op": "count_eq",
    "column": "status",
    "arg": "refunded",
-   "value": 6139
+   "value": 6155
   },
   {
    "table": "payments",
    "op": "sum",
    "column": "installments",
    "scale": 0,
-   "value": "34871"
+   "value": "34819"
   },
   {
    "table": "shipments",
    "op": "nulls",
    "column": "zone_id",
-   "value": 127
+   "value": 151
   },
   {
    "table": "shipments",
    "op": "nulls",
    "column": "shipped_at",
-   "value": 248
+   "value": 245
   },
   {
    "table": "shipments",
    "op": "nulls",
    "column": "delivered_at",
-   "value": 629
+   "value": 633
   },
   {
    "table": "shipments",
    "op": "count_eq",
    "column": "status",
    "arg": "delivered",
-   "value": 56340
+   "value": 56420
   },
   {
    "table": "shipments",
    "op": "count_eq",
    "column": "carrier_id",
    "arg": "6",
-   "value": 15954
+   "value": 15987
   },
   {
    "table": "shipments",
    "op": "sum",
    "column": "weight_g",
    "scale": 0,
-   "value": "804746746"
+   "value": "805796287"
   },
   {
    "table": "shipments",
    "op": "sum",
    "column": "boxes",
    "scale": 0,
-   "value": "78744"
+   "value": "78851"
   },
   {
    "table": "returns",
    "op": "nulls",
    "column": "received_at",
-   "value": 32
+   "value": 30
   },
   {
    "table": "returns",
    "op": "nulls",
    "column": "condition",
-   "value": 32
+   "value": 30
   },
   {
    "table": "returns",
    "op": "nulls",
    "column": "decision",
-   "value": 44
+   "value": 42
   },
   {
    "table": "returns",
    "op": "sum",
    "column": "refund",
    "scale": 2,
-   "value": "52732060.61"
+   "value": "52793194.28"
   },
   {
    "table": "returns",
    "op": "nulls",
    "column": "refund",
-   "value": 44
+   "value": 42
   },
   {
    "table": "returns",
@@ -1218,14 +1218,14 @@
    "op": "count_eq",
    "column": "decision",
    "arg": "refund",
-   "value": 3771
+   "value": 3777
   },
   {
    "table": "returns",
    "op": "sum",
    "column": "qty",
    "scale": 0,
-   "value": "5193"
+   "value": "5205"
   },
   {
    "table": "activation_codes",
@@ -1237,7 +1237,7 @@
    "table": "activation_codes",
    "op": "nulls",
    "column": "cancelled_at",
-   "value": 428
+   "value": 427
   },
   {
    "table": "activation_codes",
@@ -1271,60 +1271,60 @@
    "table": "reviews",
    "op": "nulls",
    "column": "answered_at",
-   "value": 9158
+   "value": 9164
   },
   {
    "table": "reviews",
    "op": "nulls",
    "column": "text",
-   "value": 4640
+   "value": 4634
   },
   {
    "table": "reviews",
    "op": "sum",
    "column": "score",
    "scale": 0,
-   "value": "66845"
+   "value": "66883"
   },
   {
    "table": "reviews",
    "op": "count_eq",
    "column": "score",
    "arg": "1",
-   "value": 883
+   "value": 885
   },
   {
    "table": "reviews",
    "op": "count_eq",
    "column": "score",
    "arg": "5",
-   "value": 7368
+   "value": 7382
   },
   {
    "table": "sessions",
    "op": "nulls",
    "column": "customer_id",
-   "value": 29687
+   "value": 29680
   },
   {
    "table": "sessions",
    "op": "nulls",
    "column": "city_id",
-   "value": 3542
+   "value": 3541
   },
   {
    "table": "sessions",
    "op": "count_eq",
    "column": "device",
    "arg": "app",
-   "value": 21771
+   "value": 21768
   },
   {
    "table": "sessions",
    "op": "count_eq",
    "column": "source",
    "arg": "search",
-   "value": 15087
+   "value": 15083
   },
   {
    "table": "sessions",
@@ -1344,34 +1344,34 @@
    "table": "session_events",
    "op": "nulls",
    "column": "product_id",
-   "value": 34357
+   "value": 34369
   },
   {
    "table": "session_events",
    "op": "nulls",
    "column": "query",
-   "value": 112148
+   "value": 112140
   },
   {
    "table": "session_events",
    "op": "count_eq",
    "column": "kind",
    "arg": "view",
-   "value": 63274
+   "value": 63264
   },
   {
    "table": "session_events",
    "op": "count_eq",
    "column": "kind",
    "arg": "add_to_cart",
-   "value": 27574
+   "value": 27571
   },
   {
    "table": "session_events",
    "op": "count_eq",
    "column": "kind",
    "arg": "payment",
-   "value": 8961
+   "value": 8967
   },
   {
    "table": "session_events",

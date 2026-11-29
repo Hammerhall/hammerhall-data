@@ -87,7 +87,8 @@ public final class TinySnapshot {
         if (tinyWorld) System.setProperty("mov.cities", citiesPath().toString());
         // входы «Кременъ» и авиа: нет какого-то — или «Мир» крошечный (городов кинотеатра в нём нет) — все крошечные
         boolean all = true;
-        for (Dataset.Input in : List.of(MovDataset.CODES, MovDataset.CUSTOMERS, MovDataset.STORE_CITIES, MovDataset.AIRPORTS)) {
+        for (Dataset.Input in : List.of(MovDataset.CODES, MovDataset.CUSTOMERS, MovDataset.STORE_CITIES, MovDataset.AIRPORTS,
+                MovDataset.FLIGHTS, MovDataset.ROUTES)) {
             all &= Files.isRegularFile(Cli.inputPath(new MovDataset(), in, Map.of()));
         }
         if (tinyWorld || !all) for (Map.Entry<String, String> e : storeInputs().entrySet()) System.setProperty("mov." + e.getKey(), e.getValue());
@@ -98,7 +99,9 @@ public final class TinySnapshot {
     /**
      * Крошечные входы «Кременъ» и авиа ({@code --codes}, {@code --customers}, {@code --store_cities}, {@code --airports}):
      * два города магазина — Москва и Санкт-Петербург через аэропорты SVO и LED (города кинотеатра — по аэропорту, без
-     * координат «Мира»), 40 клиентов, 600 кодов за окно (приставки, карты, коды акции; часть погашена).
+     * координат «Мира»), 40 клиентов, 600 кодов за окно (приставки, карты, коды акции; часть погашена); рейсы авиа
+     * ({@code --flights}, {@code --routes}) — Шереметьево ↔ Пулково раз в сутки в обе стороны за всё окно (каждый
+     * тридцатый — отменён).
      */
     static synchronized Map<String, String> storeInputs() throws IOException {
         if (store != null) return store;
@@ -141,6 +144,22 @@ public final class TinySnapshot {
                     .append(i % 25 == 0 ? String.valueOf(issued + 5 * step) : "").append('\n');
         }
         out.put("codes", tinyFile(dir, "activation_codes.tsv.gz", co.toString()));
+        out.put("routes", tinyFile(dir, "routes.tsv.gz", String.join("\n",
+                "route_no\tvalid_from\tvalid_to\tdeparture_airport\tarrival_airport",
+                "PG0001\t1759276800\t1819929600\tSVO\tLED",
+                "PG0002\t1759276800\t1819929600\tLED\tSVO",
+                "PG0003\t1759276800\t1819929600\tLED\tXXX") + "\n"));
+        StringBuilder fl = new StringBuilder("flight_id\troute_no\tstatus\tscheduled_departure\tscheduled_arrival\n");
+        int fid = 0;
+        for (long day = 1759276800L; day < 1819929600L; day += step) {
+            for (int k = 1; k <= 3; k++) {
+                long dep = day + (k == 1 ? 6 : k == 2 ? 15 : 9) * 3600L;
+                fid++;
+                fl.append(fid).append("\tPG000").append(k).append('\t').append(fid % 30 == 0 ? "Cancelled" : "Arrived").append('\t')
+                        .append(dep).append('\t').append(dep + 5400).append('\n');
+            }
+        }
+        out.put("flights", tinyFile(dir, "flights.tsv.gz", fl.toString()));
         store = out;
         return out;
     }

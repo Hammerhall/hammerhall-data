@@ -5,6 +5,7 @@ import io.hammerhall.data.core.check.PublicNames;
 import io.hammerhall.data.core.gen.Planted;
 import io.hammerhall.data.core.money.Money;
 import io.hammerhall.data.core.money.Tax;
+import io.hammerhall.data.sto.customers.Production;
 import io.hammerhall.data.sto.geo.Geo;
 
 import java.time.LocalDate;
@@ -90,6 +91,10 @@ final class OrderAudit {
     static final String C_CODE = "коды активации: по коду на единицу приставки и карты «Свартальвхейма» и телевизора акции gift "
             + "в полученном заказе; выдан с получением, клиенту заказа, на год; погашено не больше возвращённого с деньгами; "
             + "коды не повторяются";
+    static final String C_PROD = "заказы «Свартальвхейм Продакшн»: по плану съёмок — за 3–12 дней до выезда (с праздниками — раньше), рабочий день 10–18 ч "
+            + "по Москве, малая техника из списка, на площадку блока (перед павильоном — в офис)";
+    long prodOrders;
+    private Map<Long, Production.Planned> prodPlan;
 
     OrderAudit(World w, long cutoff) {
         this.w = w;
@@ -109,7 +114,7 @@ final class OrderAudit {
         this.start = w.period.startEpoch();
         this.cutoff = cutoff;
         this.end = w.period.endEpochExclusive();
-        for (String c : List.of(C_SUMS, C_PRICE, C_LOG, C_TIME, C_DELIVERY, C_PAY, C_RET, C_REV, C_SHIP, C_SESS, C_QUERY, C_CODE)) {
+        for (String c : List.of(C_SUMS, C_PRICE, C_LOG, C_TIME, C_DELIVERY, C_PAY, C_RET, C_REV, C_SHIP, C_SESS, C_QUERY, C_CODE, C_PROD)) {
             counts.put(c, new long[1]);
             examples.put(c, new ArrayList<>());
         }
@@ -140,6 +145,38 @@ final class OrderAudit {
         oCod = Arrays.copyOf(oCod, n);
         shShipped = Arrays.copyOf(shShipped, n);
         shDelivered = Arrays.copyOf(shDelivered, n);
+    }
+
+    // ================================================================ производящая компания кинотеатра
+
+    private static final java.time.ZoneId MSK = java.time.ZoneId.of("Europe/Moscow");
+
+    private void production(Order o) {
+        prodOrders++;
+        Production pr = w.cs.production();
+        if (prodPlan == null) {
+            prodPlan = new HashMap<>();
+            for (Production.Planned p : pr.orders) prodPlan.put(p.t(), p);
+        }
+        String at = "заказ " + o.id;
+        Production.Planned p = prodPlan.get(o.created);
+        if (p == null) {
+            bad(C_PROD, at + ": не по плану закупок");
+            return;
+        }
+        java.time.ZonedDateTime z = java.time.Instant.ofEpochSecond(o.created).atZone(MSK);
+        if (!w.cal.isWorking(z.toLocalDate()) || z.getHour() < 10 || z.getHour() >= 18) bad(C_PROD, at + ": не в рабочее время " + z);
+        if (p.site().block() != null) {
+            long days = p.site().block().from().toEpochDay() - z.toLocalDate().toEpochDay();
+            if (days < 3 || days > 24) bad(C_PROD, at + ": за " + days + " дней до блока");
+        }
+        Set<String> kinds = new HashSet<>();
+        for (Production.Item i : Production.ITEMS) kinds.add(i.kind());
+        for (Order.Line l : o.lines) {
+            if (!kinds.contains(w.cat.product(l.product).kind.code)) bad(C_PROD, at + ": товар вида " + w.cat.product(l.product).kind.code);
+        }
+        if (o.address != w.cs.productionAddress(p.site())) bad(C_PROD, at + ": не на площадку блока");
+        if (w.cs.addressCity(o.address) != p.site().city()) bad(C_PROD, at + ": город адреса не город съёмок");
     }
 
     // ================================================================ заказ, строки, журнал
@@ -193,6 +230,7 @@ final class OrderAudit {
             lProduct[lineTop] = l.product;
             lQty[lineTop++] = (short) l.qty;
         }
+        if (o.customer == w.cs.productionId()) production(o);
         long del = o.delivery;
         if (items != o.items || disc != o.discount || o.total != items - disc + del || del < 0
                 || o.vat != vat + Money.vatIncluded(del, shop)) {
@@ -456,6 +494,7 @@ final class OrderAudit {
                 case C_REV -> "отзывов " + reviews;
                 case C_SHIP -> "отгрузок " + shipments;
                 case C_CODE -> "кодов " + codes + ", строк с кодами " + codeLines.size();
+                case C_PROD -> "заказов " + prodOrders + " из " + (w.cs.production() == null ? 0 : w.cs.production().orders.size()) + " по плану";
                 default -> "сессий " + sessions + ", событий " + events;
             };
             r.expectNone("orders: " + e.getKey(), e.getValue()[0], examples.get(e.getKey()), what);

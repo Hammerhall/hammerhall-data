@@ -62,6 +62,27 @@ public final class SiteTextsRu implements SiteTexts {
     }
 
     @Override
+    public String fullName(Rng r, char gender) {
+        return people.fullName(r, gender);
+    }
+
+    private static final java.util.regex.Pattern FILM = java.util.regex.Pattern.compile(
+            "(?U)\\b([Фф])ильм(ами|ам|ах|ом|ов|а|у|е|ы)?\\b");
+
+    @Override
+    public String asSeries(String s) {
+        if (s == null) return null;
+        java.util.regex.Matcher m = FILM.matcher(s);
+        StringBuilder b = new StringBuilder();
+        while (m.find()) {
+            String end = m.group(2) == null ? "" : m.group(2);
+            m.appendReplacement(b, (m.group(1).equals("Ф") ? "Сериал" : "сериал") + end);
+        }
+        m.appendTail(b);
+        return b.toString();
+    }
+
+    @Override
     public String reviewTitle(Rng r, ReviewContext c) {
         return reviews.title(r, c);
     }

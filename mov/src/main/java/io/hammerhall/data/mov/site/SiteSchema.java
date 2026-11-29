@@ -5,6 +5,7 @@ import io.hammerhall.data.core.schema.Table;
 
 import java.util.List;
 
+import static io.hammerhall.data.core.schema.ColType.BIGINT;
 import static io.hammerhall.data.core.schema.ColType.BOOL;
 import static io.hammerhall.data.core.schema.ColType.DATE;
 import static io.hammerhall.data.core.schema.ColType.INT;
@@ -14,8 +15,8 @@ import static io.hammerhall.data.core.schema.ColType.SMALLINT;
 import static io.hammerhall.data.core.schema.ColType.TEXT;
 
 /**
- * Таблицы синтетики «Свартальвхейм» — онлайн-кинотеатр и его сообщество вокруг настоящих фильмов набора: 21 таблица в
- * трёх группах (сервис, зрители, сообщество). Всё, что касается людей сервиса и их действий, выдумано генератором;
+ * Таблицы синтетики «Свартальвхейм» — онлайн-кинотеатр и его сообщество вокруг настоящих фильмов набора: 26 таблиц в
+ * четырёх группах (сервис, своё кино, зрители, сообщество). Всё, что касается людей сервиса и их действий, выдумано генератором;
  * {@code movie_id} — фильм профиля ({@code movies}), {@code city_id} — город World ({@code wld-data-v1}
  * {@code cities.id} = geonameid) мягкой ссылкой, без внешнего ключа; {@code activations.code} — код магазина «Кременъ»
  * ({@code sto-data-v1} {@code activation_codes.code}) мягкой ссылкой. Моменты — секунды Unix (UTC), деньги — рубли.
@@ -26,7 +27,8 @@ public final class SiteSchema {
     }
 
     /** Таблицы модуля {@code site} — в порядке описания. */
-    public static final List<String> TABLES = List.of("plans", "plan_prices", "promo_codes", "users", "devices",
+    public static final List<String> TABLES = List.of("plans", "plan_prices", "promo_codes", "originals", "original_episodes",
+            "crew", "shoot_blocks", "production_trips", "users", "devices",
             "subscriptions", "activations", "activation_attempts", "payments", "catalog", "purchases", "views", "ratings", "reviews", "review_votes", "watchlist",
             "follows", "collections", "collection_items", "tags", "movie_tags");
 
@@ -44,10 +46,12 @@ public final class SiteSchema {
     public static final String[] SOURCES = {"subscription", "rent", "buy", "free"};
     public static final String[] PROMO_KINDS = {"trial_days", "discount_pct"};
     public static final String[] ATTEMPT_RESULTS = {"ok", "unknown_code", "already_used", "cancelled", "expired"};
-    public static final String WLD = "wld-data-v1", STO = "sto-data-v1";
+    public static final String WLD = "wld-data-v1", STO = "sto-data-v1", AIR = "air-data-v1";
+    public static final String[] AGES = {"6+", "12+", "16+", "18+"};
 
     public static void addTo(Schema s) {
         s.group("service", "Сервис: тарифы и цены, промокоды, каталог «Свартальвхейма»")
+                .group("originals", "Своё кино: сериалы и фильмы «Свартальвхейма», серии, группа, блоки съёмок, перелёты")
                 .group("viewers", "Зрители: пользователи, устройства, подписки, оплаты, покупки, просмотры")
                 .group("community", "Сообщество: оценки, рецензии, голоса, списки, подписки на людей, подборки, теги");
 
@@ -88,6 +92,80 @@ public final class SiteSchema {
                 .pk("id")
                 .unique("code")
                 .check("dates", "valid_to >= valid_from"));
+
+        s.add(Table.of("originals", "originals", "Свои сериалы и фильмы «Свартальвхейма» (синтетика по общему плану съёмок): "
+                        + "вид, жанры, бюджет, сроки, премьера и эксклюзив — окно своего в каталоге")
+                .title("Своё кино")
+                .col("id", INT, "Проект")
+                .col("title", TEXT, "Название по-русски")
+                .col("title_en", TEXT, "Название по-английски")
+                .col("kind", TEXT, "Сериал или фильм").values("series", "film")
+                .col("genre_id", INT, "Жанр").ref("genres")
+                .col("genre2_id", INT, "Второй жанр").ref("genres").nullable()
+                .col("episodes", SMALLINT, "Серий по плану (у фильма 1)")
+                .col("runtime_min", SMALLINT, "Длительность: фильма или обычной серии, мин")
+                .col("budget_rub", MONEY, "Бюджет проекта, ₽")
+                .col("age_rating", TEXT, "Возрастной рейтинг").values(AGES)
+                .col("greenlit_on", DATE, "Проект одобрен")
+                .col("shoot_from", DATE, "Первый съёмочный день").nullable()
+                .col("shoot_to", DATE, "Последний съёмочный день; пусто — снимают на срез").nullable()
+                .col("premiere_at", MOMENT, "Премьера (00:00 по Москве); пусто — ещё не вышел").nullable()
+                .col("exclusive_until", DATE, "Эксклюзив на сервисе до (24 месяца с премьеры)").nullable()
+                .col("status", TEXT, "Состояние на срез").values(Originals.STATUS)
+                .pk("id")
+                .check("shoot", "shoot_to IS NULL OR shoot_from <= shoot_to")
+                .check("premiere", "(premiere_at IS NULL) = (exclusive_until IS NULL) AND (premiere_at IS NULL) = (status <> 'released')"));
+
+        s.add(Table.of("original_episodes", "originals", "Серии своих сериалов: вышедшие к срезу — первые две в день премьеры, "
+                        + "дальше по одной в неделю")
+                .title("Серии")
+                .col("original_id", INT, "Проект").ref("originals")
+                .col("episode_no", SMALLINT, "Номер серии")
+                .col("title", TEXT, "Название серии")
+                .col("runtime_min", SMALLINT, "Длительность, мин")
+                .col("released_at", MOMENT, "Вышла (00:00 по Москве)")
+                .pk("original_id", "episode_no"));
+
+        s.add(Table.of("crew", "originals", "Съёмочная группа своих проектов — синтетические люди (не люди Wikidata): роль, "
+                        + "имя, пол, год рождения, город World")
+                .title("Группа")
+                .col("id", INT, "Человек проекта")
+                .col("original_id", INT, "Проект").ref("originals")
+                .col("role", TEXT, "Роль").values(Originals.ROLES)
+                .col("name", TEXT, "Имя и фамилия (выдуманы)")
+                .col("gender", TEXT, "Пол").values("F", "M")
+                .col("birth_year", SMALLINT, "Год рождения")
+                .col("city_id", INT, "Где живёт — город World, мягкая ссылка").source(WLD)
+                .pk("id")
+                .index("original_id"));
+
+        s.add(Table.of("shoot_blocks", "originals", "Блоки съёмок: павильон в Москве или выезд в город, рабочие дни с … по; "
+                        + "к выездам — закупки клиента «Свартальвхейм Продакшн» в магазине «Кременъ»")
+                .title("Блоки съёмок")
+                .col("id", INT, "Блок")
+                .col("original_id", INT, "Проект").ref("originals")
+                .col("block_no", SMALLINT, "Номер блока в проекте")
+                .col("kind", TEXT, "Павильон или выезд").values("pavilion", "location")
+                .col("city_id", INT, "Город съёмок — город World, мягкая ссылка").source(WLD)
+                .col("starts_on", DATE, "Первый съёмочный день")
+                .col("ends_on", DATE, "Последний съёмочный день (по плану)")
+                .col("shoot_days", SMALLINT, "Съёмочных дней")
+                .pk("id")
+                .unique("original_id", "block_no")
+                .check("days", "starts_on <= ends_on AND shoot_days > 0"));
+
+        s.add(Table.of("production_trips", "originals", "Перелёты группы на выезды и обратно: человек, рейс авиа (air-data-v1 "
+                        + "flights.flight_id, мягкая ссылка), туда или обратно")
+                .title("Перелёты группы")
+                .col("id", INT, "Перелёт — по вылету")
+                .col("block_id", INT, "Блок").ref("shoot_blocks")
+                .col("crew_id", INT, "Человек").ref("crew")
+                .col("flight_id", INT, "Рейс авиа — flights.flight_id набора air-data-v1").source(AIR)
+                .col("direction", TEXT, "Туда или обратно").values("out", "back")
+                .col("departs_at", MOMENT, "Вылет по расписанию")
+                .pk("id")
+                .unique("block_id", "crew_id", "direction")
+                .index("flight_id"));
 
         s.add(Table.of("users", "viewers", "Пользователи сервиса (выдуманы): логин, имя, пол, год рождения, город World, "
                         + "регистрация, канал прихода; регистрация — с 2019 года")
@@ -222,7 +300,9 @@ public final class SiteSchema {
                 .col("id", INT, "Просмотр — по началу")
                 .col("user_id", INT, "Пользователь").ref("users")
                 .col("device_id", INT, "Устройство").ref("devices")
-                .col("movie_id", INT, "Фильм").ref("movies")
+                .col("movie_id", INT, "Фильм; пусто — своё").ref("movies").nullable()
+                .col("original_id", INT, "Свой сериал или фильм").ref("originals").nullable()
+                .col("episode_no", SMALLINT, "Серия своего сериала").nullable()
                 .col("started_at", MOMENT, "Начало")
                 .col("watched_min", INT, "Просмотрено минут (идущий на срез — до среза)")
                 .col("completed", BOOL, "Досмотрен")
@@ -230,24 +310,33 @@ public final class SiteSchema {
                 .col("source", TEXT, "Доступ: подписка, прокат, покупка, бесплатно").values(SOURCES)
                 .pk("id")
                 .index("user_id")
-                .index("movie_id"));
+                .index("movie_id")
+                .index("original_id")
+                .check("what", "(movie_id IS NULL) <> (original_id IS NULL)")
+                .check("episode", "episode_no IS NULL OR original_id IS NOT NULL"));
 
-        s.add(Table.of("ratings", "community", "Оценки фильмов: последняя оценка пользователя и число её правок")
+        s.add(Table.of("ratings", "community", "Оценки фильмов и своих проектов: последняя оценка пользователя и число её правок")
                 .title("Оценки")
+                .col("id", INT, "Оценка — по моменту первой оценки")
                 .col("user_id", INT, "Пользователь").ref("users")
-                .col("movie_id", INT, "Фильм").ref("movies")
+                .col("movie_id", INT, "Фильм; пусто — своё").ref("movies").nullable()
+                .col("original_id", INT, "Свой сериал или фильм (оценка — целиком)").ref("originals").nullable()
                 .col("rating", SMALLINT, "Оценка 1–10")
                 .col("rated_at", MOMENT, "Момент последней оценки")
                 .col("changes", SMALLINT, "Сколько раз оценку меняли")
-                .pk("user_id", "movie_id")
+                .pk("id")
+                .unique("user_id", "movie_id")
+                .unique("user_id", "original_id")
                 .index("movie_id")
-                .check("rating", "rating BETWEEN 1 AND 10"));
+                .check("rating", "rating BETWEEN 1 AND 10")
+                .check("what", "(movie_id IS NULL) <> (original_id IS NULL)"));
 
         s.add(Table.of("reviews", "community", "Рецензии по-русски: оценка автора на момент рецензии, заголовок, текст")
                 .title("Рецензии")
                 .col("id", INT, "Рецензия — по моменту")
                 .col("user_id", INT, "Автор").ref("users")
-                .col("movie_id", INT, "Фильм").ref("movies")
+                .col("movie_id", INT, "Фильм; пусто — своё").ref("movies").nullable()
+                .col("original_id", INT, "Свой сериал или фильм").ref("originals").nullable()
                 .col("rating", SMALLINT, "Оценка автора на момент рецензии")
                 .col("title", TEXT, "Заголовок")
                 .col("body", TEXT, "Текст")
@@ -256,7 +345,9 @@ public final class SiteSchema {
                 .col("status", TEXT, "Видна или скрыта").values("published", "hidden")
                 .pk("id")
                 .unique("user_id", "movie_id")
-                .check("rating", "rating BETWEEN 1 AND 10"));
+                .unique("user_id", "original_id")
+                .check("rating", "rating BETWEEN 1 AND 10")
+                .check("what", "(movie_id IS NULL) <> (original_id IS NULL)"));
 
         s.add(Table.of("review_votes", "community", "Голоса за рецензии: полезна или нет")
                 .title("Голоса за рецензии")
@@ -268,13 +359,18 @@ public final class SiteSchema {
 
         s.add(Table.of("watchlist", "community", "Списки «посмотреть»: фильм добавлен, убран (посмотрел или передумал)")
                 .title("Списки «посмотреть»")
+                .col("id", INT, "Запись — по моменту добавления")
                 .col("user_id", INT, "Пользователь").ref("users")
-                .col("movie_id", INT, "Фильм").ref("movies")
+                .col("movie_id", INT, "Фильм; пусто — своё").ref("movies").nullable()
+                .col("original_id", INT, "Свой сериал или фильм").ref("originals").nullable()
                 .col("added_at", MOMENT, "Добавлен")
                 .col("removed_at", MOMENT, "Убран; пусто — в списке на срез").nullable()
                 .col("removed_reason", TEXT, "Почему убран").values("watched", "dropped").nullable()
-                .pk("user_id", "movie_id", "added_at")
-                .check("removed", "(removed_at IS NULL) = (removed_reason IS NULL)"));
+                .pk("id")
+                .unique("user_id", "movie_id", "added_at")
+                .unique("user_id", "original_id", "added_at")
+                .check("removed", "(removed_at IS NULL) = (removed_reason IS NULL)")
+                .check("what", "(movie_id IS NULL) <> (original_id IS NULL)"));
 
         s.add(Table.of("follows", "community", "Подписки пользователей друг на друга")
                 .title("Подписки на людей")

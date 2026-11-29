@@ -33,6 +33,28 @@ final class StubInput {
         return build(seed, series, MOVIES, MOVIES_FULL);
     }
 
+    private static Flights flights;
+
+    /**
+     * Выдуманные рейсы авиа: Шереметьево ↔ каждый город выездов плана съёмок (кроме городов поездом) раз в сутки в обе
+     * стороны — туда в 09:00, обратно в 16:00 по Москве — за окно и чуть дальше.
+     */
+    static synchronized Flights flights() {
+        if (flights != null) return flights;
+        List<Flights.Flight> out = new ArrayList<>();
+        long id = 0;
+        for (LocalDate d = LocalDate.of(2025, 10, 1); d.isBefore(LocalDate.of(2027, 9, 10)); d = d.plusDays(1)) {
+            long mid = SiteRules.mskMidnight(d);
+            for (io.hammerhall.data.core.world.Productions.City c : io.hammerhall.data.core.world.Productions.CITIES) {
+                if (c.byTrain()) continue;
+                out.add(new Flights.Flight(++id, "SVO", c.airport(), mid + 9 * 3600L, mid + 11 * 3600L));
+                out.add(new Flights.Flight(++id, c.airport(), "SVO", mid + 16 * 3600L, mid + 18 * 3600L));
+            }
+        }
+        flights = new Flights(out);
+        return flights;
+    }
+
     /**
      * Выдуманные коды магазина «Кременъ» — похожие на {@code full} выпуска: {@code n} кодов за окно (приставки ≈ 20 %,
      * карты ≈ 31 %, коды акции ≈ 49 % — в ноябре — январе), погашено ≈ 3 %; покупатели — пол, год рождения 1950–2005,

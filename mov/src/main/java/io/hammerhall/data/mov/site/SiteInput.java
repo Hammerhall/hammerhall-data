@@ -10,6 +10,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Вход модуля {@code site} — фильмы профиля такими, как их видит онлайн-кинотеатр: настоящие данные набора (название,
@@ -17,10 +18,67 @@ import java.util.Map;
  * популярности, серии ({@code movies_series}) и продолжения ({@code movies_sequels}) — для узора «смотрят по
  * порядку». Переходник от собранного кино — {@link #of}: единственное место, которое знает устройство {@link Cinema}.
  *
- * @param movies     фильмы профиля по возрастанию id
+ * <p>После фильмов профиля ({@code movies[real…]}) — свои сериалы и фильмы «Свартальвхейма» ({@link Originals}): каждая
+ * серия — отдельная запись (id — {@link Originals#ID_BASE} + проект × 100 + номер серии, у фильма — 1), чтобы
+ * просмотры шли тем же механизмом; оценки, рецензии и список «посмотреть» — у проекта (первая серия, {@link #canonical}).
+ *
+ * @param movies     фильмы профиля по возрастанию id, затем свои
  * @param moviesFull фильмов в {@code full} (от него — масштаб аудитории на маленьком снимке)
+ * @param real       фильмов профиля (без своих)
+ * @param realNames  имена настоящих людей всего снимка (метки кириллицей, {@link #nameKey}) — у людей своего кино их нет
  */
-public record SiteInput(List<Movie> movies, int moviesFull) {
+public record SiteInput(List<Movie> movies, int moviesFull, int real, Set<String> realNames) {
+    public SiteInput(List<Movie> movies, int moviesFull) {
+        this(movies, moviesFull, movies.size(), Set.of());
+    }
+
+    /** С своими сериалами и фильмами после фильмов профиля. */
+    SiteInput withOriginals(List<Movie> extra) {
+        List<Movie> all = new ArrayList<>(movies.subList(0, real));
+        all.addAll(extra);
+        return new SiteInput(List.copyOf(all), moviesFull, real, realNames);
+    }
+
+    /** Ключ имени для сравнения: строчные, «ё» — «е», пробелы — одинарные. */
+    public static String nameKey(String s) {
+        return s.toLowerCase(java.util.Locale.ROOT).replace('ё', 'е').trim().replaceAll("\\s+", " ");
+    }
+
+    /** Имена настоящих людей снимка — все метки кириллицей (не только профиля: люди своего кино — одни во всех профилях). */
+    static Set<String> realNames(SourceData src) {
+        Set<String> out = new java.util.HashSet<>();
+        for (String[] labels : src.peopleLabels().values()) {
+            for (String l : labels) {
+                if (l == null || l.isEmpty()) continue;
+                boolean cyr = false;
+                for (int i = 0; i < l.length() && !cyr; i++) cyr = Character.UnicodeBlock.of(l.charAt(i)) == Character.UnicodeBlock.CYRILLIC;
+                if (cyr) out.add(nameKey(l));
+            }
+        }
+        return Set.copyOf(out);
+    }
+
+    /** Запись — своя серия или фильм. */
+    public boolean original(int idx) {
+        return idx >= real;
+    }
+
+    /** Проект своей записи (номер плана). */
+    public int originalId(int idx) {
+        return (movies.get(idx).id() - Originals.ID_BASE) / 100;
+    }
+
+    /** Номер серии своей записи или {@code null} у фильма. */
+    public Integer episodeNo(int idx) {
+        Movie m = movies.get(idx);
+        return m.seriesId() == null ? null : m.seriesNo();
+    }
+
+    /** Запись проекта для оценок, рецензий и списка: у своей — первая серия (или фильм), у фильма профиля — он сам. */
+    public int canonical(int idx) {
+        if (idx < real) return idx;
+        return indexOf(Originals.ID_BASE + originalId(idx) * 100 + 1);
+    }
     /**
      * Фильм профиля.
      *
@@ -147,7 +205,7 @@ public record SiteInput(List<Movie> movies, int moviesFull) {
                     seriesOf.containsKey(m.id()) && seriesOf.get(m.id())[1] >= 0 ? Integer.valueOf(seriesOf.get(m.id())[1]) : null,
                     nextOf.getOrDefault(m.id(), List.of()).stream().mapToInt(Integer::intValue).sorted().toArray()));
         }
-        return new SiteInput(List.copyOf(out), c.moviesFull());
+        return new SiteInput(List.copyOf(out), c.moviesFull(), out.size(), realNames(src));
     }
 
     private static int sitelinks(SourceData src, int person) {

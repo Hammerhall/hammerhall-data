@@ -56,6 +56,11 @@ public final class Customers {
     byte[] flags, gender, acquired, device, priceSens, promoSens, pickup;
     float[] activity, basket;
     final List<String> companies = new ArrayList<>();
+    /** Производящая компания кинотеатра (id клиента, {@code -1} — нет) и её закупки по плану съёмок. */
+    int productionId = -1;
+    Production production;
+    /** Адреса площадок компании по порядку {@link Production#sites} (после {@link #seal}). */
+    int[] productionAddr;
     /** Отделы каталога: индекс → id категории. */
     final int[] deptIds;
 
@@ -189,6 +194,21 @@ public final class Customers {
     }
 
     // ================================================================ клиенты: скрытые черты
+
+    /** id клиента {@code ООО «Свартальвхейм Продакшн»} или {@code -1}. */
+    public int productionId() {
+        return productionId;
+    }
+
+    /** Закупки производящей компании по плану съёмок (или {@code null}). */
+    public Production production() {
+        return production;
+    }
+
+    /** Адрес площадки плана закупок. */
+    public int productionAddress(Production.Site site) {
+        return productionAddr[production.sites.indexOf(site)];
+    }
 
     /** Покупает ли вообще (часть клиентов регистрируется и не покупает). */
     public boolean buyer(int id) {

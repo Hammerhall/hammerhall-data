@@ -17,6 +17,9 @@ import java.util.List;
  *
  * <p>Выбор фильма для просмотра — {@link #sample}: жанр, затем окно по постоянному весу (известность и рейтинг) из
  * пула доступа и жанра; доступность на момент проверяет вызывающий.
+ *
+ * <p>Свои сериалы и фильмы ({@link SiteInput#original}) — окно на каждую серию: с выхода серии (00:00 по Москве) и
+ * навсегда, по подписке, премьера; в таблицу {@code catalog} не пишутся (их окно — в {@code originals}).
  */
 final class Catalog {
     /**
@@ -67,7 +70,7 @@ final class Catalog {
             subFrom[i] = w[6];
             premiere[i] = w[7] != 0;
             first[movie[i] + 1]++;
-            weight[i] = staticWeight(in.movies().get(movie[i]), in.movies().size());
+            weight[i] = staticWeight(in.movies().get(movie[i]), in.real());
         }
         for (int m = 0; m < in.movies().size(); m++) first[m + 1] += first[m];
         pool = new int[3][25][];
@@ -76,7 +79,7 @@ final class Catalog {
             for (int g = 0; g < 25; g++) {
                 List<Integer> l = new ArrayList<>();
                 for (int i = 0; i < n; i++) {
-                    if (access[i] != a) continue;
+                    if (access[i] != a || in.original(movie[i])) continue; // своё — своей веткой выбора (Life)
                     int[] gs = in.movies().get(movie[i]).genres();
                     boolean has = g == 0 ? gs.length == 0 : contains(gs, g);
                     if (has) l.add(i);
@@ -133,7 +136,7 @@ final class Catalog {
 
     static Catalog build(SiteInput in, RandomStreams streams) {
         List<SiteInput.Movie> ms = in.movies();
-        int size = ms.size();
+        int size = in.real();
         double[] w = new double[size];
         for (int i = 0; i < size; i++) w[i] = eligible(ms.get(i)) ? pickWeight(ms.get(i), size) : 0;
         double c = scaleFor(w, SHARE * size);
@@ -179,6 +182,11 @@ final class Catalog {
                 if (rm == NEVER || rm >= horizon || !r.chance(k == 0 ? 0.35 : 0.25)) break;
                 start = end.plusDays(r.between(90, 365));
             }
+        }
+        // свои: серия — с выхода навсегда, по подписке
+        for (int i = size; i < ms.size(); i++) {
+            long at = SiteRules.mskMidnight(ms.get(i).releaseDate());
+            rows.add(new long[]{i, at, NEVER, SUB, -1, -1, -1, 1});
         }
         return new Catalog(in, rows);
     }

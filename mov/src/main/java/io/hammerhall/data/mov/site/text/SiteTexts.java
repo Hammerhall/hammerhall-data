@@ -16,6 +16,14 @@ public interface SiteTexts {
     /** Отображаемое имя: «Анна К.» (имя по полу и первая буква фамилии), иногда — ник одним словом; {@code gender} — 'M' или 'F'. */
     String displayName(Rng r, char gender);
 
+    /** Полное имя синтетического человека («Имя Фамилия», фамилия — в форме пола) — группа своих фильмов. */
+    String fullName(Rng r, char gender);
+
+    /** Текст рецензии о сериале: «фильм» во всех падежах — «сериал» (род тот же, согласование не ломается). */
+    default String asSeries(String s) {
+        return s;
+    }
+
     /** Заголовок рецензии, 3–8 слов, тон — по {@code c.rating()}. */
     String reviewTitle(Rng r, ReviewContext c);
 

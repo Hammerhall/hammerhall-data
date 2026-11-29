@@ -167,16 +167,17 @@ class MovReleaseTest {
         List<Map<String, Object>> inputs = (List<Map<String, Object>>) a.get("inputs");
         Map<String, Object> in = inputs.getFirst();
         assertEquals(MovDataset.SNAPSHOT + ".zip", in.get("name"), "имя — из fetch.json, не из имени файла");
-        assertEquals(6, inputs.size());
+        assertEquals(8, inputs.size());
         assertEquals("cities.tsv.gz", inputs.get(1).get("name"));
         assertEquals("wld-data-v1", inputs.get(1).get("release"));
         assertEquals(5L, inputs.get(1).get("rows"));
-        // входы «Кременъ» и авиа — по порядку паспорта, с числом строк (крошечные: 600 кодов, 40 клиентов, 2 города, 3 аэропорта)
-        assertEquals(List.of("codes", "customers", "store_cities", "airports"),
-                inputs.subList(2, 6).stream().map(x -> x.get("input")).toList());
-        assertEquals(List.of(600L, 40L, 2L, 3L), inputs.subList(2, 6).stream().map(x -> x.get("rows")).toList());
-        assertEquals(List.of("sto-data-v1", "sto-data-v1", "sto-data-v1", "air-data-v1"),
-                inputs.subList(2, 6).stream().map(x -> x.get("release")).toList());
+        // входы «Кременъ» и авиа — по порядку паспорта, с числом строк (крошечные: 600 кодов, 40 клиентов, 2 города,
+        // 3 аэропорта, 2106 рейсов, 3 маршрута)
+        assertEquals(List.of("codes", "customers", "store_cities", "airports", "flights", "routes"),
+                inputs.subList(2, 8).stream().map(x -> x.get("input")).toList());
+        assertEquals(List.of(600L, 40L, 2L, 3L, 2106L, 3L), inputs.subList(2, 8).stream().map(x -> x.get("rows")).toList());
+        assertEquals(List.of("sto-data-v1", "sto-data-v1", "sto-data-v1", "air-data-v1", "air-data-v1", "air-data-v1"),
+                inputs.subList(2, 8).stream().map(x -> x.get("release")).toList());
         assertEquals(Map.of("geonames", 2L, "nearest", 3L, "none", 4L, "country", 1L), f.get("places_city"));
         assertEquals(Map.of("excluded_country", 1L, "in_excluded_country", 1L, "listed", 1L), f.get("places_excluded"));
         assertEquals(Map.of("movies", 1L, "roles_not_taken", 3L, "actors_dropped", 2L, "people_dropped", 1L), f.get("documentaries"));

@@ -87,6 +87,19 @@ final class People {
         return first.ru() + " " + last.ru().charAt(0) + ".";
     }
 
+    /** Полное имя «Имя Фамилия» (фамилия — в форме пола: -ов/-ев/-ин/-ын → +а, -ий → -ая). */
+    String fullName(Rng r, char gender) {
+        boolean f = gender == 'F' || gender == 'f';
+        Name first = f ? female.get(r.weighted(femaleW)) : male.get(r.weighted(maleW));
+        String last = surnames.get(r.weighted(surnameW)).ru();
+        if (f) {
+            if (last.endsWith("ов") || last.endsWith("ев") || last.endsWith("ёв") || last.endsWith("ин") || last.endsWith("ын")) last += "а";
+            else if (last.endsWith("ский") || last.endsWith("цкий")) last = last.substring(0, last.length() - 2) + "ая";
+            else if (last.endsWith("ой")) last = last.substring(0, last.length() - 2) + "ая";
+        }
+        return first.ru() + " " + last;
+    }
+
     // ---------------------------------------------------------------- логин
 
     String login(Rng r) {

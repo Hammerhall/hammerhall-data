@@ -83,7 +83,7 @@ class SiteReleaseTest {
     }
 
     @Test
-    @DisplayName("Самопроверка проходит; все 21 таблица записана; заложенные отклонения §6 — на месте; коды магазина активированы")
+    @DisplayName("Самопроверка проходит; все 26 таблиц записаны; заложенные отклонения §6 — на месте; коды магазина активированы")
     void selfCheckPasses() throws IOException {
         assertTrue(ra.ok(), "самопроверка:\n" + failures(ra));
         assertTrue(rs.ok(), "самопроверка короткого:\n" + failures(rs));
@@ -109,12 +109,13 @@ class SiteReleaseTest {
         int nh = 0, nl = 0;
         for (String line : lines(a, "ratings").subList(1, lines(a, "ratings").size())) {
             String[] f = line.split("\t", -1);
-            double rank = byId.get(Integer.parseInt(f[1])).rank();
+            if (f[2].isEmpty()) continue; // своё — без рейтинга снимка
+            double rank = byId.get(Integer.parseInt(f[2])).rank();
             if (rank >= 9.7) {
-                hi += Integer.parseInt(f[2]);
+                hi += Integer.parseInt(f[4]);
                 nh++;
             } else if (rank <= 9.0) {
-                lo += Integer.parseInt(f[2]);
+                lo += Integer.parseInt(f[4]);
                 nl++;
             }
         }
@@ -123,7 +124,8 @@ class SiteReleaseTest {
         Map<String, Long> first = new HashMap<>();
         for (String line : lines(a, "views").subList(1, lines(a, "views").size())) {
             String[] f = line.split("\t", -1);
-            first.putIfAbsent(f[1] + "/" + f[3], Long.parseLong(f[4]));
+            if (f[3].isEmpty()) continue;
+            first.putIfAbsent(f[1] + "/" + f[3], Long.parseLong(f[6]));
         }
         Map<String, Integer> prevOf = new HashMap<>();
         for (SiteInput.Movie m : da.input.movies()) {
@@ -166,10 +168,11 @@ class SiteReleaseTest {
             Map.entry("ratings", Set.of("rating", "rated_at", "changes")),
             Map.entry("reviews", Set.of("status", "edited_at")),
             Map.entry("watchlist", Set.of("removed_at", "removed_reason")),
-            Map.entry("follows", Set.of("unfollowed_at")));
+            Map.entry("follows", Set.of("unfollowed_at")),
+            Map.entry("originals", Set.of("status")));
     /** Таблицы с id по времени: короткий — начало длинного по id. */
-    static final List<String> BY_TIME = List.of("users", "devices", "subscriptions", "payments", "purchases", "views", "reviews",
-            "collections");
+    static final List<String> BY_TIME = List.of("users", "devices", "subscriptions", "payments", "purchases", "views", "ratings",
+            "reviews", "watchlist", "collections", "production_trips");
 
     @Test
     @DisplayName("Продление: small с --to 2027-03-31 — каждая строка есть в длинном по ключу, поля те же (кроме «в пути»)")
@@ -233,7 +236,7 @@ class SiteReleaseTest {
         long cut = SiteRules.mskMidnight(java.time.LocalDate.of(2027, 4, 1)) + 3 * SiteRules.HOUR;
         for (String line : lines(shortRun, "views").subList(1, lines(shortRun, "views").size())) {
             String[] f = line.split("\t", -1);
-            assertTrue(Long.parseLong(f[4]) + Long.parseLong(f[5]) * 60 <= cut, line);
+            assertTrue(Long.parseLong(f[6]) + Long.parseLong(f[7]) * 60 <= cut, line);
         }
         Map<String, Object> m = (Map<String, Object>) Json.parse(Files.readString(shortRun.resolve("manifest.json")));
         assertEquals("2027-03-31", ((Map<String, Object>) m.get("period")).get("to"));

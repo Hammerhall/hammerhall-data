@@ -366,6 +366,113 @@ COMMENT ON COLUMN promo_codes.valid_to IS 'Действует по (включи
 COMMENT ON COLUMN promo_codes.max_uses IS 'Предел применений; пусто — без предела';
 
 -- ======================================================================
+-- Своё кино: сериалы и фильмы «Свартальвхейма», серии, группа, блоки съёмок, перелёты
+
+CREATE TABLE originals (
+    id              integer NOT NULL,
+    title           text NOT NULL,
+    title_en        text NOT NULL,
+    kind            text NOT NULL,
+    genre_id        integer NOT NULL,
+    genre2_id       integer,
+    episodes        smallint NOT NULL,
+    runtime_min     smallint NOT NULL,
+    budget_rub      numeric(14,2) NOT NULL,
+    age_rating      text NOT NULL,
+    greenlit_on     date NOT NULL,
+    shoot_from      date,
+    shoot_to        date,
+    premiere_at     timestamptz,
+    exclusive_until date,
+    status          text NOT NULL
+);
+COMMENT ON TABLE originals IS 'Свои сериалы и фильмы «Свартальвхейма» (синтетика по общему плану съёмок): вид, жанры, бюджет, сроки, премьера и эксклюзив — окно своего в каталоге';
+COMMENT ON COLUMN originals.id IS 'Проект';
+COMMENT ON COLUMN originals.title IS 'Название по-русски';
+COMMENT ON COLUMN originals.title_en IS 'Название по-английски';
+COMMENT ON COLUMN originals.kind IS 'Сериал или фильм: series, film';
+COMMENT ON COLUMN originals.genre_id IS 'Жанр';
+COMMENT ON COLUMN originals.genre2_id IS 'Второй жанр';
+COMMENT ON COLUMN originals.episodes IS 'Серий по плану (у фильма 1)';
+COMMENT ON COLUMN originals.runtime_min IS 'Длительность: фильма или обычной серии, мин';
+COMMENT ON COLUMN originals.budget_rub IS 'Бюджет проекта, ₽';
+COMMENT ON COLUMN originals.age_rating IS 'Возрастной рейтинг: 6+, 12+, 16+, 18+';
+COMMENT ON COLUMN originals.greenlit_on IS 'Проект одобрен';
+COMMENT ON COLUMN originals.shoot_from IS 'Первый съёмочный день';
+COMMENT ON COLUMN originals.shoot_to IS 'Последний съёмочный день; пусто — снимают на срез';
+COMMENT ON COLUMN originals.premiere_at IS 'Премьера (00:00 по Москве); пусто — ещё не вышел (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN originals.exclusive_until IS 'Эксклюзив на сервисе до (24 месяца с премьеры)';
+COMMENT ON COLUMN originals.status IS 'Состояние на срез: development, shooting, post_production, released';
+
+CREATE TABLE original_episodes (
+    original_id integer NOT NULL,
+    episode_no  smallint NOT NULL,
+    title       text NOT NULL,
+    runtime_min smallint NOT NULL,
+    released_at timestamptz NOT NULL
+);
+COMMENT ON TABLE original_episodes IS 'Серии своих сериалов: вышедшие к срезу — первые две в день премьеры, дальше по одной в неделю';
+COMMENT ON COLUMN original_episodes.original_id IS 'Проект';
+COMMENT ON COLUMN original_episodes.episode_no IS 'Номер серии';
+COMMENT ON COLUMN original_episodes.title IS 'Название серии';
+COMMENT ON COLUMN original_episodes.runtime_min IS 'Длительность, мин';
+COMMENT ON COLUMN original_episodes.released_at IS 'Вышла (00:00 по Москве) (в TSV — секунды Unix, UTC)';
+
+CREATE TABLE crew (
+    id          integer NOT NULL,
+    original_id integer NOT NULL,
+    role        text NOT NULL,
+    name        text NOT NULL,
+    gender      text NOT NULL,
+    birth_year  smallint NOT NULL,
+    city_id     integer NOT NULL
+);
+COMMENT ON TABLE crew IS 'Съёмочная группа своих проектов — синтетические люди (не люди Wikidata): роль, имя, пол, год рождения, город World';
+COMMENT ON COLUMN crew.id IS 'Человек проекта';
+COMMENT ON COLUMN crew.original_id IS 'Проект';
+COMMENT ON COLUMN crew.role IS 'Роль: director, screenwriter, producer, cinematographer, production_designer, composer, editor, sound, makeup, costume, lead_actor, actor, crew';
+COMMENT ON COLUMN crew.name IS 'Имя и фамилия (выдуманы)';
+COMMENT ON COLUMN crew.gender IS 'Пол: F, M';
+COMMENT ON COLUMN crew.birth_year IS 'Год рождения';
+COMMENT ON COLUMN crew.city_id IS 'Где живёт — город World, мягкая ссылка';
+
+CREATE TABLE shoot_blocks (
+    id          integer NOT NULL,
+    original_id integer NOT NULL,
+    block_no    smallint NOT NULL,
+    kind        text NOT NULL,
+    city_id     integer NOT NULL,
+    starts_on   date NOT NULL,
+    ends_on     date NOT NULL,
+    shoot_days  smallint NOT NULL
+);
+COMMENT ON TABLE shoot_blocks IS 'Блоки съёмок: павильон в Москве или выезд в город, рабочие дни с … по; к выездам — закупки клиента «Свартальвхейм Продакшн» в магазине «Кременъ»';
+COMMENT ON COLUMN shoot_blocks.id IS 'Блок';
+COMMENT ON COLUMN shoot_blocks.original_id IS 'Проект';
+COMMENT ON COLUMN shoot_blocks.block_no IS 'Номер блока в проекте';
+COMMENT ON COLUMN shoot_blocks.kind IS 'Павильон или выезд: pavilion, location';
+COMMENT ON COLUMN shoot_blocks.city_id IS 'Город съёмок — город World, мягкая ссылка';
+COMMENT ON COLUMN shoot_blocks.starts_on IS 'Первый съёмочный день';
+COMMENT ON COLUMN shoot_blocks.ends_on IS 'Последний съёмочный день (по плану)';
+COMMENT ON COLUMN shoot_blocks.shoot_days IS 'Съёмочных дней';
+
+CREATE TABLE production_trips (
+    id         integer NOT NULL,
+    block_id   integer NOT NULL,
+    crew_id    integer NOT NULL,
+    flight_id  integer NOT NULL,
+    direction  text NOT NULL,
+    departs_at timestamptz NOT NULL
+);
+COMMENT ON TABLE production_trips IS 'Перелёты группы на выезды и обратно: человек, рейс авиа (air-data-v1 flights.flight_id, мягкая ссылка), туда или обратно';
+COMMENT ON COLUMN production_trips.id IS 'Перелёт — по вылету';
+COMMENT ON COLUMN production_trips.block_id IS 'Блок';
+COMMENT ON COLUMN production_trips.crew_id IS 'Человек';
+COMMENT ON COLUMN production_trips.flight_id IS 'Рейс авиа — flights.flight_id набора air-data-v1';
+COMMENT ON COLUMN production_trips.direction IS 'Туда или обратно: out, back';
+COMMENT ON COLUMN production_trips.departs_at IS 'Вылет по расписанию (в TSV — секунды Unix, UTC)';
+
+-- ======================================================================
 -- Зрители: пользователи, устройства, подписки, оплаты, покупки, просмотры
 
 CREATE TABLE users (
@@ -536,7 +643,9 @@ CREATE TABLE views (
     id          integer NOT NULL,
     user_id     integer NOT NULL,
     device_id   integer NOT NULL,
-    movie_id    integer NOT NULL,
+    movie_id    integer,
+    original_id integer,
+    episode_no  smallint,
     started_at  timestamptz NOT NULL,
     watched_min integer NOT NULL,
     completed   boolean NOT NULL,
@@ -547,7 +656,9 @@ COMMENT ON TABLE views IS 'Просмотры: кто, на каком устр�
 COMMENT ON COLUMN views.id IS 'Просмотр — по началу';
 COMMENT ON COLUMN views.user_id IS 'Пользователь';
 COMMENT ON COLUMN views.device_id IS 'Устройство';
-COMMENT ON COLUMN views.movie_id IS 'Фильм';
+COMMENT ON COLUMN views.movie_id IS 'Фильм; пусто — своё';
+COMMENT ON COLUMN views.original_id IS 'Свой сериал или фильм';
+COMMENT ON COLUMN views.episode_no IS 'Серия своего сериала';
 COMMENT ON COLUMN views.started_at IS 'Начало (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN views.watched_min IS 'Просмотрено минут (идущий на срез — до среза)';
 COMMENT ON COLUMN views.completed IS 'Досмотрен';
@@ -558,34 +669,40 @@ COMMENT ON COLUMN views.source IS 'Доступ: подписка, прокат,
 -- Сообщество: оценки, рецензии, голоса, списки, подписки на людей, подборки, теги
 
 CREATE TABLE ratings (
-    user_id  integer NOT NULL,
-    movie_id integer NOT NULL,
-    rating   smallint NOT NULL,
-    rated_at timestamptz NOT NULL,
-    changes  smallint NOT NULL
+    id          integer NOT NULL,
+    user_id     integer NOT NULL,
+    movie_id    integer,
+    original_id integer,
+    rating      smallint NOT NULL,
+    rated_at    timestamptz NOT NULL,
+    changes     smallint NOT NULL
 );
-COMMENT ON TABLE ratings IS 'Оценки фильмов: последняя оценка пользователя и число её правок';
+COMMENT ON TABLE ratings IS 'Оценки фильмов и своих проектов: последняя оценка пользователя и число её правок';
+COMMENT ON COLUMN ratings.id IS 'Оценка — по моменту первой оценки';
 COMMENT ON COLUMN ratings.user_id IS 'Пользователь';
-COMMENT ON COLUMN ratings.movie_id IS 'Фильм';
+COMMENT ON COLUMN ratings.movie_id IS 'Фильм; пусто — своё';
+COMMENT ON COLUMN ratings.original_id IS 'Свой сериал или фильм (оценка — целиком)';
 COMMENT ON COLUMN ratings.rating IS 'Оценка 1–10';
 COMMENT ON COLUMN ratings.rated_at IS 'Момент последней оценки (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN ratings.changes IS 'Сколько раз оценку меняли';
 
 CREATE TABLE reviews (
-    id         integer NOT NULL,
-    user_id    integer NOT NULL,
-    movie_id   integer NOT NULL,
-    rating     smallint NOT NULL,
-    title      text NOT NULL,
-    body       text NOT NULL,
-    created_at timestamptz NOT NULL,
-    edited_at  timestamptz,
-    status     text NOT NULL
+    id          integer NOT NULL,
+    user_id     integer NOT NULL,
+    movie_id    integer,
+    original_id integer,
+    rating      smallint NOT NULL,
+    title       text NOT NULL,
+    body        text NOT NULL,
+    created_at  timestamptz NOT NULL,
+    edited_at   timestamptz,
+    status      text NOT NULL
 );
 COMMENT ON TABLE reviews IS 'Рецензии по-русски: оценка автора на момент рецензии, заголовок, текст';
 COMMENT ON COLUMN reviews.id IS 'Рецензия — по моменту';
 COMMENT ON COLUMN reviews.user_id IS 'Автор';
-COMMENT ON COLUMN reviews.movie_id IS 'Фильм';
+COMMENT ON COLUMN reviews.movie_id IS 'Фильм; пусто — своё';
+COMMENT ON COLUMN reviews.original_id IS 'Свой сериал или фильм';
 COMMENT ON COLUMN reviews.rating IS 'Оценка автора на момент рецензии';
 COMMENT ON COLUMN reviews.title IS 'Заголовок';
 COMMENT ON COLUMN reviews.body IS 'Текст';
@@ -606,15 +723,19 @@ COMMENT ON COLUMN review_votes.useful IS 'Полезна';
 COMMENT ON COLUMN review_votes.voted_at IS 'Момент голоса (в TSV — секунды Unix, UTC)';
 
 CREATE TABLE watchlist (
+    id             integer NOT NULL,
     user_id        integer NOT NULL,
-    movie_id       integer NOT NULL,
+    movie_id       integer,
+    original_id    integer,
     added_at       timestamptz NOT NULL,
     removed_at     timestamptz,
     removed_reason text
 );
 COMMENT ON TABLE watchlist IS 'Списки «посмотреть»: фильм добавлен, убран (посмотрел или передумал)';
+COMMENT ON COLUMN watchlist.id IS 'Запись — по моменту добавления';
 COMMENT ON COLUMN watchlist.user_id IS 'Пользователь';
-COMMENT ON COLUMN watchlist.movie_id IS 'Фильм';
+COMMENT ON COLUMN watchlist.movie_id IS 'Фильм; пусто — своё';
+COMMENT ON COLUMN watchlist.original_id IS 'Свой сериал или фильм';
 COMMENT ON COLUMN watchlist.added_at IS 'Добавлен (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN watchlist.removed_at IS 'Убран; пусто — в списке на срез (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN watchlist.removed_reason IS 'Почему убран: watched, dropped';

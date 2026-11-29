@@ -45,6 +45,10 @@ import java.util.TreeSet;
  *
  * <p>Заложено ({@code shared_address}): несколько групп аккаунтов, заведённых один за другим на одну точку
  * (одинаковые координаты у разных клиентов).
+ *
+ * <p>Один клиент — не из модели: {@code ООО «Свартальвхейм Продакшн»} ({@link Production}), производящая компания
+ * кинотеатра; зарегистрирован 12.03.2024 в Москве, сам по модели не покупает (активность 0), заказы — по плану
+ * съёмок; адреса — офис и площадки в городах выездов (вид «работа»).
  */
 public final class CustomerModule implements Module {
     public static final String NAME = "customers";
@@ -203,6 +207,9 @@ public final class CustomerModule implements Module {
             }
         }
 
+        Production prod = Production.plan(geo, cal, ctx.stream("customers.production"), winStart, winEnd);
+        long prodDay = Production.REGISTERED.toEpochDay();
+        C prodC = null;
         RandomStreams.Stream days = ctx.stream("customers.days");
         RandomStreams.Stream reg = ctx.stream("customers.registrations");
         RandomStreams.Stream addr = ctx.stream("customers.addresses");
@@ -233,6 +240,10 @@ public final class CustomerModule implements Module {
                 x.addr = ringSt.at(gj[0], 1000 + gj[1]);
                 today.add(x);
             }
+            if (day == prodDay) {
+                prodC = production(ctx.stream("customers.production").at(0), prod);
+                today.add(prodC);
+            }
             today.sort(Comparator.comparingInt((C x) -> x.reg).thenComparingLong(x -> x.order));
             cs.ensure(cs.n + today.size());
             for (C x : today) {
@@ -261,6 +272,16 @@ public final class CustomerModule implements Module {
                     cs.companies.add(x.companyName);
                 } else {
                     cs.companyRef[k] = -1;
+                }
+                if (x == prodC) {
+                    cs.productionId = k + 1;
+                    cs.production = prod;
+                    Rng ra = ctx.stream("customers.production").at(1);
+                    for (Production.Site s : prod.sites) {
+                        double[] p = point(ra, s.city(), 0.8);
+                        if (s.at() < winEnd) ad.add(k + 1, s.city(), p[0], p[1], 1, s.at(), -1);
+                    }
+                    continue;
                 }
                 addresses(x, k + 1, ad, winEnd);
             }
@@ -296,6 +317,12 @@ public final class CustomerModule implements Module {
             ctx.planted().add("shared_address", sharedAddr[i]);
         }
         cs.seal(aCust, aCity, aLat, aLon, aKind, aCreated, sharedAddr, sharedGroup);
+        if (cs.productionId > 0) {
+            // площадки — адреса компании по порядку заведения (офис первым)
+            int[] own = cs.addressesOf(cs.productionId);
+            if (own.length != prod.sites.size()) throw new IllegalStateException("адресов компании " + own.length + ", площадок " + prod.sites.size());
+            cs.productionAddr = own;
+        }
 
         TableSink sc = ctx.streamSink("customers");
         for (int id = 1; id <= cs.n; id++) {
@@ -443,6 +470,29 @@ public final class CustomerModule implements Module {
                 x.moveCity = nc;
             }
         }
+        return x;
+    }
+
+    /** Производящая компания кинотеатра: Москва, b2b, сама по модели не покупает; первый заказ — первый по плану. */
+    private C production(Rng r, Production prod) {
+        C x = new C();
+        x.city = prod.moscow;
+        x.reg = Math.toIntExact(prod.registeredAt);
+        x.order = 2_000_000L;
+        boolean female = r.chance(0.5);
+        x.birth = 1979 + r.nextInt(12);
+        x.gender = (byte) (female ? 1 : 0);
+        x.firstName = PersonNames.pickFirst(r, female, x.birth);
+        x.surname = PersonNames.pickSurname(r);
+        x.acquired = 5;
+        x.device = 0;
+        x.flags = Customers.B2B | Customers.BUYER;
+        x.first = prod.orders.isEmpty() ? Math.toIntExact(horizon - 1) : Math.toIntExact(prod.orders.getFirst().t());
+        x.churn = Customers.NEVER;
+        x.activity = 0;
+        x.basket = 1;
+        x.favDepts = favorites(r, female, 40, true);
+        x.companyName = io.hammerhall.data.core.world.Productions.COMPANY;
         return x;
     }
 

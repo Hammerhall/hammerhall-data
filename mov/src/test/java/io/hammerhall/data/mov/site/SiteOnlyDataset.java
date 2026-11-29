@@ -96,7 +96,7 @@ final class SiteOnlyDataset implements Dataset {
 
     @Override
     public List<Module> modules() {
-        site = new SiteModule(List.of("cinema"), ctx -> input, ctx -> codes, texts);
+        site = new SiteModule(List.of("cinema"), ctx -> input, ctx -> codes, ctx -> StubInput.flights(), texts);
         return List.of(new MoviesOnly(input), site);
     }
 

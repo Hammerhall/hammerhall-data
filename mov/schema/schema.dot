@@ -57,6 +57,15 @@ digraph schema {
     "promo_codes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>promo_codes</B><BR/>Промокоды</TD></TR></TABLE>>];
     "catalog" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>catalog</B><BR/>Каталог</TD></TR></TABLE>>];
   }
+  subgraph "cluster_originals" {
+    label=<<B>Своё кино</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "originals" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>originals</B><BR/>Своё кино</TD></TR></TABLE>>];
+    "original_episodes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>original_episodes</B><BR/>Серии</TD></TR></TABLE>>];
+    "crew" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>crew</B><BR/>Группа</TD></TR></TABLE>>];
+    "shoot_blocks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>shoot_blocks</B><BR/>Блоки съёмок</TD></TR></TABLE>>];
+    "production_trips" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>production_trips</B><BR/>Перелёты группы</TD></TR></TABLE>>];
+  }
   subgraph "cluster_viewers" {
     label=<<B>Зрители</B>>;
     style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
@@ -113,6 +122,12 @@ digraph schema {
   "movies" -> "movies_settings";
   "places" -> "movies_settings";
   "plans" -> "plan_prices";
+  "genres" -> "originals";
+  "originals" -> "original_episodes";
+  "originals" -> "crew";
+  "originals" -> "shoot_blocks";
+  "shoot_blocks" -> "production_trips";
+  "crew" -> "production_trips";
   "promo_codes" -> "users" [style=dashed];
   "users" -> "devices";
   "users" -> "subscriptions";
@@ -129,15 +144,19 @@ digraph schema {
   "movies" -> "purchases";
   "users" -> "views";
   "devices" -> "views";
-  "movies" -> "views";
+  "movies" -> "views" [style=dashed];
+  "originals" -> "views" [style=dashed];
   "users" -> "ratings";
-  "movies" -> "ratings";
+  "movies" -> "ratings" [style=dashed];
+  "originals" -> "ratings" [style=dashed];
   "users" -> "reviews";
-  "movies" -> "reviews";
+  "movies" -> "reviews" [style=dashed];
+  "originals" -> "reviews" [style=dashed];
   "reviews" -> "review_votes";
   "users" -> "review_votes";
   "users" -> "watchlist";
-  "movies" -> "watchlist";
+  "movies" -> "watchlist" [style=dashed];
+  "originals" -> "watchlist" [style=dashed];
   "users" -> "follows";
   "users" -> "collections";
   "collections" -> "collection_items";

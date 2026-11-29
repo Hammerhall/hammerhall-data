@@ -49,6 +49,8 @@ final class Life {
     /** Доля отмен, которые — переход на тариф ниже: в марте 2026 и в прочие месяцы. */
     static final double SWITCH_MARCH = 0.35, SWITCH_OTHER = 0.06;
     static final double P_RETURN = 0.5;
+    /** Свои сериалы: досмотрел серию — следующая (если вышла) в ближайшие дни; сразу же, «запоем». */
+    static final double P_NEXT_EPISODE = 0.92, P_BINGE = 0.45;
     /** Подписка по коду активации → платная: {@code 0,30 + 0,30 × склонность к подписке} (≈ 0,52 у канала partner). */
     static final double CODE_CONVERT = 0.30, CODE_CONVERT_PROP = 0.30;
     /** Неудачное списание по способу (карта, СБП, кошелёк, телефон); у «хрупких» карт — {@link #FAIL_FRAGILE}. */
@@ -59,6 +61,11 @@ final class Life {
     static final double P_DOUBLE = 0.002, P_REFUND_PURCHASE = 0.01, P_REFUND_SUB = 0.002;
     static final double P_LONG_VIEW = 0.01;
     static final double P_NOVEL = 0.16;
+    /**
+     * Своё кино на главной: доля выборов подписчика из своих проектов — свежая премьера заметнее (вес спадает за
+     * 4 недели), но и прежние смотрят; не зависит от размера каталога профиля.
+     */
+    static final double P_OWN = 0.08, OWN_BASE = 0.05, OWN_DAYS = 12.0;
     static final double P_NO_VIEW_RATING = 0.0005;
     /** Рецензия на новую оценку у рецензента (× вес рецензента, до 2). */
     static final double P_REVIEW = 1.0;
@@ -78,6 +85,8 @@ final class Life {
     private final boolean[] reviewable;
     private final int[][] seriesNext;
     private final int[] seriesPrev;
+    /** Свои проекты: запись проекта (первая серия или фильм) по порядку входа. */
+    private final int[] ownCanon;
     /** Фильмы профиля по жанрам с постоянным весом — для оценок «смотрел раньше» и подборок. */
     private final int[][] profPool;
     private final double[][] profCum;
@@ -155,18 +164,21 @@ final class Life {
             seriesNext[p[0]] = cur == null ? new int[]{p[1]} : append(cur, p[1]);
             if (seriesPrev[p[1]] < 0) seriesPrev[p[1]] = p[0];
         }
+        List<Integer> oc = new ArrayList<>();
+        for (int i = in.real(); i < nm; i++) if (in.canonical(i) == i) oc.add(i);
+        ownCanon = oc.stream().mapToInt(Integer::intValue).toArray();
         profPool = new int[25][];
         profCum = new double[25][];
         for (int g = 0; g < 25; g++) {
             List<Integer> l = new ArrayList<>();
-            for (int i = 0; i < nm; i++) {
+            for (int i = 0; i < in.real(); i++) {
                 int[] gs = movies.get(i).genres();
                 if (g == 0 ? gs.length == 0 : movies.get(i).hasGenre(g)) l.add(i);
             }
             profPool[g] = l.stream().mapToInt(Integer::intValue).toArray();
             profCum[g] = new double[profPool[g].length];
             double s = 0;
-            for (int k = 0; k < profPool[g].length; k++) profCum[g][k] = s += Catalog.staticWeight(movies.get(profPool[g][k]), nm);
+            for (int k = 0; k < profPool[g].length; k++) profCum[g][k] = s += Catalog.staticWeight(movies.get(profPool[g][k]), in.real());
         }
         dayBase = SiteRules.SERVICE_START.toEpochDay() - 2;
         int nd = (int) (SiteRules.HORIZON.toEpochDay() - dayBase + 4);
@@ -732,6 +744,10 @@ final class Life {
 
     /** Окно каталога для просмотра в момент {@code t} в режиме доступа или {@code -1}. */
     private int choose(long t, int mode, Rng r) {
+        if (mode == M_SUB && ownCanon.length > 0 && r.chance(P_OWN)) {
+            int w = own(t, r);
+            if (w >= 0) return w;
+        }
         if (mode != M_RENT && r.chance(P_NOVEL)) {
             int lo = cat.addedFrom(t - 21 * SiteRules.DAY), hi = cat.addedFrom(t + 1);
             for (int tries = 0; hi > lo && tries < 6; tries++) {
@@ -741,6 +757,7 @@ final class Life {
                 if (!fits(w, t, mode)) continue;
                 if (aud.affinity(u, movies.get(cat.movie[w]).genres()) < 0 && r.chance(0.7)) continue;
                 if (seen(cat.movie[w]) && !r.chance(0.03)) continue;
+                if (in.original(cat.movie[w])) continue; // своё — своей веткой
                 return w;
             }
         }
@@ -761,7 +778,33 @@ final class Life {
             if (!r.chance(StrictMath.exp(aud.rankSens[u] * 0.45 * Math.min(0, m.rank() - 9.5)))) continue;
             int mi = cat.movie[w];
             if (seen(mi) && !r.chance(0.04)) continue;
-            if (seriesPrev[mi] >= 0 && !seen(seriesPrev[mi]) && r.chance(0.85)) continue;
+            if (seriesPrev[mi] >= 0 && !seen(seriesPrev[mi]) && r.chance(in.original(mi) ? 0.98 : 0.85)) continue;
+            return w;
+        }
+        return -1;
+    }
+
+    /** Своё с главной: проект по весу свежести премьеры, у сериала — первая непросмотренная вышедшая серия. */
+    private int own(long t, Rng r) {
+        double[] wt = new double[ownCanon.length];
+        double sum = 0;
+        for (int k = 0; k < ownCanon.length; k++) {
+            int c = ownCanon[k];
+            long at = cat.added[cat.first[c]];
+            if (at > t) continue;
+            wt[k] = OWN_BASE + StrictMath.exp(-(t - at) / (double) SiteRules.DAY / OWN_DAYS);
+            sum += wt[k];
+        }
+        for (int tries = 0; tries < 3 && sum > 0; tries++) {
+            double x = r.nextDouble() * sum;
+            int k = 0;
+            while (k < wt.length - 1 && (x -= wt[k]) >= 0) k++;
+            if (wt[k] == 0) continue;
+            int m = nextUnseen(ownCanon[k], t);
+            if (seen(m)) continue;
+            int w = cat.windowAt(m, t);
+            if (w < 0 || !fits(w, t, M_SUB)) continue;
+            if (aud.affinity(u, movies.get(m).genres()) < 0 && r.chance(0.6)) continue;
             return w;
         }
         return -1;
@@ -834,7 +877,11 @@ final class Life {
             if (pendingNext >= 0 && t >= pendingFrom && t < pendingTo && !companion) {
                 int w = cat.windowAt(pendingNext, t);
                 if (w >= 0 && fits(w, t, mode)) window = w;
-                else if (w >= 0 && fits(w, t, M_RENT)) {
+                else if (w >= 0 && s != null && in.original(pendingNext) && fits(w, t, M_SUB)) {
+                    // свой сериал — только по подписке: подписчик продолжает его и в сеанс «проката»
+                    window = w;
+                    mode = M_SUB;
+                } else if (w >= 0 && fits(w, t, M_RENT)) {
                     window = w;
                     mode = M_RENT;
                 }
@@ -845,7 +892,7 @@ final class Life {
                 for (Watch e : out.watch) if (e.removed < 0 && e.added <= t && t < e.dropAt) active.add(e);
                 Watch wl = active.isEmpty() ? null : active.get(r.nextInt(active.size()));
                 if (wl != null) {
-                    int w = cat.windowAt(wl.movie, t);
+                    int w = cat.windowAt(in.original(wl.movie) ? nextUnseen(wl.movie, t) : wl.movie, t);
                     if (w >= 0 && fits(w, t, mode)) {
                         window = w;
                         fromList = wl;
@@ -967,7 +1014,7 @@ final class Life {
         long vEnd = t + watched * SiteRules.MINUTE;
         if (fromList != null || !out.watch.isEmpty()) {
             for (Watch wl : out.watch) {
-                if (wl.movie == movie && wl.removed < 0 && wl.added <= t && t < wl.dropAt) {
+                if (wl.movie == in.canonical(movie) && wl.removed < 0 && wl.added <= t && t < wl.dropAt) {
                     wl.removed = t;
                     wl.watched = true;
                 }
@@ -997,6 +1044,18 @@ final class Life {
             completedAt.put(movie, (int) (t / SiteRules.DAY));
         }
         afterView(movie, completed, watchedBefore + watched >= 0.3 * runtime, vEnd, r);
+        // свой сериал: следующая серия — в ближайшие дни, иногда сразу же
+        if (completed && in.original(movie) && seriesNext[movie] != null && r.chance(P_NEXT_EPISODE)) {
+            // следующая ещё не вышла (по четвергам раз в неделю) — ждут её выхода
+            int nx = seriesNext[movie][0];
+            long out = cat.first[nx] < cat.first[nx + 1] ? cat.added[cat.first[nx]] : Long.MAX_VALUE;
+            pendingNext = nx;
+            pendingFrom = Math.max(vEnd, out);
+            pendingTo = pendingFrom + 14 * SiteRules.DAY;
+            if (out <= vEnd && q.kind == K_VIEW && r.chance(P_BINGE)) {
+                heap.add(req(vEnd + 60 + r.nextInt(900), K_VIEW, q.day, 3000 + q.idx, viewSt.at(key, q.day, 3000 + q.idx)));
+            }
+        }
         // второй зритель семьи — почти одновременно на другом устройстве
         if (!companion && q.kind == K_VIEW && source == 0 && plan.streams() > 1 && avail.size() > 1
                 && r.chance(plan.streams() >= 4 ? 0.35 : 0.12)) {
@@ -1045,18 +1104,22 @@ final class Life {
 
     private void afterView(int movie, boolean completed, boolean enough, long vEnd, Rng r) {
         boolean rater = aud.has(u, Audience.RATER);
-        Rating rt = out.ratings.get(movie);
+        int item = in.canonical(movie); // свой сериал оценивают целиком
+        boolean own = in.original(movie);
+        Rating rt = out.ratings.get(item);
         double a = r.nextDouble(), lag1 = r.nextDouble();
         long lag = lag1 < 0.85 ? 30 + (long) (r.exponential(25) * SiteRules.MINUTE) : (long) (r.exponential(1.5) * SiteRules.DAY) + 60;
         long t = vEnd + lag;
         if (rt == null) {
             double p = rater ? (completed ? P_RATE_DONE : enough ? P_RATE_PART : 0) : (completed ? P_RATE_OTHER : 0);
             if (a >= p) return;
-            rt = new Rating(movie);
+            rt = new Rating(item);
             int v = rate(movie, completed, t, r);
             rt.add(t, v);
-            out.ratings.put(movie, rt);
-            if (completed && v >= 8 && seriesNext[movie] != null && r.chance(0.45)) {
+            out.ratings.put(item, rt);
+            if (own) {
+                // следующая серия — выше, у просмотра
+            } else if (completed && v >= 8 && seriesNext[movie] != null && r.chance(0.45)) {
                 pendingNext = seriesNext[movie][0];
                 pendingFrom = t + SiteRules.DAY;
                 pendingTo = t + 10 * SiteRules.DAY;
@@ -1065,8 +1128,8 @@ final class Life {
                 pendingFrom = t + SiteRules.DAY;
                 pendingTo = t + 10 * SiteRules.DAY;
             }
-            if (aud.has(u, Audience.REVIEWER) && r.chance(P_REVIEW * Math.min(2.0, aud.quality[u])) && reviewable[movie]) review(movie, t, r);
-            if (aud.has(u, Audience.TAGGER) && r.chance(0.6)) tags(movie, t, r);
+            if (aud.has(u, Audience.REVIEWER) && r.chance(P_REVIEW * Math.min(2.0, aud.quality[u])) && reviewable[item]) review(item, t, r);
+            if (aud.has(u, Audience.TAGGER) && r.chance(0.6) && !own) tags(movie, t, r);
         } else if (rater && completed && a < 0.05 && t > rt.at[rt.n - 1]) {
             int old = rt.value[rt.n - 1];
             int step = r.chance(0.5) ? 1 : -1;
@@ -1108,7 +1171,7 @@ final class Life {
     // ================================================================ список «посмотреть»
 
     private void watchAdd(long t, Rng r) {
-        int w = -1;
+        int w = ownCanon.length > 0 && r.chance(P_OWN) ? own(t, r) : -1; // своё с главной — тоже в список
         for (int tries = 0; tries < 8 && w < 0; tries++) {
             int g = aud.favoriteGenre(u, r);
             double ws = cat.poolWeight(Catalog.SUB, g), wr = cat.poolWeight(Catalog.RENT_BUY, g), wf = cat.poolWeight(Catalog.FREE, g);
@@ -1119,7 +1182,7 @@ final class Life {
         }
         long drop = t + SiteRules.HOUR + (long) (r.exponential(WATCH_DAYS) * SiteRules.DAY);
         if (w < 0) return;
-        int movie = cat.movie[w];
+        int movie = in.canonical(cat.movie[w]);
         for (Watch x : out.watch) if (x.movie == movie && (x.removed < 0 ? t < x.dropAt : t < x.removed)) return;
         for (Watch x : out.watch) if (x.movie == movie && x.added == t) return;
         Watch e = new Watch();
@@ -1127,6 +1190,17 @@ final class Life {
         e.added = t;
         e.dropAt = drop;
         out.watch.add(e);
+    }
+
+    /** Первая серия своего сериала (от записи проекта), не досмотренная и вышедшая к {@code t}; иначе — сама запись. */
+    private int nextUnseen(int item, long t) {
+        int m = item;
+        for (int k = 0; k < 40; k++) {
+            if (!seen(m)) return cat.windowAt(m, t) >= 0 ? m : item;
+            if (seriesNext[m] == null) return item;
+            m = seriesNext[m][0];
+        }
+        return item;
     }
 
     // ================================================================ подборки и подписки на людей
@@ -1150,7 +1224,9 @@ final class Life {
             java.util.Set<Integer> inCol = new java.util.HashSet<>();
             // оценённые фильмы жанра — по моменту первой оценки: к пункту подборки — только оценённые раньше него
             List<Rating> liked = new ArrayList<>();
-            for (Rating rt : out.ratings.values()) if (movies.get(rt.movie).hasGenre(col.genre)) liked.add(rt);
+            for (Rating rt : out.ratings.values()) {
+                if (!in.original(rt.movie) && movies.get(rt.movie).hasGenre(col.genre)) liked.add(rt); // в подборки — только фильмы
+            }
             liked.sort((p, q) -> p.at[0] != q.at[0] ? Long.compare(p.at[0], q.at[0]) : Integer.compare(p.movie, q.movie));
             for (int i = 0; i < items; i++) {
                 if (i > 0) it += (long) (r.exponential(i < 5 ? 0.02 : 3) * SiteRules.DAY) + 30;

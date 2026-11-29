@@ -5,6 +5,7 @@ import io.hammerhall.data.core.check.PublicNames;
 import io.hammerhall.data.core.gen.Planted;
 import io.hammerhall.data.core.gen.Profile;
 import io.hammerhall.data.core.time.Period;
+import io.hammerhall.data.core.world.Productions;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -34,10 +35,10 @@ final class SiteAudit {
 
     /**
      * Что самопроверке известно, кроме таблиц: фильмы профиля, справочник городов, окно и срез, профиль, коды магазина
-     * «Кременъ» (вход) и коды профиля (та же доля, что у аудитории).
+     * «Кременъ» (вход) и коды профиля (та же доля, что у аудитории), рейсы авиа (вход) — для перелётов своего кино.
      */
     record Inputs(SiteInput in, Cities cities, long w0, long cutoff, Profile profile, int tags, StoreCodes codes,
-                  Set<String> profileCodes) {
+                  Set<String> profileCodes, Flights flights) {
     }
 
     static final long DAY = SiteRules.DAY;
@@ -72,6 +73,8 @@ final class SiteAudit {
     static final double CODE_CONVERSION = 0.52, CODE_CONVERSION_HALF = 0.04;
     static final double[] ACTIVATED = Activations.P_ACT;
     static final double ACTIVATED_HALF = 0.04;
+    /** Своё кино: доля просмотров (своё — на главной, по подписке) и всплеск премьеры — первые 3 недели к неделям 10–19. */
+    static final double OWN_SHARE = 0.105, OWN_SHARE_HALF = 0.025, OWN_PREMIERE_MIN = 1.8;
 
     // ================================================================ таблицы
 
@@ -145,6 +148,20 @@ final class SiteAudit {
         Map<Integer, String> collectionTitle = new HashMap<>();
         List<String> tagNames = new ArrayList<>();
         Map<Integer, Integer> movieIndex = new HashMap<>();
+        // своё кино: строки таблиц как есть; окна своего (запись входа → [вышла, −1, подписка, −1, −1, −1])
+        Map<Integer, String[]> orig = new java.util.TreeMap<>();
+        List<String[]> origEpisodes = new ArrayList<>(), crew = new ArrayList<>(), blocks = new ArrayList<>(), trips = new ArrayList<>();
+        Map<Integer, List<long[]>> owin = new HashMap<>();
+    }
+
+    /** Запись входа своего: проект и серия (у фильма — 0). */
+    static int entry(int original, int episode) {
+        return Originals.ID_BASE + original * 100 + Math.max(1, episode);
+    }
+
+    /** Запись, на которую ложатся оценка, рецензия и список: у своего — первая серия, у фильма снимка — он сам. */
+    static int canon(int id) {
+        return id >= Originals.ID_BASE ? Originals.ID_BASE + (id - Originals.ID_BASE) / 100 * 100 + 1 : id;
     }
 
     private static long[] grow(long[] a, int n) {
@@ -182,6 +199,20 @@ final class SiteAudit {
         Tsv.read(dir, "promo_codes", "id\tcode\tkind\tvalue\tpartner\tvalid_from\tvalid_to\tmax_uses", f -> d.promo.put(Tsv.i(f[0]),
                 new long[]{idx(SiteSchema.PROMO_KINDS, f[2]), Tsv.i(f[3]), Tsv.bool(f[4]) ? 1 : 0, LocalDate.parse(f[5]).toEpochDay(),
                         LocalDate.parse(f[6]).toEpochDay(), Tsv.num(f[7])}));
+        Tsv.read(dir, "originals", "id\ttitle\ttitle_en\tkind\tgenre_id\tgenre2_id\tepisodes\truntime_min\tbudget_rub\tage_rating"
+                + "\tgreenlit_on\tshoot_from\tshoot_to\tpremiere_at\texclusive_until\tstatus", f -> d.orig.put(Tsv.i(f[0]), f.clone()));
+        Tsv.read(dir, "original_episodes", "original_id\tepisode_no\ttitle\truntime_min\treleased_at", f -> d.origEpisodes.add(f.clone()));
+        Tsv.read(dir, "crew", "id\toriginal_id\trole\tname\tgender\tbirth_year\tcity_id", f -> d.crew.add(f.clone()));
+        Tsv.read(dir, "shoot_blocks", "id\toriginal_id\tblock_no\tkind\tcity_id\tstarts_on\tends_on\tshoot_days", f -> d.blocks.add(f.clone()));
+        Tsv.read(dir, "production_trips", "id\tblock_id\tcrew_id\tflight_id\tdirection\tdeparts_at", f -> d.trips.add(f.clone()));
+        for (String[] o : d.orig.values()) {
+            if (o[3].equals("film") && !o[13].isEmpty()) {
+                d.owin.put(entry(Tsv.i(o[0]), 0), List.of(new long[]{Tsv.num(o[13]), -1, Catalog.SUB, -1, -1, -1}));
+            }
+        }
+        for (String[] e : d.origEpisodes) {
+            d.owin.put(entry(Tsv.i(e[0]), Tsv.i(e[1])), List.of(new long[]{Tsv.num(e[4]), -1, Catalog.SUB, -1, -1, -1}));
+        }
         d.uReg = new long[1024];
         d.uDel = new long[1024];
         d.uCity = new int[1024];
@@ -363,7 +394,8 @@ final class SiteAudit {
         d.vDone = new boolean[1024];
         d.vQuality = new byte[1024];
         d.vSource = new byte[1024];
-        Tsv.read(dir, "views", "id\tuser_id\tdevice_id\tmovie_id\tstarted_at\twatched_min\tcompleted\tquality\tsource", f -> {
+        Tsv.read(dir, "views", "id\tuser_id\tdevice_id\tmovie_id\toriginal_id\tepisode_no\tstarted_at\twatched_min\tcompleted\tquality"
+                + "\tsource", f -> {
             int n = d.nv;
             d.vUser = grow(d.vUser, n);
             d.vDev = grow(d.vDev, n);
@@ -375,12 +407,12 @@ final class SiteAudit {
             d.vSource = grow(d.vSource, n);
             d.vUser[n] = Tsv.i(f[1]);
             d.vDev[n] = Tsv.i(f[2]);
-            d.vMovie[n] = Tsv.i(f[3]);
-            d.vAt[n] = Tsv.num(f[4]);
-            d.vWatched[n] = Tsv.i(f[5]);
-            d.vDone[n] = Tsv.bool(f[6]);
-            d.vQuality[n] = (byte) idx(SiteSchema.QUALITIES, f[7]);
-            d.vSource[n] = (byte) idx(SiteSchema.SOURCES, f[8]);
+            d.vMovie[n] = f[3].isEmpty() ? entry(Tsv.i(f[4]), Tsv.i(f[5])) : Tsv.i(f[3]);
+            d.vAt[n] = Tsv.num(f[6]);
+            d.vWatched[n] = Tsv.i(f[7]);
+            d.vDone[n] = Tsv.bool(f[8]);
+            d.vQuality[n] = (byte) idx(SiteSchema.QUALITIES, f[9]);
+            d.vSource[n] = (byte) idx(SiteSchema.SOURCES, f[10]);
             d.nv++;
         });
         d.rUser = new int[1024];
@@ -388,18 +420,19 @@ final class SiteAudit {
         d.rValue = new int[1024];
         d.rChanges = new int[1024];
         d.rAt = new long[1024];
-        Tsv.read(dir, "ratings", "user_id\tmovie_id\trating\trated_at\tchanges", f -> {
+        Tsv.read(dir, "ratings", "id\tuser_id\tmovie_id\toriginal_id\trating\trated_at\tchanges", f -> {
             int n = d.nr;
             d.rUser = grow(d.rUser, n);
             d.rMovie = grow(d.rMovie, n);
             d.rValue = grow(d.rValue, n);
             d.rChanges = grow(d.rChanges, n);
             d.rAt = grow(d.rAt, n);
-            d.rUser[n] = Tsv.i(f[0]);
-            d.rMovie[n] = Tsv.i(f[1]);
-            d.rValue[n] = Tsv.i(f[2]);
-            d.rAt[n] = Tsv.num(f[3]);
-            d.rChanges[n] = Tsv.i(f[4]);
+            if (Tsv.i(f[0]) != n + 1) throw new IllegalStateException("ratings: id " + f[0] + " не по порядку");
+            d.rUser[n] = Tsv.i(f[1]);
+            d.rMovie[n] = f[2].isEmpty() ? entry(Tsv.i(f[3]), 1) : Tsv.i(f[2]);
+            d.rValue[n] = Tsv.i(f[4]);
+            d.rAt[n] = Tsv.num(f[5]);
+            d.rChanges[n] = Tsv.i(f[6]);
             d.nr++;
         });
         d.wUser = new int[1024];
@@ -410,7 +443,7 @@ final class SiteAudit {
         d.wHidden = new boolean[1024];
         d.wTitle = new String[1024];
         d.wBody = new String[1024];
-        Tsv.read(dir, "reviews", "id\tuser_id\tmovie_id\trating\ttitle\tbody\tcreated_at\tedited_at\tstatus", f -> {
+        Tsv.read(dir, "reviews", "id\tuser_id\tmovie_id\toriginal_id\trating\ttitle\tbody\tcreated_at\tedited_at\tstatus", f -> {
             int n = d.nw;
             d.wUser = grow(d.wUser, n);
             d.wMovie = grow(d.wMovie, n);
@@ -421,19 +454,22 @@ final class SiteAudit {
             d.wTitle = grow(d.wTitle, n);
             d.wBody = grow(d.wBody, n);
             d.wUser[n] = Tsv.i(f[1]);
-            d.wMovie[n] = Tsv.i(f[2]);
-            d.wRating[n] = Tsv.i(f[3]);
-            d.wTitle[n] = f[4];
-            d.wBody[n] = f[5];
-            d.wAt[n] = Tsv.num(f[6]);
-            d.wEdit[n] = Tsv.num(f[7]);
-            d.wHidden[n] = f[8].equals("hidden");
+            d.wMovie[n] = f[2].isEmpty() ? entry(Tsv.i(f[3]), 1) : Tsv.i(f[2]);
+            d.wRating[n] = Tsv.i(f[4]);
+            d.wTitle[n] = f[5];
+            d.wBody[n] = f[6];
+            d.wAt[n] = Tsv.num(f[7]);
+            d.wEdit[n] = Tsv.num(f[8]);
+            d.wHidden[n] = f[9].equals("hidden");
             d.nw++;
         });
         Tsv.read(dir, "review_votes", "review_id\tuser_id\tuseful\tvoted_at",
                 f -> d.votes.add(new long[]{Tsv.i(f[0]), Tsv.i(f[1]), Tsv.bool(f[2]) ? 1 : 0, Tsv.num(f[3])}));
-        Tsv.read(dir, "watchlist", "user_id\tmovie_id\tadded_at\tremoved_at\tremoved_reason", f -> d.watch.add(new long[]{Tsv.i(f[0]),
-                Tsv.i(f[1]), Tsv.num(f[2]), Tsv.num(f[3]), f[4].isEmpty() ? -1 : f[4].equals("watched") ? 1 : 0}));
+        Tsv.read(dir, "watchlist", "id\tuser_id\tmovie_id\toriginal_id\tadded_at\tremoved_at\tremoved_reason", f -> {
+            if (Tsv.i(f[0]) != d.watch.size() + 1) throw new IllegalStateException("watchlist: id " + f[0] + " не по порядку");
+            d.watch.add(new long[]{Tsv.i(f[1]), f[2].isEmpty() ? entry(Tsv.i(f[3]), 1) : Tsv.i(f[2]), Tsv.num(f[4]), Tsv.num(f[5]),
+                    f[6].isEmpty() ? -1 : f[6].equals("watched") ? 1 : 0});
+        });
         Tsv.read(dir, "follows", "follower_id\tfollowee_id\tfollowed_at\tunfollowed_at",
                 f -> d.follows.add(new long[]{Tsv.i(f[0]), Tsv.i(f[1]), Tsv.num(f[2]), Tsv.num(f[3])}));
         Tsv.read(dir, "collections", "id\tuser_id\ttitle\tis_public\tcreated_at", f -> {
@@ -580,10 +616,10 @@ final class SiteAudit {
         void all() {
             Runnable[] parts = {this::ddl, this::users, this::devices, this::subscriptions, this::activations, this::payments, this::catalog,
                     this::purchases, this::views, this::concurrency, this::ratings, this::reviews, this::votesAndFollows,
-                    this::watchAndCollections, this::time, this::texts, this::patterns};
+                    this::watchAndCollections, this::time, this::texts, this::originals, this::patterns};
             String[] names = {"ограничения DDL", "пользователи", "устройства", "подписки", "коды активации", "оплаты", "каталог", "покупки",
                     "просмотры", "одновременность", "оценки", "рецензии", "голоса и подписки на людей", "список и подборки",
-                    "время", "тексты", "узоры"};
+                    "время", "тексты", "своё кино", "узоры"};
             for (int i = 0; i < parts.length; i++) {
                 try {
                     parts[i].run();
@@ -989,7 +1025,7 @@ final class SiteAudit {
 
         /** Окно фильма, открытое в момент {@code t}, или {@code null}. */
         long[] windowAt(int movieId, long t) {
-            List<long[]> ws = d.windows.get(movieId);
+            List<long[]> ws = movieId >= Originals.ID_BASE ? d.owin.get(movieId) : d.windows.get(movieId);
             if (ws == null) return null;
             for (long[] w : ws) if (w[0] <= t && (w[1] < 0 || t < w[1])) return w;
             return null;
@@ -1128,7 +1164,7 @@ final class SiteAudit {
 
         void ratings() {
             V v = new V();
-            LongMap firstView = firstViews();
+            LongMap firstView = firstViewsCanon();
             for (int i = 0; i < d.nr; i++) {
                 long k = pair(d.rUser[i], d.rMovie[i]);
                 long fv = firstView.get(k, Long.MAX_VALUE);
@@ -1140,7 +1176,16 @@ final class SiteAudit {
                     + planted.count("rating_without_view"));
         }
 
-        private LongMap firstViews;
+        private LongMap firstViews, firstViewsCanon;
+
+        /** Первый просмотр (пользователь, запись оценки — у своего первая серия) → момент. */
+        LongMap firstViewsCanon() {
+            if (firstViewsCanon == null) {
+                firstViewsCanon = new LongMap(d.nv);
+                for (int i = 0; i < d.nv; i++) firstViewsCanon.putIfAbsent(pair(d.vUser[i], canon(d.vMovie[i])), d.vAt[i]);
+            }
+            return firstViewsCanon;
+        }
 
         /** Первый просмотр (пользователь, фильм) → момент (просмотры — по времени). */
         LongMap firstViews() {
@@ -1199,8 +1244,11 @@ final class SiteAudit {
         void watchAndCollections() {
             V w = new V(), c = new V();
             LongMap viewAt = new LongMap(d.nv);
-            for (int i = 0; i < d.nv; i++) viewAt.putIfAbsent(at(d.vUser[i], d.vMovie[i], d.vAt[i]), 1);
+            for (int i = 0; i < d.nv; i++) viewAt.putIfAbsent(at(d.vUser[i], canon(d.vMovie[i]), d.vAt[i]), 1);
+            long prevAdded = Long.MIN_VALUE;
             for (long[] e : d.watch) {
+                if (e[2] < prevAdded) w.add("watchlist " + e[0] + "/" + e[1] + ": id не по моменту добавления");
+                prevAdded = e[2];
                 if (e[2] <= d.uReg[(int) e[0] - 1]) w.add("watchlist " + e[0] + "/" + e[1] + ": раньше регистрации");
                 if (e[3] >= 0 && e[3] <= e[2]) w.add("watchlist " + e[0] + "/" + e[1] + ": убран раньше добавления");
                 if (e[4] == 1 && !viewAt.has(at(e[0], e[1], e[3]))) w.add("watchlist " + e[0] + "/" + e[1] + ": «посмотрел» без просмотра");
@@ -1223,7 +1271,7 @@ final class SiteAudit {
             for (long[] tg : d.movieTags) {
                 if (tg[3] <= d.uReg[(int) tg[0] - 1]) c.add("movie_tags " + tg[0] + "/" + tg[1] + ": раньше регистрации");
             }
-            w.report(r, "site: список «посмотреть» — после регистрации, «посмотрел» — в момент просмотра", "записей " + d.watch.size());
+            w.report(r, "site: список «посмотреть» — после регистрации, «посмотрел» — в момент просмотра, id по добавлению", "записей " + d.watch.size());
             c.report(r, "site: подборки и теги — после регистрации, фильмы подборки — после её создания, места 1…n по порядку",
                     "подборок " + d.collections.size() + ", фильмов в них " + d.colItems.size() + ", тегов фильмов " + d.movieTags.size());
         }
@@ -1376,17 +1424,202 @@ final class SiteAudit {
             r.expect(name, Double.isFinite(value) && value >= m, String.format(Locale.ROOT, "%.3f, не меньше %.3f; %s", value, m, detail));
         }
 
+        // ------------------------------------------------------------ своё кино
+
+        /**
+         * Своё кино против общего плана съёмок ({@code Productions} — факт мира, а не ход генерации): проекты, серии,
+         * группа, блоки и перелёты на срез; рейсы — из входа авиа.
+         */
+        void originals() {
+            long cut = x.cutoff();
+            V proj = new V(), eps = new V(), team = new V(), blk = new V(), fly = new V();
+            Map<Integer, Productions.Project> plan = new HashMap<>();
+            for (Productions.Project p : Productions.plan()) plan.put(p.id(), p);
+            // проекты: одобренные до среза — все, поля — по плану, состояние — по датам и срезу
+            for (Productions.Project p : plan.values()) {
+                if (SiteRules.mskMidnight(p.greenlit()) < cut && !d.orig.containsKey(p.id())) proj.add("original " + p.id() + ": одобрен, а строки нет");
+            }
+            for (String[] o : d.orig.values()) {
+                int id = Tsv.i(o[0]);
+                Productions.Project p = plan.get(id);
+                if (p == null) {
+                    proj.add("original " + id + ": нет в плане");
+                    continue;
+                }
+                boolean released = SiteRules.mskMidnight(p.premiere()) < cut, shot = SiteRules.mskMidnight(p.shootTo().plusDays(1)) <= cut,
+                        started = SiteRules.mskMidnight(p.shootFrom()) < cut;
+                String status = released ? "released" : shot ? "post_production" : started ? "shooting" : "development";
+                String kind = p.kind() == Productions.Kind.SERIES ? "series" : "film";
+                if (!o[3].equals(kind) || Tsv.i(o[6]) != p.episodes()) proj.add("original " + id + ": вид или серий не по плану");
+                if (Tsv.kop(o[8]) != p.budgetRub() * 100) proj.add("original " + id + ": бюджет не по плану");
+                if (!o[10].equals(p.greenlit().toString()) || SiteRules.mskMidnight(p.greenlit()) >= cut) proj.add("original " + id + ": одобрен");
+                if (!o[15].equals(status)) proj.add("original " + id + ": состояние " + o[15] + ", по датам " + status);
+                if (!o[11].equals(started ? p.shootFrom().toString() : "")) proj.add("original " + id + ": shoot_from");
+                if (!o[12].equals(shot ? p.shootTo().toString() : "")) proj.add("original " + id + ": shoot_to");
+                long prem = released ? SiteRules.mskMidnight(p.premiere()) : -1;
+                if (Tsv.num(o[13]) != prem) proj.add("original " + id + ": премьера");
+                if (released && p.premiere().getDayOfWeek() != DayOfWeek.THURSDAY) proj.add("original " + id + ": премьера не в четверг");
+                if (!o[14].equals(released ? p.premiere().plusMonths(24).toString() : "")) proj.add("original " + id + ": эксклюзив — не 24 месяца");
+                if (internal.test(o[1]) || internal.test(o[2])) proj.add("original " + id + ": внутреннее имя в названии");
+                if (x.in().indexOf(entry(id, 1)) < 0) proj.add("original " + id + ": нет записи во входе просмотров");
+            }
+            // серии: вышедшие до среза, подряд с первой; первые две — в день премьеры, дальше — по четвергам
+            Map<Integer, List<String[]>> epOf = new HashMap<>();
+            for (String[] e : d.origEpisodes) epOf.computeIfAbsent(Tsv.i(e[0]), k -> new ArrayList<>()).add(e);
+            for (String[] o : d.orig.values()) {
+                int id = Tsv.i(o[0]);
+                Productions.Project p = plan.get(id);
+                if (p == null) continue;
+                List<String[]> es = epOf.getOrDefault(id, List.of());
+                int want = 0;
+                if (p.kind() == Productions.Kind.SERIES) {
+                    for (int no = 1; no <= p.episodes(); no++) if (SiteRules.mskMidnight(p.premiere().plusWeeks(Math.max(0, no - 2))) < cut) want++;
+                }
+                if (es.size() != want) eps.add("original " + id + ": серий " + es.size() + ", вышло по плану " + want);
+                for (int k = 0; k < es.size(); k++) {
+                    String[] e = es.get(k);
+                    int no = Tsv.i(e[1]);
+                    if (no != k + 1) eps.add("original " + id + ": серии не подряд");
+                    if (Tsv.num(e[4]) != SiteRules.mskMidnight(p.premiere().plusWeeks(Math.max(0, no - 2)))) eps.add("original " + id + "/" + no + ": выход");
+                    if (!e[2].equals("Серия " + no)) eps.add("original " + id + "/" + no + ": название");
+                    int rt = Tsv.i(e[3]);
+                    if (rt < 40 || rt > 60) eps.add("original " + id + "/" + no + ": " + rt + " мин");
+                }
+            }
+            // группа: по плану числом, один режиссёр, два продюсера, главные роли; имена — разные, без внутренних
+            Map<Integer, int[]> roleCount = new HashMap<>(); // проект → [людей, режиссёров, продюсеров, главных]
+            Map<Integer, Integer> crewOrig = new HashMap<>();
+            Set<String> names = new HashSet<>();
+            for (String[] m : d.crew) {
+                int id = Tsv.i(m[0]), o = Tsv.i(m[1]);
+                crewOrig.put(id, o);
+                int[] c = roleCount.computeIfAbsent(o, k -> new int[4]);
+                c[0]++;
+                if (m[2].equals("director")) c[1]++;
+                if (m[2].equals("producer")) c[2]++;
+                if (m[2].equals("lead_actor")) c[3]++;
+                if (!names.add(m[3])) team.add("crew " + id + ": имя повторяется");
+                if (internal.test(m[3])) team.add("crew " + id + ": внутреннее имя");
+                if (x.in().realNames().contains(SiteInput.nameKey(m[3]))) team.add("crew " + id + ": имя настоящего человека снимка — " + m[3]);
+                int city = Tsv.i(m[6]);
+                if (city != Productions.MOSCOW && city != 498817) team.add("crew " + id + ": город " + city);
+                Productions.Project p = plan.get(o);
+                int age = p == null ? -1 : p.shootFrom().getYear() - Tsv.i(m[5]);
+                if (age < 19 || age > 68) team.add("crew " + id + ": возраст " + age);
+            }
+            for (String[] o : d.orig.values()) {
+                int id = Tsv.i(o[0]);
+                int[] c = roleCount.getOrDefault(id, new int[4]);
+                Productions.Project p = plan.get(id);
+                if (p != null && c[0] != p.crew()) team.add("original " + id + ": группа " + c[0] + ", по плану " + p.crew());
+                if (c[1] != 1 || c[2] != 2 || c[3] < 2) team.add("original " + id + ": режиссёров " + c[1] + ", продюсеров " + c[2] + ", главных " + c[3]);
+            }
+            // блоки: по плану; известны с начала съёмок или с вылета группы
+            Map<Integer, Productions.Block> blockPlan = new HashMap<>();
+            Map<Integer, Integer> blockOrig = new HashMap<>();
+            Set<Integer> flownBlocks = new HashSet<>();
+            for (String[] f : d.trips) flownBlocks.add(Tsv.i(f[1]));
+            Map<Integer, Integer> lastNo = new HashMap<>();
+            for (String[] b : d.blocks) {
+                int id = Tsv.i(b[0]), o = Tsv.i(b[1]), no = Tsv.i(b[2]);
+                Productions.Project p = plan.get(o);
+                if (p == null || no < 1 || no > p.blocks().size()) {
+                    blk.add("block " + id + ": нет в плане");
+                    continue;
+                }
+                Productions.Block q = p.blocks().get(no - 1);
+                blockPlan.put(id, q);
+                blockOrig.put(id, o);
+                if (lastNo.getOrDefault(o, 0) != no - 1) blk.add("block " + id + ": номера не подряд");
+                lastNo.put(o, no);
+                if (!b[3].equals(q.pavilion() ? "pavilion" : "location") || Tsv.i(b[4]) != q.cityId()) blk.add("block " + id + ": место не по плану");
+                if (!b[5].equals(q.from().toString()) || !b[6].equals(q.to().toString()) || Tsv.i(b[7]) != q.days()) blk.add("block " + id + ": даты не по плану");
+                if (SiteRules.mskMidnight(q.from()) >= cut && !flownBlocks.contains(id)) blk.add("block " + id + ": после среза и без вылета");
+            }
+            for (String[] o : d.orig.values()) {
+                Productions.Project p = plan.get(Tsv.i(o[0]));
+                if (p == null) continue;
+                long started = p.blocks().stream().filter(q -> SiteRules.mskMidnight(q.from()) < cut).count();
+                if (lastNo.getOrDefault(p.id(), 0) < started) blk.add("original " + p.id() + ": начатых блоков " + started + ", в таблице " + lastNo.getOrDefault(p.id(), 0));
+            }
+            // перелёты: рейс входа авиа, туда — из Москвы в город выезда до начала блока, обратно — после конца; по вылету
+            Map<Long, Flights.Flight> flights = new HashMap<>();
+            for (Flights.Flight f : x.flights().all()) flights.put(f.id(), f);
+            Map<Integer, Set<Integer>> goers = new HashMap<>();
+            long prev = Long.MIN_VALUE;
+            for (int i = 0; i < d.trips.size(); i++) {
+                String[] t = d.trips.get(i);
+                int id = Tsv.i(t[0]), b = Tsv.i(t[1]), m = Tsv.i(t[2]);
+                long dep = Tsv.num(t[5]);
+                if (id != i + 1 || dep < prev) fly.add("trip " + id + ": не по вылету");
+                prev = dep;
+                if (dep >= cut) fly.add("trip " + id + ": вылет после среза");
+                Productions.Block q = blockPlan.get(b);
+                if (q == null) {
+                    fly.add("trip " + id + ": блока нет");
+                    continue;
+                }
+                if (q.pavilion() || q.city().byTrain()) fly.add("trip " + id + ": перелёт на павильон или поездом");
+                if (!blockOrig.get(b).equals(crewOrig.get(m))) fly.add("trip " + id + ": человек не из группы проекта");
+                goers.computeIfAbsent(b, k -> new HashSet<>()).add(m);
+                Flights.Flight f = flights.get(Tsv.num(t[3]));
+                if (f == null) {
+                    fly.add("trip " + id + ": рейса " + t[3] + " нет во входе (Москва ↔ города выездов, не отменён)");
+                    continue;
+                }
+                if (f.departure() != dep) fly.add("trip " + id + ": вылет не по расписанию рейса");
+                long from = SiteRules.mskMidnight(q.from()), to = SiteRules.mskMidnight(q.to().plusDays(1));
+                if (t[4].equals("out")) {
+                    if (!Productions.MOSCOW_AIRPORTS.contains(f.from()) || !f.to().equals(q.city().airport())) fly.add("trip " + id + ": туда — не тот маршрут");
+                    if (dep >= from || dep < from - 16 * DAY) fly.add("trip " + id + ": туда — не за 1–16 дней до блока");
+                } else {
+                    if (!f.from().equals(q.city().airport()) || !Productions.MOSCOW_AIRPORTS.contains(f.to())) fly.add("trip " + id + ": обратно — не тот маршрут");
+                    if (dep < to || dep >= to + 11 * DAY) fly.add("trip " + id + ": обратно — не за 0–10 дней после блока");
+                }
+            }
+            for (Map.Entry<Integer, Set<Integer>> e : goers.entrySet()) {
+                Productions.Block q = blockPlan.get(e.getKey());
+                if (q != null && e.getValue().size() > q.travellers()) fly.add("block " + e.getKey() + ": летит " + e.getValue().size() + " при " + q.travellers());
+            }
+            long own = 0, early = 0, late = 0;
+            Map<Integer, Long> premiere = new HashMap<>();
+            for (String[] o : d.orig.values()) if (!o[13].isEmpty()) premiere.put(Tsv.i(o[0]), Tsv.num(o[13]));
+            for (int i = 0; i < d.nv; i++) {
+                if (d.vMovie[i] < Originals.ID_BASE) continue;
+                own++;
+                Long p = premiere.get((d.vMovie[i] - Originals.ID_BASE) / 100);
+                if (p == null || p + 20 * 7 * DAY > cut) continue;
+                long week = (d.vAt[i] - p) / (7 * DAY);
+                if (week < 3) early++;
+                else if (week >= 10 && week < 20) late++;
+            }
+            proj.report(r, "site: своё кино — проекты по плану съёмок: сроки, бюджет, состояние на срез, премьера по четвергам, эксклюзив 24 мес.",
+                    "проектов " + d.orig.size());
+            eps.report(r, "site: своё кино — серии: вышедшие до среза подряд, первые две в день премьеры, дальше раз в неделю", "серий " + d.origEpisodes.size());
+            team.report(r, "site: своё кино — группа по плану: режиссёр, два продюсера, главные роли; имена разные, не настоящих людей снимка",
+                    "людей " + d.crew.size());
+            blk.report(r, "site: своё кино — блоки съёмок по плану: павильон в Москве, выезды, даты, съёмочные дни", "блоков " + d.blocks.size());
+            fly.report(r, "site: своё кино — перелёты: рейсы авиа Москва ↔ город выезда, туда до блока, обратно после, по вылету",
+                    "перелётов " + d.trips.size());
+            corridor("site: узор — своё кино: доля просмотров", own / (double) Math.max(1, d.nv), OWN_SHARE, OWN_SHARE_HALF, d.nv, 2000,
+                    String.format(Locale.ROOT, "%d из %d", own, d.nv));
+            atLeast("site: узор — своё кино: всплеск премьеры — просмотров в неделю первые 3 недели к неделям 10–19",
+                    (early / 3.0) / Math.max(1e-9, late / 10.0), OWN_PREMIERE_MIN, early + late, 300,
+                    "первые 3 недели " + early + ", недели 10–19 " + late);
+        }
+
         void patterns() {
             long cut = x.cutoff(), w0 = x.w0();
             // 1. вечер, выходные, каникулы, июль
             Map<Integer, ZoneId> zoneByCity = new HashMap<>();
             for (int i = 0; i < x.cities().size(); i++) zoneByCity.put(x.cities().id[i], x.cities().zoneOf(i));
             long evening = 0;
+            // сутки — по фильмам снимка: своё кино идёт сериями подряд (каникулы — запоем), у него свой узор премьеры
             Map<Long, Long> perDay = new HashMap<>();
             for (int i = 0; i < d.nv; i++) {
                 ZoneId z = zoneByCity.getOrDefault(d.uCity[d.vUser[i] - 1], SiteRules.MSK);
                 if (Period.localDateTime(d.vAt[i], z).getHour() >= SiteRules.EVENING_FROM) evening++;
-                perDay.merge(SiteRules.mskDate(d.vAt[i]).toEpochDay(), 1L, Long::sum);
+                if (d.vMovie[i] < Originals.ID_BASE) perDay.merge(SiteRules.mskDate(d.vAt[i]).toEpochDay(), 1L, Long::sum);
             }
             corridor("site: узор — просмотры вечером (19–23 ч по поясу города)", evening / (double) Math.max(1, d.nv), EVENING,
                     EVENING_HALF, d.nv, 2000, "просмотров " + d.nv);
@@ -1499,16 +1732,22 @@ final class SiteAudit {
                     CODE_CONVERSION_HALF, codeSubs, 300, "по коду " + codeSubs + ", оплатили " + codeConv);
             codePatterns();
             // 6. оценки
+            // по фильмам снимка: у своего рейтинг 6,6–8,4 — в small он сдвинул бы долю высоких оценок
             long[] hist = new long[11];
-            for (int i = 0; i < d.nr; i++) if (d.rValue[i] >= 1 && d.rValue[i] <= 10) hist[d.rValue[i]]++;
-            double high = (hist[8] + hist[9] + hist[10]) / (double) Math.max(1, d.nr), low = (hist[1] + hist[2] + hist[3]) / (double) Math.max(1, d.nr);
+            long nrFilms = 0;
+            for (int i = 0; i < d.nr; i++) {
+                if (d.rMovie[i] >= Originals.ID_BASE) continue;
+                nrFilms++;
+                if (d.rValue[i] >= 1 && d.rValue[i] <= 10) hist[d.rValue[i]]++;
+            }
+            double high = (hist[8] + hist[9] + hist[10]) / (double) Math.max(1, nrFilms), low = (hist[1] + hist[2] + hist[3]) / (double) Math.max(1, nrFilms);
             String h = Arrays.toString(Arrays.copyOfRange(hist, 1, 11));
             int pi = x.profile().ordinal();
-            corridor("site: узор — оценки J-образные: доля 8–10", high, HIGH[pi], HIGH_HALF, d.nr, 2000, "по баллам " + h);
-            corridor("site: узор — оценки J-образные: доля 1–3", low, LOW[pi], LOW_HALF, d.nr, 2000, "по баллам " + h);
+            corridor("site: узор — оценки J-образные: доля 8–10", high, HIGH[pi], HIGH_HALF, nrFilms, 2000, "по баллам " + h);
+            corridor("site: узор — оценки J-образные: доля 1–3", low, LOW[pi], LOW_HALF, nrFilms, 2000, "по баллам " + h);
             // «горб» у 1 — только когда низких оценок достаточно для сравнения
             boolean jShape = hist[10] >= hist[9] && hist[9] >= hist[7] && (hist[1] + hist[2] < 500 || hist[1] >= hist[2]);
-            if (d.nr < 2000) r.ok("site: узор — оценки J-образные: 10 чаще 9, 9 чаще 7, 1 чаще 2 (при ≥ 500 низких)", "мало данных — только печать: " + h);
+            if (nrFilms < 2000) r.ok("site: узор — оценки J-образные: 10 чаще 9, 9 чаще 7, 1 чаще 2 (при ≥ 500 низких)", "мало данных — только печать: " + h);
             else r.expect("site: узор — оценки J-образные: 10 чаще 9, 9 чаще 7, 1 чаще 2 (при ≥ 500 низких)", jShape, "по баллам " + h);
             Map<Integer, double[]> byMovie = new HashMap<>();
             for (int i = 0; i < d.nr; i++) {

@@ -105,6 +105,11 @@ public final class StubTexts implements SiteTexts {
     }
 
     @Override
+    public String fullName(Rng r, char gender) {
+        return displayName(r, gender).replace(".", "") + "ов" + (gender == 'F' ? "а" : "");
+    }
+
+    @Override
     public String displayName(Rng r, char gender) {
         String n = gender == 'F' ? r.pick(FEMALE) : r.pick(MALE);
         return n + " " + LETTERS.charAt(r.nextInt(LETTERS.length())) + ".";

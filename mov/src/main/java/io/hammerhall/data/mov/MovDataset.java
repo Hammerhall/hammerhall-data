@@ -75,19 +75,28 @@ public final class MovDataset implements Dataset {
      */
     public static final String STO_RELEASE = "sto-data-v1", AIR_RELEASE = "air-data-v1";
     public static final Input CODES = new Input("codes", "activation_codes.tsv.gz",
-            "0432ca70c82ab1f5103f71fa35ef27e27eaf9a233dbacc3d2b199f6709802553", null);
+            "1cf20144df1e7dd11598ad5e336822f64b04258b789571692d7103ef689dd6e5", null);
     public static final Input CUSTOMERS = new Input("customers", "customers.tsv.gz",
-            "e6c33b7138f5ebc91955356e881d4919084524cfc3dc71a1ede83e54cc9a0a45", null);
+            "680921a43b98a29438a28654af497342fd557b8321df709656409c970c64eaa5", null);
     public static final Input STORE_CITIES = new Input("store_cities", "cities.tsv.gz",
             "d8bbfdf8b08a6df360922c55698e2789835b71f2d1da81c967c9ccd3a8931cee", null);
     public static final Input AIRPORTS = new Input("airports", "airports.tsv.gz",
             "97cc510bc0c24e7eb14abf0c44b9f0cae875e4bcec66cf8cf46e2d0eca89aa10", null);
+    /**
+     * Рейсы и маршруты авиа ({@code air-data-v1}) — перелёты групп своего кино «Свартальвхейма» между Москвой и городами
+     * выездов (общий план съёмок {@code Productions}).
+     */
+    public static final Input FLIGHTS = new Input("flights", "flights.tsv.gz",
+            "4c1bf9ffb08e5cb85e1637cbbed0f5e88bb5d96873bb3818a8b8c68b54a4ba28", null);
+    public static final Input ROUTES = new Input("routes", "routes.tsv.gz",
+            "68aacb81d848f833998af876eb3cc0069e41dc7bb38ed400d29180894b0b9d14", null);
     static final String STO_LICENSE = "MIT, via sto-data-v1", AIR_LICENSE = "MIT, Copyright (c) 2025 Postgres Professional, via air-data-v1";
 
     private final SnapshotSource source = new SnapshotSource();
     private final CitiesSource cities = new CitiesSource();
     private final Exclusions exclusions;
     private volatile StoreCodes storeCodes;
+    private volatile io.hammerhall.data.mov.site.Flights flights;
 
     public MovDataset() {
         this(Exclusions.DEFAULT);
@@ -149,7 +158,7 @@ public final class MovDataset implements Dataset {
 
     @Override
     public List<Module> modules() {
-        return List.of(new CinemaModule(source, cities, exclusions), SiteModule.ofCinema(source, ctx -> storeCodes()));
+        return List.of(new CinemaModule(source, cities, exclusions), SiteModule.ofCinema(source, ctx -> storeCodes(), ctx -> flights()));
     }
 
     @Override
@@ -159,7 +168,14 @@ public final class MovDataset implements Dataset {
 
     @Override
     public List<Input> inputs() {
-        return List.of(SOURCE, CITIES, CODES, CUSTOMERS, STORE_CITIES, AIRPORTS);
+        return List.of(SOURCE, CITIES, CODES, CUSTOMERS, STORE_CITIES, AIRPORTS, FLIGHTS, ROUTES);
+    }
+
+    /** Рейсы авиа этого прогона (после {@link #readInputs} — прочитаны). */
+    public io.hammerhall.data.mov.site.Flights flights() {
+        io.hammerhall.data.mov.site.Flights f = flights;
+        if (f == null) throw new IllegalStateException("рейсы авиа ещё не прочитаны");
+        return f;
     }
 
     /** Коды магазина «Кременъ» этого прогона (после {@link #readInputs} — прочитаны). */
@@ -221,10 +237,22 @@ public final class MovDataset implements Dataset {
         StoreSource.Read sr = StoreSource.read(new StoreSource.Files4(cfg.input(CODES.name()), cfg.input(CUSTOMERS.name()),
                 cfg.input(STORE_CITIES.name()), cfg.input(AIRPORTS.name())), SiteModule.viewerCityIds(),
                 SiteModule.viewerCityCountries(), w);
+        java.util.Set<String> targets = new java.util.HashSet<>();
+        for (io.hammerhall.data.core.world.Productions.City c : io.hammerhall.data.core.world.Productions.CITIES) {
+            targets.add(c.airport());
+        }
+        io.hammerhall.data.mov.source.AirFlights.Read fr = io.hammerhall.data.mov.source.AirFlights.read(
+                cfg.input(FLIGHTS.name()), cfg.input(ROUTES.name()),
+                java.util.Set.copyOf(io.hammerhall.data.core.world.Productions.MOSCOW_AIRPORTS), targets);
+        Map<String, String> sums = new java.util.HashMap<>(sr.sha256Tsv());
+        sums.putAll(fr.sha256Tsv());
+        Map<String, Long> counts = new java.util.HashMap<>(sr.rows());
+        counts.putAll(fr.rows());
         List<Map<String, Object>> out = new java.util.ArrayList<>(List.of(in, ci));
-        for (Input x : List.of(CODES, CUSTOMERS, STORE_CITIES, AIRPORTS)) {
-            String sum = sr.sha256Tsv().get(x.name());
-            String rel = x == AIRPORTS ? AIR_RELEASE : STO_RELEASE;
+        for (Input x : List.of(CODES, CUSTOMERS, STORE_CITIES, AIRPORTS, FLIGHTS, ROUTES)) {
+            boolean air = x == AIRPORTS || x == FLIGHTS || x == ROUTES;
+            String sum = sums.get(x.name());
+            String rel = air ? AIR_RELEASE : STO_RELEASE;
             String m = x.sha256Tsv().matches("0+")
                     ? "в паспорте нет sha256_tsv входа " + x.name() + " (заглушка): сверить не с чем; у этого — " + sum
                     : !x.sha256Tsv().equals(sum) ? x.file() + " (" + x.name() + "): sha256_tsv " + sum + ", в паспорте "
@@ -237,12 +265,13 @@ public final class MovDataset implements Dataset {
             e.put("name", x.file());
             e.put("input", x.name());
             e.put("release", rel);
-            e.put("license", x == AIRPORTS ? AIR_LICENSE : STO_LICENSE);
-            e.put("rows", sr.rows().get(x.name()));
+            e.put("license", air ? AIR_LICENSE : STO_LICENSE);
+            e.put("rows", counts.get(x.name()));
             e.put("sha256_tsv", sum);
             out.add(e);
         }
         storeCodes = sr.codes();
+        flights = fr.flights();
         return out;
     }
 

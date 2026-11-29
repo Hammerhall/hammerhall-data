@@ -260,19 +260,20 @@ class SiteAuditTest {
         for (String[] r : base("catalog").rows) inCatalog.add(r[0]);
         String notInCatalog = null;
         for (SiteInput.Movie m : inputs.in().movies()) {
-            if (!inCatalog.contains(String.valueOf(m.id()))) {
+            if (!inputs.in().original(inputs.in().indexOf(m.id())) && !inCatalog.contains(String.valueOf(m.id()))) {
                 notInCatalog = String.valueOf(m.id());
                 break;
             }
         }
         String nic = notInCatalog;
-        fails(corrupt("views", t -> t.find(x -> !planted.has("rent_grace", Long.parseLong(x[0])))[3] = nic),
+        fails(corrupt("views", t -> t.find(x -> !x[t.col("movie_id")].isEmpty() && !planted.has("rent_grace", Long.parseLong(x[0])))
+                        [t.col("movie_id")] = nic),
                 "site: просмотр — фильм в каталоге в момент начала (кроме льготы проката)");
-        fails(corrupt("views", t -> t.find(x -> x[8].equals("free"))[8] = "buy"),
+        fails(corrupt("views", t -> t.find(x -> x[t.col("source")].equals("free"))[t.col("source")] = "buy"),
                 "site: просмотр — доступ был (подписка, прокат, покупка, бесплатно), качество — по тарифу");
         fails(corrupt("views", t -> {
             String[] r = t.find(x -> !planted.has("long_view", Long.parseLong(x[0])));
-            r[5] = "100000";
+            r[t.col("watched_min")] = "100000";
         }), "site: просмотр — не дольше хронометража + 30 % (кроме паузы)");
         T dev = base("devices");
         fails(corrupt("views", t -> {
@@ -280,30 +281,69 @@ class SiteAuditTest {
             r[2] = dev.find(x -> !x[1].equals(r[1]))[0];
         }), "site: просмотр — устройство пользователя, пользователь зарегистрирован и не удалён");
         fails(corrupt("views", t -> {
-            String[] r = t.find(x -> x[8].equals("subscription") && Integer.parseInt(x[5]) > 30);
+            String[] r = t.find(x -> x[t.col("source")].equals("subscription") && Integer.parseInt(x[t.col("watched_min")]) > 30);
             String[] c = r.clone();
             c[0] = String.valueOf(t.rows.size() + 1);
-            c[4] = String.valueOf(Long.parseLong(r[4]) + 120);
+            c[t.col("started_at")] = String.valueOf(Long.parseLong(r[t.col("started_at")]) + 120);
             t.rows.add(c);
         }), "site: одновременных просмотров по подписке — не больше потоков тарифа, на устройстве — один");
     }
 
     @Test
+    @DisplayName("Своё кино: проекты, серии, группа, блоки, перелёты — по плану; серия смотрится только вышедшей")
+    void originals() throws IOException {
+        assertTrue(base("production_trips").rows.size() > 50, "перелётов " + base("production_trips").rows.size());
+        assertTrue(base("views").rows.stream().filter(x -> !x[4].isEmpty()).count() > 100, "просмотров своего мало");
+        fails(corrupt("originals", t -> {
+            String[] r = t.find(x -> x[t.col("status")].equals("released"));
+            r[t.col("premiere_at")] = String.valueOf(Long.parseLong(r[t.col("premiere_at")]) + 86400);
+        }), "site: своё кино — проекты по плану съёмок: сроки, бюджет, состояние на срез, премьера по четвергам, эксклюзив 24 мес.");
+        fails(corrupt("originals", t -> t.find(x -> x[t.col("status")].equals("released"))[t.col("status")] = "post_production"),
+                "site: своё кино — проекты по плану съёмок: сроки, бюджет, состояние на срез, премьера по четвергам, эксклюзив 24 мес.");
+        fails(corrupt("original_episodes", t -> t.rows.remove(3)),
+                "site: своё кино — серии: вышедшие до среза подряд, первые две в день премьеры, дальше раз в неделю");
+        fails(corrupt("crew", t -> t.rows.get(5)[t.col("name")] = t.rows.get(4)[t.col("name")]),
+                "site: своё кино — группа по плану: режиссёр, два продюсера, главные роли; имена разные, не настоящих людей снимка");
+        fails(corrupt("crew", t -> t.rows.getFirst()[t.col("name")] = "Иван Qwex"),
+                "site: своё кино — группа по плану: режиссёр, два продюсера, главные роли; имена разные, не настоящих людей снимка");
+        fails(corrupt("shoot_blocks", t -> {
+            String[] r = t.rows.get(2);
+            r[t.col("ends_on")] = java.time.LocalDate.parse(r[t.col("ends_on")]).plusDays(1).toString();
+        }), "site: своё кино — блоки съёмок по плану: павильон в Москве, выезды, даты, съёмочные дни");
+        fails(corrupt("production_trips", t -> t.rows.getFirst()[t.col("flight_id")] = "999999999"),
+                "site: своё кино — перелёты: рейсы авиа Москва ↔ город выезда, туда до блока, обратно после, по вылету");
+        fails(corrupt("production_trips", t -> {
+            String[] r = t.find(x -> x[t.col("direction")].equals("out"));
+            r[t.col("direction")] = "back";
+        }), "site: своё кино — перелёты: рейсы авиа Москва ↔ город выезда, туда до блока, обратно после, по вылету");
+        // серия, которая к моменту просмотра не вышла
+        fails(corrupt("views", t -> {
+            String[] r = t.find(x -> !x[t.col("episode_no")].isEmpty() && x[t.col("episode_no")].equals("1"));
+            r[t.col("episode_no")] = "8";
+        }), "site: просмотр — фильм в каталоге в момент начала (кроме льготы проката)");
+    }
+
+    @Test
     void community() throws IOException {
         fails(corrupt("ratings", t -> {
-            String[] r = t.find(x -> !planted.has("rating_without_view", (Long.parseLong(x[0]) << 32) | Long.parseLong(x[1])));
-            r[3] = String.valueOf(inputs.w0() + 1);
+            String[] r = t.find(x -> !x[t.col("movie_id")].isEmpty() && !planted.has("rating_without_view",
+                    (Long.parseLong(x[t.col("user_id")]) << 32) | Long.parseLong(x[t.col("movie_id")])));
+            r[t.col("rated_at")] = String.valueOf(inputs.w0() + 1);
+        }), "site: оценка — после просмотра фильма (кроме «смотрел раньше»)");
+        fails(corrupt("ratings", t -> {
+            String[] r = t.find(x -> !x[t.col("original_id")].isEmpty());
+            r[t.col("rated_at")] = String.valueOf(inputs.w0() + 1);
         }), "site: оценка — после просмотра фильма (кроме «смотрел раньше»)");
         fails(corrupt("reviews", t -> {
             String[] r = t.find(x -> !planted.has("review_rating_changed", Long.parseLong(x[0])));
-            r[3] = String.valueOf(Integer.parseInt(r[3]) % 10 + 1);
+            r[t.col("rating")] = String.valueOf(Integer.parseInt(r[t.col("rating")]) % 10 + 1);
         }), "site: рецензия — есть оценка фильма, оценка та же (кроме изменённой позже)");
-        String author = base("reviews").find(x -> x[8].equals("published"))[1];
+        T rv = base("reviews");
+        String author = rv.find(x -> x[rv.col("status")].equals("published"))[1];
         fails(corrupt("users", t -> {
             String[] u = t.find(x -> x[0].equals(author));
             u[t.col("deleted_at")] = String.valueOf(inputs.cutoff() - 3600);
         }), "site: рецензии удалённого пользователя — скрыты");
-        T rv = base("reviews");
         fails(corrupt("review_votes", t -> {
             String[] v = t.rows.getFirst();
             v[1] = rv.find(x -> x[0].equals(v[0]))[1];
@@ -311,38 +351,45 @@ class SiteAuditTest {
         fails(corrupt("follows", t -> t.rows.getFirst()[2] = "1000"),
                 "site: подписка на людей — не на себя, после регистрации обоих, отписка позже");
         fails(corrupt("watchlist", t -> {
-            String[] r = t.find(x -> x[4].equals("watched"));
-            r[3] = String.valueOf(Long.parseLong(r[3]) + 1);
-        }), "site: список «посмотреть» — после регистрации, «посмотрел» — в момент просмотра");
+            String[] r = t.find(x -> x[t.col("removed_reason")].equals("watched"));
+            r[t.col("removed_at")] = String.valueOf(Long.parseLong(r[t.col("removed_at")]) + 1);
+        }), "site: список «посмотреть» — после регистрации, «посмотрел» — в момент просмотра, id по добавлению");
+        fails(corrupt("watchlist", t -> {
+            String[] r = t.find(x -> !x[t.col("original_id")].isEmpty() && x[t.col("removed_reason")].equals("watched"));
+            r[t.col("removed_at")] = String.valueOf(Long.parseLong(r[t.col("removed_at")]) + 1);
+        }), "site: список «посмотреть» — после регистрации, «посмотрел» — в момент просмотра, id по добавлению");
         fails(corrupt("collection_items", t -> t.rows.getFirst()[2] = "99"),
                 "site: подборки и теги — после регистрации, фильмы подборки — после её создания, места 1…n по порядку");
     }
 
     @Test
     void timeAndTexts() throws IOException {
-        fails(corrupt("ratings", t -> t.rows.getFirst()[3] = String.valueOf(inputs.cutoff() + 100)),
+        fails(corrupt("ratings", t -> t.rows.getFirst()[t.col("rated_at")] = String.valueOf(inputs.cutoff() + 100)),
                 "site: нет событий после среза, события — внутри окна (предыстория — у пользователей, устройств, подписок, каталога)");
-        fails(corrupt("views", t -> t.rows.getFirst()[4] = String.valueOf(inputs.w0() - 86400)),
+        fails(corrupt("views", t -> t.rows.getFirst()[t.col("started_at")] = String.valueOf(inputs.w0() - 86400)),
                 "site: нет событий после среза, события — внутри окна (предыстория — у пользователей, устройств, подписок, каталога)");
-        fails(corrupt("reviews", t -> t.rows.getFirst()[5] = t.rows.getFirst()[5] + " Qwex."),
+        fails(corrupt("reviews", t -> t.rows.getFirst()[t.col("body")] = t.rows.getFirst()[t.col("body")] + " Qwex."),
                 "site: тексты (логины, имена, рецензии, подборки, теги) — без внутренних имён платформы");
-        fails(corrupt("reviews", t -> t.rows.get(1)[5] = t.rows.getFirst()[5]), "site: рецензии не повторяются целиком");
-        fails(corrupt("reviews", t -> t.rows.getFirst()[4] = "Да"), "site: рецензия — заголовок 3–8 слов, текст 2–6 предложений");
+        fails(corrupt("reviews", t -> t.rows.get(1)[t.col("body")] = t.rows.getFirst()[t.col("body")]), "site: рецензии не повторяются целиком");
+        fails(corrupt("reviews", t -> t.rows.getFirst()[t.col("title")] = "Да"), "site: рецензия — заголовок 3–8 слов, текст 2–6 предложений");
     }
 
     @Test
     void patterns() throws IOException {
         fails(corrupt("views", t -> {
-            for (String[] r : t.rows) r[4] = String.valueOf(Long.parseLong(r[4]) - 10 * 3600);
+            int c = t.col("started_at");
+            for (String[] r : t.rows) r[c] = String.valueOf(Long.parseLong(r[c]) - 10 * 3600);
         }), "site: узор — просмотры вечером (19–23 ч по поясу города)");
         fails(corrupt("ratings", t -> {
-            for (String[] r : t.rows) r[2] = "5";
+            for (String[] r : t.rows) r[t.col("rating")] = "5";
         }), "site: узор — оценки J-образные: доля 8–10");
         fails(corrupt("payments", t -> {
             for (String[] r : t.rows) if (!r[2].isEmpty() && r[6].equals("succeeded")) r[6] = "failed";
         }), "site: узор — пробный период → платная подписка");
         fails(corrupt("watchlist", t -> {
-            for (String[] r : t.rows) if (r[4].equals("watched")) r[4] = "dropped";
+            for (String[] r : t.rows) if (r[t.col("removed_reason")].equals("watched")) r[t.col("removed_reason")] = "dropped";
         }), "site: узор — из списка «посмотреть» потом смотрят");
+        fails(corrupt("views", t -> t.rows.removeIf(x -> !x[t.col("original_id")].isEmpty())),
+                "site: узор — своё кино: доля просмотров");
     }
 }

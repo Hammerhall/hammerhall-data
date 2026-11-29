@@ -43,8 +43,9 @@ import static io.hammerhall.data.core.check.Aggregate.sum;
 
 /**
  * Модуль {@code site} — синтетика «Свартальвхейм» (онлайн-кинотеатр и сообщество вокруг настоящих фильмов профиля):
- * 21 таблица {@link SiteSchema}. Идёт после {@code cinema}; вход — {@link SiteInput} из собранного кино и коды активации
- * магазина «Кременъ» ({@link StoreCodes}, {@link Activations}). Порядок: тарифы
+ * 26 таблиц {@link SiteSchema}. Идёт после {@code cinema}; вход — {@link SiteInput} из собранного кино, коды активации
+ * магазина «Кременъ» ({@link StoreCodes}, {@link Activations}) и рейсы авиа ({@link Flights}) — для своего кино
+ * ({@link Originals}: по общему плану съёмок, серии — записи входа после фильмов профиля). Порядок: своё кино → тарифы
  * и цены → промокоды → теги → каталог → планы кодов → пользователи → жизнь каждого пользователя ({@link Life}: устройства, подписки и
  * списания, прокат и покупки, просмотры, оценки, рецензии, список, теги, подборки) → подписки на людей и голоса
  * ({@link Social}) → тексты рецензий по порядку времени. {@code id} — по моменту появления (сущности упорядочены по
@@ -61,6 +62,7 @@ public final class SiteModule implements Module {
     private final List<String> requires;
     private final Function<GenContext, SiteInput> input;
     private final Function<GenContext, StoreCodes> codes;
+    private final Function<GenContext, Flights> flights;
     private final SiteTexts texts;
     private SiteAudit.Inputs auditIn;
 
@@ -76,9 +78,16 @@ public final class SiteModule implements Module {
     /** @param codes коды активации магазина «Кременъ» (вход набора) */
     public SiteModule(List<String> requires, Function<GenContext, SiteInput> input, Function<GenContext, StoreCodes> codes,
                       SiteTexts texts) {
+        this(requires, input, codes, ctx -> Flights.NONE, texts);
+    }
+
+    /** @param flights рейсы авиа Москва ↔ города выездов (вход набора) — перелёты групп своих фильмов */
+    public SiteModule(List<String> requires, Function<GenContext, SiteInput> input, Function<GenContext, StoreCodes> codes,
+                      Function<GenContext, Flights> flights, SiteTexts texts) {
         this.requires = List.copyOf(requires);
         this.input = input;
         this.codes = codes;
+        this.flights = flights;
         this.texts = texts;
     }
 
@@ -94,8 +103,14 @@ public final class SiteModule implements Module {
 
     /** То же с кодами активации магазина «Кременъ» (вход набора — прочитан в {@code readInputs}). */
     public static SiteModule ofCinema(SnapshotSource source, Function<GenContext, StoreCodes> codes) {
+        return ofCinema(source, codes, ctx -> Flights.NONE);
+    }
+
+    /** То же с рейсами авиа для перелётов групп своих фильмов. */
+    public static SiteModule ofCinema(SnapshotSource source, Function<GenContext, StoreCodes> codes,
+                                      Function<GenContext, Flights> flights) {
         return new SiteModule(List.of("cinema"), ctx -> SiteInput.of(ctx.get(CinemaModule.CINEMA), source.loaded()), codes,
-                defaultTexts());
+                flights, defaultTexts());
     }
 
     /** Справочник городов кинотеатра: id городов World по порядку справочника. */
@@ -156,9 +171,18 @@ public final class SiteModule implements Module {
     @Override
     public void generate(GenContext ctx) throws IOException {
         long t0 = System.nanoTime();
-        SiteInput in = input.apply(ctx);
+        SiteInput in0 = input.apply(ctx);
         long cutoff = cutoff(ctx), w0 = ctx.period().startEpoch();
         RandomStreams st = ctx.streams();
+        // своё кино: по общему плану съёмок; серии — записи входа после фильмов профиля
+        Set<String> taken = new HashSet<>();
+        for (SiteInput.Movie m : in0.movies()) {
+            if (m.title() != null) taken.add(m.title().toLowerCase(Locale.ROOT));
+            if (m.titleRu() != null) taken.add(m.titleRu().toLowerCase(Locale.ROOT));
+        }
+        Flights fl = flights.apply(ctx);
+        Originals orig = Originals.build(st, texts, fl, taken, in0.realNames());
+        SiteInput in = in0.withOriginals(orig.entries());
         Cities cities = Cities.load();
         List<Promos.Promo> promos = Promos.build(st);
         List<String> tagNames = texts.tags();
@@ -186,6 +210,7 @@ public final class SiteModule implements Module {
                     p.maxUses());
         }
         rows.put("promo_codes", ctx.close("promo_codes").rows());
+        writeOriginals(ctx, orig, cutoff, rows);
         s = ctx.sink("tags");
         Set<String> seenTags = new HashSet<>();
         for (int i = 0; i < tagNames.size(); i++) {
@@ -200,7 +225,7 @@ public final class SiteModule implements Module {
         s = ctx.streamSink("catalog");
         int catalogMovies = 0, lastMovie = -1;
         for (int w = 0; w < cat.n; w++) {
-            if (cat.added[w] >= cutoff) continue;
+            if (cat.added[w] >= cutoff || in.original(cat.movie[w])) continue;
             boolean rb = cat.access[w] == Catalog.RENT_BUY;
             s.add(in.movies().get(cat.movie[w]).id(), cat.added[w], cat.removed[w] < cutoff ? cat.removed[w] : null,
                     SiteSchema.ACCESS[cat.access[w]], rb ? cat.rentKop[w] : null, rb ? cat.buyKop[w] : null,
@@ -232,6 +257,8 @@ public final class SiteModule implements Module {
         TableSink ratings = ctx.streamSink("ratings"), watch = ctx.streamSink("watchlist"), mtags = ctx.streamSink("movie_tags");
         Map<Long, int[]> finalRating = new HashMap<>();
         long noView = 0;
+        // оценки и список — по моменту появления (первой оценки, добавления): продление окна дописывает в конец
+        List<long[]> rbuf = new ArrayList<>(), wbuf = new ArrayList<>();
         for (int u = 0; u < aud.n; u++) {
             Life.UserOut o = life.simulate(u);
             long end = Math.min(aud.deletedAt[u], cutoff);
@@ -242,7 +269,7 @@ public final class SiteModule implements Module {
                 int last = -1;
                 for (int i = 0; i < rt.n; i++) if (rt.at[i] < end) last = i;
                 if (last < 0) continue;
-                ratings.add(u + 1, in.movies().get(m).id(), (short) rt.value[last], rt.at[last], (short) last);
+                rbuf.add(new long[]{rt.at[0], u + 1, in.movies().get(m).id(), m, rt.value[last], rt.at[last], last});
                 if (rt.noView) {
                     ctx.planted().add("rating_without_view", ((long) (u + 1) << 32) | in.movies().get(m).id());
                     noView++;
@@ -264,13 +291,31 @@ public final class SiteModule implements Module {
                     rm = e.dropAt;
                     why = "dropped";
                 }
-                watch.add(u + 1, in.movies().get(e.movie).id(), e.added, rm, why);
+                wbuf.add(new long[]{e.added, u + 1, in.movies().get(e.movie).id(), e.movie, rm == null ? -1 : rm,
+                        why == null ? 0 : why.equals("watched") ? 1 : 2});
             }
             o.tags.sort((a, b) -> {
                 int c = Integer.compare(in.movies().get(a.movie()).id(), in.movies().get(b.movie()).id());
                 return c != 0 ? c : Integer.compare(a.tag(), b.tag());
             });
             for (Life.Tag tg : o.tags) if (tg.at() < end) mtags.add(u + 1, in.movies().get(tg.movie()).id(), tg.tag() + 1, tg.at());
+        }
+        java.util.Comparator<long[]> byMoment = (p, q) -> p[0] != q[0] ? Long.compare(p[0], q[0])
+                : p[1] != q[1] ? Long.compare(p[1], q[1]) : Long.compare(p[2], q[2]);
+        rbuf.sort(byMoment);
+        int ratingId = 0;
+        for (long[] x : rbuf) {
+            int m = (int) x[3];
+            boolean own = in.original(m);
+            ratings.add(++ratingId, (int) x[1], own ? null : (int) x[2], own ? in.originalId(m) : null, (short) x[4], x[5], (short) x[6]);
+        }
+        wbuf.sort(byMoment);
+        int watchId = 0;
+        for (long[] x : wbuf) {
+            int m = (int) x[3];
+            boolean own = in.original(m);
+            watch.add(++watchId, (int) x[1], own ? null : (int) x[2], own ? in.originalId(m) : null, x[0], x[4] < 0 ? null : x[4],
+                    x[5] == 0 ? null : x[5] == 1 ? "watched" : "dropped");
         }
         rows.put("ratings", ctx.close("ratings").rows());
         rows.put("watchlist", ctx.close("watchlist").rows());
@@ -339,8 +384,10 @@ public final class SiteModule implements Module {
                 completed = false;
                 truncated++;
             }
-            s.add(v.id, v.user + 1, v.device.id, in.movies().get(v.movie).id(), v.at, watched, completed,
-                    SiteSchema.QUALITIES[v.quality], SiteSchema.SOURCES[v.source]);
+            boolean own = in.original(v.movie);
+            s.add(v.id, v.user + 1, v.device.id, own ? null : in.movies().get(v.movie).id(), own ? in.originalId(v.movie) : null,
+                    own ? in.episodeNo(v.movie) : null, v.at, watched, completed, SiteSchema.QUALITIES[v.quality],
+                    SiteSchema.SOURCES[v.source]);
             if (v.mark == Events.V_LONG) ctx.planted().add("long_view", v.id);
             if (v.mark == Events.V_GRACE) ctx.planted().add("rent_grace", v.id);
         }
@@ -366,10 +413,15 @@ public final class SiteModule implements Module {
             int[] fin = finalRating.get(((long) v.user << 32) | v.movie);
             SiteInput.Movie m = in.movies().get(v.movie);
             ReviewContext c = context(in, m, v.rating, otherOf);
+            boolean series = in.original(v.movie) && m.seriesNo() != null;
             String title = null, body = null;
             for (int attempt = 0; attempt < 30; attempt++) {
                 Rng r = rt.at(aud.key[v.user], v.seq, attempt);
                 String tt = texts.reviewTitle(r, c), bb = texts.reviewBody(r, c);
+                if (series) {
+                    tt = texts.asSeries(tt);
+                    bb = texts.asSeries(bb);
+                }
                 if (tt == null || bb == null || PublicNames.isInternal(tt) || PublicNames.isInternal(bb)) continue;
                 title = tt;
                 body = bb;
@@ -389,8 +441,9 @@ public final class SiteModule implements Module {
                 changed++;
             }
             long end = Math.min(aud.deletedAt[v.user], cutoff);
-            s.add(v.id, v.user + 1, m.id(), (short) v.rating, title, body, v.at, v.edited >= 0 && v.edited < end ? v.edited : null,
-                    hidden ? "hidden" : "published");
+            boolean own = in.original(v.movie);
+            s.add(v.id, v.user + 1, own ? null : m.id(), own ? in.originalId(v.movie) : null, (short) v.rating, title, body, v.at,
+                    v.edited >= 0 && v.edited < end ? v.edited : null, hidden ? "hidden" : "published");
         }
         rows.put("reviews", ctx.close("reviews").rows());
         List<Social.Vote> votes = Social.votes(reviews, aud, in, st);
@@ -442,16 +495,74 @@ public final class SiteModule implements Module {
         long t4 = System.nanoTime();
 
 
-        Stats stats = new Stats(cutoff, share, in.movies().size(), catalogMovies, rows, texts.getClass().getSimpleName(),
+        Stats stats = new Stats(cutoff, share, in.real(), catalogMovies, rows, texts.getClass().getSimpleName(),
                 plans.size(), nActivations);
         ctx.put(STATS, stats);
-        auditIn = new SiteAudit.Inputs(in, cities, w0, cutoff, ctx.profile(), tagNames.size(), store, profileCodes);
+        auditIn = new SiteAudit.Inputs(in, cities, w0, cutoff, ctx.profile(), tagNames.size(), store, profileCodes, fl);
         ctx.log(String.format(Locale.ROOT, "site: срез %s, аудитория %.4f full, фильмов %,d, в каталоге %,d (окон %,d); "
-                        + "пользователей %,d", Instant.ofEpochSecond(cutoff), share, in.movies().size(), catalogMovies, cat.n, aud.n));
+                        + "пользователей %,d", Instant.ofEpochSecond(cutoff), share, in.real(), catalogMovies, cat.n, aud.n));
         ctx.log(String.format(Locale.ROOT, "site: подготовка %.1f с, жизнь пользователей %.1f с, запись событий %.1f с, "
                         + "сообщество %.1f с; рецензий с повтором текста %d, просмотров на срезе %d, оценок без просмотра %d, "
                         + "скрытых рецензий удалённых %d, рецензий с изменённой оценкой %d", (t1 - t0) / 1e9, (t2 - t1) / 1e9,
                 (t3 - t2) / 1e9, (t4 - t3) / 1e9, retries, truncated, noView, hiddenDeleted, changed));
+    }
+
+    /**
+     * Своё кино на срез: проекты, одобренные до среза; вышедшие серии; группа проектов; блоки, начатые до среза или с
+     * вылетом группы до среза; перелёты с вылетом до среза (по вылету).
+     */
+    private static void writeOriginals(GenContext ctx, Originals o, long cutoff, Map<String, Long> rows) throws IOException {
+        java.util.Set<Integer> live = new java.util.HashSet<>();
+        TableSink s = ctx.sink("originals");
+        for (Originals.Original x : o.originals) {
+            io.hammerhall.data.core.world.Productions.Project p = x.plan();
+            if (SiteRules.mskMidnight(p.greenlit()) >= cutoff) continue;
+            live.add(x.id());
+            String status = Originals.status(p, cutoff);
+            boolean released = status.equals("released"), started = !status.equals("development"),
+                    shot = released || status.equals("post_production");
+            int[] g = x.title().genres();
+            s.add(x.id(), x.title().ru(), x.title().en(), x.series() ? "series" : "film", g[0], g.length > 1 ? g[1] : null,
+                    (short) p.episodes(), (short) x.runtime(), p.budgetRub() * 100, x.title().age(), p.greenlit(),
+                    started ? p.shootFrom() : null, shot ? p.shootTo() : null,
+                    released ? SiteRules.mskMidnight(p.premiere()) : null, released ? p.premiere().plusMonths(24) : null, status);
+        }
+        rows.put("originals", ctx.close("originals").rows());
+        s = ctx.sink("original_episodes");
+        for (Originals.Episode e : o.episodes) {
+            if (!live.contains(e.original()) || e.no() == 0 || e.releasedAt() >= cutoff) continue;
+            s.add(e.original(), (short) e.no(), e.title(), (short) e.runtime(), e.releasedAt());
+        }
+        rows.put("original_episodes", ctx.close("original_episodes").rows());
+        s = ctx.sink("crew");
+        for (Originals.Person m : o.crew) {
+            if (!live.contains(m.original())) continue;
+            s.add(m.id(), m.original(), Originals.ROLES[m.role()], m.name(), String.valueOf(m.gender()), (short) m.birthYear(), m.city());
+        }
+        rows.put("crew", ctx.close("crew").rows());
+        // блок известен с начала съёмок или с первого вылета группы на него
+        java.util.Set<Integer> flown = new java.util.HashSet<>();
+        for (Originals.Trip t : o.trips) if (t.departure() < cutoff) flown.add(t.block());
+        s = ctx.sink("shoot_blocks");
+        java.util.Set<Integer> blocks = new java.util.HashSet<>();
+        for (Originals.Block b : o.blocks) {
+            io.hammerhall.data.core.world.Productions.Block p = b.plan();
+            if (!live.contains(p.project()) || (SiteRules.mskMidnight(p.from()) >= cutoff && !flown.contains(b.id()))) continue;
+            blocks.add(b.id());
+            s.add(b.id(), p.project(), (short) p.no(), p.pavilion() ? "pavilion" : "location", p.cityId(), p.from(), p.to(),
+                    (short) p.days());
+        }
+        rows.put("shoot_blocks", ctx.close("shoot_blocks").rows());
+        List<Originals.Trip> trips = new ArrayList<>();
+        for (Originals.Trip t : o.trips) if (blocks.contains(t.block()) && t.departure() < cutoff) trips.add(t);
+        trips.sort((a, b) -> a.departure() != b.departure() ? Long.compare(a.departure(), b.departure())
+                : a.person() != b.person() ? Integer.compare(a.person(), b.person()) : Boolean.compare(a.back(), b.back()));
+        s = ctx.sink("production_trips");
+        int id = 0;
+        for (Originals.Trip t : trips) s.add(++id, t.block(), t.person(), (int) t.flight(), t.back() ? "back" : "out", t.departure());
+        rows.put("production_trips", ctx.close("production_trips").rows());
+        ctx.log(String.format(Locale.ROOT, "site: своё кино — проектов %d, серий %d, группа %d, блоков %d, перелётов %d",
+                rows.get("originals"), rows.get("original_episodes"), rows.get("crew"), rows.get("shoot_blocks"), trips.size()));
     }
 
     /**
@@ -580,6 +691,7 @@ public final class SiteModule implements Module {
         Map<Integer, Integer> out = directorFilms(in);
         Map<Integer, Integer> series = new HashMap<>();
         for (int[] p : in.successions()) {
+            if (in.original(p[0])) continue; // серии своего сериала — не «другой фильм»
             series.putIfAbsent(p[1], p[0]);
             series.putIfAbsent(p[0], p[1]);
         }
