@@ -38,11 +38,7 @@ final class StorePayments {
     }
 
     private static Payment parse(String[] fields) {
-        Method method = switch (fields[3]) {
-            case "card" -> Method.CARD;
-            case "sbp" -> Method.SBP;
-            default -> null;
-        };
+        Method method = Method.fromSource(fields[3]);
         if (method == null) return null;
         Result result = switch (fields[6]) {
             case "succeeded" -> Result.SUCCEEDED;

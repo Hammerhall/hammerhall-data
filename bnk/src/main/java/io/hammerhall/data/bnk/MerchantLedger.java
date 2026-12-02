@@ -22,7 +22,17 @@ final class MerchantLedger {
         }
     }
 
-    enum Method { CARD, SBP }
+    enum Method {
+        CARD, SBP;
+
+        static Method fromSource(String method) {
+            return switch (method) {
+                case "card" -> CARD;
+                case "sbp" -> SBP;
+                default -> null;
+            };
+        }
+    }
 
     enum Result { SUCCEEDED, FAILED, REFUNDED }
 
