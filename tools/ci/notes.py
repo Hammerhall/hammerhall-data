@@ -1,6 +1,6 @@
-"""Заметки к выпуску GitHub любого набора — из паспорта (<код>/dataset.properties) и manifest.json full.
+"""Заметки к выпуску GitHub любого набора — из паспорта (<код>/dataset.properties) и manifest.json основного профиля.
 
-Запуск: python3 -X utf8 -I tools/ci/notes.py КОД ТЕГ ПАПКА_FULL > notes.md
+Запуск: python3 -X utf8 -I tools/ci/notes.py КОД ТЕГ ПАПКА_ПРОФИЛЯ > notes.md
 """
 import json
 import pathlib
@@ -26,18 +26,20 @@ def main(argv):
     if len(argv) != 4:
         print(__doc__)
         return 2
-    code, tag, full = argv[1], argv[2], pathlib.Path(argv[3])
+    code, tag, folder = argv[1], argv[2], pathlib.Path(argv[3])
     p = passport(code)
-    m = json.loads((full / 'manifest.json').read_text(encoding='utf-8'))
+    m = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
     rows = f"{sum(f['rows'] for f in m['files']):,}".replace(',', ' ')
     total = sum(f['bytes'] for f in m['files'])
     size = (f"{total / 1e9:.2f}".replace('.', ',') + ' ГБ') if total >= 1e8 else (f"{total / 1e6:.1f}".replace('.', ',') + ' МБ')
     print(f"{p['title']} — {p['summary']}, `{m['version']}`.")
     print()
-    print(f"* `full`: {len(m['files'])} таблиц, {rows} строк, {size} сжатого (файлы `*.tsv.gz` ниже);")
+    profile = m.get("profile", "full")
+    asset = "файлы `*.tsv.gz` ниже" if profile == "full" else f"архив `{tag}-{profile}.tar`"
+    print(f"* `{profile}`: {len(m['files'])} таблиц, {rows} строк, {size} сжатого ({asset});")
     # что такое профиль у набора — profile.<профиль> в паспорте; нет — масштаб, как у генераторов
     for prof, scale in (('small', 'масштаб 1 %'), ('medium', 'масштаб 10 %')):
-        if prof in p.get('profiles', 'small full').split():
+        if prof != profile and prof in p.get('profiles', 'small full').split():
             print(f"* `{prof}` ({p.get('profile.' + prof, scale)}) — архив `{tag}-{prof}.tar`;")
     print(f"* seed `{m['seed']}`, генератор `{m['generator']}`; период {m['period']['from']} … {m['period']['to']}.")
     print()

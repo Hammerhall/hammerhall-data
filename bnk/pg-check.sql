@@ -87,3 +87,5 @@ BEGIN
 END
 $$;
 SELECT 'банковские инварианты: пройдены';
+
+\ir sql/check.sql

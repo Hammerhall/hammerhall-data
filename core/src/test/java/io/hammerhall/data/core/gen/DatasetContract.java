@@ -49,7 +49,7 @@ public abstract class DatasetContract {
     /** Ключи паспорта; {@code input.<имя>.*} — у каждого входа из {@code inputs}. */
     static final Set<String> PASSPORT_KEYS = Set.of("code", "title", "summary", "version", "build", "profiles", "license",
             "release.environment", "full.xmx", "full.budget_minutes", "inputs");
-    static final Set<String> INPUT_KEYS = Set.of("file", "release", "url", "sha256_tsv", "sha256");
+    static final Set<String> INPUT_KEYS = Set.of("file", "release", "url", "sha256_tsv", "sha256", "archive");
     /** Необязательное {@code profile.<профиль>=…} — что такое профиль у набора (для заметок к выпуску); профиль — из {@code profiles}. */
     static final String PROFILE_NOTE = "profile.";
     /** Строка паспорта — «ключ=значение» без экранирования (так его одинаково читают bash, Python и Java) или комментарий. */

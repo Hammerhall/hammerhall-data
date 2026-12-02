@@ -30,6 +30,7 @@ air-build-*/
 !*/src/main/resources/**/*.tsv
 !*/schema/*.sql
 !*/pg-check.sql
+!bnk/sql/*.sql
 # генератор авиа (air/gen — изменённая копия демобазы): его SQL и входы сети — исходники, не данные
 !air/gen/**/*.sql
 !air/gen/**/*.tsv

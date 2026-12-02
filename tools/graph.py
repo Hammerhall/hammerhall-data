@@ -8,7 +8,7 @@
 
 Вход набора — одно из трёх:
   * выпуск другого набора: input.<имя>.release = его version, сумма — input.<имя>.sha256_tsv (содержимое .tsv.gz:
-    выпуск можно пережать, сумма останется);
+    выпуск можно пережать, сумма останется); необязательный input.<имя>.archive задаёт архив профиля;
   * свой снимок источников: <код>-source-<ГГГГММДД>, сумма — input.<имя>.sha256 (файл как есть);
   * ссылка: input.<имя>.url, сумма — любая из двух.
 Кругов нет: набор не берёт свой выпуск ни прямо, ни через другие наборы. Код 0 — всё в порядке, 1 — есть замечания.
@@ -28,6 +28,7 @@ class Input:
         self.name = name
         self.file = props.get(f"input.{name}.file", "")
         self.release = props.get(f"input.{name}.release", "")
+        self.archive = props.get(f"input.{name}.archive", "")
         self.url = props.get(f"input.{name}.url", "")
         self.sha256 = props.get(f"input.{name}.sha256", "")
         self.sha256_tsv = props.get(f"input.{name}.sha256_tsv", "")
@@ -97,6 +98,9 @@ class Graph:
                 if bool(i.release) == bool(i.url):
                     self.problems.append(f"{what}: нужен ровно один из input.{i.name}.release и input.{i.name}.url")
                     continue
+                if i.archive and (i.release not in by_version or i.archive not in
+                                  (f"{i.release}-small.tar", f"{i.release}-medium.tar")):
+                    self.problems.append(f"{what}: архив {i.archive} должен быть архивом профиля выпуска {i.release}")
                 if i.url:
                     if not (i.sha256 or i.sha256_tsv):
                         self.problems.append(f"{what}: нет суммы (input.{i.name}.sha256_tsv или .sha256)")
