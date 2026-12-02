@@ -96,6 +96,10 @@
 | `book_ref` | text |  | Номер брони | demo-20250901-730d, как есть |
 | `book_date` | moment |  | Момент бронирования | demo-20250901-730d |
 | `total_amount` | money |  | Сумма брони — сумма цен её перелётов | demo-20250901-730d, как есть |
+| `passenger_count` | int |  | Число разных документов пассажиров в брони | tickets.passenger_id |
+| `first_passenger_name` | text |  | Имя пассажира билета с наименьшим номером | tickets.passenger_name, как есть |
+| `first_passenger_country` | text |  | Двухбуквенный код страны документа первого пассажира | tickets.passenger_id |
+| `first_departure_airport` | text → `airports` |  | Аэропорт первого планового вылета брони; при равенстве — меньший код | routes.departure_airport, как есть |
 
 #### `tickets` — Билеты: пассажир брони и направление
 

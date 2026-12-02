@@ -96,10 +96,32 @@ class SelectionTest {
                 TinyDump.Flight f = fl.get(id);
                 if (f == null) continue;
                 TinyDump.Flight cur = first.get(t.book());
-                if (cur == null || f.dep() < cur.dep()) first.put(t.book(), f);
+                if (cur == null || f.dep() < cur.dep()
+                        || (f.dep() == cur.dep() && f.depAirport().compareTo(cur.depAirport()) < 0)) {
+                    first.put(t.book(), f);
+                }
             }
         }
         return first;
+    }
+
+    @Test
+    void bookingDetailsMatchTicketsAndFirstSegment() throws IOException {
+        var departures = firstDeparture();
+        Map<String, Set<String>> documents = new HashMap<>();
+        Map<String, String[]> first = new HashMap<>();
+        for (String[] ticket : rows(full, "tickets")) {
+            documents.computeIfAbsent(ticket[1], k -> new HashSet<>()).add(ticket[2]);
+            first.merge(ticket[1], ticket, (a, b) -> a[0].compareTo(b[0]) < 0 ? a : b);
+        }
+        for (String[] booking : rows(full, "bookings")) {
+            String ref = booking[0];
+            String[] payer = first.get(ref);
+            assertEquals(documents.get(ref).size(), Integer.parseInt(booking[3]), ref);
+            assertEquals(payer[3], booking[4], ref);
+            assertEquals(payer[2].split(" ")[0], booking[5], ref);
+            assertEquals(departures.get(ref).depAirport(), booking[6], ref);
+        }
     }
 
     @Test

@@ -130,10 +130,15 @@ public final class AirSchema {
                 .check("schedule", "scheduled_departure < scheduled_arrival"));
 
         s.add(Table.of("bookings", "sales", "Брони; отобраны целиком по модели сезонности (см. SOURCE.md)")
-                .title("Бронирования").rows("≈ 8,5 млн")
+                .title("Бронирования").rows("≈ 22 млн")
                 .col("book_ref", TEXT, "Номер брони").source(SRC).verbatimSource()
                 .col("book_date", MOMENT, "Момент бронирования").source(SRC)
                 .col("total_amount", MONEY, "Сумма брони — сумма цен её перелётов").source(SRC).verbatimSource()
+                .col("passenger_count", INT, "Число разных документов пассажиров в брони").source("tickets.passenger_id")
+                .col("first_passenger_name", TEXT, "Имя пассажира билета с наименьшим номером").source("tickets.passenger_name").verbatimSource()
+                .col("first_passenger_country", TEXT, "Двухбуквенный код страны документа первого пассажира").source("tickets.passenger_id")
+                .col("first_departure_airport", TEXT, "Аэропорт первого планового вылета брони; при равенстве — меньший код").ref("airports").source("routes.departure_airport").verbatimSource()
+                .check("passengers", "passenger_count > 0")
                 .pk("book_ref")
                 .orderBy("book_date", "book_ref")
                 .index("book_date"));

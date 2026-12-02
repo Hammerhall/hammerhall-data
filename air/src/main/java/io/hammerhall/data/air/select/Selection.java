@@ -41,11 +41,18 @@ public final class Selection {
 
     private LongSet books;
     private LongSet tickets;
+    private long[] departureBooks;
+    private char[] departureAirports;
+    private final List<String> airportCodes;
     private final Stats stats;
 
-    private Selection(LongSet books, LongSet tickets, Stats stats) {
+    private Selection(LongSet books, LongSet tickets, long[] departureBooks, char[] departureAirports,
+                      List<String> airportCodes, Stats stats) {
         this.books = books;
         this.tickets = tickets;
+        this.departureBooks = departureBooks;
+        this.departureAirports = departureAirports;
+        this.airportCodes = airportCodes;
         this.stats = stats;
     }
 
@@ -59,6 +66,13 @@ public final class Selection {
         return tickets;
     }
 
+    /** Аэропорт самого раннего вылета по всем билетам; при равенстве — меньший код. */
+    public String firstDepartureAirport(long book) {
+        int i = Arrays.binarySearch(departureBooks, book);
+        if (i < 0) throw new IllegalArgumentException("бронь вне профиля: " + KeyCodec.decode(book));
+        return airportCodes.get(departureAirports[i]);
+    }
+
     public Stats stats() {
         return stats;
     }
@@ -67,6 +81,8 @@ public final class Selection {
     public void dropSets() {
         books = null;
         tickets = null;
+        departureBooks = null;
+        departureAirports = null;
     }
 
     private static final long NONE = Long.MAX_VALUE;
@@ -156,7 +172,9 @@ public final class Selection {
         ZoneId[] zone = new ZoneId[codes.size()];
         Network.Airport[] info = new Network.Airport[codes.size()];
         for (int i = 0; i < codes.size(); i++) info[i] = net.airports().get(codes.get(i));
-        Longs keptModel = new Longs(), keptProfile = new Longs(), withFirst = new Longs();
+        long keptModel = 0;
+        int kept = 0;
+        Longs withFirst = new Longs();
         long ties = 0, outside = 0, bySubregion = 0;
         for (int g = 0; g < nT; ) {
             int g2 = g;
@@ -181,13 +199,20 @@ public final class Selection {
                     if (zone[a] == null) zone[a] = ZoneId.of(ap.timezone());
                     LocalDate local = Instant.ofEpochSecond(dep).atZone(zone[a]).toLocalDate();
                     if (Seasonality.keep(ref, ap.country(), ap.countryCode(), ap.subregion(), local)) {
-                        keptModel.add(book);
-                        if (scale >= 1.0 || sample.unit(RandomStreams.fnv64(ref)) < scale) keptProfile.add(book);
+                        keptModel++;
+                        if (scale >= 1.0 || sample.unit(RandomStreams.fnv64(ref)) < scale) {
+                            // Обработанная часть массивов свободна. Пары остаются в порядке ключа брони.
+                            bk[kept] = book;
+                            tMin[kept++] = a;
+                        }
                     }
                 }
             }
             g = g2;
         }
+        long[] prof = Arrays.copyOf(bk, kept);
+        char[] departureAirports = new char[kept];
+        for (int i = 0; i < kept; i++) departureAirports[i] = (char) tMin[i];
         bk = null;
         tMin = null;
 
@@ -205,7 +230,6 @@ public final class Selection {
                 j++;
             }
         }
-        long[] prof = keptProfile.take();
         LongSet books = new LongSet(prof.length);
         for (long b : prof) books.add(b);
         Longs t = new Longs();
@@ -213,7 +237,7 @@ public final class Selection {
         long[] tk = t.take();
         LongSet tickets = new LongSet(tk.length);
         for (long x : tk) tickets.add(x);
-        Stats st = new Stats(bookCodes.length, first.length, bookCodes.length - matched, keptModel.size(), prof.length,
+        Stats st = new Stats(bookCodes.length, first.length, bookCodes.length - matched, keptModel, prof.length,
                 tickets.size(), ties, outside, noRoute, twoRoutes, bySubregion);
         log.accept(String.format(Locale.ROOT, "отбор: броней %d, с первым вылетом %d (без него — %d), оставлено моделью %d"
                         + " (%.1f %%), в профиле %d, билетов %d; ничьих первого вылета из разных аэропортов %d, первый"
@@ -221,6 +245,6 @@ public final class Selection {
                 st.bookings(), st.withFirstDeparture(), st.withoutFirstDeparture(), st.keptByModel(),
                 st.bookings() == 0 ? 0.0 : 100.0 * st.keptByModel() / st.bookings(), st.inProfile(), st.tickets(),
                 st.ties(), st.outsideModel(), st.regionBySubregion(), st.flightsWithoutRoute(), st.flightsWithTwoRoutes()));
-        return new Selection(books, tickets, st);
+        return new Selection(books, tickets, prof, departureAirports, codes, st);
     }
 }

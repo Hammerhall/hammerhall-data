@@ -44,7 +44,7 @@ import java.util.Map;
  */
 public final class AirDataset implements Dataset {
     public static final String CODE = "air";
-    public static final String GENERATOR_VERSION = "air-gen 0.2.0";
+    public static final String GENERATOR_VERSION = "air-gen 0.3.0";
     /** Seed влияет только на выборку броней профиля меньше {@code full}. */
     public static final long DEFAULT_SEED = 20250901L;
     /**

@@ -57,6 +57,10 @@ erDiagram
         text book_ref PK "Номер брони"
         moment book_date "Момент бронирования"
         money total_amount "Сумма брони — сумма цен её перелётов"
+        int passenger_count "Число разных документов пассажиров в брони"
+        text first_passenger_name "Имя пассажира билета с наименьшим номером"
+        text first_passenger_country "Двухбуквенный код страны документа первого пассажира"
+        text first_departure_airport FK "Аэропорт первого планового вылета брони; при равенстве — меньший код"
     }
     tickets {
         text ticket_no PK "Номер билета"
@@ -83,6 +87,7 @@ erDiagram
     airports ||--o{ routes : "departure_airport"
     airports ||--o{ routes : "arrival_airport"
     airplanes ||--o{ routes : "airplane_code"
+    airports ||--o{ bookings : "first_departure_airport"
     bookings ||--o{ tickets : "book_ref"
     tickets ||--o{ segments : "ticket_no"
     flights ||--o{ segments : "flight_id"
