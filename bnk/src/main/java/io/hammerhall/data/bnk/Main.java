@@ -1,0 +1,56 @@
+package io.hammerhall.data.bnk;
+
+import io.hammerhall.data.core.io.Json;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Проверка источника броней перед сборкой банковских операций. */
+public final class Main {
+    private Main() {
+    }
+
+    public static void main(String[] args) throws IOException {
+        if (args.length == 2 && args[0].equals("check-air")) {
+            checkAir(Path.of(args[1]));
+        } else if (args.length == 3 && args[0].equals("pay-air")) {
+            payAir(Path.of(args[1]), args[2]);
+        } else {
+            throw new IllegalArgumentException("Запуск: ./build.sh bnk run check-air КАТАЛОГ_AIR"
+                    + " или ./build.sh bnk run pay-air КАТАЛОГ_AIR НОМЕР_БРОНИ");
+        }
+    }
+
+    private static void payAir(Path dir, String reference) throws IOException {
+        List<AirBookings.Booking> matches = new ArrayList<>(1);
+        AirBookings.read(dir, booking -> {
+            if (booking.reference().equals(reference)) {
+                if (!matches.isEmpty()) throw new IllegalArgumentException("Повтор номера брони: " + reference);
+                matches.add(booking);
+            }
+        });
+        if (matches.isEmpty()) throw new IllegalArgumentException("Бронь не найдена: " + reference);
+        System.out.println(Json.write(BookingPayment.simulate(matches.getFirst())));
+    }
+
+    private static void checkAir(Path dir) throws IOException {
+        Map<String, Long> counts = new HashMap<>();
+        long rows = AirBookings.read(dir, booking -> counts.merge(booking.payerCountry(), 1L, Long::sum));
+        long eligible = 0;
+        System.out.println("Брони по стране документа плательщика:");
+        for (BankCatalog.Bank bank : BankCatalog.BANKS.stream()
+                .sorted(Comparator.comparing(BankCatalog.Bank::country)).toList()) {
+            String country = bank.country();
+            long count = counts.getOrDefault(country, 0L);
+            eligible += count;
+            System.out.printf("%s\t%d%n", country, count);
+        }
+        System.out.printf("Страны банков\t%d%nОстальные страны\t%d%nВсего броней\t%d%n",
+                eligible, rows - eligible, rows);
+    }
+}
