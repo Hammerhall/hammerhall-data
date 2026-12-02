@@ -1,6 +1,8 @@
 package io.hammerhall.data.bnk;
 
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 final class BankCatalog {
     record Bank(int id, String country, String name, BankCurrency currency, String cardNetwork) {
@@ -25,6 +27,11 @@ final class BankCatalog {
             new Bank(13, "TR", "Sessrumnir Bank", BankCurrency.TRY, "Visa"),
             new Bank(14, "AE", "Valaskjalf Bank", BankCurrency.AED, "Visa")
     );
+
+    static List<Map<String, Object>> rows() {
+        return BANKS.stream().<Map<String, Object>>map(bank -> new TreeMap<>(Map.of(
+                "id", bank.id(), "country", bank.country(), "name", bank.name(), "currency", bank.currency().name()))).toList();
+    }
 
     static Bank forCountry(String country) {
         return BANKS.stream().filter(bank -> bank.country().equals(country)).findFirst()

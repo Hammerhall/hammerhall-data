@@ -40,8 +40,7 @@ final class BookingPayment {
             operation.put("currency_scale", currency.scale());
         }
         return sorted(Map.of(
-                "banks", BankCatalog.BANKS.stream().map(b -> sorted(Map.of(
-                        "id", b.id(), "country", b.country(), "name", b.name(), "currency", b.currency().name()))).toList(),
+                "banks", BankCatalog.rows(),
                 "clients", List.of(sorted(Map.of("id", 1, "bank_id", bank.id(), "name", booking.payerName()))),
                 "accounts", List.of(sorted(Map.of("id", 1, "client_id", 1, "currency", currency.name(),
                         "opened_at", openedAt, balanceField, balance))),

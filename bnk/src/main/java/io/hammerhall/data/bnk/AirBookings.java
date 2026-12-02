@@ -2,17 +2,12 @@ package io.hammerhall.data.bnk;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.math.BigDecimal;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
-import java.util.zip.GZIPInputStream;
 
 /** Источник авиаброней для банковских операций. Объём памяти зависит от справочника аэропортов. */
 final class AirBookings {
@@ -30,7 +25,7 @@ final class AirBookings {
     /** Читает брони по одной. При ошибке потребитель должен отбросить результат всего прогона. */
     static long read(Path dir, Consumer<Booking> consumer) throws IOException {
         Path path = dir.resolve("bookings.tsv.gz");
-        try (BufferedReader input = open(path)) {
+        try (BufferedReader input = BankInput.open(path)) {
             if (!HEADER.equals(input.readLine())) {
                 throw new IOException(path + ": нужны семь полей обновлённого air-data-v1 (air-gen 0.3.0)");
             }
@@ -55,7 +50,7 @@ final class AirBookings {
             throw new IllegalArgumentException("неверный формат брони или данных плательщика");
         }
         long date = Long.parseLong(f[1]);
-        long amount = new BigDecimal(f[2]).movePointRight(2).longValueExact();
+        long amount = BankInput.kop(f[2]);
         int passengers = Integer.parseInt(f[3]);
         if (amount < 0 || passengers <= 0) {
             throw new IllegalArgumentException("неверная сумма или число пассажиров");
@@ -68,7 +63,7 @@ final class AirBookings {
 
     private static Set<String> airports(Path path) throws IOException {
         Set<String> result = new HashSet<>();
-        try (BufferedReader input = open(path)) {
+        try (BufferedReader input = BankInput.open(path)) {
             String header = input.readLine();
             if (header == null) throw new IOException(path + ": пустой справочник");
             String[] columns = header.split("\t", -1);
@@ -82,20 +77,5 @@ final class AirBookings {
             }
         }
         return result;
-    }
-
-    private static BufferedReader open(Path path) throws IOException {
-        var file = Files.newInputStream(path);
-        try {
-            return new BufferedReader(new InputStreamReader(new GZIPInputStream(file, 1 << 16),
-                    StandardCharsets.UTF_8.newDecoder()), 1 << 16);
-        } catch (IOException e) {
-            try {
-                file.close();
-            } catch (IOException closeError) {
-                e.addSuppressed(closeError);
-            }
-            throw e;
-        }
     }
 }

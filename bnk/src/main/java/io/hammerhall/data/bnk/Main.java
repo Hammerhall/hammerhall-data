@@ -20,9 +20,12 @@ public final class Main {
             checkAir(Path.of(args[1]));
         } else if (args.length == 3 && args[0].equals("pay-air")) {
             payAir(Path.of(args[1]), args[2]);
+        } else if (args.length == 3 && args[0].equals("pay-store")) {
+            System.out.println(Json.write(StorePayments.simulate(Path.of(args[1]), Long.parseLong(args[2]))));
         } else {
             throw new IllegalArgumentException("Запуск: ./build.sh bnk run check-air КАТАЛОГ_AIR"
-                    + " или ./build.sh bnk run pay-air КАТАЛОГ_AIR НОМЕР_БРОНИ");
+                    + " или ./build.sh bnk run pay-air КАТАЛОГ_AIR НОМЕР_БРОНИ"
+                    + " или ./build.sh bnk run pay-store КАТАЛОГ_STO ID_ЗАКАЗА");
         }
     }
 
