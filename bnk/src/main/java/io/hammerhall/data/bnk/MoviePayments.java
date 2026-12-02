@@ -12,9 +12,9 @@ import java.util.List;
 import java.util.Map;
 
 final class MoviePayments {
-    private static final String USERS = "id\tlogin\tdisplay_name\tgender\tbirth_year\tcity_id\tregistered_at"
+    static final String USERS = "id\tlogin\tdisplay_name\tgender\tbirth_year\tcity_id\tregistered_at"
             + "\tchannel\treferrer_id\tpromo_code_id\tdeleted_at";
-    private static final String PAYMENTS = "id\tuser_id\tsubscription_id\tpurchase_id\tamount_rub\tmethod"
+    static final String PAYMENTS = "id\tuser_id\tsubscription_id\tpurchase_id\tamount_rub\tmethod"
             + "\tstatus\tcreated_at\trefunded_at";
 
     private MoviePayments() {
@@ -49,7 +49,7 @@ final class MoviePayments {
         return audit.report();
     }
 
-    private static List<Payment> parse(String[] fields) {
+    static List<Payment> parse(String[] fields) {
         Method method = Method.fromSource(fields[5]);
         if (method == null) return List.of();
 

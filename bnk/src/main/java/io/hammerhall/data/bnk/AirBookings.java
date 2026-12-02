@@ -24,12 +24,15 @@ final class AirBookings {
 
     /** Читает брони по одной. При ошибке потребитель должен отбросить результат всего прогона. */
     static long read(Path dir, Consumer<Booking> consumer) throws IOException {
-        Path path = dir.resolve("bookings.tsv.gz");
+        return read(dir.resolve("bookings.tsv.gz"), dir.resolve("airports.tsv.gz"), consumer);
+    }
+
+    static long read(Path path, Path airportFile, Consumer<Booking> consumer) throws IOException {
         try (BufferedReader input = BankInput.open(path)) {
             if (!HEADER.equals(input.readLine())) {
                 throw new IOException(path + ": нужны семь полей обновлённого air-data-v1 (air-gen 0.3.0)");
             }
-            Set<String> airports = airports(dir.resolve("airports.tsv.gz"));
+            Set<String> airports = airports(airportFile);
             long rows = 0;
             for (String line; (line = input.readLine()) != null; rows++) {
                 Booking booking;

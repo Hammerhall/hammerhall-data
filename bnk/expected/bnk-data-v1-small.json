@@ -1,0 +1,385 @@
+{
+ "version": "bnk-data-v1",
+ "profile": "small",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "bnk-data-v1",
+  "generator": "bnk-gen 0.1.0",
+  "seed": 20261129,
+  "profile": "small",
+  "scale": "0.01",
+  "period": {
+   "from": "2025-09-01",
+   "to": "2027-10-30",
+   "now": "2027-09-01T00:00:00Z",
+   "business_timezone": "Europe/Moscow"
+  },
+  "modules": [
+   "ledger"
+  ],
+  "inputs": [
+   {
+    "name": "world",
+    "file": "cities.tsv.gz",
+    "release": "wld-data-v1",
+    "sha256_tsv": "1536ea827a88fca5692e974d3314bbe296b55a03d6ae692528e22e012e9e792f"
+   },
+   {
+    "name": "airports",
+    "file": "airports.tsv.gz",
+    "release": "air-data-v1",
+    "sha256_tsv": "97cc510bc0c24e7eb14abf0c44b9f0cae875e4bcec66cf8cf46e2d0eca89aa10"
+   },
+   {
+    "name": "bookings",
+    "file": "bookings.tsv.gz",
+    "release": "air-data-v1",
+    "sha256_tsv": "a5c7bec5f8c270ecc04ed55ebe644f5b2b7bf388e1a4b62fc798313043697585"
+   },
+   {
+    "name": "tickets",
+    "file": "tickets.tsv.gz",
+    "release": "air-data-v1",
+    "sha256_tsv": "f84d19d77f6423c60a9e59c8b59cb9f2314cba98d9ed053a8cce613528623470"
+   },
+   {
+    "name": "store_cities",
+    "file": "cities.tsv.gz",
+    "release": "sto-data-v1",
+    "sha256_tsv": "d8bbfdf8b08a6df360922c55698e2789835b71f2d1da81c967c9ccd3a8931cee"
+   },
+   {
+    "name": "store_customers",
+    "file": "customers.tsv.gz",
+    "release": "sto-data-v1",
+    "sha256_tsv": "9c76de516af5d9ef8494ddfd0f1bec1a51cc6f6ac56997ca248a8872f948a546"
+   },
+   {
+    "name": "store_orders",
+    "file": "orders.tsv.gz",
+    "release": "sto-data-v1",
+    "sha256_tsv": "207bce6befd9d460ed36154fb88ec0ad0ed9d48f0ebbf5c3b18a7d8399ede63d"
+   },
+   {
+    "name": "store_payments",
+    "file": "payments.tsv.gz",
+    "release": "sto-data-v1",
+    "sha256_tsv": "4df4d442bdeadc5836b47245def69f7186aff80dbcb95ae40b00347af1a058f1"
+   },
+   {
+    "name": "store_codes",
+    "file": "activation_codes.tsv.gz",
+    "release": "sto-data-v1",
+    "sha256_tsv": "1dae4d9a753477152dca526fe6334db33459ce64090e94e1406b040695e983d3"
+   },
+   {
+    "name": "movie_users",
+    "file": "users.tsv.gz",
+    "release": "mov-data-v1",
+    "sha256_tsv": "a00976e90efabddda8886d293f8e6e63e1c941b432a620041283fbfc7f2c30bb"
+   },
+   {
+    "name": "movie_payments",
+    "file": "payments.tsv.gz",
+    "release": "mov-data-v1",
+    "sha256_tsv": "218b026ece6880b61b9d5ea25b911850ff5f4e9de98be809c87b053909cd8e33"
+   },
+   {
+    "name": "movie_activations",
+    "file": "activations.tsv.gz",
+    "release": "mov-data-v1",
+    "sha256_tsv": "17d71e12067007b6d3b92d3e20deaaeceb42d3a891e0fc82fde36bd10667c764"
+   }
+  ],
+  "coverage": {
+   "store_clients": 1539,
+   "movie_clients": 140,
+   "same_buyer_and_viewer": 0,
+   "air_bookings_eligible": 147399,
+   "air_bookings_linked": 1955,
+   "store_events_expected": 3777,
+   "store_events_written": 3777,
+   "movie_events_expected": 612,
+   "movie_events_written": 612,
+   "air_bookings_posted": 1955
+  },
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0",
+   "money": "integer minor units, scale in banks; original air amount in RUB kopecks"
+  }
+ },
+ "files": [
+  {
+   "name": "banks.tsv.gz",
+   "table": "banks",
+   "rows": 14,
+   "sha256_tsv": "93e5600cc0d13da21bfa671446deffb639c2855f15f2220407ab1071195e90bd",
+   "sha256_gz_reference": "4c6c9d7e26935a6515b6e08ef6c0aaceda4bff5cbd6241d0a43882c4737fa284"
+  },
+  {
+   "name": "clients.tsv.gz",
+   "table": "clients",
+   "rows": 4719,
+   "sha256_tsv": "bad6b698cc03a393ecaf3b29599271fa1ab79d9a7faa88a63b1b7636e11693b7",
+   "sha256_gz_reference": "15a4df2a34581f350167ba9614011240d53941e3d21e7006a9d79cfc0b08779e"
+  },
+  {
+   "name": "accounts.tsv.gz",
+   "table": "accounts",
+   "rows": 7787,
+   "sha256_tsv": "1337270f4ca58647f62989858e6bc9fa41d771df681c41cc44ce727dedece270",
+   "sha256_gz_reference": "0800bc8336ddc488363af15f52cd3863db805d8f2bebcfc34d349ff77bdfe906"
+  },
+  {
+   "name": "cards.tsv.gz",
+   "table": "cards",
+   "rows": 6454,
+   "sha256_tsv": "f2500b609e3d2e121f5f17a1eb3a2e5e26714ccc3d5463c27caee1fc5cda979b",
+   "sha256_gz_reference": "f3ae572ba58cf53279469bcb286258678f27f0dfafd1695f20d2e623b769606e"
+  },
+  {
+   "name": "merchants.tsv.gz",
+   "table": "merchants",
+   "rows": 605,
+   "sha256_tsv": "e9500e0f0caa59f41bb13eca8d13f05dd7c7a9fd9d87cb81c8bf0191c0b94139",
+   "sha256_gz_reference": "f732702eec7895f763a4df59711958cdb3c9ca418a3d3b6de32013a6af2d3d05"
+  },
+  {
+   "name": "card_operations.tsv.gz",
+   "table": "card_operations",
+   "rows": 665116,
+   "sha256_tsv": "9a3d547b890ee86b48600340f76bde21b643495ea5562ca410d9d574b9663adc",
+   "sha256_gz_reference": "4f81997dfddd2108340eca26a9475e1e8b41fe657035556dead03a034c7cf3d3"
+  },
+  {
+   "name": "transfers.tsv.gz",
+   "table": "transfers",
+   "rows": 268831,
+   "sha256_tsv": "0686a9f56d20b11c5a111b240312f37bfa17820191884c89521570d7143cff00",
+   "sha256_gz_reference": "6c7e32e3f180215b20e9e4059754d67f76e094fa1f8026194f58618ed7287399"
+  },
+  {
+   "name": "account_entries.tsv.gz",
+   "table": "account_entries",
+   "rows": 954208,
+   "sha256_tsv": "5277c55f332c0e8995afdaec17e4f1025316f908659a21f9a2014f6f1fda4ab3",
+   "sha256_gz_reference": "a8286d41a169193a5aea3702707ce092cf2b82c10e5c2f23d95dfe49e5223e02"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "b196a8b6f08036c2dd76aea0a29aa71dba48e62844ab3fb513ff370668c4bbed"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "afaef20994dbb3b5bf1d27c45b2b02904ba392a9d253b4812697d476dabd982c"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "47425b229cfbd3a8edfe5d2a6ed751a0445d8662f41ebf79d544e737935d1042"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "f0db5d6efd7ce8accdf830e951d6e37080447fbb9af4b75373a9d468e89cfa54"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "2deaef7ae4a6c1ed66e44ee5d8df4dcb5e2d7dd5dde61a189f63b056bc1cc737"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "08229aed6c07a437de6df205a1653dd7ae914d2bf25bb059969bae520f6a5253"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "patronymic",
+   "value": 2340
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "left_at",
+   "value": 4496
+  },
+  {
+   "table": "accounts",
+   "op": "nulls",
+   "column": "closed_at",
+   "value": 7419
+  },
+  {
+   "table": "cards",
+   "op": "nulls",
+   "column": "blocked_at",
+   "value": 6310
+  },
+  {
+   "table": "cards",
+   "op": "nulls",
+   "column": "replaces_id",
+   "value": 4719
+  },
+  {
+   "table": "merchants",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 75
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "merchant_id",
+   "value": 55731
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "reason",
+   "value": 660002
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "amount_rub_kop",
+   "value": 663161
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "fx_rub_per_unit",
+   "value": 663161
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "source",
+   "value": 660140
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "reference",
+   "value": 660140
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "source_payment_id",
+   "value": 662110
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "related_operation_id",
+   "value": 665026
+  },
+  {
+   "table": "card_operations",
+   "op": "count_eq",
+   "column": "source",
+   "arg": "air",
+   "value": 1955
+  },
+  {
+   "table": "card_operations",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "declined",
+   "value": 5114
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "sender_account_id",
+   "value": 179371
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "recipient_account_id",
+   "value": 62725
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "merchant_id",
+   "value": 208120
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "counterparty",
+   "value": 87446
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "reason",
+   "value": 267666
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "recipient_amount_minor",
+   "value": 242096
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "recipient_currency",
+   "value": 242096
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "source",
+   "value": 267448
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "reference",
+   "value": 267448
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "source_payment_id",
+   "value": 267448
+  },
+  {
+   "table": "transfers",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "sbp_p2p",
+   "value": 8586
+  },
+  {
+   "table": "account_entries",
+   "op": "nulls",
+   "column": "card_operation_id",
+   "value": 294206
+  },
+  {
+   "table": "account_entries",
+   "op": "nulls",
+   "column": "transfer_id",
+   "value": 660002
+  }
+ ]
+}

@@ -1,4 +1,35 @@
-# «Драупнир». Входные данные авиа
+# «Драупнир». Малый банковский набор
+
+Профиль `small` строит таблицы банков, клиентов, счетов, карт, торговых точек, карточных операций,
+переводов и проводок. Требуются JDK 25, распакованные малые профили обновлённого `air-data-v1`,
+`sto-data-v1` и `mov-data-v1`, а также файл `cities.tsv.gz` из полного выпуска `wld-data-v1`.
+
+```bash
+./bnk/build-small.sh /path/to/air-data-v1-small /path/to/sto-data-v1-small \
+  /path/to/mov-data-v1-small /path/to/world/cities.tsv.gz /path/to/bnk-data-v1-small
+./build.sh bnk exec verify /path/to/bnk-data-v1-small
+./build.sh bnk exec check /path/to/bnk-data-v1-small
+tools/pg-check.sh /path/to/bnk-data-v1-small
+python3 bnk/verify-small.py /path/to/bnk-data-v1-small /path/to/air-data-v1-small \
+  /path/to/sto-data-v1-small /path/to/mov-data-v1-small /path/to/world/cities.tsv.gz
+```
+
+Команда проверяет суммы распакованных входных TSV. Указанный каталог выхода предназначен для банковского набора.
+Таблицы, манифест, `load-postgres.psql`, первичные и внешние ключи, описание полей и схема сохраняются вместе.
+Для загрузки в пустую базу PostgreSQL выполните из каталога выгрузки:
+
+```bash
+psql -v ON_ERROR_STOP=1 -d БАЗА -f schema-tables.sql -f load-postgres.psql -f schema-constraints.sql
+```
+
+`account_entries.amount_minor` — движение со знаком, `balance_minor` — остаток сразу после него.
+У каждой валюты есть шкала в `banks.currency_scale`. Правило СБП в модели: для переводов другим людям 0,5 % с
+части перевода, выходящей за 100 000 ₽ в месяц по местному времени, максимум 1 500 ₽ за перевод.
+У исходящих операций с комиссией есть отдельная проводка `fee`.
+Авиа входит целиком для выбранных клиентов банка до даты среза. Число подходящих броней и фактически
+проведённых оплат приведено в `manifest.json` в разделе `coverage`.
+
+## Проверка входа авиа
 
 Для проверки распакуйте архив малого профиля `air-data-v1-small.tar` и передайте каталог с `bookings.tsv.gz` и `airports.tsv.gz`:
 

@@ -15,7 +15,10 @@ final class BankInput {
     }
 
     static void read(Path dir, String table, String header, Consumer<String[]> use) throws IOException {
-        Path path = dir.resolve(table + ".tsv.gz");
+        read(dir.resolve(table + ".tsv.gz"), header, use);
+    }
+
+    static void read(Path path, String header, Consumer<String[]> use) throws IOException {
         int width = header.split("\t").length;
         try (BufferedReader input = open(path)) {
             if (!header.equals(input.readLine())) throw new IOException(path + ": неожиданный заголовок");

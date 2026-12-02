@@ -13,12 +13,12 @@ import java.util.List;
 import java.util.Map;
 
 final class StorePayments {
-    private static final String ORDERS = "id\tcustomer_id\taddress_id\tpickup_point_id\tsession_id\tchannel"
+    static final String ORDERS = "id\tcustomer_id\taddress_id\tpickup_point_id\tsession_id\tchannel"
             + "\tdelivery_method\tcreated_at\tpaid_at\tassembled_at\tshipped_at\tdelivered_at\tcancelled_at\testimated_at"
             + "\tstatus\tpromo_code\titems_amount\tdiscount_amount\tdelivery_amount\tvat_amount\ttotal_amount";
-    private static final String CUSTOMERS = "id\tfirst_name\tlast_name\tgender\tbirth_year\tregistered_at\tcity_id"
+    static final String CUSTOMERS = "id\tfirst_name\tlast_name\tgender\tbirth_year\tregistered_at\tcity_id"
             + "\tacquired_via\tis_b2b\tcompany_name";
-    private static final String PAYMENTS = "id\torder_id\tseq\tmethod\tinstallments\tamount\tstatus\tat";
+    static final String PAYMENTS = "id\torder_id\tseq\tmethod\tinstallments\tamount\tstatus\tat";
 
     private StorePayments() {
     }
@@ -78,7 +78,7 @@ final class StorePayments {
     private record Order(boolean person, long createdAt) {
     }
 
-    private static Payment parse(String[] fields) {
+    static Payment parse(String[] fields) {
         Method method = Method.fromSource(fields[3]);
         if (method == null) return null;
         Result result = switch (fields[6]) {

@@ -1,6 +1,7 @@
 package io.hammerhall.data.bnk;
 
 import io.hammerhall.data.core.io.Json;
+import io.hammerhall.data.core.gen.Cli;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -16,6 +17,10 @@ public final class Main {
     }
 
     public static void main(String[] args) throws IOException {
+        if (args.length == 0 || List.of("generate", "schema", "verify", "freeze", "check", "names").contains(args[0])) {
+            System.exit(Cli.exec(new BankDataset(), args));
+            return;
+        }
         if (args.length == 2 && args[0].equals("check-air")) {
             checkAir(Path.of(args[1]));
         } else if (args.length == 3 && args[0].equals("pay-air")) {
