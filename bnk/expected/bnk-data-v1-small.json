@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "bnk-data-v1",
-  "generator": "bnk-gen 0.1.0",
+  "generator": "bnk-gen 0.2.0",
   "seed": 20261129,
   "profile": "small",
   "scale": "0.01",
@@ -15,7 +15,8 @@
    "business_timezone": "Europe/Moscow"
   },
   "modules": [
-   "ledger"
+   "ledger",
+   "credit"
   ],
   "inputs": [
    {
@@ -103,6 +104,12 @@
    "movie_events_written": 612,
    "air_bookings_posted": 1955
   },
+  "credit_coverage": {
+   "paid_in_grace": 5451,
+   "minimum_paid": 2113,
+   "overdue": 727,
+   "pending": 452
+  },
   "format": {
    "encoding": "UTF-8",
    "delimiter": "TAB",
@@ -171,6 +178,27 @@
    "rows": 954208,
    "sha256_tsv": "5277c55f332c0e8995afdaec17e4f1025316f908659a21f9a2014f6f1fda4ab3",
    "sha256_gz_reference": "a8286d41a169193a5aea3702707ce092cf2b82c10e5c2f23d95dfe49e5223e02"
+  },
+  {
+   "name": "credit_cards.tsv.gz",
+   "table": "credit_cards",
+   "rows": 452,
+   "sha256_tsv": "438fe1e51aad6b86ed937c496e9fe214f0332ba3c994b7ce474ed0b5b8a1bb6e",
+   "sha256_gz_reference": "cd324d71ec429632a0d4a57a5892c23328cc3816d75b14b0317c9dbc8e0de97c"
+  },
+  {
+   "name": "credit_card_statements.tsv.gz",
+   "table": "credit_card_statements",
+   "rows": 8743,
+   "sha256_tsv": "31e9bed7bfd22903c4cc58ccb66c000d275cdb142566999ebc2e82f399e693d4",
+   "sha256_gz_reference": "6e94985e9dd5c34df070d813da54bcf3c5a2f41c662ead1a71c3b54978bbbf5b"
+  },
+  {
+   "name": "credit_card_events.tsv.gz",
+   "table": "credit_card_events",
+   "rows": 28121,
+   "sha256_tsv": "8b534c1bf075d8e9f1bacb5049bf8af5ccd2e314327b392c626b5cf92cf3e90b",
+   "sha256_gz_reference": "7ff5b854c9dfea01eed4c585c045c8a77bc7ba466e9b6d1abd14115c249f3f62"
   }
  ],
  "texts": [
@@ -180,23 +208,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "afaef20994dbb3b5bf1d27c45b2b02904ba392a9d253b4812697d476dabd982c"
+   "sha256": "876db2da3041a4a40964fb0e363f82d66ea2b856fdb4d74ae81fe36b54ace396"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "47425b229cfbd3a8edfe5d2a6ed751a0445d8662f41ebf79d544e737935d1042"
+   "sha256": "7a41f8915a5469dd1920529ab4eabeb2422d4df4b4ac6eeecb8cdf2693490eb9"
   },
   {
    "name": "schema.mmd",
-   "sha256": "f0db5d6efd7ce8accdf830e951d6e37080447fbb9af4b75373a9d468e89cfa54"
+   "sha256": "d335006c4ce46eaeea99681f98c2091b9cfd142666306a0f7253ebb0b70f8660"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "2deaef7ae4a6c1ed66e44ee5d8df4dcb5e2d7dd5dde61a189f63b056bc1cc737"
+   "sha256": "9122e9a0ce8fcc06585042f39f7f3806eb3c934753eb92a8e68c06a0070a4eb2"
   },
   {
    "name": "schema.svg",
-   "sha256": "08229aed6c07a437de6df205a1653dd7ae914d2bf25bb059969bae520f6a5253"
+   "sha256": "1139516b58c92d291661e5e2958f601c1ad5a15e12ac989d48f5870ad6d10656"
   }
  ],
  "reference_only": [
@@ -380,6 +408,53 @@
    "op": "nulls",
    "column": "transfer_id",
    "value": 660002
+  },
+  {
+   "table": "credit_card_statements",
+   "op": "nulls",
+   "column": "interest_charged_kop",
+   "value": 452
+  },
+  {
+   "table": "credit_card_statements",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "paid_in_grace",
+   "value": 5451
+  },
+  {
+   "table": "credit_card_statements",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "minimum_paid",
+   "value": 2113
+  },
+  {
+   "table": "credit_card_statements",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "overdue",
+   "value": 727
+  },
+  {
+   "table": "credit_card_statements",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "pending",
+   "value": 452
+  },
+  {
+   "table": "credit_card_events",
+   "op": "nulls",
+   "column": "statement_id",
+   "value": 17486
+  },
+  {
+   "table": "credit_card_events",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "declined",
+   "value": 752
   }
  ]
 }

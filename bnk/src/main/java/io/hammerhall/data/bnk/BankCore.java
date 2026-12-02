@@ -24,6 +24,7 @@ import java.util.Locale;
 import java.util.Map;
 
 final class BankCore implements Module {
+    static final Key<List<Client>> CLIENTS = Key.of("bank.clients");
     static final Key<Map<String, Long>> COVERAGE = Key.of("bank.coverage");
     private static final long SBP_ALLOWANCE = 10_000_000L;
     private static final long SBP_FEE_CAP = 150_000L;
@@ -86,6 +87,7 @@ final class BankCore implements Module {
         appendCoverage("movie", "mov", population, ledger, coverage);
         coverage.put("air_bookings_posted", ledger.linkedCounts.getOrDefault("air", 0L));
         ctx.put(COVERAGE, Collections.unmodifiableMap(coverage));
+        ctx.put(CLIENTS, List.copyOf(model.clients));
     }
 
     private static void appendCoverage(String key, String source, BankPopulation population, Ledger ledger,

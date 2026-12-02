@@ -203,3 +203,88 @@ COMMENT ON COLUMN account_entries.occurred_at IS 'Момент проводки 
 COMMENT ON COLUMN account_entries.kind IS 'Вид проводки: debit, credit, fee';
 COMMENT ON COLUMN account_entries.amount_minor IS 'Изменение остатка со знаком';
 COMMENT ON COLUMN account_entries.balance_minor IS 'Остаток сразу после проводки';
+
+-- ======================================================================
+-- Кредитные карты, выписки и погашение
+
+CREATE TABLE credit_cards (
+    id                integer NOT NULL,
+    client_id         integer NOT NULL,
+    bank_id           integer NOT NULL,
+    mask              text NOT NULL,
+    issued_at         timestamptz NOT NULL,
+    credit_limit_kop  bigint NOT NULL,
+    annual_rate_bps   integer NOT NULL,
+    minimum_bps       integer NOT NULL,
+    minimum_floor_kop bigint NOT NULL,
+    grace_days        integer NOT NULL,
+    principal_kop     bigint NOT NULL,
+    interest_kop      bigint NOT NULL
+);
+COMMENT ON TABLE credit_cards IS 'Учебные кредитные линии «Драупнира»';
+COMMENT ON COLUMN credit_cards.id IS 'Кредитная карта';
+COMMENT ON COLUMN credit_cards.client_id IS 'Клиент банка';
+COMMENT ON COLUMN credit_cards.bank_id IS 'Банк';
+COMMENT ON COLUMN credit_cards.mask IS 'Маска карты';
+COMMENT ON COLUMN credit_cards.issued_at IS 'Выпуск (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN credit_cards.credit_limit_kop IS 'Лимит основного долга, копейки';
+COMMENT ON COLUMN credit_cards.annual_rate_bps IS 'Учебная годовая ставка в базисных пунктах';
+COMMENT ON COLUMN credit_cards.minimum_bps IS 'Минимальный платёж как доля долга в базисных пунктах';
+COMMENT ON COLUMN credit_cards.minimum_floor_kop IS 'Нижняя граница минимального платежа, копейки';
+COMMENT ON COLUMN credit_cards.grace_days IS 'Дней от выписки до срока платежа';
+COMMENT ON COLUMN credit_cards.principal_kop IS 'Основной долг на срезе, копейки';
+COMMENT ON COLUMN credit_cards.interest_kop IS 'Начисленные непогашенные проценты на срезе, копейки';
+
+CREATE TABLE credit_card_statements (
+    id                   bigint NOT NULL,
+    credit_card_id       integer NOT NULL,
+    period_start         date NOT NULL,
+    issued_at            timestamptz NOT NULL,
+    due_at               timestamptz NOT NULL,
+    opening_debt_kop     bigint NOT NULL,
+    purchases_kop        bigint NOT NULL,
+    statement_debt_kop   bigint NOT NULL,
+    minimum_payment_kop  bigint NOT NULL,
+    paid_kop             bigint NOT NULL,
+    interest_charged_kop bigint,
+    outcome              text NOT NULL
+);
+COMMENT ON TABLE credit_card_statements IS 'Выписки по расчётным периодам';
+COMMENT ON COLUMN credit_card_statements.id IS 'Выписка';
+COMMENT ON COLUMN credit_card_statements.credit_card_id IS 'Кредитная карта';
+COMMENT ON COLUMN credit_card_statements.period_start IS 'Первый день расчётного месяца';
+COMMENT ON COLUMN credit_card_statements.issued_at IS 'Выписка сформирована (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN credit_card_statements.due_at IS 'Срок обязательного платежа (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN credit_card_statements.opening_debt_kop IS 'Долг до покупок расчётного месяца, копейки';
+COMMENT ON COLUMN credit_card_statements.purchases_kop IS 'Одобренные покупки расчётного месяца, копейки';
+COMMENT ON COLUMN credit_card_statements.statement_debt_kop IS 'Долг по выписке, копейки';
+COMMENT ON COLUMN credit_card_statements.minimum_payment_kop IS 'Обязательный платёж, копейки';
+COMMENT ON COLUMN credit_card_statements.paid_kop IS 'Погашено по этой выписке к сроку или срезу, копейки';
+COMMENT ON COLUMN credit_card_statements.interest_charged_kop IS 'Проценты на дату платежа, копейки';
+COMMENT ON COLUMN credit_card_statements.outcome IS 'Исполнение выписки: pending, paid_in_grace, minimum_paid, overdue';
+
+CREATE TABLE credit_card_events (
+    id                  bigint NOT NULL,
+    credit_card_id      integer NOT NULL,
+    statement_id        bigint,
+    occurred_at         timestamptz NOT NULL,
+    kind                text NOT NULL,
+    status              text NOT NULL,
+    amount_kop          bigint NOT NULL,
+    principal_delta_kop bigint NOT NULL,
+    interest_delta_kop  bigint NOT NULL,
+    principal_after_kop bigint NOT NULL,
+    interest_after_kop  bigint NOT NULL
+);
+COMMENT ON TABLE credit_card_events IS 'Журнал движений основного долга и процентов';
+COMMENT ON COLUMN credit_card_events.id IS 'Операция';
+COMMENT ON COLUMN credit_card_events.credit_card_id IS 'Кредитная карта';
+COMMENT ON COLUMN credit_card_events.statement_id IS 'Выписка для взноса или процентов';
+COMMENT ON COLUMN credit_card_events.occurred_at IS 'Момент операции (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN credit_card_events.kind IS 'Вид операции: purchase, payment, interest';
+COMMENT ON COLUMN credit_card_events.status IS 'Итог операции: approved, declined';
+COMMENT ON COLUMN credit_card_events.amount_kop IS 'Сумма, копейки';
+COMMENT ON COLUMN credit_card_events.principal_delta_kop IS 'Изменение основного долга, копейки';
+COMMENT ON COLUMN credit_card_events.interest_delta_kop IS 'Изменение остатка процентов, копейки';
+COMMENT ON COLUMN credit_card_events.principal_after_kop IS 'Основной долг после операции, копейки';
+COMMENT ON COLUMN credit_card_events.interest_after_kop IS 'Остаток процентов после операции, копейки';

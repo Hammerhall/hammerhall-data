@@ -89,3 +89,4 @@ $$;
 SELECT 'банковские инварианты: пройдены';
 
 \ir sql/check.sql
+\ir sql/credit-check.sql

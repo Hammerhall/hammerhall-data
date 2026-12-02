@@ -114,6 +114,7 @@ final class BankSchema {
                 .check("operation", "(card_operation_id IS NULL) <> (transfer_id IS NULL)")
                 .check("balance", "balance_minor >= 0")
                 .check("sign", "((kind = 'credit') AND amount_minor > 0) OR (kind <> 'credit' AND amount_minor < 0)"));
+        CreditSchema.addTo(schema);
         return schema;
     }
 }
