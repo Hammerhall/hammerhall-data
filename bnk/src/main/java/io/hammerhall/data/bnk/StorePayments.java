@@ -8,6 +8,7 @@ import io.hammerhall.data.bnk.MerchantLedger.Result;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -35,6 +36,46 @@ final class StorePayments {
             }
         });
         return MerchantLedger.simulate(customer[2] + " " + customer[1], payments);
+    }
+
+    static Map<String, Object> audit(Path dir) throws IOException {
+        Map<Long, Boolean> people = new HashMap<>();
+        BankInput.read(dir, "customers", CUSTOMERS, fields -> {
+            boolean person = switch (fields[8]) {
+                case "f" -> true;
+                case "t" -> false;
+                default -> throw new IllegalArgumentException("Неверное значение is_b2b");
+            };
+            long id = Long.parseLong(fields[0]);
+            if (people.putIfAbsent(id, person) != null) throw new IllegalArgumentException("Повтор клиента: " + id);
+        });
+
+        Map<Long, Order> orders = new HashMap<>();
+        BankInput.read(dir, "orders", ORDERS, fields -> {
+            long customer = Long.parseLong(fields[1]);
+            Boolean person = people.get(customer);
+            if (person == null) throw new IllegalArgumentException("Нет клиента: " + customer);
+            long orderId = Long.parseLong(fields[0]);
+            if (orders.putIfAbsent(orderId, new Order(person, Long.parseLong(fields[7]))) != null) {
+                throw new IllegalArgumentException("Повтор заказа: " + orderId);
+            }
+        });
+
+        MerchantAudit audit = new MerchantAudit();
+        BankInput.read(dir, "payments", PAYMENTS, fields -> {
+            audit.sourcePayment(Long.parseLong(fields[0]));
+            Payment payment = parse(fields);
+            if (payment == null) return;
+            Order order = orders.get(Long.parseLong(payment.reference()));
+            if (order == null || payment.at() < order.createdAt()) {
+                throw new IllegalArgumentException("Нет заказа или платёж до создания заказа: " + payment.reference());
+            }
+            if (order.person()) audit.event(payment);
+        });
+        return audit.report();
+    }
+
+    private record Order(boolean person, long createdAt) {
     }
 
     private static Payment parse(String[] fields) {

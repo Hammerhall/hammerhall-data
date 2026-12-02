@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Проверка источника броней перед сборкой банковских операций. */
+/** Сценарии и проверки входных данных банка. */
 public final class Main {
     private Main() {
     }
@@ -24,11 +24,14 @@ public final class Main {
             System.out.println(Json.write(StorePayments.simulate(Path.of(args[1]), Long.parseLong(args[2]))));
         } else if (args.length == 3 && args[0].equals("pay-movie")) {
             System.out.println(Json.write(MoviePayments.simulate(Path.of(args[1]), Long.parseLong(args[2]))));
+        } else if (args.length == 3 && args[0].equals("check-merchants")) {
+            System.out.println(Json.write(MerchantAudit.check(Path.of(args[1]), Path.of(args[2]))));
         } else {
             throw new IllegalArgumentException("Запуск: ./build.sh bnk run check-air КАТАЛОГ_AIR"
                     + " или ./build.sh bnk run pay-air КАТАЛОГ_AIR НОМЕР_БРОНИ"
                     + " или ./build.sh bnk run pay-store КАТАЛОГ_STO ID_ЗАКАЗА"
-                    + " или ./build.sh bnk run pay-movie КАТАЛОГ_MOV ID_ПЛАТЕЖА");
+                    + " или ./build.sh bnk run pay-movie КАТАЛОГ_MOV ID_ПЛАТЕЖА"
+                    + " или ./build.sh bnk run check-merchants КАТАЛОГ_STO КАТАЛОГ_MOV");
         }
     }
 

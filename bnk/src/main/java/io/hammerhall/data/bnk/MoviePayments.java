@@ -7,6 +7,7 @@ import io.hammerhall.data.bnk.MerchantLedger.Result;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -24,6 +25,28 @@ final class MoviePayments {
         List<Payment> events = parse(payment);
         String[] user = BankInput.find(dir, "users", USERS, Long.parseLong(payment[1]));
         return MerchantLedger.simulate(user[2], events);
+    }
+
+    static Map<String, Object> audit(Path dir) throws IOException {
+        Map<Long, Long> registeredAt = new HashMap<>();
+        BankInput.read(dir, "users", USERS, fields -> {
+            long id = Long.parseLong(fields[0]);
+            if (registeredAt.putIfAbsent(id, Long.parseLong(fields[6])) != null) {
+                throw new IllegalArgumentException("Повтор пользователя: " + id);
+            }
+        });
+        MerchantAudit audit = new MerchantAudit();
+        BankInput.read(dir, "payments", PAYMENTS, fields -> {
+            audit.sourcePayment(Long.parseLong(fields[0]));
+            List<Payment> events = parse(fields);
+            if (events.isEmpty()) return;
+            Long registered = registeredAt.get(Long.parseLong(fields[1]));
+            if (registered == null || events.getFirst().at() < registered) {
+                throw new IllegalArgumentException("Нет пользователя или оплата до регистрации: " + fields[1]);
+            }
+            events.forEach(audit::event);
+        });
+        return audit.report();
     }
 
     private static List<Payment> parse(String[] fields) {
