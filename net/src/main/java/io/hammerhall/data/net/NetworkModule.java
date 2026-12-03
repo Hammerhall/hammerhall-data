@@ -13,30 +13,38 @@ import java.io.IOException;
 import java.util.List;
 
 final class NetworkModule implements Module {
-    private static final List<String> SERVICES = List.of("gateway", "catalog", "storage", "notifications");
-    private static final List<String> ZONES = List.of("north", "central", "south");
+    static final List<String> SERVICES = List.of("gateway", "catalog", "storage", "notifications");
+    static final List<String> ZONES = List.of("north", "central", "south");
     private static final int CHECK_INTERVAL = 5 * 60;
     private static final int HEARTBEAT_INTERVAL = 4 * 60 * 60;
     private static final int SECONDS_PER_DAY = 24 * 60 * 60;
-    private static final int NODES_PER_REPLICA = SERVICES.size() * ZONES.size();
+    static final int NODES_PER_REPLICA = SERVICES.size() * ZONES.size();
     private static final Key<Counts> COUNTS = Key.of("network.counts");
 
     @Override public String name() { return "network"; }
-    @Override public List<String> tables() { return List.of("services", "nodes", "incidents", "checks", "logs"); }
+    @Override public List<String> tables() {
+        return List.of("services", "nodes", "incidents", "checks", "logs", "probe_attempts", "node_metrics");
+    }
+
+    static int nodeCount(GenContext ctx) {
+        return NODES_PER_REPLICA * (int) Math.round(100 * ctx.profile().scale());
+    }
 
     @Override
     public List<Aggregate> aggregates() {
         return List.of(Aggregate.countEq("checks", "status", "slow"),
                 Aggregate.countEq("checks", "status", "timeout"),
                 Aggregate.countEq("logs", "event", "recovered"),
-                Aggregate.distinct("nodes", "zone"));
+                Aggregate.distinct("nodes", "zone"),
+                Aggregate.countEq("probe_attempts", "status", "cancelled"),
+                Aggregate.max("node_metrics", "queue_depth"));
     }
 
     @Override
     public void generate(GenContext ctx) throws IOException {
         long start = ctx.period().startEpoch();
         long end = ctx.period().endEpochExclusive();
-        int nodeCount = NODES_PER_REPLICA * (int) Math.round(100 * ctx.profile().scale());
+        int nodeCount = nodeCount(ctx);
 
         TableSink services = ctx.sink("services");
         for (int i = 0; i < SERVICES.size(); i++) services.add(i + 1, SERVICES.get(i));
@@ -69,29 +77,45 @@ final class NetworkModule implements Module {
 
         TableSink checks = ctx.streamSink("checks");
         TableSink logs = ctx.streamSink("logs");
+        TableSink probes = ctx.streamSink("probe_attempts");
+        TableSink metrics = ctx.streamSink("node_metrics");
         RandomStreams.Stream latency = ctx.stream("network.latency");
+        RandomStreams.Stream metricRandom = ctx.stream("network.metrics");
         long recoveries = 0;
         for (int i = 0; i < nodeCount; i++) {
-            recoveries += writeChecks(checks, logs, latency, i + 1, byNode[i], start, end);
+            recoveries += writeChecks(checks, logs, probes, metrics, latency, metricRandom, i + 1, byNode[i], start, end);
         }
         ctx.put(COUNTS, new Counts(checks.rows(), nodeCount * ((end - start) / CHECK_INTERVAL), recoveries, incidentCount));
     }
 
-    private static long writeChecks(TableSink checks, TableSink logs, RandomStreams.Stream latency,
+    private static long writeChecks(TableSink checks, TableSink logs, TableSink probes, TableSink metrics,
+                                    RandomStreams.Stream latency, RandomStreams.Stream metricRandom,
                                     int node, Incident incident, long start, long end) throws IOException {
         long recoveries = 0;
         for (long time = start; time < end; time += CHECK_INTERVAL) {
             Rng random = latency.at(node, time);
-            if (incident != null && incident.activeAt(time)) {
-                if (incident.restart()) {
-                    checks.add(node, time, "timeout", null, incident.id());
-                    logs.add(node, time, "error", "probe_timeout", incident.id());
-                } else {
-                    checks.add(node, time, "slow", random.between(600, 1800), incident.id());
-                    logs.add(node, time, "warn", "slow_response", incident.id());
-                }
+            boolean impaired = incident != null && incident.activeAt(time);
+            boolean timeout = impaired && incident.restart();
+            String status = timeout ? "timeout" : impaired ? "slow" : "ok";
+            Integer latencyMs = timeout ? null : impaired ? random.between(600, 1800) : random.between(12, 180);
+            Integer incidentId = impaired ? incident.id() : null;
+            checks.add(node, time, status, latencyMs, incidentId);
+            probes.add(node, time, 1, 0, timeout ? 2000 : latencyMs, status);
+            if (timeout) {
+                boolean recoveredOnRetry = (node + time / CHECK_INTERVAL) % 4 == 0;
+                probes.add(node, time, 2, 2500, recoveredOnRetry ? random.between(80, 260) : 2000,
+                        recoveredOnRetry ? "ok" : "timeout");
+                if (!recoveredOnRetry) probes.add(node, time, 3, 5000, null, "cancelled");
+            }
+            if ((time - start) % (3 * CHECK_INTERVAL) == 0 && !timeout) {
+                Rng sample = metricRandom.at(node, time);
+                metrics.add(node, time, impaired ? sample.between(89, 99) : sample.between(12, 74),
+                        impaired ? sample.between(400, 1800) : sample.between(0, 40),
+                        sample.between(38, 83));
+            }
+            if (impaired) {
+                logs.add(node, time, timeout ? "error" : "warn", timeout ? "probe_timeout" : "slow_response", incidentId);
             } else {
-                checks.add(node, time, "ok", random.between(12, 180), null);
                 if (incident != null && incident.resolvedAt() == time) {
                     logs.add(node, time, "info", "recovered", incident.id());
                     recoveries++;

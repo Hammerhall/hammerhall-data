@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "net-data-v1",
-  "generator": "net-gen 0.1.0",
+  "generator": "net-gen 0.2.0",
   "seed": 20261123,
   "profile": "full",
   "scale": "1.0",
@@ -15,9 +15,17 @@
    "business_timezone": "Z"
   },
   "modules": [
-   "network"
+   "network",
+   "traffic",
+   "cdn"
   ],
-  "inputs": [],
+  "inputs": [
+   {
+    "name": "cities.tsv.gz",
+    "release": "wld-data-v1",
+    "sha256_tsv": "1536ea827a88fca5692e974d3314bbe296b55a03d6ae692528e22e012e9e792f"
+   }
+  ],
   "format": {
    "encoding": "UTF-8",
    "delimiter": "TAB",
@@ -64,32 +72,81 @@
    "rows": 59831,
    "sha256_tsv": "e5d839695bbb7036bb7cecc4fb531f2697f0373b289e4e1a03e64aea690e7c88",
    "sha256_gz_reference": "6410adfc293fbbcb8bc9773ba6e69669bf39277ecd5dc1ef4b0621054041cc39"
+  },
+  {
+   "name": "probe_attempts.tsv.gz",
+   "table": "probe_attempts",
+   "rows": 2424304,
+   "sha256_tsv": "d489e66abc7ff9642dbdd5f6701cb863b8fdda2bf4e381441b339c42c3e8a60a",
+   "sha256_gz_reference": "166096b41e65ea914e7b8a15f97a41f8ae6aee991ad24ef79bbaf02e65a9a3ae"
+  },
+  {
+   "name": "node_metrics.tsv.gz",
+   "table": "node_metrics",
+   "rows": 805441,
+   "sha256_tsv": "af1218d5f76df6a4c610e5def990309e0759fe3dcb89567ed5c88e2f3185e5cd",
+   "sha256_gz_reference": "a0083f3408fc9e09f59d3c58546165b8a4a9a65726e06b4ecd21a05a4ee94615"
+  },
+  {
+   "name": "subnets.tsv.gz",
+   "table": "subnets",
+   "rows": 19,
+   "sha256_tsv": "622dae385664730238df0c3401165faac40997a3fae96249015a4ea12e3de05d",
+   "sha256_gz_reference": "02442ab34f0a7dc5d6b499fcd2552d68273528360c914daa5534a8f0185bd2d9"
+  },
+  {
+   "name": "node_addresses.tsv.gz",
+   "table": "node_addresses",
+   "rows": 1200,
+   "sha256_tsv": "ad6ef56a7374effb4913a76ba9d97a0687d2383f6b2786094f3f0c4936642417",
+   "sha256_gz_reference": "64dce6c3689c4dd3a6f4cd8427ab248077d41b5b8a8afabb64cdebf5c2d0c1b4"
+  },
+  {
+   "name": "network_events.tsv.gz",
+   "table": "network_events",
+   "rows": 197640,
+   "sha256_tsv": "6363d133244e9d890e3bd3c6b3572f700ccff0a52a129b6d1dbea71ac0249714",
+   "sha256_gz_reference": "b8f9d26ccffa0912d46e055229dc0fda8a8503bf2e4a73017fbe81905a78de48"
+  },
+  {
+   "name": "cdn_edges.tsv.gz",
+   "table": "cdn_edges",
+   "rows": 300,
+   "sha256_tsv": "d9807359fd026b0fc566b234c78d96e5a28f3320fda7c67e255364c8915ea676",
+   "sha256_gz_reference": "cf6d9b02c504879574e0390bb782cf2762340c50a1799ec75e70b2759de29532"
+  },
+  {
+   "name": "cdn_requests.tsv.gz",
+   "table": "cdn_requests",
+   "rows": 604800,
+   "sha256_tsv": "17c582d4bfa8045ba4c45e975a87370ea3aad22b5bc0af688e4f388c3667aaba",
+   "sha256_gz_reference": "c507c2044f9bfd9a219500bdfeab664c01a6e3394ff05fc16811e56bab14040a"
   }
  ],
  "texts": [
   {
    "name": "LICENSE",
-   "sha256": "25c8f773e624da443dd94fd098ec30eef61d38e08fcf4df61963dc932b6f378a"
+   "sha256": "4df24bdb899a50b3d428b9baf7122e768c62f18a964b7a6d79035083bba72b70"
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "ac9beddd2ed7cf9bf712463a380f468accc36ba20a6419246714133855c2f2e8"
+   "sha256": "1d63cbd249c76a76a58fb08bf399bd8b8d93e5eada8b856916a2869de7ea1c9b"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "21189e75a1675cf2a9343a55bb2e9571c78e4d3749ef67a472b799f1e10dccbf"
+   "sha256": "32d48458f8ea9bb96de1d73f66517ec2a13c6b3f84dffc346d2b57b2b9aca139"
   },
   {
    "name": "schema.mmd",
-   "sha256": "7e418fa6dd00cfdb7b411fa39db712cd86a4a8d123083e90b70b06f81fc75183"
+   "sha256": "f95ed444571fd35cd8d75281cf503a2e1d1935b02fe24210813a8b0d22ec4e09"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "63de7f1201f137fa90c90644ad5cef8ad486b5087990e430db1c64704c82ba21"
+   "sha256": "dddd29f69bf1da1c31498ba4612e3d0b39366f24ee4cf117b370c05ef9c16e19"
   },
   {
    "name": "schema.svg",
-   "sha256": "ee63542e17f9f463c69c68923b5e7adc0e7fba3ad4a346e2cc496fb31fcc6379"
+   "sha256": "1f74f848466cdb68f63646991ea18c85eec39aaa2e592adc1720f5a79dc789ff"
   }
  ],
  "reference_only": [
@@ -141,6 +198,78 @@
    "column": "event",
    "arg": "recovered",
    "value": 1200
+  },
+  {
+   "table": "probe_attempts",
+   "op": "nulls",
+   "column": "duration_ms",
+   "value": 2187
+  },
+  {
+   "table": "probe_attempts",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "cancelled",
+   "value": 2187
+  },
+  {
+   "table": "node_metrics",
+   "op": "max",
+   "column": "queue_depth",
+   "scale": 0,
+   "value": "1800"
+  },
+  {
+   "table": "subnets",
+   "op": "nulls",
+   "column": "parent_id",
+   "value": 4
+  },
+  {
+   "table": "node_addresses",
+   "op": "distinct",
+   "column": "subnet_id",
+   "value": 12
+  },
+  {
+   "table": "network_events",
+   "op": "nulls",
+   "column": "dns_name",
+   "value": 151440
+  },
+  {
+   "table": "network_events",
+   "op": "count_eq",
+   "column": "transport",
+   "arg": "udp",
+   "value": 46200
+  },
+  {
+   "table": "network_events",
+   "op": "count_eq",
+   "column": "event",
+   "arg": "reset",
+   "value": 2800
+  },
+  {
+   "table": "cdn_edges",
+   "op": "distinct",
+   "column": "city_id",
+   "value": 3
+  },
+  {
+   "table": "cdn_requests",
+   "op": "count_eq",
+   "column": "cache",
+   "arg": "hit",
+   "value": 418259
+  },
+  {
+   "table": "cdn_requests",
+   "op": "count_eq",
+   "column": "http_status",
+   "arg": "503",
+   "value": 5935
   }
  ]
 }

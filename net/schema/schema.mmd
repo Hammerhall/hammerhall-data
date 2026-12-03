@@ -31,9 +31,77 @@ erDiagram
         text event "Тип события"
         int incident_id FK "Связанный инцидент"
     }
+    probe_attempts {
+        int node_id PK, FK "Опрос узла"
+        moment checked_at PK, FK "Время начала серии попыток"
+        int attempt PK "Номер попытки"
+        int offset_ms "Смещение от начала серии, мс"
+        int duration_ms "Длительность, мс"
+        text status "Результат попытки"
+    }
+    node_metrics {
+        int node_id PK, FK "Узел"
+        moment sampled_at PK, FK "Время замера"
+        int cpu_pct "Загрузка CPU, проценты"
+        int queue_depth "Глубина очереди"
+        int memory_pct "Использование памяти, проценты"
+    }
+    subnets {
+        int id PK "Код подсети"
+        int parent_id FK "Родительский префикс"
+        text cidr "Префикс IPv4 в записи CIDR"
+        int prefix_length "Длина префикса в битах"
+        bigint first_ip_u32 "Начало диапазона"
+        bigint last_ip_u32 "Конец включительно"
+    }
+    node_addresses {
+        int node_id PK, FK "Узел"
+        text ipv4 "Адрес IPv4"
+        bigint ipv4_u32 "Адрес как беззнаковое 32-битное число"
+        int subnet_id FK "Самая точная подсеть"
+    }
+    network_events {
+        int node_id PK, FK "Узел наблюдения"
+        int id PK "Номер записи на узле"
+        moment event_at "Время события"
+        moment received_at "Время получения записи"
+        text transport "Транспортный протокол"
+        bigint src_ipv4_u32 "Адрес отправителя, unsigned IPv4"
+        int src_port "Порт отправителя"
+        bigint dst_ipv4_u32 "Адрес получателя, unsigned IPv4"
+        int dst_port "Порт получателя"
+        text event "Тип события"
+        int bytes "Объём условного пакета в байтах"
+        text dns_name "Имя в DNS-запросе или ответе"
+    }
+    cdn_edges {
+        int node_id PK, FK "Узел доставки"
+        int city_id "Город World (GeoNames)"
+        text city_name "Название города из World"
+    }
+    cdn_requests {
+        int node_id PK, FK "Пограничный узел"
+        moment requested_at PK "Время обращения"
+        moment received_at "Время получения записи о запросе"
+        bigint client_ipv4_u32 "Адрес клиента из документационного диапазона"
+        int video_id "Учебный идентификатор видео"
+        int segment_no "Номер сегмента видео"
+        text cache "Результат поиска в кэше"
+        int http_status "HTTP-статус ответа"
+        int latency_ms "Задержка ответа, мс"
+        int bytes_sent "Отправлено байтов"
+    }
     services ||--o{ nodes : "service_id"
     nodes ||--o{ incidents : "node_id"
     nodes ||--o{ checks : "node_id"
     incidents |o--o{ checks : "incident_id"
     incidents |o--o{ logs : "incident_id"
     checks ||--o{ logs : "node_id, logged_at"
+    checks ||--o{ probe_attempts : "node_id, checked_at"
+    checks ||--o{ node_metrics : "node_id, sampled_at"
+    subnets |o--o{ subnets : "parent_id"
+    nodes ||--o{ node_addresses : "node_id"
+    subnets ||--o{ node_addresses : "subnet_id"
+    nodes ||--o{ network_events : "node_id"
+    nodes ||--o{ cdn_edges : "node_id"
+    cdn_edges ||--o{ cdn_requests : "node_id"
