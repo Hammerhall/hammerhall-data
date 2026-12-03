@@ -6,11 +6,11 @@
 1. До слияния PR запустите пробную сборку авиа с ветки `air-booking-details`:
 
    ```bash
-   gh workflow run data.yml --ref air-booking-details -f dataset=air -f full=true
+   gh workflow run data.yml --ref air-booking-details -f dataset=air -f full=true -f strict=true
    ```
 
    Проверьте два прогона малого профиля, сравнение между ОС и совпадение обоих профилей с
-   `air/expected/air-data-v1-*.json`. Ручной прогон сообщает о расхождении ожиданий предупреждением.
+   `air/expected/air-data-v1-*.json`. При расхождении с ожиданиями строгий прогон завершится ошибкой.
    В обновлённом `bookings.tsv.gz` семь полей, включая имя и страну документа первого пассажира.
 
 2. После ревью и слияния владелец подтверждает перевыпуск существующего `air-data-v1` с проверенного коммита.
@@ -22,7 +22,7 @@
    `bnk-data-v*`. После обновления авиа запустите пробную банковскую сборку:
 
    ```bash
-   gh workflow run data.yml --ref main -f dataset=bnk
+   gh workflow run data.yml --ref main -f dataset=bnk -f strict=true
    ```
 
    Подготовка входов отвергнет старый архив авиа по сумме `bookings.tsv.gz` ещё до запуска генератора.
