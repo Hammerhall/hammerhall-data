@@ -1,0 +1,71 @@
+%% game-data-v1 — ER-диаграмма; сгенерировано из описания схемы
+erDiagram
+    games {
+        int id PK "Код игры"
+        text title "Название арены"
+    }
+    players {
+        int id PK "Код игрока"
+        bigint movie_user_id "Идентификатор пользователя Movie"
+        bigint movie_subscription_id "Идентификатор подписки Movie"
+        moment access_from "Начало доступа"
+        moment access_until "Конец доступа, исключительно"
+    }
+    matches {
+        int id PK "Код матча"
+        int game_id FK "Арена"
+        int shard_no "Номер шарда"
+        moment started_at "Начальное время матча"
+        int tick_ms "Длительность тика в миллисекундах"
+        int tick_count "Количество тиков"
+    }
+    participants {
+        int match_id PK, FK "Матч"
+        int seat PK "Место в матче"
+        int player_id FK "Игрок"
+        int spawn_x "Начальная координата X"
+        int spawn_y "Начальная координата Y"
+    }
+    ticks {
+        int match_id PK, FK "Матч"
+        int tick_no PK "Номер серверного тика с нуля"
+        int elapsed_ms "Смещение от начала матча, мс"
+        bigint state_code "Четыре идущие подряд 10-битные позиции в порядке мест"
+    }
+    tick_positions {
+        int match_id PK, FK "Матч"
+        int tick_no PK, FK "Тик"
+        int seat PK, FK "Участник"
+        int x "Координата X"
+        int y "Координата Y"
+    }
+    mailbox_messages {
+        int match_id PK, FK "Матч"
+        int seat PK, FK "Отправитель"
+        int seq PK "Номер команды отправителя"
+        int client_tick FK "Тик возникновения команды у клиента"
+        int arrival_ms "Время доставки с начала матча, мс"
+        int applied_tick FK "Тик применения, если команда принята"
+        text status "Состояние команды"
+        int dx "Сдвиг по X"
+        int dy "Сдвиг по Y"
+    }
+    replication_frames {
+        int match_id PK, FK "Матч"
+        int tick_no PK, FK "Тик отправки"
+        int seat PK, FK "Получатель"
+        int received_ms "Время получения от начала матча, мс"
+        text status "Доставка"
+        bigint state_code "Упакованное состояние мира на тике отправки"
+    }
+    games ||--o{ matches : "game_id"
+    matches ||--o{ participants : "match_id"
+    players ||--o{ participants : "player_id"
+    matches ||--o{ ticks : "match_id"
+    ticks ||--o{ tick_positions : "match_id, tick_no"
+    participants ||--o{ tick_positions : "match_id, seat"
+    participants ||--o{ mailbox_messages : "match_id, seat"
+    ticks ||--o{ mailbox_messages : "match_id, client_tick"
+    ticks |o--o{ mailbox_messages : "match_id, applied_tick"
+    ticks ||--o{ replication_frames : "match_id, tick_no"
+    participants ||--o{ replication_frames : "match_id, seat"

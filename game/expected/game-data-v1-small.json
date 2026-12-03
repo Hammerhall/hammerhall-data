@@ -1,0 +1,160 @@
+{
+ "version": "game-data-v1",
+ "profile": "small",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "game-data-v1",
+  "generator": "game-gen 0.1.0",
+  "seed": 20270901,
+  "profile": "small",
+  "scale": "0.01",
+  "period": {
+   "from": "2027-09-01",
+   "to": "2027-09-07",
+   "now": "2027-09-07T23:59:59Z",
+   "business_timezone": "Z"
+  },
+  "modules": [
+   "arena"
+  ],
+  "inputs": [
+   {
+    "name": "subscriptions.tsv.gz",
+    "release": "mov-data-v1",
+    "sha256_tsv": "388b6eb71f2411b992380d66b788f98f3721ff7454d66e8a02f41bd949d96c4d"
+   }
+  ],
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0"
+  }
+ },
+ "files": [
+  {
+   "name": "games.tsv.gz",
+   "table": "games",
+   "rows": 2,
+   "sha256_tsv": "655585cd9353bb0e281769de95c46a4b328723430abbd7faba299bdea56fc682",
+   "sha256_gz_reference": "1138c22f9cbf92886bcf1e853659a40615e104c03da40e61f9e49566606ef013"
+  },
+  {
+   "name": "players.tsv.gz",
+   "table": "players",
+   "rows": 37,
+   "sha256_tsv": "1e8c1d0b4d6f8f2e81cc101032937e46b9ab40fe1a167abcc1c4790349497525",
+   "sha256_gz_reference": "b8310bc963cbe5d34bbf6427a8132a2eb798b6238f4efa76163912b39ab90f1b"
+  },
+  {
+   "name": "matches.tsv.gz",
+   "table": "matches",
+   "rows": 12,
+   "sha256_tsv": "6c4137907704c3fc11a495ff0b609ba25a22683e55ffc121da4dd9e59d876f63",
+   "sha256_gz_reference": "800611ffd80fe177a298e92dae147020f683bdf955a7910d90cd2ace2ae1a1cc"
+  },
+  {
+   "name": "participants.tsv.gz",
+   "table": "participants",
+   "rows": 48,
+   "sha256_tsv": "8e697cb3c93b452422ec058daa9a50c585293fbb9c4d7d6cdcb98ff4f99a52d0",
+   "sha256_gz_reference": "469181ada909c45ccb69c53877bf53e43dbd7652e207e75aabca7fcb75d81546"
+  },
+  {
+   "name": "ticks.tsv.gz",
+   "table": "ticks",
+   "rows": 720,
+   "sha256_tsv": "e7b6d5c92983107cccc82c305cbd3a1bcec5d925b70e97ee4093390fdfd468b8",
+   "sha256_gz_reference": "914f74dcf6b280a107a76a7acd0f026faf9b0015c6280b5bb1c493aa58037669"
+  },
+  {
+   "name": "tick_positions.tsv.gz",
+   "table": "tick_positions",
+   "rows": 2880,
+   "sha256_tsv": "bb6dd72fb1f71d7452e0f8ed593ed067a6b466066d81a1c33fbe62cf16353956",
+   "sha256_gz_reference": "f43a2abe025f8b74b28c6ac4032335a249fea3674d53f2ba92734ca21a21dcc5"
+  },
+  {
+   "name": "mailbox_messages.tsv.gz",
+   "table": "mailbox_messages",
+   "rows": 708,
+   "sha256_tsv": "7308624e5199bed0376a1ae8fccebb021c6977f5681dcdac8d2a876a2929656c",
+   "sha256_gz_reference": "7a8ad543577e585bcd2a0d1f8bdd6988d3bd22a75a5ad04d02ec08723770ae5f"
+  },
+  {
+   "name": "replication_frames.tsv.gz",
+   "table": "replication_frames",
+   "rows": 576,
+   "sha256_tsv": "c8834be1387bc12887fadb0f80d9abd587f758ba9d6c19efeaa7e783b2e8ee71",
+   "sha256_gz_reference": "d4b7febee9d1491e74edaecea892c4d77bd4947b397bc69657eb9640b44f743d"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "50c29a78e3e6040345f35b7e35ba25d5966d825ee24dd8209247e926c8114642"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "216776bf872b3986245bb2e8f26eb80398a6635babdeb8c87883787313409fc2"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "d98a12ef5aa58641527f9fdc08d1b16c4714df88b13a8c8ebe67298a935708e9"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "6655fc2d325a040b94235bc3883711fd11e587b6296608fd358d23226285d714"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "e3fde91af75d15a15b6b02e3be5bde8c89b8ed5ce5907091855c83533431316d"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "5b46d3d55cabc40dd65156e6c906814de00ec4dc89e15b6da0a2e1c8667f1098"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "matches",
+   "op": "distinct",
+   "column": "shard_no",
+   "value": 3
+  },
+  {
+   "table": "mailbox_messages",
+   "op": "nulls",
+   "column": "applied_tick",
+   "value": 126
+  },
+  {
+   "table": "mailbox_messages",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "expired",
+   "value": 126
+  },
+  {
+   "table": "replication_frames",
+   "op": "nulls",
+   "column": "received_ms",
+   "value": 38
+  },
+  {
+   "table": "replication_frames",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "lost",
+   "value": 38
+  }
+ ]
+}
