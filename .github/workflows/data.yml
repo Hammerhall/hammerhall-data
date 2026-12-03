@@ -127,14 +127,24 @@ jobs:
         run: |
           M2="${M2_REPO:-$HOME/.m2/repository}"
           if [ "$RUNNER_OS" = Windows ]; then M2="$(cygpath -u "$M2")"; fi
+          central=https://repo.maven.apache.org/maven2
+          download=(--fail --silent --show-error --location --retry 4 --retry-all-errors
+                    --retry-delay 3 --connect-timeout 15 --max-time 60 --retry-max-time 120)
           echo "банки JUnit → $M2"
           for j in $(sed -n '/^JUNIT=(/,/)$/p' build.sh | tr -d '()' | sed 's/JUNIT=//'); do
-            [ -f "$M2/$j" ] && continue
-            mkdir -p "$M2/$(dirname "$j")"
-            curl -fsSL --retry 5 --retry-delay 3 -o "$M2/$j" "https://repo1.maven.org/maven2/$j"
-            want="$(curl -fsSL --retry 5 --retry-delay 3 "https://repo1.maven.org/maven2/$j.sha1" | cut -c1-40)"
-            [ "$(sha1sum "$M2/$j" | cut -c1-40)" = "$want" ] || { echo "::error::sha1 не сошёлся: $j"; exit 1; }
-            echo "✓ $j"
+            jar="$M2/$j"
+            [ -f "$jar" ] && continue
+            mkdir -p "$(dirname "$jar")"
+            echo "Maven Central → $j"
+            (
+              tmp="$(mktemp -d "$(dirname "$jar")/.download.XXXXXX")"
+              trap 'rm -rf -- "$tmp"' EXIT
+              curl "${download[@]}" -o "$tmp/sha1" "$central/$j.sha1"
+              curl "${download[@]}" -o "$tmp/jar" "$central/$j"
+              want="$(cut -c1-40 "$tmp/sha1")"
+              [ "$(sha1sum "$tmp/jar" | cut -c1-40)" = "$want" ] || { echo "::error::sha1 не сошёлся: $j"; exit 1; }
+              mv "$tmp/jar" "$jar"
+            )
           done
 
       - name: Сборка (предупреждения — ошибки) и тесты — ядро и набор
