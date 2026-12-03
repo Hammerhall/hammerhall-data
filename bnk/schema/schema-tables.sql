@@ -288,3 +288,82 @@ COMMENT ON COLUMN credit_card_events.principal_delta_kop IS 'Изменение 
 COMMENT ON COLUMN credit_card_events.interest_delta_kop IS 'Изменение остатка процентов, копейки';
 COMMENT ON COLUMN credit_card_events.principal_after_kop IS 'Основной долг после операции, копейки';
 COMMENT ON COLUMN credit_card_events.interest_after_kop IS 'Остаток процентов после операции, копейки';
+
+-- ======================================================================
+-- Потребительские кредиты и графики
+
+CREATE TABLE consumer_loans (
+    id                        integer NOT NULL,
+    client_id                 integer NOT NULL,
+    bank_id                   integer NOT NULL,
+    issued_at                 timestamptz NOT NULL,
+    matures_at                timestamptz NOT NULL,
+    closed_at                 timestamptz,
+    term_months               integer NOT NULL,
+    annual_rate_bps           integer NOT NULL,
+    principal_kop             bigint NOT NULL,
+    regular_payment_kop       bigint NOT NULL,
+    principal_outstanding_kop bigint NOT NULL,
+    overdue_kop               bigint NOT NULL,
+    status                    text NOT NULL
+);
+COMMENT ON TABLE consumer_loans IS 'Учебные рублёвые потребительские кредиты';
+COMMENT ON COLUMN consumer_loans.id IS 'Кредит';
+COMMENT ON COLUMN consumer_loans.client_id IS 'Заёмщик';
+COMMENT ON COLUMN consumer_loans.bank_id IS 'Банк';
+COMMENT ON COLUMN consumer_loans.issued_at IS 'Время выдачи кредита (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN consumer_loans.matures_at IS 'Срок последнего взноса по договору (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN consumer_loans.closed_at IS 'Момент полного погашения (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN consumer_loans.term_months IS 'Срок в месяцах';
+COMMENT ON COLUMN consumer_loans.annual_rate_bps IS 'Ставка годовых в базисных пунктах';
+COMMENT ON COLUMN consumer_loans.principal_kop IS 'Выданная сумма, копейки';
+COMMENT ON COLUMN consumer_loans.regular_payment_kop IS 'Аннуитетный взнос до корректировки последнего месяца, копейки';
+COMMENT ON COLUMN consumer_loans.principal_outstanding_kop IS 'Непогашенный основной долг, копейки';
+COMMENT ON COLUMN consumer_loans.overdue_kop IS 'Непогашенная сумма взносов со сроком до среза, копейки';
+COMMENT ON COLUMN consumer_loans.status IS 'Статус кредита: active, overdue, repaid';
+
+CREATE TABLE loan_installments (
+    loan_id            integer NOT NULL,
+    installment_no     integer NOT NULL,
+    due_at             timestamptz NOT NULL,
+    principal_due_kop  bigint NOT NULL,
+    interest_due_kop   bigint NOT NULL,
+    amount_due_kop     bigint NOT NULL,
+    principal_paid_kop bigint NOT NULL,
+    interest_paid_kop  bigint NOT NULL,
+    settled_at         timestamptz,
+    days_past_due      integer NOT NULL,
+    status             text NOT NULL
+);
+COMMENT ON TABLE loan_installments IS 'Договорной график и его исполнение на срезе';
+COMMENT ON COLUMN loan_installments.loan_id IS 'Кредит';
+COMMENT ON COLUMN loan_installments.installment_no IS 'Порядковый номер взноса';
+COMMENT ON COLUMN loan_installments.due_at IS 'Срок взноса (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN loan_installments.principal_due_kop IS 'Основной долг к погашению, копейки';
+COMMENT ON COLUMN loan_installments.interest_due_kop IS 'Договорные проценты, копейки';
+COMMENT ON COLUMN loan_installments.amount_due_kop IS 'Полная сумма по графику, копейки';
+COMMENT ON COLUMN loan_installments.principal_paid_kop IS 'Погашенный основной долг, копейки';
+COMMENT ON COLUMN loan_installments.interest_paid_kop IS 'Погашенные проценты, копейки';
+COMMENT ON COLUMN loan_installments.settled_at IS 'Время полного погашения взноса (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN loan_installments.days_past_due IS 'Дни просрочки к погашению или срезу';
+COMMENT ON COLUMN loan_installments.status IS 'Исполнение взноса: pending, paid_on_time, paid_late, overdue, partial_overdue';
+
+CREATE TABLE loan_repayments (
+    id             bigint NOT NULL,
+    loan_id        integer NOT NULL,
+    payment_no     integer NOT NULL,
+    installment_no integer NOT NULL,
+    paid_at        timestamptz NOT NULL,
+    amount_kop     bigint NOT NULL,
+    principal_kop  bigint NOT NULL,
+    interest_kop   bigint NOT NULL
+);
+COMMENT ON TABLE loan_repayments IS 'Распределение фактических платежей по взносам';
+COMMENT ON COLUMN loan_repayments.id IS 'Строка распределения';
+COMMENT ON COLUMN loan_repayments.loan_id IS 'Кредит';
+COMMENT ON COLUMN loan_repayments.payment_no IS 'Идентификатор платежа внутри кредита';
+COMMENT ON COLUMN loan_repayments.installment_no IS 'Погашаемый взнос';
+COMMENT ON COLUMN loan_repayments.paid_at IS 'Момент платежа (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN loan_repayments.amount_kop IS 'Распределённая часть платежа, копейки';
+COMMENT ON COLUMN loan_repayments.principal_kop IS 'На основной долг, копейки';
+COMMENT ON COLUMN loan_repayments.interest_kop IS 'На договорные проценты, копейки';

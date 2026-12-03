@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "bnk-data-v1",
-  "generator": "bnk-gen 0.2.0",
+  "generator": "bnk-gen 0.3.0",
   "seed": 20261129,
   "profile": "small",
   "scale": "0.01",
@@ -16,7 +16,8 @@
   },
   "modules": [
    "ledger",
-   "credit"
+   "credit",
+   "loans"
   ],
   "inputs": [
    {
@@ -110,6 +111,16 @@
    "overdue": 727,
    "pending": 452
   },
+  "loan_coverage": {
+   "loans_active": 129,
+   "loans_overdue": 70,
+   "loans_repaid": 164,
+   "installments_pending": 1113,
+   "installments_paid_on_time": 3327,
+   "installments_paid_late": 1055,
+   "installments_overdue": 40,
+   "installments_partial_overdue": 39
+  },
   "format": {
    "encoding": "UTF-8",
    "delimiter": "TAB",
@@ -199,6 +210,27 @@
    "rows": 28121,
    "sha256_tsv": "8b534c1bf075d8e9f1bacb5049bf8af5ccd2e314327b392c626b5cf92cf3e90b",
    "sha256_gz_reference": "7ff5b854c9dfea01eed4c585c045c8a77bc7ba466e9b6d1abd14115c249f3f62"
+  },
+  {
+   "name": "consumer_loans.tsv.gz",
+   "table": "consumer_loans",
+   "rows": 363,
+   "sha256_tsv": "8d90ac9ee5e25c5379ced4b0bda016b75e0d7c8c6381ef3e519a124922d32483",
+   "sha256_gz_reference": "29e41dace2c50b80e82de7a8a5014a5672f0cbb72d78e3eaacce0532ed58b7a6"
+  },
+  {
+   "name": "loan_installments.tsv.gz",
+   "table": "loan_installments",
+   "rows": 5574,
+   "sha256_tsv": "b8c155477975b57a558736120813942914d32dbb124bff0dae06b0a323563449",
+   "sha256_gz_reference": "873359d91d1e087fdaf0ff8d63599e03a4d5287da2662189697bf8b317e0c6a8"
+  },
+  {
+   "name": "loan_repayments.tsv.gz",
+   "table": "loan_repayments",
+   "rows": 4786,
+   "sha256_tsv": "5814d516f43ac109f6b293af138d8a38b9745ce168ca6be265bce90741efe722",
+   "sha256_gz_reference": "abb649583edfdb597163f6d68165cc5ced1a1757f8916fcbfde4bef860c71868"
   }
  ],
  "texts": [
@@ -208,23 +240,35 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "876db2da3041a4a40964fb0e363f82d66ea2b856fdb4d74ae81fe36b54ace396"
+   "sha256": "f7c628174c8d35da56d17ae723195c0e2ee4f8f743f76da37af300be679a082d"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "7a41f8915a5469dd1920529ab4eabeb2422d4df4b4ac6eeecb8cdf2693490eb9"
+   "sha256": "68a9d303b4e3451cef240d70cfa724a22d9da2caf34fa39cde52647c4bb2cc49"
   },
   {
    "name": "schema.mmd",
-   "sha256": "d335006c4ce46eaeea99681f98c2091b9cfd142666306a0f7253ebb0b70f8660"
+   "sha256": "4ee9fae445444567da60b43ab461fd8467e95afc8522cfff0cf0725d59ed4617"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "9122e9a0ce8fcc06585042f39f7f3806eb3c934753eb92a8e68c06a0070a4eb2"
+   "sha256": "a6924aabf14a05d3ae69e947b35f8d3782975ebc0fafb0af45a5d4535a2663cf"
   },
   {
    "name": "schema.svg",
-   "sha256": "1139516b58c92d291661e5e2958f601c1ad5a15e12ac989d48f5870ad6d10656"
+   "sha256": "822b443af4711fe9323e8df3ff62c685ba2fd45c9149a66573e68a7075016d6f"
+  },
+  {
+   "name": "schema-ledger.svg",
+   "sha256": "c84652b95e0143ccc28a300dcacfdf339fd20fcd3be991bafc9310670194c49e"
+  },
+  {
+   "name": "schema-credit.svg",
+   "sha256": "ea4f0c97edc3a05ad7ece0aa60d7e7e95abba0c6674e00e7e54c25d6536e348b"
+  },
+  {
+   "name": "schema-loans.svg",
+   "sha256": "a6f53de681d09f4f55ec63876c55395da1d7fb9595d48f7ec22ed1fbc064fd9d"
   }
  ],
  "reference_only": [
@@ -455,6 +499,53 @@
    "column": "status",
    "arg": "declined",
    "value": 752
+  },
+  {
+   "table": "consumer_loans",
+   "op": "nulls",
+   "column": "closed_at",
+   "value": 199
+  },
+  {
+   "table": "consumer_loans",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "repaid",
+   "value": 164
+  },
+  {
+   "table": "consumer_loans",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "overdue",
+   "value": 70
+  },
+  {
+   "table": "loan_installments",
+   "op": "nulls",
+   "column": "settled_at",
+   "value": 1192
+  },
+  {
+   "table": "loan_installments",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "paid_late",
+   "value": 1055
+  },
+  {
+   "table": "loan_installments",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "partial_overdue",
+   "value": 39
+  },
+  {
+   "table": "loan_installments",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "overdue",
+   "value": 40
   }
  ]
 }

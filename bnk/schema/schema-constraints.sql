@@ -13,11 +13,16 @@ ALTER TABLE account_entries ADD CONSTRAINT account_entries_pkey PRIMARY KEY (id)
 ALTER TABLE credit_cards ADD CONSTRAINT credit_cards_pkey PRIMARY KEY (id);
 ALTER TABLE credit_card_statements ADD CONSTRAINT credit_card_statements_pkey PRIMARY KEY (id);
 ALTER TABLE credit_card_events ADD CONSTRAINT credit_card_events_pkey PRIMARY KEY (id);
+ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_pkey PRIMARY KEY (id);
+ALTER TABLE loan_installments ADD CONSTRAINT loan_installments_pkey PRIMARY KEY (loan_id, installment_no);
+ALTER TABLE loan_repayments ADD CONSTRAINT loan_repayments_pkey PRIMARY KEY (id);
 
 -- уникальность
 ALTER TABLE banks ADD CONSTRAINT banks_country_code_key UNIQUE (country_code);
 ALTER TABLE credit_cards ADD CONSTRAINT credit_cards_client_id_key UNIQUE (client_id);
 ALTER TABLE credit_card_statements ADD CONSTRAINT credit_card_statements_credit_card_id_period_start_key UNIQUE (credit_card_id, period_start);
+ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_client_id_key UNIQUE (client_id);
+ALTER TABLE loan_repayments ADD CONSTRAINT loan_repayments_loan_id_payment_no_installment_no_key UNIQUE (loan_id, payment_no, installment_no);
 
 -- допустимые значения и проверки
 ALTER TABLE clients ADD CONSTRAINT clients_gender_check CHECK (gender IN ('f', 'm'));
@@ -64,6 +69,26 @@ ALTER TABLE credit_card_events ADD CONSTRAINT credit_card_events_movement_check 
 (kind = 'interest' AND status = 'approved' AND principal_delta_kop = 0 AND interest_delta_kop = amount_kop) OR
 (kind = 'payment' AND status = 'approved' AND principal_delta_kop <= 0 AND interest_delta_kop <= 0
   AND principal_delta_kop + interest_delta_kop = -amount_kop));
+ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_status_check CHECK (status IN ('active', 'overdue', 'repaid'));
+ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_terms_check CHECK (term_months > 0 AND annual_rate_bps >= 0 AND principal_kop > 0 AND regular_payment_kop > 0);
+ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_dates_check CHECK (issued_at < matures_at AND (closed_at IS NULL OR closed_at >= issued_at));
+ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_balance_check CHECK (principal_outstanding_kop BETWEEN 0 AND principal_kop AND overdue_kop >= 0);
+ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_settlement_check CHECK ((status = 'repaid' AND closed_at IS NOT NULL AND principal_outstanding_kop = 0 AND overdue_kop = 0) OR
+(status = 'active' AND closed_at IS NULL AND principal_outstanding_kop > 0 AND overdue_kop = 0) OR
+(status = 'overdue' AND closed_at IS NULL AND principal_outstanding_kop > 0 AND overdue_kop > 0));
+ALTER TABLE loan_installments ADD CONSTRAINT loan_installments_status_check CHECK (status IN ('pending', 'paid_on_time', 'paid_late', 'overdue', 'partial_overdue'));
+ALTER TABLE loan_installments ADD CONSTRAINT loan_installments_amounts_check CHECK (installment_no > 0 AND principal_due_kop > 0 AND interest_due_kop >= 0
+AND amount_due_kop = principal_due_kop + interest_due_kop
+AND principal_paid_kop BETWEEN 0 AND principal_due_kop AND interest_paid_kop BETWEEN 0 AND interest_due_kop);
+ALTER TABLE loan_installments ADD CONSTRAINT loan_installments_settlement_check CHECK ((status = 'pending' AND settled_at IS NULL AND days_past_due = 0 AND principal_paid_kop < principal_due_kop) OR
+(status = 'paid_on_time' AND settled_at <= due_at AND settled_at IS NOT NULL AND days_past_due = 0
+  AND principal_paid_kop = principal_due_kop AND interest_paid_kop = interest_due_kop) OR
+(status = 'paid_late' AND settled_at > due_at AND settled_at IS NOT NULL AND days_past_due > 0
+  AND principal_paid_kop = principal_due_kop AND interest_paid_kop = interest_due_kop) OR
+(status = 'overdue' AND settled_at IS NULL AND days_past_due > 0 AND principal_paid_kop = 0 AND interest_paid_kop = 0) OR
+(status = 'partial_overdue' AND settled_at IS NULL AND days_past_due > 0
+  AND principal_paid_kop + interest_paid_kop > 0 AND principal_paid_kop < principal_due_kop));
+ALTER TABLE loan_repayments ADD CONSTRAINT loan_repayments_amounts_check CHECK (payment_no > 0 AND principal_kop >= 0 AND interest_kop >= 0 AND amount_kop > 0 AND amount_kop = principal_kop + interest_kop);
 
 -- внешние ключи
 ALTER TABLE clients ADD CONSTRAINT clients_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
@@ -88,6 +113,10 @@ ALTER TABLE credit_cards ADD CONSTRAINT credit_cards_bank_id_fkey FOREIGN KEY (b
 ALTER TABLE credit_card_statements ADD CONSTRAINT credit_card_statements_credit_card_id_fkey FOREIGN KEY (credit_card_id) REFERENCES credit_cards (id);
 ALTER TABLE credit_card_events ADD CONSTRAINT credit_card_events_credit_card_id_fkey FOREIGN KEY (credit_card_id) REFERENCES credit_cards (id);
 ALTER TABLE credit_card_events ADD CONSTRAINT credit_card_events_statement_id_fkey FOREIGN KEY (statement_id) REFERENCES credit_card_statements (id);
+ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
+ALTER TABLE loan_installments ADD CONSTRAINT loan_installments_loan_id_fkey FOREIGN KEY (loan_id) REFERENCES consumer_loans (id);
+ALTER TABLE loan_repayments ADD CONSTRAINT loan_repayments_loan_id_installment_no_fkey FOREIGN KEY (loan_id, installment_no) REFERENCES loan_installments (loan_id, installment_no);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX clients_bank_id_idx ON clients (bank_id);
@@ -119,3 +148,6 @@ CREATE INDEX credit_cards_bank_id_idx ON credit_cards (bank_id);
 CREATE INDEX credit_card_events_credit_card_id_idx ON credit_card_events (credit_card_id);
 CREATE INDEX credit_card_events_statement_id_idx ON credit_card_events (statement_id);
 CREATE INDEX credit_card_events_credit_card_id_occurred_at_id_idx ON credit_card_events (credit_card_id, occurred_at, id);
+CREATE INDEX consumer_loans_bank_id_idx ON consumer_loans (bank_id);
+CREATE INDEX loan_installments_status_due_at_idx ON loan_installments (status, due_at);
+CREATE INDEX loan_repayments_loan_id_installment_no_idx ON loan_repayments (loan_id, installment_no);
