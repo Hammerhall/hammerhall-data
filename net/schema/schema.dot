@@ -1,0 +1,22 @@
+// net-data-v1 — схема: все таблицы со всеми полями, группы — рамками.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh net.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_network" {
+    label=<<B>Сеть и серверы</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "services" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>services</B><BR/>Сервисы</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="name"><FONT FACE="DejaVu Sans Mono">∗ </FONT>name</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "nodes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>nodes</B><BR/>Узлы</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="service_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>service_id</TD></TR><TR><TD ALIGN="LEFT" PORT="name"><FONT FACE="DejaVu Sans Mono">∗ </FONT>name</TD></TR><TR><TD ALIGN="LEFT" PORT="zone"><FONT FACE="DejaVu Sans Mono">∗ </FONT>zone</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "incidents" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>incidents</B><BR/>Инциденты</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="node_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>node_id</TD></TR><TR><TD ALIGN="LEFT" PORT="started_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>started_at</TD></TR><TR><TD ALIGN="LEFT" PORT="resolved_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>resolved_at</TD></TR><TR><TD ALIGN="LEFT" PORT="cause"><FONT FACE="DejaVu Sans Mono">∗ </FONT>cause</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "checks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>checks</B><BR/>Проверки</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="node_id"><FONT FACE="DejaVu Sans Mono"># </FONT>node_id</TD></TR><TR><TD ALIGN="LEFT" PORT="checked_at"><FONT FACE="DejaVu Sans Mono"># </FONT>checked_at</TD></TR><TR><TD ALIGN="LEFT" PORT="status"><FONT FACE="DejaVu Sans Mono">∗ </FONT>status</TD></TR><TR><TD ALIGN="LEFT" PORT="latency_ms"><FONT FACE="DejaVu Sans Mono">○ </FONT>latency_ms</TD></TR><TR><TD ALIGN="LEFT" PORT="incident_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>incident_id</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "logs" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>logs</B><BR/>Журналы</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="node_id"><FONT FACE="DejaVu Sans Mono"># </FONT>node_id</TD></TR><TR><TD ALIGN="LEFT" PORT="logged_at"><FONT FACE="DejaVu Sans Mono"># </FONT>logged_at</TD></TR><TR><TD ALIGN="LEFT" PORT="level"><FONT FACE="DejaVu Sans Mono">∗ </FONT>level</TD></TR><TR><TD ALIGN="LEFT" PORT="event"><FONT FACE="DejaVu Sans Mono">∗ </FONT>event</TD></TR><TR><TD ALIGN="LEFT" PORT="incident_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>incident_id</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "services":"id" -> "nodes":"service_id";
+  "nodes":"id" -> "incidents":"node_id";
+  "nodes":"id" -> "checks":"node_id";
+  "incidents":"id" -> "checks":"incident_id" [style=dashed];
+  "incidents":"id" -> "logs":"incident_id" [style=dashed];
+  "checks":"node_id" -> "logs":"node_id";
+}

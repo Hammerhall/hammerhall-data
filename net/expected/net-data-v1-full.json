@@ -1,0 +1,146 @@
+{
+ "version": "net-data-v1",
+ "profile": "full",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "net-data-v1",
+  "generator": "net-gen 0.1.0",
+  "seed": 20261123,
+  "profile": "full",
+  "scale": "1.0",
+  "period": {
+   "from": "2026-11-23",
+   "to": "2026-11-29",
+   "now": "2026-11-29T23:59:59Z",
+   "business_timezone": "Z"
+  },
+  "modules": [
+   "network"
+  ],
+  "inputs": [],
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0"
+  }
+ },
+ "files": [
+  {
+   "name": "services.tsv.gz",
+   "table": "services",
+   "rows": 4,
+   "sha256_tsv": "592d8f1a8a75a19ab6a4579e901f7922533e4a3ac6109de37e9d2b82afe2971f",
+   "sha256_gz_reference": "557ae345ce2bffc60e3b9f80048e51bc76d5eff748f894d30cadb9588f96421c"
+  },
+  {
+   "name": "nodes.tsv.gz",
+   "table": "nodes",
+   "rows": 1200,
+   "sha256_tsv": "f72440c60375019cf893fae189b44357b60ab2be000e4f273ce290c91fb3f9d5",
+   "sha256_gz_reference": "4882f77e11add17d6e42556a3b08e4d8a2f0b1498dd2a1e0d212a3a01c0db815"
+  },
+  {
+   "name": "incidents.tsv.gz",
+   "table": "incidents",
+   "rows": 1200,
+   "sha256_tsv": "fe4df3ea530a8815410d32fb20497db849fb1a0857c469b58e218f72a61db5dd",
+   "sha256_gz_reference": "71be39c72952e8cce255d1a77f200eb7cb5c485584d8ba9f624bf6652ac97337"
+  },
+  {
+   "name": "checks.tsv.gz",
+   "table": "checks",
+   "rows": 2419200,
+   "sha256_tsv": "6eb4f222fe20072df07cb4066381a2055966bab9992b6da4c5b507dcb36a9642",
+   "sha256_gz_reference": "7e75758d07e00ec96b4bd428e7e74e192fa73075a90d60ffd2451deb6f34f93b"
+  },
+  {
+   "name": "logs.tsv.gz",
+   "table": "logs",
+   "rows": 59831,
+   "sha256_tsv": "e5d839695bbb7036bb7cecc4fb531f2697f0373b289e4e1a03e64aea690e7c88",
+   "sha256_gz_reference": "6410adfc293fbbcb8bc9773ba6e69669bf39277ecd5dc1ef4b0621054041cc39"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "25c8f773e624da443dd94fd098ec30eef61d38e08fcf4df61963dc932b6f378a"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "ac9beddd2ed7cf9bf712463a380f468accc36ba20a6419246714133855c2f2e8"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "21189e75a1675cf2a9343a55bb2e9571c78e4d3749ef67a472b799f1e10dccbf"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "7e418fa6dd00cfdb7b411fa39db712cd86a4a8d123083e90b70b06f81fc75183"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "63de7f1201f137fa90c90644ad5cef8ad486b5087990e430db1c64704c82ba21"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "ee63542e17f9f463c69c68923b5e7adc0e7fba3ad4a346e2cc496fb31fcc6379"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "nodes",
+   "op": "distinct",
+   "column": "zone",
+   "value": 3
+  },
+  {
+   "table": "checks",
+   "op": "nulls",
+   "column": "latency_ms",
+   "value": 2917
+  },
+  {
+   "table": "checks",
+   "op": "nulls",
+   "column": "incident_id",
+   "value": 2410739
+  },
+  {
+   "table": "checks",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "slow",
+   "value": 5544
+  },
+  {
+   "table": "checks",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "timeout",
+   "value": 2917
+  },
+  {
+   "table": "logs",
+   "op": "nulls",
+   "column": "incident_id",
+   "value": 50170
+  },
+  {
+   "table": "logs",
+   "op": "count_eq",
+   "column": "event",
+   "arg": "recovered",
+   "value": 1200
+  }
+ ]
+}

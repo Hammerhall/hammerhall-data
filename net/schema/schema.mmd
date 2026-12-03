@@ -1,0 +1,39 @@
+%% net-data-v1 — ER-диаграмма; сгенерировано из описания схемы
+erDiagram
+    services {
+        int id PK "Код сервиса"
+        text name "Короткое имя сервиса"
+    }
+    nodes {
+        int id PK "Код узла"
+        int service_id FK "Сервис узла"
+        text name "Имя узла"
+        text zone "Зона узла"
+    }
+    incidents {
+        int id PK "Код инцидента"
+        int node_id FK "Узел сбоя"
+        moment started_at "Первая проблемная проверка"
+        moment resolved_at "Первая успешная проверка после сбоя"
+        text cause "Причина сбоя"
+    }
+    checks {
+        int node_id PK, FK "Проверяемый узел"
+        moment checked_at PK "Время опроса"
+        text status "Результат"
+        int latency_ms "Время ответа, мс"
+        int incident_id FK "Активный инцидент"
+    }
+    logs {
+        int node_id PK, FK "Узел записи"
+        moment logged_at PK, FK "Время записи"
+        text level "Уровень"
+        text event "Тип события"
+        int incident_id FK "Связанный инцидент"
+    }
+    services ||--o{ nodes : "service_id"
+    nodes ||--o{ incidents : "node_id"
+    nodes ||--o{ checks : "node_id"
+    incidents |o--o{ checks : "incident_id"
+    incidents |o--o{ logs : "incident_id"
+    checks ||--o{ logs : "node_id, logged_at"

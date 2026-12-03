@@ -19,6 +19,7 @@
         <module>auc</module>
         <module>wld</module>
         <module>mov</module>
+        <module>net</module>
     </modules>
 
     <properties>
