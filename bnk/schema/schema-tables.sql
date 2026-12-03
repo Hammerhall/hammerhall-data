@@ -460,3 +460,56 @@ COMMENT ON COLUMN savings_interest_periods.period_end IS 'Следующий д�
 COMMENT ON COLUMN savings_interest_periods.opening_interest_kop IS 'Капитализированные проценты на начало периода, копейки';
 COMMENT ON COLUMN savings_interest_periods.interest_kop IS 'Доход за период, копейки';
 COMMENT ON COLUMN savings_interest_periods.credited_at IS 'Капитализация или выплата при закрытии (в TSV — секунды Unix, UTC)';
+
+-- ======================================================================
+-- Юаневые счета и валютные операции
+
+CREATE TABLE cny_fx_rates (
+    rate_on     date NOT NULL,
+    rub_per_cny numeric(14,6) NOT NULL
+);
+COMMENT ON TABLE cny_fx_rates IS 'Синтетический ежедневный курс RUB за CNY';
+COMMENT ON COLUMN cny_fx_rates.rate_on IS 'Дата котировки по UTC';
+COMMENT ON COLUMN cny_fx_rates.rub_per_cny IS 'Рублей за юань';
+
+CREATE TABLE cny_accounts (
+    id                integer NOT NULL,
+    client_id         integer NOT NULL,
+    bank_id           integer NOT NULL,
+    mask              text NOT NULL,
+    opened_at         timestamptz NOT NULL,
+    rub_balance_kop   bigint NOT NULL,
+    cny_balance_minor bigint NOT NULL
+);
+COMMENT ON TABLE cny_accounts IS 'Учебные юаневые счета «Драупнира»';
+COMMENT ON COLUMN cny_accounts.id IS 'Юаневый счёт';
+COMMENT ON COLUMN cny_accounts.client_id IS 'Клиент';
+COMMENT ON COLUMN cny_accounts.bank_id IS 'Банк';
+COMMENT ON COLUMN cny_accounts.mask IS 'Маска счёта';
+COMMENT ON COLUMN cny_accounts.opened_at IS 'Время открытия (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN cny_accounts.rub_balance_kop IS 'Рублёвый расчётный остаток, копейки';
+COMMENT ON COLUMN cny_accounts.cny_balance_minor IS 'Остаток в сотых долях юаня';
+
+CREATE TABLE cny_operations (
+    id                      bigint NOT NULL,
+    cny_account_id          integer NOT NULL,
+    occurred_at             timestamptz NOT NULL,
+    kind                    text NOT NULL,
+    rate_on                 date,
+    counterparty_bank_id    integer,
+    rub_delta_kop           bigint NOT NULL,
+    cny_delta_minor         bigint NOT NULL,
+    rub_balance_after_kop   bigint NOT NULL,
+    cny_balance_after_minor bigint NOT NULL
+);
+COMMENT ON TABLE cny_operations IS 'Парные валютные движения и переводы в юанях';
+COMMENT ON COLUMN cny_operations.id IS 'Операция';
+COMMENT ON COLUMN cny_operations.cny_account_id IS 'Юаневый счёт';
+COMMENT ON COLUMN cny_operations.occurred_at IS 'Время операции (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN cny_operations.kind IS 'Операция: rub_funding, buy_cny, sell_cny, cny_incoming, cny_outgoing';
+COMMENT ON COLUMN cny_operations.rate_on IS 'Котировка для конвертации';
+COMMENT ON COLUMN cny_operations.counterparty_bank_id IS 'Банк второй стороны перевода';
+COMMENT ON COLUMN cny_operations.rub_delta_kop IS 'Изменение рублёвого остатка, копейки';
+COMMENT ON COLUMN cny_operations.cny_delta_minor IS 'Изменение валютного остатка, сотые доли юаня';
+COMMENT ON COLUMN cny_operations.rub_balance_after_kop IS 'Рублёвый остаток сразу после операции';
+COMMENT ON COLUMN cny_operations.cny_balance_after_minor IS 'Юаневый остаток сразу после операции';

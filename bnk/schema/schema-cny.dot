@@ -1,0 +1,21 @@
+// bnk-data-v1 — группа «Юаневые счета и валютные операции»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh bnk.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_cny" {
+    label=<<B>Юаневые счета и валютные операции</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "cny_fx_rates" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cny_fx_rates</B><BR/>Курс юаня</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="rate_on"><FONT FACE="DejaVu Sans Mono"># </FONT>rate_on</TD></TR><TR><TD ALIGN="LEFT" PORT="rub_per_cny"><FONT FACE="DejaVu Sans Mono">∗ </FONT>rub_per_cny</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "cny_accounts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cny_accounts</B><BR/>Юаневые счета</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="client_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>client_id</TD></TR><TR><TD ALIGN="LEFT" PORT="bank_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>bank_id</TD></TR><TR><TD ALIGN="LEFT" PORT="mask"><FONT FACE="DejaVu Sans Mono">∗ </FONT>mask</TD></TR><TR><TD ALIGN="LEFT" PORT="opened_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>opened_at</TD></TR><TR><TD ALIGN="LEFT" PORT="rub_balance_kop"><FONT FACE="DejaVu Sans Mono">∗ </FONT>rub_balance_kop</TD></TR><TR><TD ALIGN="LEFT" PORT="cny_balance_minor"><FONT FACE="DejaVu Sans Mono">∗ </FONT>cny_balance_minor</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "cny_operations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cny_operations</B><BR/>Операции с юанями</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="cny_account_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>cny_account_id</TD></TR><TR><TD ALIGN="LEFT" PORT="occurred_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>occurred_at</TD></TR><TR><TD ALIGN="LEFT" PORT="kind"><FONT FACE="DejaVu Sans Mono">∗ </FONT>kind</TD></TR><TR><TD ALIGN="LEFT" PORT="rate_on"><FONT FACE="DejaVu Sans Mono">○ </FONT>rate_on</TD></TR><TR><TD ALIGN="LEFT" PORT="counterparty_bank_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>counterparty_bank_id</TD></TR><TR><TD ALIGN="LEFT" PORT="rub_delta_kop"><FONT FACE="DejaVu Sans Mono">∗ </FONT>rub_delta_kop</TD></TR><TR><TD ALIGN="LEFT" PORT="cny_delta_minor"><FONT FACE="DejaVu Sans Mono">∗ </FONT>cny_delta_minor</TD></TR><TR><TD ALIGN="LEFT" PORT="rub_balance_after_kop"><FONT FACE="DejaVu Sans Mono">∗ </FONT>rub_balance_after_kop</TD></TR><TR><TD ALIGN="LEFT" PORT="cny_balance_after_minor"><FONT FACE="DejaVu Sans Mono">∗ </FONT>cny_balance_after_minor</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "banks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">banks<BR/>Банки</FONT></TD></TR></TABLE>>];
+  "clients" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">clients<BR/>Клиенты</FONT></TD></TR></TABLE>>];
+  "clients" -> "cny_accounts":"client_id";
+  "banks" -> "cny_accounts":"bank_id";
+  "cny_accounts":"id" -> "cny_operations":"cny_account_id";
+  "cny_fx_rates":"rate_on" -> "cny_operations":"rate_on" [style=dashed];
+  "banks" -> "cny_operations":"counterparty_bank_id" [style=dashed];
+}

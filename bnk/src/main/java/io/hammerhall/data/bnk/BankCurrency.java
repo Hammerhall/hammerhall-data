@@ -37,6 +37,11 @@ enum BankCurrency {
         return baseRate.multiply(BigDecimal.valueOf(basisPoints, 4));
     }
 
+    long toRubKop(long minor, BigDecimal rate) {
+        return BigDecimal.valueOf(minor, scale).multiply(rate).movePointRight(2)
+                .setScale(0, RoundingMode.HALF_UP).longValueExact();
+    }
+
     long fromRubKop(long rubKop, BigDecimal rate) {
         return BigDecimal.valueOf(rubKop, 2).movePointRight(scale)
                 .divide(rate, 0, RoundingMode.HALF_UP).longValueExact();

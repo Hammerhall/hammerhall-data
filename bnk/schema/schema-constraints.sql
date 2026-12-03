@@ -21,6 +21,9 @@ ALTER TABLE term_deposits ADD CONSTRAINT term_deposits_pkey PRIMARY KEY (id);
 ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_pkey PRIMARY KEY (id);
 ALTER TABLE savings_balances ADD CONSTRAINT savings_balances_pkey PRIMARY KEY (account_id);
 ALTER TABLE savings_interest_periods ADD CONSTRAINT savings_interest_periods_pkey PRIMARY KEY (account_id, period_start);
+ALTER TABLE cny_fx_rates ADD CONSTRAINT cny_fx_rates_pkey PRIMARY KEY (rate_on);
+ALTER TABLE cny_accounts ADD CONSTRAINT cny_accounts_pkey PRIMARY KEY (id);
+ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_pkey PRIMARY KEY (id);
 
 -- уникальность
 ALTER TABLE banks ADD CONSTRAINT banks_country_code_key UNIQUE (country_code);
@@ -30,6 +33,7 @@ ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_client_id_key UNIQUE (c
 ALTER TABLE loan_repayments ADD CONSTRAINT loan_repayments_loan_id_payment_no_installment_no_key UNIQUE (loan_id, payment_no, installment_no);
 ALTER TABLE term_deposits ADD CONSTRAINT term_deposits_client_id_key UNIQUE (client_id);
 ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_deposit_id_kind_key UNIQUE (deposit_id, kind);
+ALTER TABLE cny_accounts ADD CONSTRAINT cny_accounts_client_id_key UNIQUE (client_id);
 
 -- допустимые значения и проверки
 ALTER TABLE clients ADD CONSTRAINT clients_gender_check CHECK (gender IN ('f', 'm'));
@@ -104,6 +108,16 @@ ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_kind_check CHECK (kind 
 ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_sign_check CHECK (balance_after_kop >= 0 AND ((kind = 'payout' AND amount_kop < 0) OR (kind <> 'payout' AND amount_kop > 0)));
 ALTER TABLE savings_balances ADD CONSTRAINT savings_balances_amounts_check CHECK (spread_bps >= 0 AND principal_kop >= 0 AND capitalized_kop >= 0 AND accrued_unpaid_kop >= 0 AND paid_on_closure_kop >= 0);
 ALTER TABLE savings_interest_periods ADD CONSTRAINT savings_interest_periods_dates_check CHECK (period_end > period_start AND opening_interest_kop >= 0 AND interest_kop >= 0);
+ALTER TABLE cny_fx_rates ADD CONSTRAINT cny_fx_rates_positive_check CHECK (rub_per_cny > 0);
+ALTER TABLE cny_accounts ADD CONSTRAINT cny_accounts_balances_check CHECK (rub_balance_kop >= 0 AND cny_balance_minor >= 0);
+ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_kind_check CHECK (kind IN ('rub_funding', 'buy_cny', 'sell_cny', 'cny_incoming', 'cny_outgoing'));
+ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_balances_check CHECK (rub_balance_after_kop >= 0 AND cny_balance_after_minor >= 0);
+ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_links_check CHECK ((rate_on IS NOT NULL) = (kind IN ('buy_cny', 'sell_cny')) AND (counterparty_bank_id IS NOT NULL) = (kind IN ('cny_incoming', 'cny_outgoing')));
+ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_movement_check CHECK ((kind = 'rub_funding' AND rub_delta_kop > 0 AND cny_delta_minor = 0) OR
+(kind = 'buy_cny' AND rub_delta_kop < 0 AND cny_delta_minor > 0) OR
+(kind = 'sell_cny' AND rub_delta_kop > 0 AND cny_delta_minor < 0) OR
+(kind = 'cny_incoming' AND rub_delta_kop = 0 AND cny_delta_minor > 0) OR
+(kind = 'cny_outgoing' AND rub_delta_kop = 0 AND cny_delta_minor < 0));
 
 -- внешние ключи
 ALTER TABLE clients ADD CONSTRAINT clients_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
@@ -137,6 +151,11 @@ ALTER TABLE term_deposits ADD CONSTRAINT term_deposits_key_rate_on_fkey FOREIGN 
 ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_deposit_id_fkey FOREIGN KEY (deposit_id) REFERENCES term_deposits (id);
 ALTER TABLE savings_balances ADD CONSTRAINT savings_balances_account_id_fkey FOREIGN KEY (account_id) REFERENCES accounts (id);
 ALTER TABLE savings_interest_periods ADD CONSTRAINT savings_interest_periods_account_id_fkey FOREIGN KEY (account_id) REFERENCES savings_balances (account_id);
+ALTER TABLE cny_accounts ADD CONSTRAINT cny_accounts_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE cny_accounts ADD CONSTRAINT cny_accounts_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
+ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_cny_account_id_fkey FOREIGN KEY (cny_account_id) REFERENCES cny_accounts (id);
+ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_rate_on_fkey FOREIGN KEY (rate_on) REFERENCES cny_fx_rates (rate_on);
+ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_counterparty_bank_id_fkey FOREIGN KEY (counterparty_bank_id) REFERENCES banks (id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX clients_bank_id_idx ON clients (bank_id);
@@ -172,3 +191,9 @@ CREATE INDEX consumer_loans_bank_id_idx ON consumer_loans (bank_id);
 CREATE INDEX loan_installments_status_due_at_idx ON loan_installments (status, due_at);
 CREATE INDEX loan_repayments_loan_id_installment_no_idx ON loan_repayments (loan_id, installment_no);
 CREATE INDEX term_deposits_key_rate_on_idx ON term_deposits (key_rate_on);
+CREATE INDEX cny_accounts_bank_id_idx ON cny_accounts (bank_id);
+CREATE INDEX cny_operations_cny_account_id_idx ON cny_operations (cny_account_id);
+CREATE INDEX cny_operations_rate_on_idx ON cny_operations (rate_on);
+CREATE INDEX cny_operations_counterparty_bank_id_idx ON cny_operations (counterparty_bank_id);
+CREATE INDEX cny_operations_cny_account_id_occurred_at_id_idx ON cny_operations (cny_account_id, occurred_at, id);
+CREATE INDEX cny_operations_kind_occurred_at_idx ON cny_operations (kind, occurred_at);

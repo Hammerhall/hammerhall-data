@@ -39,6 +39,13 @@ digraph schema {
     "savings_balances" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>savings_balances</B><BR/>Накопительные остатки</TD></TR></TABLE>>];
     "savings_interest_periods" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>savings_interest_periods</B><BR/>Проценты накопительных счетов</TD></TR></TABLE>>];
   }
+  subgraph "cluster_cny" {
+    label=<<B>Юаневые счета и валютные операции</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "cny_fx_rates" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cny_fx_rates</B><BR/>Курс юаня</TD></TR></TABLE>>];
+    "cny_accounts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cny_accounts</B><BR/>Юаневые счета</TD></TR></TABLE>>];
+    "cny_operations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cny_operations</B><BR/>Операции с юанями</TD></TR></TABLE>>];
+  }
   "banks" -> "clients";
   "banks" -> "accounts";
   "clients" -> "accounts";
@@ -67,4 +74,9 @@ digraph schema {
   "term_deposits" -> "deposit_events";
   "accounts" -> "savings_balances";
   "savings_balances" -> "savings_interest_periods";
+  "clients" -> "cny_accounts";
+  "banks" -> "cny_accounts";
+  "cny_accounts" -> "cny_operations";
+  "cny_fx_rates" -> "cny_operations" [style=dashed];
+  "banks" -> "cny_operations" [style=dashed];
 }

@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "bnk-data-v1",
-  "generator": "bnk-gen 0.4.0",
+  "generator": "bnk-gen 0.5.0",
   "seed": 20261129,
   "profile": "small",
   "scale": "0.01",
@@ -18,7 +18,8 @@
    "ledger",
    "credit",
    "loans",
-   "savings"
+   "savings",
+   "cny"
   ],
   "inputs": [
    {
@@ -127,6 +128,15 @@
    "matured_deposits": 348,
    "savings_accounts": 736,
    "interest_periods": 16400
+  },
+  "cny_coverage": {
+   "rub_funding": 1452,
+   "buy_cny": 4887,
+   "sell_cny": 2564,
+   "cny_incoming": 1215,
+   "cny_outgoing": 1501,
+   "accounts": 332,
+   "daily_rates": 730
   },
   "format": {
    "encoding": "UTF-8",
@@ -273,6 +283,27 @@
    "rows": 16400,
    "sha256_tsv": "ccab2cfff516cdd18046af87140058079a2e3c6b08b47ee8e114b44786f8eb18",
    "sha256_gz_reference": "4b9f24121f5bd0165798b096942bd5972415984470a5b0586dedd467f749ad22"
+  },
+  {
+   "name": "cny_fx_rates.tsv.gz",
+   "table": "cny_fx_rates",
+   "rows": 730,
+   "sha256_tsv": "091027498ee2049176a47ebb372466efed7c6b52a554af165a8147efea028f08",
+   "sha256_gz_reference": "22dff9450cae014ca6c346ebdc252bfa6d73aecbc289553bb9712f26e0765058"
+  },
+  {
+   "name": "cny_accounts.tsv.gz",
+   "table": "cny_accounts",
+   "rows": 332,
+   "sha256_tsv": "f2bcbdadd47dd8e559ccddb51c6cbaa337879fddb8b01e94d5a931a0c41b2ecb",
+   "sha256_gz_reference": "5068f0311842fd350e094fd40af753a0eba4d4981cc050891270437429d066fe"
+  },
+  {
+   "name": "cny_operations.tsv.gz",
+   "table": "cny_operations",
+   "rows": 11619,
+   "sha256_tsv": "39b271d0aa94b15c374e599c0bf8e0129da3c68818ceef85b4ff8d9be66dfaed",
+   "sha256_gz_reference": "7b83555c5ad723e617d1e7bc6097654843f24d62c74efc2819ee6897dcaf5e65"
   }
  ],
  "texts": [
@@ -282,23 +313,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "0f5d4718a42810581bb2265f3e0676bc74b788bcca88bb35863751cc6f04bc79"
+   "sha256": "7410871eaeafa7751a25d6cc8f8c9fcfc19094200b89bffd343158b83af00fd5"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "5359cb8106d2f17bb819c2523bf3d8134f790944bb4312a340a293e6b0b7b6ac"
+   "sha256": "6d183e34b3341d13578488d37ca746ae9ab912a768e09fef4026ac8cd7b7562f"
   },
   {
    "name": "schema.mmd",
-   "sha256": "3f4c84ec8bd877fbda82bc99e61ccd96d67a61a2e10aa79ff9f32ddd800723b9"
+   "sha256": "bb048599873691da5754e66a770a49a15f5d468d76cb7b5eb94a01502479db8b"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "385a8a33ca0f8b3623260ccf700a3deec590f223cb79f8ec0c4f4371af64d343"
+   "sha256": "ede3de2cc6d898c09f0f18e5658cce939cf7e42184c6866a03e06c95b1fcde05"
   },
   {
    "name": "schema.svg",
-   "sha256": "592c2db3225a7e7f8a0184cbf93444538e057c8b4a329699bdbd7065113827ed"
+   "sha256": "e540b6aed78ccbaeae9ada2fe391ffc8f815ff67a868cdc122c2e9e8eeff8180"
   },
   {
    "name": "schema-ledger.svg",
@@ -315,6 +346,10 @@
   {
    "name": "schema-savings.svg",
    "sha256": "5f0236df51d7efe1fef6a1659e0ce2dc6919b3f96d3a1b4ca054ce2acb9f0afe"
+  },
+  {
+   "name": "schema-cny.svg",
+   "sha256": "e27d3638ee1694d7125e32d35619f324ce683336a2c913240ba11856e72f70b1"
   }
  ],
  "reference_only": [
@@ -625,6 +660,46 @@
    "op": "nulls",
    "column": "credited_at",
    "value": 0
+  },
+  {
+   "table": "cny_accounts",
+   "op": "sum",
+   "column": "cny_balance_minor",
+   "scale": 0,
+   "value": "750610000"
+  },
+  {
+   "table": "cny_operations",
+   "op": "nulls",
+   "column": "rate_on",
+   "value": 4168
+  },
+  {
+   "table": "cny_operations",
+   "op": "nulls",
+   "column": "counterparty_bank_id",
+   "value": 8903
+  },
+  {
+   "table": "cny_operations",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "buy_cny",
+   "value": 4887
+  },
+  {
+   "table": "cny_operations",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "sell_cny",
+   "value": 2564
+  },
+  {
+   "table": "cny_operations",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "cny_outgoing",
+   "value": 1501
   }
  ]
 }

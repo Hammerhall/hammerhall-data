@@ -223,6 +223,31 @@ erDiagram
         bigint interest_kop "Доход за период, копейки"
         moment credited_at "Капитализация или выплата при закрытии"
     }
+    cny_fx_rates {
+        date rate_on PK "Дата котировки по UTC"
+        decimal rub_per_cny "Рублей за юань"
+    }
+    cny_accounts {
+        int id PK "Юаневый счёт"
+        int client_id FK "Клиент"
+        int bank_id FK "Банк"
+        text mask "Маска счёта"
+        moment opened_at "Время открытия"
+        bigint rub_balance_kop "Рублёвый расчётный остаток, копейки"
+        bigint cny_balance_minor "Остаток в сотых долях юаня"
+    }
+    cny_operations {
+        bigint id PK "Операция"
+        int cny_account_id FK "Юаневый счёт"
+        moment occurred_at "Время операции"
+        text kind "Операция"
+        date rate_on FK "Котировка для конвертации"
+        int counterparty_bank_id FK "Банк второй стороны перевода"
+        bigint rub_delta_kop "Изменение рублёвого остатка, копейки"
+        bigint cny_delta_minor "Изменение валютного остатка, сотые доли юаня"
+        bigint rub_balance_after_kop "Рублёвый остаток сразу после операции"
+        bigint cny_balance_after_minor "Юаневый остаток сразу после операции"
+    }
     banks ||--o{ clients : "bank_id"
     banks ||--o{ accounts : "bank_id"
     clients ||--o{ accounts : "client_id"
@@ -254,3 +279,8 @@ erDiagram
     term_deposits ||--o{ deposit_events : "deposit_id"
     accounts ||--o{ savings_balances : "account_id"
     savings_balances ||--o{ savings_interest_periods : "account_id"
+    clients ||--o{ cny_accounts : "client_id"
+    banks ||--o{ cny_accounts : "bank_id"
+    cny_accounts ||--o{ cny_operations : "cny_account_id"
+    cny_fx_rates |o--o{ cny_operations : "rate_on"
+    banks |o--o{ cny_operations : "counterparty_bank_id"
