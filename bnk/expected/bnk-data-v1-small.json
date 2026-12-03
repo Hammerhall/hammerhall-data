@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "bnk-data-v1",
-  "generator": "bnk-gen 0.5.0",
+  "generator": "bnk-gen 0.6.0",
   "seed": 20261129,
   "profile": "small",
   "scale": "0.01",
@@ -19,7 +19,9 @@
    "credit",
    "loans",
    "savings",
-   "cny"
+   "cny",
+   "access",
+   "antifraud"
   ],
   "inputs": [
    {
@@ -137,6 +139,12 @@
    "cny_outgoing": 1501,
    "accounts": 332,
    "daily_rates": 730
+  },
+  "antifraud_coverage": {
+   "pending": 49,
+   "released": 102,
+   "declined": 74,
+   "flagged": 9
   },
   "format": {
    "encoding": "UTF-8",
@@ -304,6 +312,41 @@
    "rows": 11619,
    "sha256_tsv": "39b271d0aa94b15c374e599c0bf8e0129da3c68818ceef85b4ff8d9be66dfaed",
    "sha256_gz_reference": "7b83555c5ad723e617d1e7bc6097654843f24d62c74efc2819ee6897dcaf5e65"
+  },
+  {
+   "name": "bank_devices.tsv.gz",
+   "table": "bank_devices",
+   "rows": 3779,
+   "sha256_tsv": "689431fa482cd059d14025492c2b241a85755a168ad2b309460e07499ac5e3d2",
+   "sha256_gz_reference": "65232484d4554daffe6020ec71260d6dce886f69c0e3cbe16363e268f2a96d38"
+  },
+  {
+   "name": "bank_logins.tsv.gz",
+   "table": "bank_logins",
+   "rows": 292856,
+   "sha256_tsv": "4f8ee5b169c28d68193013ce5ec254b6c97baf0814d7c53fcc9706fac2f29b28",
+   "sha256_gz_reference": "29cd9e9307efd1ea0214b0b02d61ad636e81684cf3ec2e08203f24718e929e6a"
+  },
+  {
+   "name": "fraud_watchlist.tsv.gz",
+   "table": "fraud_watchlist",
+   "rows": 25,
+   "sha256_tsv": "905026dd3a0eb57f0c46c09275262635265c4553d7253b6bf93d8e84eb0abb17",
+   "sha256_gz_reference": "b9ad77d018f76922281d5170a9049fe7d849b7ca7c2b8030570c923b953e5cc4"
+  },
+  {
+   "name": "fraud_cases.tsv.gz",
+   "table": "fraud_cases",
+   "rows": 234,
+   "sha256_tsv": "3976eb92815d998200974bb82f6c901c4c46babed9d259efc5fa060edb8dd01a",
+   "sha256_gz_reference": "55ba7146840edafbacdcf246605cb842b659287eaf88004a86e99917c6b0019d"
+  },
+  {
+   "name": "fraud_case_evidence.tsv.gz",
+   "table": "fraud_case_evidence",
+   "rows": 18,
+   "sha256_tsv": "f210e76bd2205d8d7a59de0080a47664e413af804f4030641e0c43e850aa2e24",
+   "sha256_gz_reference": "5d2926d4a68d62eaa497d84ce67908cf22b3120ca7eb109c4e0cd33a17ccf0c5"
   }
  ],
  "texts": [
@@ -313,23 +356,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "7410871eaeafa7751a25d6cc8f8c9fcfc19094200b89bffd343158b83af00fd5"
+   "sha256": "1784057039ec3d6f0667f744275496455219a0b728494dec46d8ff36feb6338d"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "6d183e34b3341d13578488d37ca746ae9ab912a768e09fef4026ac8cd7b7562f"
+   "sha256": "eb08b607bace2e2806fa122c48b90c620e3f1e1b048a30ba68b4bfabae4135bf"
   },
   {
    "name": "schema.mmd",
-   "sha256": "bb048599873691da5754e66a770a49a15f5d468d76cb7b5eb94a01502479db8b"
+   "sha256": "2f0fed4fc3f6cd3fe61ab33164fcd72c3653b223dcef30aa0ae8c84cf65378df"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "ede3de2cc6d898c09f0f18e5658cce939cf7e42184c6866a03e06c95b1fcde05"
+   "sha256": "922d6b01a012991fa5afb42a69f6d5931910a85b73f7ddb6aa36aaf43d07be08"
   },
   {
    "name": "schema.svg",
-   "sha256": "e540b6aed78ccbaeae9ada2fe391ffc8f815ff67a868cdc122c2e9e8eeff8180"
+   "sha256": "aa3336d49bd4f64eeb093c9ba729a30f9963bdd0678fea493ab21e1af09b2202"
   },
   {
    "name": "schema-ledger.svg",
@@ -350,6 +393,10 @@
   {
    "name": "schema-cny.svg",
    "sha256": "e27d3638ee1694d7125e32d35619f324ce683336a2c913240ba11856e72f70b1"
+  },
+  {
+   "name": "schema-security.svg",
+   "sha256": "0f602454b2d5cce4526f8d9a2ea3183b3268205aaec5fdc2238e20fdabc7d5eb"
   }
  ],
  "reference_only": [
@@ -700,6 +747,84 @@
    "column": "kind",
    "arg": "cny_outgoing",
    "value": 1501
+  },
+  {
+   "table": "bank_devices",
+   "op": "nulls",
+   "column": "trusted_at",
+   "value": 207
+  },
+  {
+   "table": "bank_devices",
+   "op": "nulls",
+   "column": "revoked_at",
+   "value": 3325
+  },
+  {
+   "table": "bank_logins",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "success",
+   "value": 274859
+  },
+  {
+   "table": "bank_logins",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "device_revoked",
+   "value": 3608
+  },
+  {
+   "table": "fraud_cases",
+   "op": "nulls",
+   "column": "watchlist_id",
+   "value": 209
+  },
+  {
+   "table": "fraud_cases",
+   "op": "nulls",
+   "column": "settled_transfer_id",
+   "value": 123
+  },
+  {
+   "table": "fraud_cases",
+   "op": "nulls",
+   "column": "hold_until",
+   "value": 34
+  },
+  {
+   "table": "fraud_cases",
+   "op": "nulls",
+   "column": "resolved_at",
+   "value": 49
+  },
+  {
+   "table": "fraud_cases",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "pending",
+   "value": 49
+  },
+  {
+   "table": "fraud_cases",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "released",
+   "value": 102
+  },
+  {
+   "table": "fraud_cases",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "declined",
+   "value": 74
+  },
+  {
+   "table": "fraud_cases",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "flagged",
+   "value": 9
   }
  ]
 }

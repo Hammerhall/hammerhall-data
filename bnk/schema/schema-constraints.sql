@@ -24,6 +24,11 @@ ALTER TABLE savings_interest_periods ADD CONSTRAINT savings_interest_periods_pke
 ALTER TABLE cny_fx_rates ADD CONSTRAINT cny_fx_rates_pkey PRIMARY KEY (rate_on);
 ALTER TABLE cny_accounts ADD CONSTRAINT cny_accounts_pkey PRIMARY KEY (id);
 ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_pkey PRIMARY KEY (id);
+ALTER TABLE bank_devices ADD CONSTRAINT bank_devices_pkey PRIMARY KEY (id);
+ALTER TABLE bank_logins ADD CONSTRAINT bank_logins_pkey PRIMARY KEY (id);
+ALTER TABLE fraud_watchlist ADD CONSTRAINT fraud_watchlist_pkey PRIMARY KEY (id);
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_pkey PRIMARY KEY (id);
+ALTER TABLE fraud_case_evidence ADD CONSTRAINT fraud_case_evidence_pkey PRIMARY KEY (case_id, transfer_id);
 
 -- уникальность
 ALTER TABLE banks ADD CONSTRAINT banks_country_code_key UNIQUE (country_code);
@@ -34,6 +39,8 @@ ALTER TABLE loan_repayments ADD CONSTRAINT loan_repayments_loan_id_payment_no_in
 ALTER TABLE term_deposits ADD CONSTRAINT term_deposits_client_id_key UNIQUE (client_id);
 ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_deposit_id_kind_key UNIQUE (deposit_id, kind);
 ALTER TABLE cny_accounts ADD CONSTRAINT cny_accounts_client_id_key UNIQUE (client_id);
+ALTER TABLE fraud_watchlist ADD CONSTRAINT fraud_watchlist_recipient_account_id_key UNIQUE (recipient_account_id);
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_settled_transfer_id_key UNIQUE (settled_transfer_id);
 
 -- допустимые значения и проверки
 ALTER TABLE clients ADD CONSTRAINT clients_gender_check CHECK (gender IN ('f', 'm'));
@@ -118,6 +125,27 @@ ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_movement_check CHECK ((
 (kind = 'sell_cny' AND rub_delta_kop > 0 AND cny_delta_minor < 0) OR
 (kind = 'cny_incoming' AND rub_delta_kop = 0 AND cny_delta_minor > 0) OR
 (kind = 'cny_outgoing' AND rub_delta_kop = 0 AND cny_delta_minor < 0));
+ALTER TABLE bank_devices ADD CONSTRAINT bank_devices_platform_check CHECK (platform IN ('android', 'ios', 'web'));
+ALTER TABLE bank_devices ADD CONSTRAINT bank_devices_timeline_check CHECK ((trusted_at IS NULL OR trusted_at >= first_seen_at) AND (revoked_at IS NULL OR (trusted_at IS NOT NULL AND revoked_at > trusted_at)));
+ALTER TABLE bank_logins ADD CONSTRAINT bank_logins_outcome_check CHECK (outcome IN ('success', 'bad_credentials', 'challenge_failed', 'device_revoked'));
+ALTER TABLE fraud_watchlist ADD CONSTRAINT fraud_watchlist_source_check CHECK (source IN ('synthetic'));
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_reason_check CHECK (reason IN ('routine_review', 'watchlist_match', 'customer_report', 'rapid_pass_through'));
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_status_check CHECK (status IN ('pending', 'released', 'declined', 'flagged'));
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_amount_check CHECK (amount_kop > 0 AND sender_account_id <> recipient_account_id);
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_chronology_check CHECK ((resolved_at IS NULL OR resolved_at >= requested_at) AND (hold_until IS NULL OR hold_until = requested_at + interval '48 hours'));
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_resolution_check CHECK ((reason = 'routine_review' AND watchlist_id IS NULL AND hold_until IS NOT NULL AND (
+    (status = 'pending' AND resolved_at IS NULL AND settled_transfer_id IS NULL) OR
+    (status = 'released' AND resolved_at IS NOT NULL AND resolved_at >= hold_until
+      AND settled_transfer_id IS NOT NULL)
+)) OR
+(reason = 'watchlist_match' AND status = 'declined' AND watchlist_id IS NOT NULL
+  AND hold_until IS NULL AND resolved_at IS NOT NULL AND resolved_at = requested_at
+  AND settled_transfer_id IS NULL) OR
+(reason = 'customer_report' AND status = 'declined' AND watchlist_id IS NULL
+  AND hold_until IS NOT NULL AND resolved_at IS NOT NULL AND resolved_at < hold_until
+  AND settled_transfer_id IS NULL) OR
+(reason = 'rapid_pass_through' AND status = 'flagged' AND watchlist_id IS NULL
+  AND hold_until IS NULL AND resolved_at IS NOT NULL AND settled_transfer_id IS NOT NULL));
 
 -- внешние ключи
 ALTER TABLE clients ADD CONSTRAINT clients_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
@@ -156,6 +184,16 @@ ALTER TABLE cny_accounts ADD CONSTRAINT cny_accounts_bank_id_fkey FOREIGN KEY (b
 ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_cny_account_id_fkey FOREIGN KEY (cny_account_id) REFERENCES cny_accounts (id);
 ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_rate_on_fkey FOREIGN KEY (rate_on) REFERENCES cny_fx_rates (rate_on);
 ALTER TABLE cny_operations ADD CONSTRAINT cny_operations_counterparty_bank_id_fkey FOREIGN KEY (counterparty_bank_id) REFERENCES banks (id);
+ALTER TABLE bank_devices ADD CONSTRAINT bank_devices_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE bank_logins ADD CONSTRAINT bank_logins_device_id_fkey FOREIGN KEY (device_id) REFERENCES bank_devices (id);
+ALTER TABLE fraud_watchlist ADD CONSTRAINT fraud_watchlist_recipient_account_id_fkey FOREIGN KEY (recipient_account_id) REFERENCES accounts (id);
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_sender_account_id_fkey FOREIGN KEY (sender_account_id) REFERENCES accounts (id);
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_recipient_account_id_fkey FOREIGN KEY (recipient_account_id) REFERENCES accounts (id);
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_login_id_fkey FOREIGN KEY (login_id) REFERENCES bank_logins (id);
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_watchlist_id_fkey FOREIGN KEY (watchlist_id) REFERENCES fraud_watchlist (id);
+ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_settled_transfer_id_fkey FOREIGN KEY (settled_transfer_id) REFERENCES transfers (id);
+ALTER TABLE fraud_case_evidence ADD CONSTRAINT fraud_case_evidence_case_id_fkey FOREIGN KEY (case_id) REFERENCES fraud_cases (id);
+ALTER TABLE fraud_case_evidence ADD CONSTRAINT fraud_case_evidence_transfer_id_fkey FOREIGN KEY (transfer_id) REFERENCES transfers (id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX clients_bank_id_idx ON clients (bank_id);
@@ -197,3 +235,12 @@ CREATE INDEX cny_operations_rate_on_idx ON cny_operations (rate_on);
 CREATE INDEX cny_operations_counterparty_bank_id_idx ON cny_operations (counterparty_bank_id);
 CREATE INDEX cny_operations_cny_account_id_occurred_at_id_idx ON cny_operations (cny_account_id, occurred_at, id);
 CREATE INDEX cny_operations_kind_occurred_at_idx ON cny_operations (kind, occurred_at);
+CREATE INDEX bank_devices_client_id_idx ON bank_devices (client_id);
+CREATE INDEX bank_logins_device_id_idx ON bank_logins (device_id);
+CREATE INDEX bank_logins_device_id_occurred_at_idx ON bank_logins (device_id, occurred_at);
+CREATE INDEX fraud_cases_sender_account_id_idx ON fraud_cases (sender_account_id);
+CREATE INDEX fraud_cases_recipient_account_id_idx ON fraud_cases (recipient_account_id);
+CREATE INDEX fraud_cases_login_id_idx ON fraud_cases (login_id);
+CREATE INDEX fraud_cases_watchlist_id_idx ON fraud_cases (watchlist_id);
+CREATE INDEX fraud_cases_status_requested_at_idx ON fraud_cases (status, requested_at);
+CREATE INDEX fraud_case_evidence_transfer_id_idx ON fraud_case_evidence (transfer_id);

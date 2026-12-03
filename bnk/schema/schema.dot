@@ -46,6 +46,15 @@ digraph schema {
     "cny_accounts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cny_accounts</B><BR/>Юаневые счета</TD></TR></TABLE>>];
     "cny_operations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cny_operations</B><BR/>Операции с юанями</TD></TR></TABLE>>];
   }
+  subgraph "cluster_security" {
+    label=<<B>Входы в приложение и разбор переводов</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "bank_devices" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>bank_devices</B><BR/>Устройства</TD></TR></TABLE>>];
+    "bank_logins" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>bank_logins</B><BR/>Входы в приложение</TD></TR></TABLE>>];
+    "fraud_watchlist" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fraud_watchlist</B><BR/>Список наблюдения</TD></TR></TABLE>>];
+    "fraud_cases" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fraud_cases</B><BR/>Кейсы антифрода</TD></TR></TABLE>>];
+    "fraud_case_evidence" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fraud_case_evidence</B><BR/>Операции для разбора</TD></TR></TABLE>>];
+  }
   "banks" -> "clients";
   "banks" -> "accounts";
   "clients" -> "accounts";
@@ -79,4 +88,13 @@ digraph schema {
   "cny_accounts" -> "cny_operations";
   "cny_fx_rates" -> "cny_operations" [style=dashed];
   "banks" -> "cny_operations" [style=dashed];
+  "clients" -> "bank_devices";
+  "bank_devices" -> "bank_logins";
+  "accounts" -> "fraud_watchlist";
+  "accounts" -> "fraud_cases";
+  "bank_logins" -> "fraud_cases";
+  "fraud_watchlist" -> "fraud_cases" [style=dashed];
+  "transfers" -> "fraud_cases" [style=dashed];
+  "fraud_cases" -> "fraud_case_evidence";
+  "transfers" -> "fraud_case_evidence";
 }

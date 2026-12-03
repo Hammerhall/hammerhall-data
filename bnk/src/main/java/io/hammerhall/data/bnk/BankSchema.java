@@ -118,6 +118,7 @@ final class BankSchema {
         LoanSchema.addTo(schema);
         SavingsSchema.addTo(schema);
         CnySchema.addTo(schema);
+        SecuritySchema.addTo(schema);
         return schema;
     }
 }

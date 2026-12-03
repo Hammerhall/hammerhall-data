@@ -24,6 +24,10 @@ import java.util.Locale;
 import java.util.Map;
 
 final class BankCore implements Module {
+    record PeerTransfer(long id, long at, Account sender, Account recipient, long amountKop) {
+    }
+
+    static final Key<List<PeerTransfer>> PEER_TRANSFERS = Key.of("bank.peer_transfers");
     static final Key<List<Client>> CLIENTS = Key.of("bank.clients");
     static final Key<Map<String, Long>> COVERAGE = Key.of("bank.coverage");
     private static final long SBP_ALLOWANCE = 10_000_000L;
@@ -88,6 +92,7 @@ final class BankCore implements Module {
         coverage.put("air_bookings_posted", ledger.linkedCounts.getOrDefault("air", 0L));
         ctx.put(COVERAGE, Collections.unmodifiableMap(coverage));
         ctx.put(CLIENTS, List.copyOf(model.clients));
+        ctx.put(PEER_TRANSFERS, List.copyOf(ledger.peerTransfers));
     }
 
     private static void appendCoverage(String key, String source, BankPopulation population, Ledger ledger,
@@ -161,6 +166,7 @@ final class BankCore implements Module {
         }
 
         final Map<String, Long> linkedCounts = new HashMap<>();
+        final List<PeerTransfer> peerTransfers = new ArrayList<>();
         private final Map<Integer, Long> originals = new HashMap<>();
         private final Map<FeeKey, Long> monthly = new HashMap<>();
         private final GenContext ctx;
@@ -246,7 +252,13 @@ final class BankCore implements Module {
             if (reason == null) {
                 post(a, e.credit() ? e.amount() : -e.amount(), e.at(), null, id, e.credit() ? "credit" : "debit");
                 if (fee != 0) post(a, -fee, e.at(), null, id, "fee");
-                if (peer != null) post(peer, e.peerAmount(), e.at(), null, id, "credit");
+                if (peer != null) {
+                    post(peer, e.peerAmount(), e.at(), null, id, "credit");
+                    if (a.person.bank == BankCatalog.DRAUPNIR && peer.person.bank == BankCatalog.DRAUPNIR
+                            && a.person.id != peer.person.id && (e.kind().equals("sbp_p2p") || e.kind().equals("internal"))) {
+                        peerTransfers.add(new PeerTransfer(id, e.at(), a, peer, e.amount()));
+                    }
+                }
             }
         }
 

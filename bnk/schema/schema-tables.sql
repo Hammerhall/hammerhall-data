@@ -513,3 +513,82 @@ COMMENT ON COLUMN cny_operations.rub_delta_kop IS 'Изменение рублё
 COMMENT ON COLUMN cny_operations.cny_delta_minor IS 'Изменение валютного остатка, сотые доли юаня';
 COMMENT ON COLUMN cny_operations.rub_balance_after_kop IS 'Рублёвый остаток сразу после операции';
 COMMENT ON COLUMN cny_operations.cny_balance_after_minor IS 'Юаневый остаток сразу после операции';
+
+-- ======================================================================
+-- Входы в приложение и разбор переводов
+
+CREATE TABLE bank_devices (
+    id            integer NOT NULL,
+    client_id     integer NOT NULL,
+    platform      text NOT NULL,
+    first_seen_at timestamptz NOT NULL,
+    trusted_at    timestamptz,
+    revoked_at    timestamptz
+);
+COMMENT ON TABLE bank_devices IS 'Синтетические устройства приложения';
+COMMENT ON COLUMN bank_devices.id IS 'Устройство';
+COMMENT ON COLUMN bank_devices.client_id IS 'Владелец';
+COMMENT ON COLUMN bank_devices.platform IS 'Платформа: android, ios, web';
+COMMENT ON COLUMN bank_devices.first_seen_at IS 'Первое появление (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN bank_devices.trusted_at IS 'Подтверждение устройства (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN bank_devices.revoked_at IS 'Отзыв доверия (в TSV — секунды Unix, UTC)';
+
+CREATE TABLE bank_logins (
+    id          bigint NOT NULL,
+    device_id   integer NOT NULL,
+    occurred_at timestamptz NOT NULL,
+    outcome     text NOT NULL
+);
+COMMENT ON TABLE bank_logins IS 'Попытки входа и проверки устройства';
+COMMENT ON COLUMN bank_logins.id IS 'Попытка входа';
+COMMENT ON COLUMN bank_logins.device_id IS 'Устройство';
+COMMENT ON COLUMN bank_logins.occurred_at IS 'Время попытки (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN bank_logins.outcome IS 'Итог входа: success, bad_credentials, challenge_failed, device_revoked';
+
+CREATE TABLE fraud_watchlist (
+    id                   integer NOT NULL,
+    recipient_account_id integer NOT NULL,
+    listed_at            timestamptz NOT NULL,
+    source               text NOT NULL
+);
+COMMENT ON TABLE fraud_watchlist IS 'Учебный список получателей для проверки';
+COMMENT ON COLUMN fraud_watchlist.id IS 'Запись в учебном списке';
+COMMENT ON COLUMN fraud_watchlist.recipient_account_id IS 'Проверяемый счёт';
+COMMENT ON COLUMN fraud_watchlist.listed_at IS 'Начало действия записи (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN fraud_watchlist.source IS 'Происхождение записи: synthetic';
+
+CREATE TABLE fraud_cases (
+    id                   bigint NOT NULL,
+    sender_account_id    integer NOT NULL,
+    recipient_account_id integer NOT NULL,
+    login_id             bigint NOT NULL,
+    watchlist_id         integer,
+    settled_transfer_id  bigint,
+    requested_at         timestamptz NOT NULL,
+    hold_until           timestamptz,
+    resolved_at          timestamptz,
+    amount_kop           bigint NOT NULL,
+    reason               text NOT NULL,
+    status               text NOT NULL
+);
+COMMENT ON TABLE fraud_cases IS 'Проверки, отказы и наблюдения по переводам';
+COMMENT ON COLUMN fraud_cases.id IS 'Кейс';
+COMMENT ON COLUMN fraud_cases.sender_account_id IS 'Счёт отправителя';
+COMMENT ON COLUMN fraud_cases.recipient_account_id IS 'Счёт получателя';
+COMMENT ON COLUMN fraud_cases.login_id IS 'Последний подходящий успешный вход';
+COMMENT ON COLUMN fraud_cases.watchlist_id IS 'Совпадение по учебному списку';
+COMMENT ON COLUMN fraud_cases.settled_transfer_id IS 'Проведённый перевод';
+COMMENT ON COLUMN fraud_cases.requested_at IS 'Поступила заявка или проведён наблюдаемый перевод (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN fraud_cases.hold_until IS 'До какого момента приостановлена заявка (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN fraud_cases.resolved_at IS 'Решение или регистрация наблюдения (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN fraud_cases.amount_kop IS 'Сумма перевода, копейки';
+COMMENT ON COLUMN fraud_cases.reason IS 'Причина кейса: routine_review, watchlist_match, customer_report, rapid_pass_through';
+COMMENT ON COLUMN fraud_cases.status IS 'Состояние на срезе: pending, released, declined, flagged';
+
+CREATE TABLE fraud_case_evidence (
+    case_id     bigint NOT NULL,
+    transfer_id bigint NOT NULL
+);
+COMMENT ON TABLE fraud_case_evidence IS 'Проведённые входящие платежи для разбора кейса';
+COMMENT ON COLUMN fraud_case_evidence.case_id IS 'Кейс';
+COMMENT ON COLUMN fraud_case_evidence.transfer_id IS 'Входящий перевод';

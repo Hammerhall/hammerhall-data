@@ -248,6 +248,44 @@ erDiagram
         bigint rub_balance_after_kop "Рублёвый остаток сразу после операции"
         bigint cny_balance_after_minor "Юаневый остаток сразу после операции"
     }
+    bank_devices {
+        int id PK "Устройство"
+        int client_id FK "Владелец"
+        text platform "Платформа"
+        moment first_seen_at "Первое появление"
+        moment trusted_at "Подтверждение устройства"
+        moment revoked_at "Отзыв доверия"
+    }
+    bank_logins {
+        bigint id PK "Попытка входа"
+        int device_id FK "Устройство"
+        moment occurred_at "Время попытки"
+        text outcome "Итог входа"
+    }
+    fraud_watchlist {
+        int id PK "Запись в учебном списке"
+        int recipient_account_id FK "Проверяемый счёт"
+        moment listed_at "Начало действия записи"
+        text source "Происхождение записи"
+    }
+    fraud_cases {
+        bigint id PK "Кейс"
+        int sender_account_id FK "Счёт отправителя"
+        int recipient_account_id FK "Счёт получателя"
+        bigint login_id FK "Последний подходящий успешный вход"
+        int watchlist_id FK "Совпадение по учебному списку"
+        bigint settled_transfer_id FK "Проведённый перевод"
+        moment requested_at "Поступила заявка или проведён наблюдаемый перевод"
+        moment hold_until "До какого момента приостановлена заявка"
+        moment resolved_at "Решение или регистрация наблюдения"
+        bigint amount_kop "Сумма перевода, копейки"
+        text reason "Причина кейса"
+        text status "Состояние на срезе"
+    }
+    fraud_case_evidence {
+        bigint case_id PK, FK "Кейс"
+        bigint transfer_id PK, FK "Входящий перевод"
+    }
     banks ||--o{ clients : "bank_id"
     banks ||--o{ accounts : "bank_id"
     clients ||--o{ accounts : "client_id"
@@ -284,3 +322,13 @@ erDiagram
     cny_accounts ||--o{ cny_operations : "cny_account_id"
     cny_fx_rates |o--o{ cny_operations : "rate_on"
     banks |o--o{ cny_operations : "counterparty_bank_id"
+    clients ||--o{ bank_devices : "client_id"
+    bank_devices ||--o{ bank_logins : "device_id"
+    accounts ||--o{ fraud_watchlist : "recipient_account_id"
+    accounts ||--o{ fraud_cases : "sender_account_id"
+    accounts ||--o{ fraud_cases : "recipient_account_id"
+    bank_logins ||--o{ fraud_cases : "login_id"
+    fraud_watchlist |o--o{ fraud_cases : "watchlist_id"
+    transfers |o--o{ fraud_cases : "settled_transfer_id"
+    fraud_cases ||--o{ fraud_case_evidence : "case_id"
+    transfers ||--o{ fraud_case_evidence : "transfer_id"
