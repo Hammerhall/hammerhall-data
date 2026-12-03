@@ -1,0 +1,81 @@
+%% crypto-data-v1 — ER-диаграмма; сгенерировано из описания схемы
+erDiagram
+    assets {
+        text code PK "Код актива"
+        int decimals "Разрядность минимальной единицы"
+    }
+    markets {
+        int id PK "Код пары"
+        text symbol "Обозначение пары"
+        text base_asset FK "Покупаемый базовый актив"
+        text quote_asset FK "Валюта цены"
+        bigint lot_size_minor "Размер лота в минимальных единицах базового актива"
+    }
+    exchange_accounts {
+        int id PK "Код счёта биржи"
+        bigint bank_account_id "Код рублёвого счёта в наборе банка"
+        bigint bank_client_id "Код владельца счёта в наборе банка"
+    }
+    fiat_transfers {
+        int id PK "Код операции на бирже"
+        int account_id FK "Счёт биржи"
+        text bank_reference "Синтетический идентификатор расчёта"
+        moment occurred_at "Время расчёта"
+        text direction "Направление относительно биржи"
+        bigint amount_minor "Сумма в копейках"
+    }
+    balances {
+        int account_id PK, FK "Счёт биржи"
+        text asset_code PK, FK "Актив"
+        bigint opening_minor "Начальный остаток"
+        bigint closing_minor "Конечный остаток"
+    }
+    orders {
+        int id PK "Код заявки"
+        int round_no "Раунд независимого стакана"
+        int market_id FK "Торговая пара"
+        int account_id FK "Участник"
+        moment submitted_at "Момент подачи"
+        text side "Сторона заявки"
+        bigint price_minor "Лимитная цена в копейках за лот"
+        int lots "Запрошено лотов"
+        int filled_lots "Исполнено лотов до снятия остатка"
+        text status "Итог заявки"
+    }
+    trades {
+        int id PK "Код исполнения"
+        int market_id FK "Торговая пара"
+        int maker_order_id FK "Ранее стоявшая заявка"
+        int taker_order_id FK "Входящая заявка"
+        moment executed_at "Время исполнения"
+        bigint price_minor "Цена за лот в копейках"
+        int lots "Исполнено лотов"
+        bigint quote_minor "Сумма сделки в копейках"
+    }
+    book_levels {
+        int market_id PK, FK "Торговая пара"
+        int round_no PK "Раунд торгов"
+        text side PK "Сторона стакана"
+        bigint price_minor PK "Цена за лот"
+        moment snapshot_at "Момент снимка"
+        int lots "Сумма оставшихся лотов"
+    }
+    blocks {
+        int id PK "Синтетический ID блока"
+        int parent_id FK "Родитель"
+        int height "Высота начиная с нуля"
+        moment observed_at "Время наблюдения"
+        text branch_status "Положение блока"
+    }
+    assets ||--o{ markets : "base_asset"
+    assets ||--o{ markets : "quote_asset"
+    exchange_accounts ||--o{ fiat_transfers : "account_id"
+    exchange_accounts ||--o{ balances : "account_id"
+    assets ||--o{ balances : "asset_code"
+    markets ||--o{ orders : "market_id"
+    exchange_accounts ||--o{ orders : "account_id"
+    markets ||--o{ trades : "market_id"
+    orders ||--o{ trades : "maker_order_id"
+    orders ||--o{ trades : "taker_order_id"
+    markets ||--o{ book_levels : "market_id"
+    blocks |o--o{ blocks : "parent_id"

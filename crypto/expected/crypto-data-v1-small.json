@@ -1,0 +1,177 @@
+{
+ "version": "crypto-data-v1",
+ "profile": "small",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "crypto-data-v1",
+  "generator": "crypto-gen 0.1.0",
+  "seed": 20270824,
+  "profile": "small",
+  "scale": "0.01",
+  "period": {
+   "from": "2027-08-24",
+   "to": "2027-08-30",
+   "now": "2027-08-30T23:59:59Z",
+   "business_timezone": "Z"
+  },
+  "modules": [
+   "exchange",
+   "chain"
+  ],
+  "inputs": [
+   {
+    "name": "accounts.tsv.gz",
+    "release": "bnk-data-v1",
+    "sha256_tsv": "1337270f4ca58647f62989858e6bc9fa41d771df681c41cc44ce727dedece270"
+   }
+  ],
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0"
+  }
+ },
+ "files": [
+  {
+   "name": "assets.tsv.gz",
+   "table": "assets",
+   "rows": 3,
+   "sha256_tsv": "c7f360f93d6214254f449320f9f90789d79e3bdb0b8342c998d5e8e92962a922",
+   "sha256_gz_reference": "8739a4c463c027f9a082e3a818f17e979a2898472c5ae4a13f71731c4fdf1153"
+  },
+  {
+   "name": "markets.tsv.gz",
+   "table": "markets",
+   "rows": 2,
+   "sha256_tsv": "5178379c53d0e72219c08ae0263749dc1dddb3df645835d1f3ea1081bff99c89",
+   "sha256_gz_reference": "d1ae6979061909db5bda849f539beeabcd39c6fdfd5d1fe958ac19391cd8cc2b"
+  },
+  {
+   "name": "exchange_accounts.tsv.gz",
+   "table": "exchange_accounts",
+   "rows": 48,
+   "sha256_tsv": "62c9b6ad8c24a2fb4c63a6b54cf1137ee33b103ebe6f81672d982f1befeb50e7",
+   "sha256_gz_reference": "2a6b95051d9f4270aabab5723bc681c4d73a71d25946ce62a876c7726d7d0a01"
+  },
+  {
+   "name": "fiat_transfers.tsv.gz",
+   "table": "fiat_transfers",
+   "rows": 96,
+   "sha256_tsv": "d9093de029f8d6eaae1becd59314d486fa2af18502f1ba636c3d8710b992bf66",
+   "sha256_gz_reference": "35fef9d0c88f9e0841ee5581bc62f630f2f4d970317c0c435d30c29be362c70f"
+  },
+  {
+   "name": "balances.tsv.gz",
+   "table": "balances",
+   "rows": 144,
+   "sha256_tsv": "bcc164def34631261fcf9bfdd5fd90a868be0a7b6cd6942eae31a50f3962133b",
+   "sha256_gz_reference": "80b588b06dff372a07e1cc09601f21dbc6b321a54ea8abb97670a40a0e93029e"
+  },
+  {
+   "name": "orders.tsv.gz",
+   "table": "orders",
+   "rows": 60,
+   "sha256_tsv": "04225b05be2d1d585a02b43d6e62af780de0e0138949bf6f56d041585b5a1e7a",
+   "sha256_gz_reference": "fcdc03ba49efa169f2ae3a96affb725ba48c0ce6e652e4cb2405314e42663044"
+  },
+  {
+   "name": "trades.tsv.gz",
+   "table": "trades",
+   "rows": 24,
+   "sha256_tsv": "21b57c4ad8c661cd9c1b0c98f7817193bb880d53b39408401f6b538d676fc605",
+   "sha256_gz_reference": "dc1faf63443b72956e07d1a2505dc0c63e485735f4f178d0de0baa6112ea16e2"
+  },
+  {
+   "name": "book_levels.tsv.gz",
+   "table": "book_levels",
+   "rows": 36,
+   "sha256_tsv": "5ffd96c61d7a58289f9a50773dbd234d621554f0845e1cd5c246b147771c9ad4",
+   "sha256_gz_reference": "67751f3e53878e76816bd6e6b20f4f9a3aa702690c85c00c6ff64915177d6c9d"
+  },
+  {
+   "name": "blocks.tsv.gz",
+   "table": "blocks",
+   "rows": 14,
+   "sha256_tsv": "d7e15f4fcb5e34a8db3f4e8b1f649c92b6294a159062945211d689377b8f86ac",
+   "sha256_gz_reference": "fe85c691339771c5f8465152dc852c262379585dc08290f9247357e649cdcc32"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "25c8f773e624da443dd94fd098ec30eef61d38e08fcf4df61963dc932b6f378a"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "f316b35e905561f0462398f1c8d3fcbed2828c2f749bc05bb27e370704161056"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "cf9bfafec6edf3471c2656972a7e8ba480918b7e04421dfa640f42e812ed8452"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "6b7ff6ab69560625fdac2aba09ee5475ab21ecfc3659c14977d800821fa17ce5"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "af12d546ff5b0775693a27042253ba7da738fcddcaacf53be5fa60849c3c4177"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "57c0c55bf6b4e914fcc7ab6c67b82d9f4291b7d2bef585168bb1c4dc3fc789a7"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "fiat_transfers",
+   "op": "count_eq",
+   "column": "direction",
+   "arg": "deposit",
+   "value": 48
+  },
+  {
+   "table": "orders",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "cancelled",
+   "value": 36
+  },
+  {
+   "table": "trades",
+   "op": "sum",
+   "column": "quote_minor",
+   "scale": 0,
+   "value": "23079305"
+  },
+  {
+   "table": "book_levels",
+   "op": "sum",
+   "column": "lots",
+   "scale": 0,
+   "value": "68"
+  },
+  {
+   "table": "blocks",
+   "op": "nulls",
+   "column": "parent_id",
+   "value": 1
+  },
+  {
+   "table": "blocks",
+   "op": "count_eq",
+   "column": "branch_status",
+   "arg": "orphan",
+   "value": 2
+  }
+ ]
+}

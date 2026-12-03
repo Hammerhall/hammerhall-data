@@ -20,6 +20,7 @@
         <module>wld</module>
         <module>mov</module>
         <module>bnk</module>
+        <module>crypto</module>
     </modules>
 
     <properties>
