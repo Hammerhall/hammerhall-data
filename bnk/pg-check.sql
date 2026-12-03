@@ -91,3 +91,4 @@ SELECT 'банковские инварианты: пройдены';
 \ir sql/check.sql
 \ir sql/credit-check.sql
 \ir sql/loans-check.sql
+\ir sql/savings-check.sql

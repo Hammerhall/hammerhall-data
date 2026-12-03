@@ -23,6 +23,9 @@ final class BankModel {
         }
     }
 
+    record SavingsMovement(long at, long balanceKop) {
+    }
+
     static final class Account {
         final int id;
         final Person person;
@@ -30,6 +33,7 @@ final class BankModel {
         final long opened;
         final Long closed;
         final List<Card> cards = new ArrayList<>();
+        final List<SavingsMovement> savingsMovements;
         long balance;
         long reserved;
 
@@ -39,6 +43,7 @@ final class BankModel {
             this.kind = kind;
             this.opened = opened;
             this.closed = closed;
+            savingsMovements = kind.equals("savings") && person.bank == BankCatalog.DRAUPNIR ? new ArrayList<>() : null;
         }
 
         boolean active(long at) {

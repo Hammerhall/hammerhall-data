@@ -116,6 +116,7 @@ final class BankSchema {
                 .check("sign", "((kind = 'credit') AND amount_minor > 0) OR (kind <> 'credit' AND amount_minor < 0)"));
         CreditSchema.addTo(schema);
         LoanSchema.addTo(schema);
+        SavingsSchema.addTo(schema);
         return schema;
     }
 }

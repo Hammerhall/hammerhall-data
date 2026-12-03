@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "bnk-data-v1",
-  "generator": "bnk-gen 0.3.0",
+  "generator": "bnk-gen 0.4.0",
   "seed": 20261129,
   "profile": "small",
   "scale": "0.01",
@@ -17,7 +17,8 @@
   "modules": [
    "ledger",
    "credit",
-   "loans"
+   "loans",
+   "savings"
   ],
   "inputs": [
    {
@@ -120,6 +121,12 @@
    "installments_paid_late": 1055,
    "installments_overdue": 40,
    "installments_partial_overdue": 39
+  },
+  "savings_coverage": {
+   "term_deposits": 380,
+   "matured_deposits": 348,
+   "savings_accounts": 736,
+   "interest_periods": 16400
   },
   "format": {
    "encoding": "UTF-8",
@@ -231,6 +238,41 @@
    "rows": 4786,
    "sha256_tsv": "5814d516f43ac109f6b293af138d8a38b9745ce168ca6be265bce90741efe722",
    "sha256_gz_reference": "abb649583edfdb597163f6d68165cc5ced1a1757f8916fcbfde4bef860c71868"
+  },
+  {
+   "name": "bank_key_rates.tsv.gz",
+   "table": "bank_key_rates",
+   "rows": 13,
+   "sha256_tsv": "3a53853a1af242cc0c06813026180b2c0ed36efbfa857688414ce659fc0e7806",
+   "sha256_gz_reference": "3d9fd0103ab5ca66174ea8663f6d53af412589c91c3396500a4b591085cf62c9"
+  },
+  {
+   "name": "term_deposits.tsv.gz",
+   "table": "term_deposits",
+   "rows": 380,
+   "sha256_tsv": "98da9c60bc644cc59bd3015ae430eed579f4e052b52e31cb300a8da15b9db077",
+   "sha256_gz_reference": "da938013ce01454f4154386fb55929613b3c6cc92969fe6471ae678beee9bf65"
+  },
+  {
+   "name": "deposit_events.tsv.gz",
+   "table": "deposit_events",
+   "rows": 1076,
+   "sha256_tsv": "037cf4773cc9a30058bf1b47499e70b84baca69142bb279d596272752bd05341",
+   "sha256_gz_reference": "31c705d43be1f718f283608409c8de1d8c95e1d4805db7c7ece49f5f1d0899b7"
+  },
+  {
+   "name": "savings_balances.tsv.gz",
+   "table": "savings_balances",
+   "rows": 736,
+   "sha256_tsv": "b79b3678221bf52299932b411952be5e61ca6a80cfccef1845c41b19c37fc77f",
+   "sha256_gz_reference": "14fefd110cea729a8a77c3917594c8bc2dd678f1133324e6f6c6a43a970cfdc5"
+  },
+  {
+   "name": "savings_interest_periods.tsv.gz",
+   "table": "savings_interest_periods",
+   "rows": 16400,
+   "sha256_tsv": "ccab2cfff516cdd18046af87140058079a2e3c6b08b47ee8e114b44786f8eb18",
+   "sha256_gz_reference": "4b9f24121f5bd0165798b096942bd5972415984470a5b0586dedd467f749ad22"
   }
  ],
  "texts": [
@@ -240,23 +282,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "f7c628174c8d35da56d17ae723195c0e2ee4f8f743f76da37af300be679a082d"
+   "sha256": "0f5d4718a42810581bb2265f3e0676bc74b788bcca88bb35863751cc6f04bc79"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "68a9d303b4e3451cef240d70cfa724a22d9da2caf34fa39cde52647c4bb2cc49"
+   "sha256": "5359cb8106d2f17bb819c2523bf3d8134f790944bb4312a340a293e6b0b7b6ac"
   },
   {
    "name": "schema.mmd",
-   "sha256": "4ee9fae445444567da60b43ab461fd8467e95afc8522cfff0cf0725d59ed4617"
+   "sha256": "3f4c84ec8bd877fbda82bc99e61ccd96d67a61a2e10aa79ff9f32ddd800723b9"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "a6924aabf14a05d3ae69e947b35f8d3782975ebc0fafb0af45a5d4535a2663cf"
+   "sha256": "385a8a33ca0f8b3623260ccf700a3deec590f223cb79f8ec0c4f4371af64d343"
   },
   {
    "name": "schema.svg",
-   "sha256": "822b443af4711fe9323e8df3ff62c685ba2fd45c9149a66573e68a7075016d6f"
+   "sha256": "592c2db3225a7e7f8a0184cbf93444538e057c8b4a329699bdbd7065113827ed"
   },
   {
    "name": "schema-ledger.svg",
@@ -269,6 +311,10 @@
   {
    "name": "schema-loans.svg",
    "sha256": "a6f53de681d09f4f55ec63876c55395da1d7fb9595d48f7ec22ed1fbc064fd9d"
+  },
+  {
+   "name": "schema-savings.svg",
+   "sha256": "5f0236df51d7efe1fef6a1659e0ce2dc6919b3f96d3a1b4ca054ce2acb9f0afe"
   }
  ],
  "reference_only": [
@@ -546,6 +592,39 @@
    "column": "status",
    "arg": "overdue",
    "value": 40
+  },
+  {
+   "table": "bank_key_rates",
+   "op": "count_eq",
+   "column": "source",
+   "arg": "published",
+   "value": 9
+  },
+  {
+   "table": "term_deposits",
+   "op": "nulls",
+   "column": "closed_at",
+   "value": 32
+  },
+  {
+   "table": "term_deposits",
+   "op": "sum",
+   "column": "interest_paid_kop",
+   "scale": 0,
+   "value": "719120750"
+  },
+  {
+   "table": "savings_balances",
+   "op": "sum",
+   "column": "capitalized_kop",
+   "scale": 0,
+   "value": "167733191"
+  },
+  {
+   "table": "savings_interest_periods",
+   "op": "nulls",
+   "column": "credited_at",
+   "value": 0
   }
  ]
 }

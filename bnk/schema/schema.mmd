@@ -178,6 +178,51 @@ erDiagram
         bigint principal_kop "На основной долг, копейки"
         bigint interest_kop "На договорные проценты, копейки"
     }
+    bank_key_rates {
+        date effective_on PK "Первый день действия ставки по Москве"
+        int annual_rate_bps "Годовая ставка в базисных пунктах"
+        text source "Происхождение"
+    }
+    term_deposits {
+        int id PK "Вклад"
+        int client_id FK "Вкладчик"
+        date opened_on "День открытия"
+        date matures_on "День договорного окончания"
+        moment closed_at "Время выплаты при закрытии"
+        date accrual_end_on "Следующий день после последнего в расчёте процентов"
+        int term_months "Срок в месяцах"
+        bigint principal_kop "Начальная сумма вклада, копейки"
+        date key_rate_on FK "Дата действия ключевой ставки на открытие"
+        int spread_bps "Сколько базисных пунктов вычитается из ключевой ставки при открытии"
+        int annual_rate_bps "Фиксированная годовая ставка в базисных пунктах"
+        bigint accrued_unpaid_kop "Начисленные к срезу, но не выплаченные проценты, копейки"
+        bigint interest_paid_kop "Выплаченные проценты, копейки"
+        bigint balance_kop "Проведённый остаток вклада, копейки"
+    }
+    deposit_events {
+        bigint id PK "Операция"
+        int deposit_id FK "Вклад"
+        moment occurred_at "Момент проводки"
+        text kind "Операция"
+        bigint amount_kop "Изменение остатка со знаком, копейки"
+        bigint balance_after_kop "Остаток после операции, копейки"
+    }
+    savings_balances {
+        int account_id PK, FK "Накопительный счёт"
+        int spread_bps "Скидка к действующей ключевой ставке в базисных пунктах"
+        bigint principal_kop "Основной остаток из банковского журнала, копейки"
+        bigint capitalized_kop "Капитализированные проценты на срезе, копейки"
+        bigint accrued_unpaid_kop "Некапитализированные проценты, копейки"
+        bigint paid_on_closure_kop "Проценты, выплаченные при закрытии, копейки"
+    }
+    savings_interest_periods {
+        int account_id PK, FK "Накопительный счёт"
+        date period_start PK "Первый включённый день расчёта по Москве"
+        date period_end "Следующий день после последнего в расчёте"
+        bigint opening_interest_kop "Капитализированные проценты на начало периода, копейки"
+        bigint interest_kop "Доход за период, копейки"
+        moment credited_at "Капитализация или выплата при закрытии"
+    }
     banks ||--o{ clients : "bank_id"
     banks ||--o{ accounts : "bank_id"
     clients ||--o{ accounts : "client_id"
@@ -204,3 +249,8 @@ erDiagram
     banks ||--o{ consumer_loans : "bank_id"
     consumer_loans ||--o{ loan_installments : "loan_id"
     loan_installments ||--o{ loan_repayments : "loan_id, installment_no"
+    clients ||--o{ term_deposits : "client_id"
+    bank_key_rates ||--o{ term_deposits : "key_rate_on"
+    term_deposits ||--o{ deposit_events : "deposit_id"
+    accounts ||--o{ savings_balances : "account_id"
+    savings_balances ||--o{ savings_interest_periods : "account_id"

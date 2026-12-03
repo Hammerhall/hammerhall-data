@@ -16,6 +16,11 @@ ALTER TABLE credit_card_events ADD CONSTRAINT credit_card_events_pkey PRIMARY KE
 ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_pkey PRIMARY KEY (id);
 ALTER TABLE loan_installments ADD CONSTRAINT loan_installments_pkey PRIMARY KEY (loan_id, installment_no);
 ALTER TABLE loan_repayments ADD CONSTRAINT loan_repayments_pkey PRIMARY KEY (id);
+ALTER TABLE bank_key_rates ADD CONSTRAINT bank_key_rates_pkey PRIMARY KEY (effective_on);
+ALTER TABLE term_deposits ADD CONSTRAINT term_deposits_pkey PRIMARY KEY (id);
+ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_pkey PRIMARY KEY (id);
+ALTER TABLE savings_balances ADD CONSTRAINT savings_balances_pkey PRIMARY KEY (account_id);
+ALTER TABLE savings_interest_periods ADD CONSTRAINT savings_interest_periods_pkey PRIMARY KEY (account_id, period_start);
 
 -- уникальность
 ALTER TABLE banks ADD CONSTRAINT banks_country_code_key UNIQUE (country_code);
@@ -23,6 +28,8 @@ ALTER TABLE credit_cards ADD CONSTRAINT credit_cards_client_id_key UNIQUE (clien
 ALTER TABLE credit_card_statements ADD CONSTRAINT credit_card_statements_credit_card_id_period_start_key UNIQUE (credit_card_id, period_start);
 ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_client_id_key UNIQUE (client_id);
 ALTER TABLE loan_repayments ADD CONSTRAINT loan_repayments_loan_id_payment_no_installment_no_key UNIQUE (loan_id, payment_no, installment_no);
+ALTER TABLE term_deposits ADD CONSTRAINT term_deposits_client_id_key UNIQUE (client_id);
+ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_deposit_id_kind_key UNIQUE (deposit_id, kind);
 
 -- допустимые значения и проверки
 ALTER TABLE clients ADD CONSTRAINT clients_gender_check CHECK (gender IN ('f', 'm'));
@@ -89,6 +96,14 @@ ALTER TABLE loan_installments ADD CONSTRAINT loan_installments_settlement_check 
 (status = 'partial_overdue' AND settled_at IS NULL AND days_past_due > 0
   AND principal_paid_kop + interest_paid_kop > 0 AND principal_paid_kop < principal_due_kop));
 ALTER TABLE loan_repayments ADD CONSTRAINT loan_repayments_amounts_check CHECK (payment_no > 0 AND principal_kop >= 0 AND interest_kop >= 0 AND amount_kop > 0 AND amount_kop = principal_kop + interest_kop);
+ALTER TABLE bank_key_rates ADD CONSTRAINT bank_key_rates_source_check CHECK (source IN ('published', 'scenario'));
+ALTER TABLE bank_key_rates ADD CONSTRAINT bank_key_rates_positive_check CHECK (annual_rate_bps > 0);
+ALTER TABLE term_deposits ADD CONSTRAINT term_deposits_terms_check CHECK (term_months > 0 AND principal_kop > 0 AND spread_bps >= 0 AND annual_rate_bps > 0);
+ALTER TABLE term_deposits ADD CONSTRAINT term_deposits_balances_check CHECK (matures_on > opened_on AND accrual_end_on BETWEEN opened_on AND matures_on AND accrued_unpaid_kop >= 0 AND interest_paid_kop >= 0 AND ((closed_at IS NULL AND balance_kop = principal_kop AND interest_paid_kop = 0) OR (closed_at IS NOT NULL AND balance_kop = 0 AND accrued_unpaid_kop = 0)));
+ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_kind_check CHECK (kind IN ('funding', 'interest', 'payout'));
+ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_sign_check CHECK (balance_after_kop >= 0 AND ((kind = 'payout' AND amount_kop < 0) OR (kind <> 'payout' AND amount_kop > 0)));
+ALTER TABLE savings_balances ADD CONSTRAINT savings_balances_amounts_check CHECK (spread_bps >= 0 AND principal_kop >= 0 AND capitalized_kop >= 0 AND accrued_unpaid_kop >= 0 AND paid_on_closure_kop >= 0);
+ALTER TABLE savings_interest_periods ADD CONSTRAINT savings_interest_periods_dates_check CHECK (period_end > period_start AND opening_interest_kop >= 0 AND interest_kop >= 0);
 
 -- внешние ключи
 ALTER TABLE clients ADD CONSTRAINT clients_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
@@ -117,6 +132,11 @@ ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_client_id_fkey FOREIGN 
 ALTER TABLE consumer_loans ADD CONSTRAINT consumer_loans_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
 ALTER TABLE loan_installments ADD CONSTRAINT loan_installments_loan_id_fkey FOREIGN KEY (loan_id) REFERENCES consumer_loans (id);
 ALTER TABLE loan_repayments ADD CONSTRAINT loan_repayments_loan_id_installment_no_fkey FOREIGN KEY (loan_id, installment_no) REFERENCES loan_installments (loan_id, installment_no);
+ALTER TABLE term_deposits ADD CONSTRAINT term_deposits_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE term_deposits ADD CONSTRAINT term_deposits_key_rate_on_fkey FOREIGN KEY (key_rate_on) REFERENCES bank_key_rates (effective_on);
+ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_deposit_id_fkey FOREIGN KEY (deposit_id) REFERENCES term_deposits (id);
+ALTER TABLE savings_balances ADD CONSTRAINT savings_balances_account_id_fkey FOREIGN KEY (account_id) REFERENCES accounts (id);
+ALTER TABLE savings_interest_periods ADD CONSTRAINT savings_interest_periods_account_id_fkey FOREIGN KEY (account_id) REFERENCES savings_balances (account_id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX clients_bank_id_idx ON clients (bank_id);
@@ -151,3 +171,4 @@ CREATE INDEX credit_card_events_credit_card_id_occurred_at_id_idx ON credit_card
 CREATE INDEX consumer_loans_bank_id_idx ON consumer_loans (bank_id);
 CREATE INDEX loan_installments_status_due_at_idx ON loan_installments (status, due_at);
 CREATE INDEX loan_repayments_loan_id_installment_no_idx ON loan_repayments (loan_id, installment_no);
+CREATE INDEX term_deposits_key_rate_on_idx ON term_deposits (key_rate_on);

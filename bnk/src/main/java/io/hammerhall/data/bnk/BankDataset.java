@@ -60,11 +60,11 @@ final class BankDataset implements Dataset {
     @Override public String code() { return "bnk"; }
     @Override public String title() { return "Банк «Драупнир» и связанный мир"; }
     @Override public String version() { return VERSION; }
-    @Override public String generatorVersion() { return "bnk-gen 0.3.0"; }
+    @Override public String generatorVersion() { return "bnk-gen 0.4.0"; }
     @Override public long defaultSeed() { return 20261129L; }
     @Override public Period period() { return PERIOD; }
     @Override public Schema schema() { return BankSchema.build(); }
-    @Override public List<Module> modules() { return List.of(new BankCore(), new CreditCards(), new ConsumerLoans()); }
+    @Override public List<Module> modules() { return List.of(new BankCore(), new CreditCards(), new ConsumerLoans(), new BankSavings()); }
     @Override public List<Input> inputs() { return INPUTS; }
 
     @Override
@@ -122,6 +122,7 @@ final class BankDataset implements Dataset {
         metadata.put("coverage", ctx.get(BankCore.COVERAGE));
         if (ctx.has(CreditCards.COVERAGE)) metadata.put("credit_coverage", ctx.get(CreditCards.COVERAGE));
         if (ctx.has(ConsumerLoans.COVERAGE)) metadata.put("loan_coverage", ctx.get(ConsumerLoans.COVERAGE));
+        if (ctx.has(BankSavings.COVERAGE)) metadata.put("savings_coverage", ctx.get(BankSavings.COVERAGE));
         return metadata;
     }
 

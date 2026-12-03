@@ -367,3 +367,96 @@ COMMENT ON COLUMN loan_repayments.paid_at IS 'Момент платежа (в TS
 COMMENT ON COLUMN loan_repayments.amount_kop IS 'Распределённая часть платежа, копейки';
 COMMENT ON COLUMN loan_repayments.principal_kop IS 'На основной долг, копейки';
 COMMENT ON COLUMN loan_repayments.interest_kop IS 'На договорные проценты, копейки';
+
+-- ======================================================================
+-- Вклады и накопительные счета
+
+CREATE TABLE bank_key_rates (
+    effective_on    date NOT NULL,
+    annual_rate_bps integer NOT NULL,
+    source          text NOT NULL
+);
+COMMENT ON TABLE bank_key_rates IS 'Историческая ключевая ставка и учебный сценарий';
+COMMENT ON COLUMN bank_key_rates.effective_on IS 'Первый день действия ставки по Москве';
+COMMENT ON COLUMN bank_key_rates.annual_rate_bps IS 'Годовая ставка в базисных пунктах';
+COMMENT ON COLUMN bank_key_rates.source IS 'Происхождение: published, scenario';
+
+CREATE TABLE term_deposits (
+    id                 integer NOT NULL,
+    client_id          integer NOT NULL,
+    opened_on          date NOT NULL,
+    matures_on         date NOT NULL,
+    closed_at          timestamptz,
+    accrual_end_on     date NOT NULL,
+    term_months        integer NOT NULL,
+    principal_kop      bigint NOT NULL,
+    key_rate_on        date NOT NULL,
+    spread_bps         integer NOT NULL,
+    annual_rate_bps    integer NOT NULL,
+    accrued_unpaid_kop bigint NOT NULL,
+    interest_paid_kop  bigint NOT NULL,
+    balance_kop        bigint NOT NULL
+);
+COMMENT ON TABLE term_deposits IS 'Срочные вклады с фиксированной ставкой';
+COMMENT ON COLUMN term_deposits.id IS 'Вклад';
+COMMENT ON COLUMN term_deposits.client_id IS 'Вкладчик';
+COMMENT ON COLUMN term_deposits.opened_on IS 'День открытия';
+COMMENT ON COLUMN term_deposits.matures_on IS 'День договорного окончания';
+COMMENT ON COLUMN term_deposits.closed_at IS 'Время выплаты при закрытии (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN term_deposits.accrual_end_on IS 'Следующий день после последнего в расчёте процентов';
+COMMENT ON COLUMN term_deposits.term_months IS 'Срок в месяцах';
+COMMENT ON COLUMN term_deposits.principal_kop IS 'Начальная сумма вклада, копейки';
+COMMENT ON COLUMN term_deposits.key_rate_on IS 'Дата действия ключевой ставки на открытие';
+COMMENT ON COLUMN term_deposits.spread_bps IS 'Сколько базисных пунктов вычитается из ключевой ставки при открытии';
+COMMENT ON COLUMN term_deposits.annual_rate_bps IS 'Фиксированная годовая ставка в базисных пунктах';
+COMMENT ON COLUMN term_deposits.accrued_unpaid_kop IS 'Начисленные к срезу, но не выплаченные проценты, копейки';
+COMMENT ON COLUMN term_deposits.interest_paid_kop IS 'Выплаченные проценты, копейки';
+COMMENT ON COLUMN term_deposits.balance_kop IS 'Проведённый остаток вклада, копейки';
+
+CREATE TABLE deposit_events (
+    id                bigint NOT NULL,
+    deposit_id        integer NOT NULL,
+    occurred_at       timestamptz NOT NULL,
+    kind              text NOT NULL,
+    amount_kop        bigint NOT NULL,
+    balance_after_kop bigint NOT NULL
+);
+COMMENT ON TABLE deposit_events IS 'Открытие, начисление и выплата по вкладу';
+COMMENT ON COLUMN deposit_events.id IS 'Операция';
+COMMENT ON COLUMN deposit_events.deposit_id IS 'Вклад';
+COMMENT ON COLUMN deposit_events.occurred_at IS 'Момент проводки (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN deposit_events.kind IS 'Операция: funding, interest, payout';
+COMMENT ON COLUMN deposit_events.amount_kop IS 'Изменение остатка со знаком, копейки';
+COMMENT ON COLUMN deposit_events.balance_after_kop IS 'Остаток после операции, копейки';
+
+CREATE TABLE savings_balances (
+    account_id          integer NOT NULL,
+    spread_bps          integer NOT NULL,
+    principal_kop       bigint NOT NULL,
+    capitalized_kop     bigint NOT NULL,
+    accrued_unpaid_kop  bigint NOT NULL,
+    paid_on_closure_kop bigint NOT NULL
+);
+COMMENT ON TABLE savings_balances IS 'Остатки рублёвых накопительных счетов';
+COMMENT ON COLUMN savings_balances.account_id IS 'Накопительный счёт';
+COMMENT ON COLUMN savings_balances.spread_bps IS 'Скидка к действующей ключевой ставке в базисных пунктах';
+COMMENT ON COLUMN savings_balances.principal_kop IS 'Основной остаток из банковского журнала, копейки';
+COMMENT ON COLUMN savings_balances.capitalized_kop IS 'Капитализированные проценты на срезе, копейки';
+COMMENT ON COLUMN savings_balances.accrued_unpaid_kop IS 'Некапитализированные проценты, копейки';
+COMMENT ON COLUMN savings_balances.paid_on_closure_kop IS 'Проценты, выплаченные при закрытии, копейки';
+
+CREATE TABLE savings_interest_periods (
+    account_id           integer NOT NULL,
+    period_start         date NOT NULL,
+    period_end           date NOT NULL,
+    opening_interest_kop bigint NOT NULL,
+    interest_kop         bigint NOT NULL,
+    credited_at          timestamptz
+);
+COMMENT ON TABLE savings_interest_periods IS 'Проценты за неперекрывающиеся периоды';
+COMMENT ON COLUMN savings_interest_periods.account_id IS 'Накопительный счёт';
+COMMENT ON COLUMN savings_interest_periods.period_start IS 'Первый включённый день расчёта по Москве';
+COMMENT ON COLUMN savings_interest_periods.period_end IS 'Следующий день после последнего в расчёте';
+COMMENT ON COLUMN savings_interest_periods.opening_interest_kop IS 'Капитализированные проценты на начало периода, копейки';
+COMMENT ON COLUMN savings_interest_periods.interest_kop IS 'Доход за период, копейки';
+COMMENT ON COLUMN savings_interest_periods.credited_at IS 'Капитализация или выплата при закрытии (в TSV — секунды Unix, UTC)';

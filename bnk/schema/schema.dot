@@ -30,6 +30,15 @@ digraph schema {
     "loan_installments" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>loan_installments</B><BR/>Взносы по графику</TD></TR></TABLE>>];
     "loan_repayments" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>loan_repayments</B><BR/>Погашения кредитов</TD></TR></TABLE>>];
   }
+  subgraph "cluster_savings" {
+    label=<<B>Вклады и накопительные счета</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "bank_key_rates" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>bank_key_rates</B><BR/>Ключевые ставки</TD></TR></TABLE>>];
+    "term_deposits" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>term_deposits</B><BR/>Срочные вклады</TD></TR></TABLE>>];
+    "deposit_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>deposit_events</B><BR/>Операции по вкладам</TD></TR></TABLE>>];
+    "savings_balances" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>savings_balances</B><BR/>Накопительные остатки</TD></TR></TABLE>>];
+    "savings_interest_periods" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>savings_interest_periods</B><BR/>Проценты накопительных счетов</TD></TR></TABLE>>];
+  }
   "banks" -> "clients";
   "banks" -> "accounts";
   "clients" -> "accounts";
@@ -53,4 +62,9 @@ digraph schema {
   "banks" -> "consumer_loans";
   "consumer_loans" -> "loan_installments";
   "loan_installments" -> "loan_repayments";
+  "clients" -> "term_deposits";
+  "bank_key_rates" -> "term_deposits";
+  "term_deposits" -> "deposit_events";
+  "accounts" -> "savings_balances";
+  "savings_balances" -> "savings_interest_periods";
 }

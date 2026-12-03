@@ -253,6 +253,7 @@ final class BankCore implements Module {
         private void post(Account a, long amount, long at, Long card, Long transfer, String kind) throws IOException {
             a.balance = Math.addExact(a.balance, amount);
             if (a.balance < 0) throw new IllegalStateException("Дебетовый счёт в минусе: " + a.id);
+            if (a.savingsMovements != null) a.savingsMovements.add(new BankModel.SavingsMovement(at, a.balance));
             entries.add(++entryId, a.id, card, transfer, at, kind, amount, a.balance);
         }
 
