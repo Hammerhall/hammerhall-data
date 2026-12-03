@@ -29,6 +29,9 @@ ALTER TABLE bank_logins ADD CONSTRAINT bank_logins_pkey PRIMARY KEY (id);
 ALTER TABLE fraud_watchlist ADD CONSTRAINT fraud_watchlist_pkey PRIMARY KEY (id);
 ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_pkey PRIMARY KEY (id);
 ALTER TABLE fraud_case_evidence ADD CONSTRAINT fraud_case_evidence_pkey PRIMARY KEY (case_id, transfer_id);
+ALTER TABLE cashback_rules ADD CONSTRAINT cashback_rules_pkey PRIMARY KEY (mcc);
+ALTER TABLE cashback_months ADD CONSTRAINT cashback_months_pkey PRIMARY KEY (client_id, month_start);
+ALTER TABLE cashback_events ADD CONSTRAINT cashback_events_pkey PRIMARY KEY (id);
 
 -- уникальность
 ALTER TABLE banks ADD CONSTRAINT banks_country_code_key UNIQUE (country_code);
@@ -41,6 +44,7 @@ ALTER TABLE deposit_events ADD CONSTRAINT deposit_events_deposit_id_kind_key UNI
 ALTER TABLE cny_accounts ADD CONSTRAINT cny_accounts_client_id_key UNIQUE (client_id);
 ALTER TABLE fraud_watchlist ADD CONSTRAINT fraud_watchlist_recipient_account_id_key UNIQUE (recipient_account_id);
 ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_settled_transfer_id_key UNIQUE (settled_transfer_id);
+ALTER TABLE cashback_events ADD CONSTRAINT cashback_events_card_operation_id_purchase_id_key UNIQUE (card_operation_id, purchase_id);
 
 -- допустимые значения и проверки
 ALTER TABLE clients ADD CONSTRAINT clients_gender_check CHECK (gender IN ('f', 'm'));
@@ -146,6 +150,10 @@ ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_resolution_check CHECK ((reas
   AND settled_transfer_id IS NULL) OR
 (reason = 'rapid_pass_through' AND status = 'flagged' AND watchlist_id IS NULL
   AND hold_until IS NULL AND resolved_at IS NOT NULL AND settled_transfer_id IS NOT NULL));
+ALTER TABLE cashback_rules ADD CONSTRAINT cashback_rules_rate_check CHECK (rate_bps BETWEEN 0 AND 10000);
+ALTER TABLE cashback_months ADD CONSTRAINT cashback_months_amounts_check CHECK (cap_kop > 0 AND earned_kop >= 0 AND reversed_kop >= 0 AND net_kop = earned_kop - reversed_kop AND net_kop BETWEEN 0 AND cap_kop);
+ALTER TABLE cashback_events ADD CONSTRAINT cashback_events_kind_check CHECK (kind IN ('earned', 'reversed'));
+ALTER TABLE cashback_events ADD CONSTRAINT cashback_events_movement_check CHECK (purchase_amount_kop > 0 AND ((kind = 'earned' AND card_operation_id = purchase_id AND delta_kop >= 0) OR (kind = 'reversed' AND card_operation_id <> purchase_id AND delta_kop <= 0)));
 
 -- внешние ключи
 ALTER TABLE clients ADD CONSTRAINT clients_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
@@ -194,6 +202,11 @@ ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_watchlist_id_fkey FOREIGN KEY
 ALTER TABLE fraud_cases ADD CONSTRAINT fraud_cases_settled_transfer_id_fkey FOREIGN KEY (settled_transfer_id) REFERENCES transfers (id);
 ALTER TABLE fraud_case_evidence ADD CONSTRAINT fraud_case_evidence_case_id_fkey FOREIGN KEY (case_id) REFERENCES fraud_cases (id);
 ALTER TABLE fraud_case_evidence ADD CONSTRAINT fraud_case_evidence_transfer_id_fkey FOREIGN KEY (transfer_id) REFERENCES transfers (id);
+ALTER TABLE cashback_months ADD CONSTRAINT cashback_months_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE cashback_events ADD CONSTRAINT cashback_events_card_operation_id_fkey FOREIGN KEY (card_operation_id) REFERENCES card_operations (id);
+ALTER TABLE cashback_events ADD CONSTRAINT cashback_events_purchase_id_fkey FOREIGN KEY (purchase_id) REFERENCES card_operations (id);
+ALTER TABLE cashback_events ADD CONSTRAINT cashback_events_mcc_fkey FOREIGN KEY (mcc) REFERENCES cashback_rules (mcc);
+ALTER TABLE cashback_events ADD CONSTRAINT cashback_events_client_id_month_start_fkey FOREIGN KEY (client_id, month_start) REFERENCES cashback_months (client_id, month_start);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX clients_bank_id_idx ON clients (bank_id);
@@ -244,3 +257,7 @@ CREATE INDEX fraud_cases_login_id_idx ON fraud_cases (login_id);
 CREATE INDEX fraud_cases_watchlist_id_idx ON fraud_cases (watchlist_id);
 CREATE INDEX fraud_cases_status_requested_at_idx ON fraud_cases (status, requested_at);
 CREATE INDEX fraud_case_evidence_transfer_id_idx ON fraud_case_evidence (transfer_id);
+CREATE INDEX cashback_events_purchase_id_idx ON cashback_events (purchase_id);
+CREATE INDEX cashback_events_mcc_idx ON cashback_events (mcc);
+CREATE INDEX cashback_events_client_id_month_start_idx ON cashback_events (client_id, month_start);
+CREATE INDEX cashback_events_client_id_month_start_id_idx ON cashback_events (client_id, month_start, id);

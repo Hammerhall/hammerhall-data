@@ -55,6 +55,13 @@ digraph schema {
     "fraud_cases" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fraud_cases</B><BR/>Кейсы антифрода</TD></TR></TABLE>>];
     "fraud_case_evidence" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fraud_case_evidence</B><BR/>Операции для разбора</TD></TR></TABLE>>];
   }
+  subgraph "cluster_cashback" {
+    label=<<B>Категории и регистр кешбэка</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "cashback_rules" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cashback_rules</B><BR/>Категории кешбэка</TD></TR></TABLE>>];
+    "cashback_months" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cashback_months</B><BR/>Кешбэк по месяцам</TD></TR></TABLE>>];
+    "cashback_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cashback_events</B><BR/>Журнал кешбэка</TD></TR></TABLE>>];
+  }
   "banks" -> "clients";
   "banks" -> "accounts";
   "clients" -> "accounts";
@@ -97,4 +104,8 @@ digraph schema {
   "transfers" -> "fraud_cases" [style=dashed];
   "fraud_cases" -> "fraud_case_evidence";
   "transfers" -> "fraud_case_evidence";
+  "clients" -> "cashback_months";
+  "card_operations" -> "cashback_events";
+  "cashback_rules" -> "cashback_events";
+  "cashback_months" -> "cashback_events";
 }

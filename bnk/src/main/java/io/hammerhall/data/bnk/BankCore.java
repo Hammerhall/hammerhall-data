@@ -27,6 +27,11 @@ final class BankCore implements Module {
     record PeerTransfer(long id, long at, Account sender, Account recipient, long amountKop) {
     }
 
+    record CashbackOperation(long id, int client, int mcc, long at, String kind, long amountKop, String source,
+                             String reference, Long related) {
+    }
+
+    static final Key<List<CashbackOperation>> CASHBACK_OPERATIONS = Key.of("bank.cashback_operations");
     static final Key<List<PeerTransfer>> PEER_TRANSFERS = Key.of("bank.peer_transfers");
     static final Key<List<Client>> CLIENTS = Key.of("bank.clients");
     static final Key<Map<String, Long>> COVERAGE = Key.of("bank.coverage");
@@ -73,7 +78,7 @@ final class BankCore implements Module {
         TableSink operations = ctx.streamSink("card_operations");
         TableSink transfers = ctx.streamSink("transfers");
         TableSink entries = ctx.streamSink("account_entries");
-        Ledger ledger = new Ledger(ctx, operations, transfers, entries);
+        Ledger ledger = new Ledger(ctx, operations, transfers, entries, model.merchants);
         for (Event event : events) ledger.record(event);
 
         for (Account account : model.accounts) {
@@ -93,6 +98,7 @@ final class BankCore implements Module {
         ctx.put(COVERAGE, Collections.unmodifiableMap(coverage));
         ctx.put(CLIENTS, List.copyOf(model.clients));
         ctx.put(PEER_TRANSFERS, List.copyOf(ledger.peerTransfers));
+        ctx.put(CASHBACK_OPERATIONS, List.copyOf(ledger.cashbackOperations));
     }
 
     private static void appendCoverage(String key, String source, BankPopulation population, Ledger ledger,
@@ -167,21 +173,24 @@ final class BankCore implements Module {
 
         final Map<String, Long> linkedCounts = new HashMap<>();
         final List<PeerTransfer> peerTransfers = new ArrayList<>();
+        final List<CashbackOperation> cashbackOperations = new ArrayList<>();
         private final Map<Integer, Long> originals = new HashMap<>();
         private final Map<FeeKey, Long> monthly = new HashMap<>();
         private final GenContext ctx;
         private final TableSink cards;
         private final TableSink transfers;
         private final TableSink entries;
+        private final List<Merchant> merchants;
         private long cardId;
         private long transferId;
         private long entryId;
 
-        Ledger(GenContext ctx, TableSink cards, TableSink transfers, TableSink entries) {
+        Ledger(GenContext ctx, TableSink cards, TableSink transfers, TableSink entries, List<Merchant> merchants) {
             this.ctx = ctx;
             this.cards = cards;
             this.transfers = transfers;
             this.entries = entries;
+            this.merchants = merchants;
         }
 
         void record(Event event) throws IOException {
@@ -235,6 +244,12 @@ final class BankCore implements Module {
             if (e.anomaly() != null) ctx.planted().add(e.anomaly(), id);
             if (reason == null) {
                 if (e.chain() != 0 && !e.credit()) originals.put(e.chain(), id);
+                if (a.person.bank == BankCatalog.DRAUPNIR && e.merchant() != null
+                        && (e.kind().equals("purchase") || e.kind().equals("refund") || e.kind().equals("reversal"))) {
+                    int mcc = merchants.get(e.merchant() - 1).mcc();
+                    cashbackOperations.add(new CashbackOperation(id, a.person.id, mcc, e.at(), e.kind(),
+                            e.amount(), e.source(), e.reference(), related));
+                }
                 post(a, e.credit() ? e.amount() : -e.amount(), e.at(), id, null, e.credit() ? "credit" : "debit");
             }
         }

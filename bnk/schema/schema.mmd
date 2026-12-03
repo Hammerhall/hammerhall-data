@@ -286,6 +286,31 @@ erDiagram
         bigint case_id PK, FK "Кейс"
         bigint transfer_id PK, FK "Входящий перевод"
     }
+    cashback_rules {
+        int mcc PK "Код категории торговой точки"
+        text category "Категория"
+        int rate_bps "Ставка в базисных пунктах"
+    }
+    cashback_months {
+        int client_id PK, FK "Клиент"
+        date month_start PK "Первое число месяца покупки по Москве"
+        bigint cap_kop "Лимит на клиента за месяц, копейки"
+        bigint earned_kop "Начислено, копейки"
+        bigint reversed_kop "Скорректировано возвратами, копейки без знака"
+        bigint net_kop "Итог, копейки"
+    }
+    cashback_events {
+        bigint id PK "Строка регистра"
+        int client_id FK "Клиент"
+        date month_start FK "Месяц исходной покупки"
+        bigint card_operation_id FK "Покупка, возврат или отмена"
+        bigint purchase_id FK "Исходная покупка"
+        int mcc FK "Код категории исходной покупки"
+        moment occurred_at "Время карточной операции"
+        text kind "Тип движения кешбэка"
+        bigint purchase_amount_kop "Сумма покупки либо привязанная к ней часть возврата, копейки"
+        bigint delta_kop "Изменение кешбэка, копейки со знаком"
+    }
     banks ||--o{ clients : "bank_id"
     banks ||--o{ accounts : "bank_id"
     clients ||--o{ accounts : "client_id"
@@ -332,3 +357,8 @@ erDiagram
     transfers |o--o{ fraud_cases : "settled_transfer_id"
     fraud_cases ||--o{ fraud_case_evidence : "case_id"
     transfers ||--o{ fraud_case_evidence : "transfer_id"
+    clients ||--o{ cashback_months : "client_id"
+    card_operations ||--o{ cashback_events : "card_operation_id"
+    card_operations ||--o{ cashback_events : "purchase_id"
+    cashback_rules ||--o{ cashback_events : "mcc"
+    cashback_months ||--o{ cashback_events : "client_id, month_start"

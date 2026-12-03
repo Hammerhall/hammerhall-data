@@ -592,3 +592,56 @@ CREATE TABLE fraud_case_evidence (
 COMMENT ON TABLE fraud_case_evidence IS 'Проведённые входящие платежи для разбора кейса';
 COMMENT ON COLUMN fraud_case_evidence.case_id IS 'Кейс';
 COMMENT ON COLUMN fraud_case_evidence.transfer_id IS 'Входящий перевод';
+
+-- ======================================================================
+-- Категории и регистр кешбэка
+
+CREATE TABLE cashback_rules (
+    mcc      integer NOT NULL,
+    category text NOT NULL,
+    rate_bps integer NOT NULL
+);
+COMMENT ON TABLE cashback_rules IS 'Учебные ставки кешбэка по MCC';
+COMMENT ON COLUMN cashback_rules.mcc IS 'Код категории торговой точки';
+COMMENT ON COLUMN cashback_rules.category IS 'Категория';
+COMMENT ON COLUMN cashback_rules.rate_bps IS 'Ставка в базисных пунктах';
+
+CREATE TABLE cashback_months (
+    client_id    integer NOT NULL,
+    month_start  date NOT NULL,
+    cap_kop      bigint NOT NULL,
+    earned_kop   bigint NOT NULL,
+    reversed_kop bigint NOT NULL,
+    net_kop      bigint NOT NULL
+);
+COMMENT ON TABLE cashback_months IS 'Кешбэк клиента за исходный расчётный месяц';
+COMMENT ON COLUMN cashback_months.client_id IS 'Клиент';
+COMMENT ON COLUMN cashback_months.month_start IS 'Первое число месяца покупки по Москве';
+COMMENT ON COLUMN cashback_months.cap_kop IS 'Лимит на клиента за месяц, копейки';
+COMMENT ON COLUMN cashback_months.earned_kop IS 'Начислено, копейки';
+COMMENT ON COLUMN cashback_months.reversed_kop IS 'Скорректировано возвратами, копейки без знака';
+COMMENT ON COLUMN cashback_months.net_kop IS 'Итог, копейки';
+
+CREATE TABLE cashback_events (
+    id                  bigint NOT NULL,
+    client_id           integer NOT NULL,
+    month_start         date NOT NULL,
+    card_operation_id   bigint NOT NULL,
+    purchase_id         bigint NOT NULL,
+    mcc                 integer NOT NULL,
+    occurred_at         timestamptz NOT NULL,
+    kind                text NOT NULL,
+    purchase_amount_kop bigint NOT NULL,
+    delta_kop           bigint NOT NULL
+);
+COMMENT ON TABLE cashback_events IS 'Начисления и отмены начислений при возврате';
+COMMENT ON COLUMN cashback_events.id IS 'Строка регистра';
+COMMENT ON COLUMN cashback_events.client_id IS 'Клиент';
+COMMENT ON COLUMN cashback_events.month_start IS 'Месяц исходной покупки';
+COMMENT ON COLUMN cashback_events.card_operation_id IS 'Покупка, возврат или отмена';
+COMMENT ON COLUMN cashback_events.purchase_id IS 'Исходная покупка';
+COMMENT ON COLUMN cashback_events.mcc IS 'Код категории исходной покупки';
+COMMENT ON COLUMN cashback_events.occurred_at IS 'Время карточной операции (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN cashback_events.kind IS 'Тип движения кешбэка: earned, reversed';
+COMMENT ON COLUMN cashback_events.purchase_amount_kop IS 'Сумма покупки либо привязанная к ней часть возврата, копейки';
+COMMENT ON COLUMN cashback_events.delta_kop IS 'Изменение кешбэка, копейки со знаком';

@@ -1,0 +1,21 @@
+// bnk-data-v1 — группа «Категории и регистр кешбэка»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh bnk.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_cashback" {
+    label=<<B>Категории и регистр кешбэка</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "cashback_rules" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cashback_rules</B><BR/>Категории кешбэка</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="mcc"><FONT FACE="DejaVu Sans Mono"># </FONT>mcc</TD></TR><TR><TD ALIGN="LEFT" PORT="category"><FONT FACE="DejaVu Sans Mono">∗ </FONT>category</TD></TR><TR><TD ALIGN="LEFT" PORT="rate_bps"><FONT FACE="DejaVu Sans Mono">∗ </FONT>rate_bps</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "cashback_months" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cashback_months</B><BR/>Кешбэк по месяцам</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="client_id"><FONT FACE="DejaVu Sans Mono"># </FONT>client_id</TD></TR><TR><TD ALIGN="LEFT" PORT="month_start"><FONT FACE="DejaVu Sans Mono"># </FONT>month_start</TD></TR><TR><TD ALIGN="LEFT" PORT="cap_kop"><FONT FACE="DejaVu Sans Mono">∗ </FONT>cap_kop</TD></TR><TR><TD ALIGN="LEFT" PORT="earned_kop"><FONT FACE="DejaVu Sans Mono">∗ </FONT>earned_kop</TD></TR><TR><TD ALIGN="LEFT" PORT="reversed_kop"><FONT FACE="DejaVu Sans Mono">∗ </FONT>reversed_kop</TD></TR><TR><TD ALIGN="LEFT" PORT="net_kop"><FONT FACE="DejaVu Sans Mono">∗ </FONT>net_kop</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "cashback_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cashback_events</B><BR/>Журнал кешбэка</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="client_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>client_id</TD></TR><TR><TD ALIGN="LEFT" PORT="month_start"><FONT FACE="DejaVu Sans Mono">∗ </FONT>month_start</TD></TR><TR><TD ALIGN="LEFT" PORT="card_operation_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>card_operation_id</TD></TR><TR><TD ALIGN="LEFT" PORT="purchase_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>purchase_id</TD></TR><TR><TD ALIGN="LEFT" PORT="mcc"><FONT FACE="DejaVu Sans Mono">∗ </FONT>mcc</TD></TR><TR><TD ALIGN="LEFT" PORT="occurred_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>occurred_at</TD></TR><TR><TD ALIGN="LEFT" PORT="kind"><FONT FACE="DejaVu Sans Mono">∗ </FONT>kind</TD></TR><TR><TD ALIGN="LEFT" PORT="purchase_amount_kop"><FONT FACE="DejaVu Sans Mono">∗ </FONT>purchase_amount_kop</TD></TR><TR><TD ALIGN="LEFT" PORT="delta_kop"><FONT FACE="DejaVu Sans Mono">∗ </FONT>delta_kop</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "clients" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">clients<BR/>Клиенты</FONT></TD></TR></TABLE>>];
+  "card_operations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">card_operations<BR/>Операции по карте</FONT></TD></TR></TABLE>>];
+  "clients" -> "cashback_months":"client_id";
+  "card_operations" -> "cashback_events":"card_operation_id";
+  "card_operations" -> "cashback_events":"purchase_id";
+  "cashback_rules":"mcc" -> "cashback_events":"mcc";
+  "cashback_months":"client_id" -> "cashback_events":"client_id";
+}

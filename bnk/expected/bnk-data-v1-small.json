@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "bnk-data-v1",
-  "generator": "bnk-gen 0.6.0",
+  "generator": "bnk-gen 0.7.0",
   "seed": 20261129,
   "profile": "small",
   "scale": "0.01",
@@ -21,7 +21,8 @@
    "savings",
    "cny",
    "access",
-   "antifraud"
+   "antifraud",
+   "cashback"
   ],
   "inputs": [
    {
@@ -145,6 +146,13 @@
    "released": 102,
    "declined": 74,
    "flagged": 9
+  },
+  "cashback_coverage": {
+   "earned": 274668,
+   "capped": 2657,
+   "reversed": 299,
+   "unmatched_refunds": 1,
+   "unmatched_refund_kop": 60440
   },
   "format": {
    "encoding": "UTF-8",
@@ -347,6 +355,27 @@
    "rows": 18,
    "sha256_tsv": "f210e76bd2205d8d7a59de0080a47664e413af804f4030641e0c43e850aa2e24",
    "sha256_gz_reference": "5d2926d4a68d62eaa497d84ce67908cf22b3120ca7eb109c4e0cd33a17ccf0c5"
+  },
+  {
+   "name": "cashback_rules.tsv.gz",
+   "table": "cashback_rules",
+   "rows": 11,
+   "sha256_tsv": "24e145108b1e3f9fd7879c1a34894bb657750c9fedef21f21871f25631f3a00a",
+   "sha256_gz_reference": "0e9a92a472e01a88e63cf19c1ab29d8b2774d465a3177f2ab5557c83183b45c2"
+  },
+  {
+   "name": "cashback_months.tsv.gz",
+   "table": "cashback_months",
+   "rows": 49249,
+   "sha256_tsv": "385e4db3e2c8c7182ea2e685e52c3006e9b257763acd74041bef5ed041fcb0ac",
+   "sha256_gz_reference": "6d7d96de5c2913ef2a347df0127edb4dec40a1d6306464ca3dcb978b08b053d9"
+  },
+  {
+   "name": "cashback_events.tsv.gz",
+   "table": "cashback_events",
+   "rows": 274967,
+   "sha256_tsv": "8003405fc24cb23e09ed211cc712494d0d175898ad25dd9b19857c52a466ddba",
+   "sha256_gz_reference": "fd244bd6067545fb5f2b52ddf8f024d847c298c25dbc11cf810744d96759bdc8"
   }
  ],
  "texts": [
@@ -356,23 +385,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "1784057039ec3d6f0667f744275496455219a0b728494dec46d8ff36feb6338d"
+   "sha256": "9361c754392095325ab6966ede01e0719214e69bfedf72d068f5548e99fbbac4"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "eb08b607bace2e2806fa122c48b90c620e3f1e1b048a30ba68b4bfabae4135bf"
+   "sha256": "9b8107f53e956924e6b71cf5d182544ac3f5a36ef8e962f3f9ab4f738cae7d41"
   },
   {
    "name": "schema.mmd",
-   "sha256": "2f0fed4fc3f6cd3fe61ab33164fcd72c3653b223dcef30aa0ae8c84cf65378df"
+   "sha256": "0dfcde61efe54af965765eec9a06eb93f7b14738d52b8f3f5e6af330809e2c34"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "922d6b01a012991fa5afb42a69f6d5931910a85b73f7ddb6aa36aaf43d07be08"
+   "sha256": "f1a6c768f92bfabce8598d346abb84de42242af566634ce0e4179c2040113775"
   },
   {
    "name": "schema.svg",
-   "sha256": "aa3336d49bd4f64eeb093c9ba729a30f9963bdd0678fea493ab21e1af09b2202"
+   "sha256": "11374e9ab790482075537a1c980cdedc955735812f429947f50e46460cefe28a"
   },
   {
    "name": "schema-ledger.svg",
@@ -397,6 +426,10 @@
   {
    "name": "schema-security.svg",
    "sha256": "0f602454b2d5cce4526f8d9a2ea3183b3268205aaec5fdc2238e20fdabc7d5eb"
+  },
+  {
+   "name": "schema-cashback.svg",
+   "sha256": "93db3ad3389fa8b3a25f11c86cb9e0a4063706a55bc6ee680abcbf0168861308"
   }
  ],
  "reference_only": [
@@ -825,6 +858,27 @@
    "column": "status",
    "arg": "flagged",
    "value": 9
+  },
+  {
+   "table": "cashback_months",
+   "op": "sum",
+   "column": "net_kop",
+   "scale": 0,
+   "value": "2910039088"
+  },
+  {
+   "table": "cashback_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "earned",
+   "value": 274668
+  },
+  {
+   "table": "cashback_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "reversed",
+   "value": 299
   }
  ]
 }

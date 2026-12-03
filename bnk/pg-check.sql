@@ -94,3 +94,5 @@ SELECT 'банковские инварианты: пройдены';
 \ir sql/savings-check.sql
 \ir sql/cny-check.sql
 \ir sql/security-check.sql
+\ir sql/cashback-check.sql
+\ir sql/cashback-task-check.sql

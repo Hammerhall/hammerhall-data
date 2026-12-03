@@ -60,11 +60,11 @@ final class BankDataset implements Dataset {
     @Override public String code() { return "bnk"; }
     @Override public String title() { return "Банк «Драупнир» и связанный мир"; }
     @Override public String version() { return VERSION; }
-    @Override public String generatorVersion() { return "bnk-gen 0.6.0"; }
+    @Override public String generatorVersion() { return "bnk-gen 0.7.0"; }
     @Override public long defaultSeed() { return 20261129L; }
     @Override public Period period() { return PERIOD; }
     @Override public Schema schema() { return BankSchema.build(); }
-    @Override public List<Module> modules() { return List.of(new BankCore(), new CreditCards(), new ConsumerLoans(), new BankSavings(), new CnyAccounts(), new BankAccess(), new BankAntifraud()); }
+    @Override public List<Module> modules() { return List.of(new BankCore(), new CreditCards(), new ConsumerLoans(), new BankSavings(), new CnyAccounts(), new BankAccess(), new BankAntifraud(), new BankCashback()); }
     @Override public List<Input> inputs() { return INPUTS; }
 
     @Override
@@ -125,6 +125,7 @@ final class BankDataset implements Dataset {
         if (ctx.has(BankSavings.COVERAGE)) metadata.put("savings_coverage", ctx.get(BankSavings.COVERAGE));
         if (ctx.has(CnyAccounts.COVERAGE)) metadata.put("cny_coverage", ctx.get(CnyAccounts.COVERAGE));
         if (ctx.has(BankAntifraud.COVERAGE)) metadata.put("antifraud_coverage", ctx.get(BankAntifraud.COVERAGE));
+        if (ctx.has(BankCashback.COVERAGE)) metadata.put("cashback_coverage", ctx.get(BankCashback.COVERAGE));
         return metadata;
     }
 
