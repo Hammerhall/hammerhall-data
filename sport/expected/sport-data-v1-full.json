@@ -1,0 +1,213 @@
+{
+ "version": "sport-data-v1",
+ "profile": "full",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "sport-data-v1",
+  "generator": "sport-gen 0.1.0",
+  "seed": 20270306,
+  "profile": "full",
+  "scale": "1.0",
+  "period": {
+   "from": "2027-03-06",
+   "to": "2027-07-31",
+   "now": "2027-07-31T23:59:59Z",
+   "business_timezone": "Z"
+  },
+  "modules": [
+   "football",
+   "broadcast"
+  ],
+  "inputs": [
+   {
+    "name": "subscriptions.tsv.gz",
+    "release": "mov-data-v1",
+    "sha256_tsv": "388b6eb71f2411b992380d66b788f98f3721ff7454d66e8a02f41bd949d96c4d"
+   }
+  ],
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0"
+  }
+ },
+ "files": [
+  {
+   "name": "competitions.tsv.gz",
+   "table": "competitions",
+   "rows": 1,
+   "sha256_tsv": "1c683f4f81f8bceb901f3018e372dc79a64dfae87fcc930803fe112f6f9d0acd",
+   "sha256_gz_reference": "524d348f57e3faf4d2b6475a96a618e7a60c72e5de6ae7d4a3a4582a33b2c38c"
+  },
+  {
+   "name": "teams.tsv.gz",
+   "table": "teams",
+   "rows": 12,
+   "sha256_tsv": "53bedf7cb3530e0a6a5df65fc7eefe7e6d68a14efbd41f9dec7f70b7a295eb4e",
+   "sha256_gz_reference": "c4da8a2b716055dbd761941abe04808e0e5eb444fdd2d5769433f2f8940404f2"
+  },
+  {
+   "name": "players.tsv.gz",
+   "table": "players",
+   "rows": 192,
+   "sha256_tsv": "e3335c7484f52f8a05f158256d6e3f81a5468dd3c9feee2d18b3ee6e51674204",
+   "sha256_gz_reference": "6bf7ba6793adad8d72e915a002418d36a46434b9b321dc4f9d7d65d7aebc4609"
+  },
+  {
+   "name": "matches.tsv.gz",
+   "table": "matches",
+   "rows": 132,
+   "sha256_tsv": "80a64dd1d9fa4257c452188197d12288b9c2291ee3e0f88bee6fcbd9ce35c0fc",
+   "sha256_gz_reference": "2873884a065d97551887b5427195b16105bca614fcca6a66635d9f60adf19bdb"
+  },
+  {
+   "name": "lineups.tsv.gz",
+   "table": "lineups",
+   "rows": 2904,
+   "sha256_tsv": "be0920afc800ee5ab61517c03c1dc3b2915809927348b4071e6928540ad8ac59",
+   "sha256_gz_reference": "d89c1a015328e3ec8401b4c55229c861bd99865d5d1f197be59acc55ecf952b8"
+  },
+  {
+   "name": "events.tsv.gz",
+   "table": "events",
+   "rows": 24366,
+   "sha256_tsv": "c1e8230ffa1449fbcd411049df4b5f16ff8b225e3c27dce4190d7f705a484c40",
+   "sha256_gz_reference": "200d7b98de022cc71f57173e93558198b3aaf529929c739d456843446e9f9f0f"
+  },
+  {
+   "name": "shots.tsv.gz",
+   "table": "shots",
+   "rows": 3059,
+   "sha256_tsv": "be1276d04340a3a629a8928b94d9992960e11695f0e2711a71b358b0a24fd605",
+   "sha256_gz_reference": "4586b47ead37f637793269332e7d6de7e0084f312c7d2bb35569d08cde42c447"
+  },
+  {
+   "name": "viewers.tsv.gz",
+   "table": "viewers",
+   "rows": 192,
+   "sha256_tsv": "aa27feb74db52512b745961467035b1f51f9bf24fa0e7aad530d98be8816f0e5",
+   "sha256_gz_reference": "b1682358af2ec2ba07d7beaa4cf859d003438e0fa298557d172855979680d7ee"
+  },
+  {
+   "name": "broadcasts.tsv.gz",
+   "table": "broadcasts",
+   "rows": 132,
+   "sha256_tsv": "143fb77f0ac3a271a105858eb31010a58b8e6fa1634f7d939f476a86f1aee7c1",
+   "sha256_gz_reference": "6590b5620c8be87724e9dfdedd5276c9503f329a219b71f379b50148f6e821eb"
+  },
+  {
+   "name": "viewing_sessions.tsv.gz",
+   "table": "viewing_sessions",
+   "rows": 3168,
+   "sha256_tsv": "1949637d79d03bc8d81ffce162550387e7c70dc9c99bfdf5c1cb1fb028dc054c",
+   "sha256_gz_reference": "7c821c838240b7f2b243a9f7b8e75f43725d5d5d95dbe7257a1dd4d3ce8406c8"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "50c29a78e3e6040345f35b7e35ba25d5966d825ee24dd8209247e926c8114642"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "0ec6cc5e2f397a64e3871cda3e18747876493e8d54991259387260e0d3e1d98c"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "c6d7958463cb8a0087c1f8999578a9456dd45845aafbfd106f30fe02982594b8"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "eefb0c42fc3ac975c277ffdba0102ca80f7f203dbb6548bea02a84e267a2f526"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "ee2505e832fffb6c257f73ac8290422ec60fbf027e3b0d900621a2f1c1687983"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "00a87b74527f560f85efb6a8544694fbf9546e492b0329adafae7a11d27e70aa"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "matches",
+   "op": "distinct",
+   "column": "round_no",
+   "value": 22
+  },
+  {
+   "table": "events",
+   "op": "nulls",
+   "column": "team_id",
+   "value": 528
+  },
+  {
+   "table": "events",
+   "op": "nulls",
+   "column": "player_id",
+   "value": 528
+  },
+  {
+   "table": "events",
+   "op": "nulls",
+   "column": "recipient_id",
+   "value": 3929
+  },
+  {
+   "table": "events",
+   "op": "nulls",
+   "column": "completed",
+   "value": 3929
+  },
+  {
+   "table": "events",
+   "op": "nulls",
+   "column": "shot_seq",
+   "value": 24024
+  },
+  {
+   "table": "events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "goal",
+   "value": 342
+  },
+  {
+   "table": "events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "pass",
+   "value": 20437
+  },
+  {
+   "table": "shots",
+   "op": "sum",
+   "column": "xg_permille",
+   "scale": 0,
+   "value": "349889"
+  },
+  {
+   "table": "viewing_sessions",
+   "op": "distinct",
+   "column": "viewer_id",
+   "value": 192
+  },
+  {
+   "table": "viewing_sessions",
+   "op": "count_eq",
+   "column": "device",
+   "arg": "tv",
+   "value": 1011
+  }
+ ]
+}

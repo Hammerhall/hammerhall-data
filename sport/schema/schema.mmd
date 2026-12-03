@@ -1,0 +1,90 @@
+%% sport-data-v1 — ER-диаграмма; сгенерировано из описания схемы
+erDiagram
+    competitions {
+        int id PK "Код соревнования"
+        text name "Название соревнования"
+        int season "Год сезона"
+    }
+    teams {
+        int id PK "Код команды"
+        int competition_id FK "Соревнование"
+        text name "Имя команды"
+    }
+    players {
+        int id PK "Код игрока"
+        int team_id FK "Команда игрока"
+        int shirt_no "Номер на футболке"
+        text role "Амплуа"
+    }
+    matches {
+        int id PK "Код матча"
+        int competition_id FK "Соревнование"
+        int round_no "Номер тура"
+        int home_team_id FK "Хозяева"
+        int away_team_id FK "Гости"
+        moment kickoff_at "Время начала матча"
+        int home_goals "Голы хозяев"
+        int away_goals "Голы гостей"
+    }
+    lineups {
+        int match_id PK, FK "Матч"
+        int player_id PK, FK "Игрок"
+    }
+    events {
+        int match_id PK, FK "Матч"
+        int seq PK "Порядковый номер события на поле"
+        int half "Тайм"
+        int clock_sec "Игровое время от начала тайма, секунды"
+        moment occurred_at "Когда событие произошло"
+        moment received_at "Когда получена запись"
+        text kind "Тип события"
+        int team_id FK "Команда игрока"
+        int player_id FK "Игрок, совершивший действие"
+        int recipient_id FK "Адресат передачи"
+        bool completed "Передача дошла"
+        int shot_seq FK "Удар, приведший к голу"
+    }
+    shots {
+        int match_id PK, FK "Матч"
+        int event_seq PK, FK "Событие удара"
+        int x "X в направлении ворот, 0–100"
+        int y "Поперечная координата, 0–68"
+        int xg_permille "Ожидаемый гол в тысячных долях"
+        text outcome "Исход"
+    }
+    viewers {
+        int id PK "Код зрителя"
+        bigint movie_user_id "Идентификатор пользователя Movie"
+        bigint movie_subscription_id "Идентификатор подписки Movie"
+        moment access_from "Начало доступа"
+        moment access_until "Конец доступа, исключительно"
+    }
+    broadcasts {
+        int match_id PK, FK "Матч"
+        text channel "Канал „Свартальвхейма“"
+        moment stream_started_at "Начало эфира"
+        moment stream_ended_at "Конец эфира"
+    }
+    viewing_sessions {
+        int match_id PK, FK "Трансляция"
+        int viewer_id PK, FK "Зритель"
+        moment joined_at "Подключение"
+        moment left_at "Завершение"
+        text device "Устройство"
+    }
+    competitions ||--o{ teams : "competition_id"
+    teams ||--o{ players : "team_id"
+    competitions ||--o{ matches : "competition_id"
+    teams ||--o{ matches : "home_team_id"
+    teams ||--o{ matches : "away_team_id"
+    matches ||--o{ lineups : "match_id"
+    players ||--o{ lineups : "player_id"
+    matches ||--o{ events : "match_id"
+    teams |o--o{ events : "team_id"
+    lineups |o--o{ events : "match_id, player_id"
+    lineups |o--o{ events : "match_id, recipient_id"
+    events |o--o{ events : "match_id, shot_seq"
+    events ||--o{ shots : "match_id, event_seq"
+    matches ||--o{ broadcasts : "match_id"
+    broadcasts ||--o{ viewing_sessions : "match_id"
+    viewers ||--o{ viewing_sessions : "viewer_id"
