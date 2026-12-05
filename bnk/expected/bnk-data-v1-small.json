@@ -1,0 +1,643 @@
+{
+ "version": "bnk-data-v1",
+ "profile": "small",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "bnk-data-v1",
+  "generator": "bnk-gen 0.1.0",
+  "seed": 20261205,
+  "profile": "small",
+  "scale": "0.01",
+  "period": {
+   "from": "2025-10-01",
+   "to": "2027-10-30",
+   "now": "2027-09-01T00:00:00Z",
+   "business_timezone": "Europe/Moscow"
+  },
+  "modules": [
+   "world",
+   "people",
+   "life"
+  ],
+  "inputs": [
+   {
+    "name": "cities.tsv.gz",
+    "input": "cities",
+    "release": "wld-data-v1",
+    "rows": 138355,
+    "sha256_tsv": "1536ea827a88fca5692e974d3314bbe296b55a03d6ae692528e22e012e9e792f"
+   },
+   {
+    "name": "countries.tsv.gz",
+    "input": "countries",
+    "release": "wld-data-v1",
+    "rows": 244,
+    "sha256_tsv": "d1092f7e875d2cc9146b212529e36a242ed770a8bcbf72d7481832682419c1d1"
+   },
+   {
+    "name": "airports.tsv.gz",
+    "input": "airports",
+    "release": "air-data-v1",
+    "rows": 5453,
+    "sha256_tsv": "97cc510bc0c24e7eb14abf0c44b9f0cae875e4bcec66cf8cf46e2d0eca89aa10"
+   },
+   {
+    "name": "bookings.tsv.gz",
+    "input": "bookings",
+    "release": "air-data-v1",
+    "rows": 22095484,
+    "sha256_tsv": "fb814eb92f4bdbfa250147fbcd3ea8a71dea2ffdf45a9d5eb8e1fc6ba2f62da4"
+   },
+   {
+    "name": "cities.tsv.gz",
+    "input": "store_cities",
+    "release": "sto-data-v1",
+    "rows": 149,
+    "sha256_tsv": "d8bbfdf8b08a6df360922c55698e2789835b71f2d1da81c967c9ccd3a8931cee"
+   },
+   {
+    "name": "customers.tsv.gz",
+    "input": "store_customers",
+    "release": "sto-data-v1",
+    "rows": 2101561,
+    "sha256_tsv": "680921a43b98a29438a28654af497342fd557b8321df709656409c970c64eaa5"
+   },
+   {
+    "name": "orders.tsv.gz",
+    "input": "store_orders",
+    "release": "sto-data-v1",
+    "rows": 5115621,
+    "sha256_tsv": "aba4aa7e78657a31e9f94e99f2931313364bab5c5d482d5682686f2323afaf38"
+   },
+   {
+    "name": "payments.tsv.gz",
+    "input": "store_payments",
+    "release": "sto-data-v1",
+    "rows": 6248402,
+    "sha256_tsv": "44d827ea417c44fef0d4fdd92340ea85d820d6e830ba904aed03412fe9437820"
+   },
+   {
+    "name": "activation_codes.tsv.gz",
+    "input": "store_codes",
+    "release": "sto-data-v1",
+    "rows": 44184,
+    "sha256_tsv": "1cf20144df1e7dd11598ad5e336822f64b04258b789571692d7103ef689dd6e5"
+   },
+   {
+    "name": "users.tsv.gz",
+    "input": "movie_users",
+    "release": "mov-data-v1",
+    "rows": 173453,
+    "sha256_tsv": "8dcfbeb7dc791ec5a13b52624d02ca2d8066926172f2efa396c9f952ba9d3339"
+   },
+   {
+    "name": "payments.tsv.gz",
+    "input": "movie_payments",
+    "release": "mov-data-v1",
+    "rows": 855525,
+    "sha256_tsv": "5bdcc0e3b72afd4ac1a029678be464c9a168641557eea2630a40b93302754f40"
+   },
+   {
+    "name": "activations.tsv.gz",
+    "input": "movie_activations",
+    "release": "mov-data-v1",
+    "rows": 25178,
+    "sha256_tsv": "8f9c37e01dde0556366f7ab98c6a945bfea5e24bd8657eb2a5f3e5df3b1825ee"
+   }
+  ],
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0"
+  }
+ },
+ "files": [
+  {
+   "name": "banks.tsv.gz",
+   "table": "banks",
+   "rows": 14,
+   "sha256_tsv": "6b36700ce99f45ef8f0435303e5ce8dab71ea2d4bc719229ad999cdd53055f4c",
+   "sha256_gz_reference": "c1bcfc4d6e20d55a728a2ea98c323ca725d269db293cd5d1529344f57536c555"
+  },
+  {
+   "name": "mcc.tsv.gz",
+   "table": "mcc",
+   "rows": 70,
+   "sha256_tsv": "e893bc56c0be56ccc90ce1f31c5756113eccd2769477d2fc416371a3fd627bed",
+   "sha256_gz_reference": "6b47096044d93c560c88aa68bcf36204fd0da35ccb9aef2c0a73e81e49f24d11"
+  },
+  {
+   "name": "merchants.tsv.gz",
+   "table": "merchants",
+   "rows": 59806,
+   "sha256_tsv": "daf81024d17a6c6533297d0a763c64ba8a7dd266be387e9075cf439226c4de05",
+   "sha256_gz_reference": "bc24f215af96bb4654f5ef248b6a230ce55c40e70667fcabec5af0ff091c6cd3"
+  },
+  {
+   "name": "organizations.tsv.gz",
+   "table": "organizations",
+   "rows": 19999,
+   "sha256_tsv": "bd79ced02b72f567819c3e5891f232f99fce3bcac1a0224c295c9a02c0cc966b",
+   "sha256_gz_reference": "55af5d7b6239bd103feba388fb584b5d8175aa1130bcb8d9eec6b873e40a1264"
+  },
+  {
+   "name": "fx_rates.tsv.gz",
+   "table": "fx_rates",
+   "rows": 7600,
+   "sha256_tsv": "ff04412cab2a4faed2d616726aa8e6713a51c8d985c69c553f43c2459db6fd85",
+   "sha256_gz_reference": "55f2c0da2425644e477ff10215bf512ea471e2507240ebcaa457ba5d881666a4"
+  },
+  {
+   "name": "key_rates.tsv.gz",
+   "table": "key_rates",
+   "rows": 12,
+   "sha256_tsv": "9a1658b95d45659506ef6461e4e67c7631bdabed930f78612e9279a5ba99776c",
+   "sha256_gz_reference": "53d30ec3073beda013d408cce96236e3e1989b974f43a86849ffa231fcbbadb3"
+  },
+  {
+   "name": "clients.tsv.gz",
+   "table": "clients",
+   "rows": 4432,
+   "sha256_tsv": "1498bce7299ff72479a6b4c5b2854dddb4005819663e3ef9757daf41d4ad15be",
+   "sha256_gz_reference": "f9ecb20b22ca0d36fd74f3f6a9cdba648e63a858893172fcfaa1795485158d4d"
+  },
+  {
+   "name": "accounts.tsv.gz",
+   "table": "accounts",
+   "rows": 7880,
+   "sha256_tsv": "e49df55dd2381995b1f26bf6ce054ae28d341dd0f99868e86e0d3e07058e6e1a",
+   "sha256_gz_reference": "f2f4c81a891fbf544913ea52d5c4fddf34ee803c7acaeb1382728ed1ce4c8c31"
+  },
+  {
+   "name": "cards.tsv.gz",
+   "table": "cards",
+   "rows": 8457,
+   "sha256_tsv": "990f511d09ce29c30f4c84160d6ff021d23fe89c16221cdca2748a99d30c8506",
+   "sha256_gz_reference": "96c90b0bb24309c87413755bc5cf7da0f0636f266f785371bbea9205cd00cabc"
+  },
+  {
+   "name": "card_operations.tsv.gz",
+   "table": "card_operations",
+   "rows": 991299,
+   "sha256_tsv": "c90a3cd8de188df639f22adff581e407f70eb055e04a07c340e03ad142db2fef",
+   "sha256_gz_reference": "e77bdb7a3a9919a713957674b145e3724e0b092e7230b16ba81b69433e4c7245"
+  },
+  {
+   "name": "transfers.tsv.gz",
+   "table": "transfers",
+   "rows": 387439,
+   "sha256_tsv": "2c6f6d5248c403206f76353a492c5a9fd7de406cd7f8258b236b1ed75a0f41b6",
+   "sha256_gz_reference": "9440c2fad2dde47dc3375bc82aa3b3057bc06417df4ee699cd748c3298ac6e98"
+  },
+  {
+   "name": "account_entries.tsv.gz",
+   "table": "account_entries",
+   "rows": 1464879,
+   "sha256_tsv": "d36eea5f969030878294b3c5b16d2181279c3e343d08f16b52da9412d4e54b6b",
+   "sha256_gz_reference": "5f30fcc63640a03e948f3c0f06d15696d8ce37adf44f1372e359f9e21b3dc0a0"
+  },
+  {
+   "name": "credit_cards.tsv.gz",
+   "table": "credit_cards",
+   "rows": 575,
+   "sha256_tsv": "bcf556e3d85889dd9d2f551bc3c7974ba336ff4501e871d359c829da9e577895",
+   "sha256_gz_reference": "afd7485d69e91a76f86a0d3ce434a8bbbdb8b4d2489b15465e2fb74e7e32206e"
+  },
+  {
+   "name": "card_statements.tsv.gz",
+   "table": "card_statements",
+   "rows": 7187,
+   "sha256_tsv": "bd7f815fedb6c2a82ad3908924d2644a485490f6a8d8d8a8b51dd837eaa91a53",
+   "sha256_gz_reference": "90c7803c8d1d39d457cb72e6055449c4a4335a4b0412f3eae5911114f09ae98c"
+  },
+  {
+   "name": "loans.tsv.gz",
+   "table": "loans",
+   "rows": 431,
+   "sha256_tsv": "a506481d57f0960bbbf334a943107a99661723a7897b72a1fdc26714fb159e95",
+   "sha256_gz_reference": "e462975953bbd9eacf2436ec748f088e86a93c30438306ad60391022d346d27e"
+  },
+  {
+   "name": "loan_payments.tsv.gz",
+   "table": "loan_payments",
+   "rows": 14106,
+   "sha256_tsv": "86b46284ac06844386541abf540d4ca521ca584b298090997288e71c4fd8ade4",
+   "sha256_gz_reference": "293008edb4a16d4b86b512f14f91298100966de4c7d4333f3f23c4a3a00fd652"
+  },
+  {
+   "name": "deposits.tsv.gz",
+   "table": "deposits",
+   "rows": 219,
+   "sha256_tsv": "4dd3ed5673bb6e21f8770d504c090f48d46050cd6f8f9042b67b5a87d7755c87",
+   "sha256_gz_reference": "2e3fc60b12183f798d108c1bc48e4683a01069ca096ea809ac87c661a710219d"
+  },
+  {
+   "name": "cashback.tsv.gz",
+   "table": "cashback",
+   "rows": 80030,
+   "sha256_tsv": "3c6710689c2e149f8bc78ab7921763c61268d4c81b7d7538fbebf5641fcc0251",
+   "sha256_gz_reference": "496425aecadfd2297a286faca2fbf2f8f33e97856cf5da51ad725319c94250f8"
+  },
+  {
+   "name": "devices.tsv.gz",
+   "table": "devices",
+   "rows": 6931,
+   "sha256_tsv": "22fcb893e06114a6f4ad61ffe77300d6db7837b8fc76d5c5da03b6a773e4a4b4",
+   "sha256_gz_reference": "9b7c8b847ab263e74d68e73dec1a078211f9cd85972598e79b2491358efbe451"
+  },
+  {
+   "name": "logins.tsv.gz",
+   "table": "logins",
+   "rows": 161789,
+   "sha256_tsv": "a76ab3b512df9780c325679b7d6933cec4660e893cc014a2832eaccb0383f4b4",
+   "sha256_gz_reference": "1a29e30ce4526672025336637db8650c2ffe0c052ead78cc12f70bee80aba168"
+  },
+  {
+   "name": "fraud_checks.tsv.gz",
+   "table": "fraud_checks",
+   "rows": 75,
+   "sha256_tsv": "508c22232e7a931a8fe199314ea190733b6e6b70b3fe1a41d52d4581780b66df",
+   "sha256_gz_reference": "6d09b39ecc10d0e4bf580c598d79d54f78b673b8dab33f02c29365fc5cf1c95f"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "fd3ac6f489a53303f27e641410212442db486f6fd8ed0b7dcaf4b2b60f29822e"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "734b6d003d7096b782f66df77d8b25c338f2fa76674d265cb78c40fb0965b4e2"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "f1ae68ce8cefe468fd809a51888789652f9e2228fd63984f0fde8e2320b2c86d"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "16e413433482c4d7f13d6d98d39f777cc27ec5205ffedd224d92894d5f8eadec"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "880e58e28fa50825c9dc0f149d027cf640ec7f48628c46be2a916de1b0d0d8c5"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "c04b0901cb66506ef4c1dd328e70a5875e6215c5ba01580da789dd6d0046773f"
+  },
+  {
+   "name": "schema-world.svg",
+   "sha256": "d2203c746e61fcc9f6b587fa426b39522bc14319ad06e5818f490b514eede6dd"
+  },
+  {
+   "name": "schema-clients.svg",
+   "sha256": "e4c120d9f9396b95e0c8925dd2617071d67d0021a9e8cd7505fa614cc633cd9a"
+  },
+  {
+   "name": "schema-money.svg",
+   "sha256": "8d2671ac64e6e77eacb28c35cdfe879c8393b9b221188b5fe1ae658c5257dc6b"
+  },
+  {
+   "name": "schema-credit.svg",
+   "sha256": "3e8c5e222382a3db0e0678b931d50f0d55541213523cab24b03ba3dc56cc4413"
+  },
+  {
+   "name": "schema-savings.svg",
+   "sha256": "1bdda863eeb042847b85b1b1a67adb15fb717bc515c45b239c67048165675633"
+  },
+  {
+   "name": "schema-security.svg",
+   "sha256": "eea7b6061f35ac7add3f06052fa12ef263a0f0df446df40b92c362dd363f7b9d"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "merchants",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 7507
+  },
+  {
+   "table": "merchants",
+   "op": "nulls",
+   "column": "bank_id",
+   "value": 58024
+  },
+  {
+   "table": "organizations",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 0
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "middle_name",
+   "value": 2340
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "employer_id",
+   "value": 1434
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "left_on",
+   "value": 4311
+  },
+  {
+   "table": "accounts",
+   "op": "nulls",
+   "column": "closed_on",
+   "value": 7568
+  },
+  {
+   "table": "cards",
+   "op": "nulls",
+   "column": "replaces_card_id",
+   "value": 6257
+  },
+  {
+   "table": "cards",
+   "op": "nulls",
+   "column": "blocked_at",
+   "value": 8152
+  },
+  {
+   "table": "cards",
+   "op": "nulls",
+   "column": "block_reason",
+   "value": 8152
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "decline_reason",
+   "value": 984617
+  },
+  {
+   "table": "card_operations",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "3940220225.28"
+  },
+  {
+   "table": "card_operations",
+   "op": "sum",
+   "column": "original_amount",
+   "scale": 2,
+   "value": "16594300.00"
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "original_amount",
+   "value": 990519
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "original_currency",
+   "value": 990519
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "reference",
+   "value": 987807
+  },
+  {
+   "table": "card_operations",
+   "op": "nulls",
+   "column": "parent_id",
+   "value": 985678
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "sender_account_id",
+   "value": 203285
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "recipient_account_id",
+   "value": 96797
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "organization_id",
+   "value": 298722
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "merchant_id",
+   "value": 359818
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "external_bank",
+   "value": 264995
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "external_name",
+   "value": 264104
+  },
+  {
+   "table": "transfers",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "37157790592.75"
+  },
+  {
+   "table": "transfers",
+   "op": "sum",
+   "column": "recipient_amount",
+   "scale": 2,
+   "value": "31007874.57"
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "recipient_amount",
+   "value": 386053
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "recipient_currency",
+   "value": 386053
+  },
+  {
+   "table": "transfers",
+   "op": "sum",
+   "column": "fee",
+   "scale": 2,
+   "value": "282596.96"
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "completed_at",
+   "value": 150
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "reference",
+   "value": 376498
+  },
+  {
+   "table": "account_entries",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "8522548944.95"
+  },
+  {
+   "table": "account_entries",
+   "op": "sum",
+   "column": "balance_after",
+   "scale": 2,
+   "value": "876460521608.65"
+  },
+  {
+   "table": "account_entries",
+   "op": "nulls",
+   "column": "operation_id",
+   "value": 480262
+  },
+  {
+   "table": "account_entries",
+   "op": "nulls",
+   "column": "transfer_id",
+   "value": 989768
+  },
+  {
+   "table": "credit_cards",
+   "op": "sum",
+   "column": "credit_limit",
+   "scale": 2,
+   "value": "168919700.00"
+  },
+  {
+   "table": "credit_cards",
+   "op": "nulls",
+   "column": "closed_on",
+   "value": 575
+  },
+  {
+   "table": "card_statements",
+   "op": "sum",
+   "column": "debt",
+   "scale": 2,
+   "value": "634955535.74"
+  },
+  {
+   "table": "card_statements",
+   "op": "sum",
+   "column": "min_payment",
+   "scale": 2,
+   "value": "24955282.87"
+  },
+  {
+   "table": "card_statements",
+   "op": "sum",
+   "column": "paid",
+   "scale": 2,
+   "value": "280988337.33"
+  },
+  {
+   "table": "card_statements",
+   "op": "sum",
+   "column": "interest",
+   "scale": 2,
+   "value": "12489477.57"
+  },
+  {
+   "table": "loans",
+   "op": "sum",
+   "column": "principal",
+   "scale": 2,
+   "value": "306885200.00"
+  },
+  {
+   "table": "loan_payments",
+   "op": "sum",
+   "column": "principal",
+   "scale": 2,
+   "value": "306885200.00"
+  },
+  {
+   "table": "loan_payments",
+   "op": "sum",
+   "column": "interest",
+   "scale": 2,
+   "value": "58078135.77"
+  },
+  {
+   "table": "loan_payments",
+   "op": "sum",
+   "column": "total",
+   "scale": 2,
+   "value": "364963335.77"
+  },
+  {
+   "table": "loan_payments",
+   "op": "nulls",
+   "column": "paid_at",
+   "value": 10078
+  },
+  {
+   "table": "loan_payments",
+   "op": "nulls",
+   "column": "transfer_id",
+   "value": 10078
+  },
+  {
+   "table": "deposits",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "177569200.00"
+  },
+  {
+   "table": "cashback",
+   "op": "sum",
+   "column": "spent",
+   "scale": 2,
+   "value": "683650210.46"
+  },
+  {
+   "table": "cashback",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "8682609.27"
+  },
+  {
+   "table": "cashback",
+   "op": "nulls",
+   "column": "transfer_id",
+   "value": 0
+  }
+ ]
+}

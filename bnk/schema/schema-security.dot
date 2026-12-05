@@ -1,0 +1,21 @@
+// bnk-data-v1 — группа «Вход и антифрод»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh bnk.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_security" {
+    label=<<B>Вход и антифрод</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "devices" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>devices</B><BR/>Устройства</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="client_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>client_id</TD></TR><TR><TD ALIGN="LEFT" PORT="platform"><FONT FACE="DejaVu Sans Mono">∗ </FONT>platform</TD></TR><TR><TD ALIGN="LEFT" PORT="first_seen_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>first_seen_at</TD></TR><TR><TD ALIGN="LEFT" PORT="trusted"><FONT FACE="DejaVu Sans Mono">∗ </FONT>trusted</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "logins" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>logins</B><BR/>Входы</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="client_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>client_id</TD></TR><TR><TD ALIGN="LEFT" PORT="device_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>device_id</TD></TR><TR><TD ALIGN="LEFT" PORT="at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>at</TD></TR><TR><TD ALIGN="LEFT" PORT="result"><FONT FACE="DejaVu Sans Mono">∗ </FONT>result</TD></TR><TR><TD ALIGN="LEFT" PORT="country_code"><FONT FACE="DejaVu Sans Mono">∗ </FONT>country_code</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "fraud_checks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fraud_checks</B><BR/>Проверки антифрода</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="transfer_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>transfer_id</TD></TR><TR><TD ALIGN="LEFT" PORT="client_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>client_id</TD></TR><TR><TD ALIGN="LEFT" PORT="rule"><FONT FACE="DejaVu Sans Mono">∗ </FONT>rule</TD></TR><TR><TD ALIGN="LEFT" PORT="decision"><FONT FACE="DejaVu Sans Mono">∗ </FONT>decision</TD></TR><TR><TD ALIGN="LEFT" PORT="decided_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>decided_at</TD></TR><TR><TD ALIGN="LEFT" PORT="outcome"><FONT FACE="DejaVu Sans Mono">∗ </FONT>outcome</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "clients" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">clients<BR/>Клиенты</FONT></TD></TR></TABLE>>];
+  "transfers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">transfers<BR/>Переводы</FONT></TD></TR></TABLE>>];
+  "clients" -> "devices":"client_id";
+  "clients" -> "logins":"client_id";
+  "devices":"id" -> "logins":"device_id";
+  "transfers" -> "fraud_checks":"transfer_id";
+  "clients" -> "fraud_checks":"client_id";
+}

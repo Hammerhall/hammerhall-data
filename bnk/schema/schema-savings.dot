@@ -1,0 +1,21 @@
+// bnk-data-v1 — группа «Сбережения и валюта»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh bnk.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_savings" {
+    label=<<B>Сбережения и валюта</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "deposits" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>deposits</B><BR/>Вклады</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="account_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>account_id</TD></TR><TR><TD ALIGN="LEFT" PORT="client_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>client_id</TD></TR><TR><TD ALIGN="LEFT" PORT="amount"><FONT FACE="DejaVu Sans Mono">∗ </FONT>amount</TD></TR><TR><TD ALIGN="LEFT" PORT="rate_pct"><FONT FACE="DejaVu Sans Mono">∗ </FONT>rate_pct</TD></TR><TR><TD ALIGN="LEFT" PORT="term_months"><FONT FACE="DejaVu Sans Mono">∗ </FONT>term_months</TD></TR><TR><TD ALIGN="LEFT" PORT="opened_on"><FONT FACE="DejaVu Sans Mono">∗ </FONT>opened_on</TD></TR><TR><TD ALIGN="LEFT" PORT="matures_on"><FONT FACE="DejaVu Sans Mono">∗ </FONT>matures_on</TD></TR><TR><TD ALIGN="LEFT" PORT="capitalization"><FONT FACE="DejaVu Sans Mono">∗ </FONT>capitalization</TD></TR><TR><TD ALIGN="LEFT" PORT="status"><FONT FACE="DejaVu Sans Mono">∗ </FONT>status</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "cashback" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cashback</B><BR/>Кешбэк</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="client_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>client_id</TD></TR><TR><TD ALIGN="LEFT" PORT="account_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>account_id</TD></TR><TR><TD ALIGN="LEFT" PORT="month"><FONT FACE="DejaVu Sans Mono">∗ </FONT>month</TD></TR><TR><TD ALIGN="LEFT" PORT="category"><FONT FACE="DejaVu Sans Mono">∗ </FONT>category</TD></TR><TR><TD ALIGN="LEFT" PORT="spent"><FONT FACE="DejaVu Sans Mono">∗ </FONT>spent</TD></TR><TR><TD ALIGN="LEFT" PORT="rate_pct"><FONT FACE="DejaVu Sans Mono">∗ </FONT>rate_pct</TD></TR><TR><TD ALIGN="LEFT" PORT="amount"><FONT FACE="DejaVu Sans Mono">∗ </FONT>amount</TD></TR><TR><TD ALIGN="LEFT" PORT="transfer_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>transfer_id</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "clients" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">clients<BR/>Клиенты</FONT></TD></TR></TABLE>>];
+  "accounts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">accounts<BR/>Счета</FONT></TD></TR></TABLE>>];
+  "transfers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">transfers<BR/>Переводы</FONT></TD></TR></TABLE>>];
+  "accounts" -> "deposits":"account_id";
+  "clients" -> "deposits":"client_id";
+  "clients" -> "cashback":"client_id";
+  "accounts" -> "cashback":"account_id";
+  "transfers" -> "cashback":"transfer_id" [style=dashed];
+}

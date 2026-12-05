@@ -1,0 +1,130 @@
+-- bnk-data-v1 — ключи, проверки, внешние ключи, индексы. Выполнять после загрузки данных.
+-- Сгенерировано из описания схемы; руками не править.
+
+-- первичные ключи
+ALTER TABLE banks ADD CONSTRAINT banks_pkey PRIMARY KEY (id);
+ALTER TABLE mcc ADD CONSTRAINT mcc_pkey PRIMARY KEY (code);
+ALTER TABLE merchants ADD CONSTRAINT merchants_pkey PRIMARY KEY (id);
+ALTER TABLE organizations ADD CONSTRAINT organizations_pkey PRIMARY KEY (id);
+ALTER TABLE fx_rates ADD CONSTRAINT fx_rates_pkey PRIMARY KEY (day, currency);
+ALTER TABLE key_rates ADD CONSTRAINT key_rates_pkey PRIMARY KEY (valid_from);
+ALTER TABLE clients ADD CONSTRAINT clients_pkey PRIMARY KEY (id);
+ALTER TABLE accounts ADD CONSTRAINT accounts_pkey PRIMARY KEY (id);
+ALTER TABLE cards ADD CONSTRAINT cards_pkey PRIMARY KEY (id);
+ALTER TABLE card_operations ADD CONSTRAINT card_operations_pkey PRIMARY KEY (id);
+ALTER TABLE transfers ADD CONSTRAINT transfers_pkey PRIMARY KEY (id);
+ALTER TABLE account_entries ADD CONSTRAINT account_entries_pkey PRIMARY KEY (id);
+ALTER TABLE credit_cards ADD CONSTRAINT credit_cards_pkey PRIMARY KEY (account_id);
+ALTER TABLE card_statements ADD CONSTRAINT card_statements_pkey PRIMARY KEY (id);
+ALTER TABLE loans ADD CONSTRAINT loans_pkey PRIMARY KEY (id);
+ALTER TABLE loan_payments ADD CONSTRAINT loan_payments_pkey PRIMARY KEY (id);
+ALTER TABLE deposits ADD CONSTRAINT deposits_pkey PRIMARY KEY (id);
+ALTER TABLE cashback ADD CONSTRAINT cashback_pkey PRIMARY KEY (id);
+ALTER TABLE devices ADD CONSTRAINT devices_pkey PRIMARY KEY (id);
+ALTER TABLE logins ADD CONSTRAINT logins_pkey PRIMARY KEY (id);
+ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_pkey PRIMARY KEY (id);
+
+-- уникальность
+ALTER TABLE banks ADD CONSTRAINT banks_code_key UNIQUE (code);
+ALTER TABLE loan_payments ADD CONSTRAINT loan_payments_loan_id_n_key UNIQUE (loan_id, n);
+
+-- допустимые значения и проверки
+ALTER TABLE organizations ADD CONSTRAINT organizations_industry_check CHECK (industry IN ('construction', 'logistics', 'technology', 'manufacturing', 'trade', 'healthcare', 'food', 'energy', 'transport', 'media', 'software', 'engineering', 'consulting', 'agriculture', 'services'));
+ALTER TABLE clients ADD CONSTRAINT clients_sex_check CHECK (sex IN ('m', 'f'));
+ALTER TABLE clients ADD CONSTRAINT clients_channel_check CHECK (channel IN ('office', 'app', 'web', 'partner', 'salary_project'));
+ALTER TABLE clients ADD CONSTRAINT clients_role_check CHECK (role IN ('primary', 'secondary'));
+ALTER TABLE accounts ADD CONSTRAINT accounts_kind_check CHECK (kind IN ('current', 'card', 'savings', 'deposit', 'credit_card', 'loan', 'fx'));
+ALTER TABLE cards ADD CONSTRAINT cards_scheme_check CHECK (scheme IN ('mir', 'visa', 'mastercard', 'unionpay'));
+ALTER TABLE cards ADD CONSTRAINT cards_block_reason_check CHECK (block_reason IN ('lost', 'stolen', 'compromised', 'client_request'));
+ALTER TABLE card_operations ADD CONSTRAINT card_operations_kind_check CHECK (kind IN ('purchase', 'refund', 'cash', 'reversal'));
+ALTER TABLE card_operations ADD CONSTRAINT card_operations_status_check CHECK (status IN ('approved', 'declined'));
+ALTER TABLE card_operations ADD CONSTRAINT card_operations_decline_reason_check CHECK (decline_reason IN ('insufficient_funds', 'card_blocked', 'card_expired', 'invalid_cvv', 'limit_exceeded', 'suspected_fraud', 'merchant_declined'));
+ALTER TABLE transfers ADD CONSTRAINT transfers_kind_check CHECK (kind IN ('self', 'p2p', 'c2b', 'refund', 'salary', 'advance', 'income', 'cashback', 'interest', 'loan_disbursement', 'loan_payment', 'card_repayment', 'deposit', 'withdrawal', 'closing', 'fx'));
+ALTER TABLE transfers ADD CONSTRAINT transfers_rail_check CHECK (rail IN ('internal', 'sbp', 'faster_payments', 'sepa', 'sepa_instant', 'ach', 'wire', 'swift', 'pix', 'ibps', 'upi', 'zengin', 'kftc', 'fast', 'aani', 'payroll'));
+ALTER TABLE transfers ADD CONSTRAINT transfers_status_check CHECK (status IN ('completed', 'declined'));
+ALTER TABLE account_entries ADD CONSTRAINT account_entries_kind_check CHECK (kind IN ('opening', 'purchase', 'refund', 'cash', 'reversal', 'transfer_out', 'transfer_in', 'fee', 'income', 'interest', 'cashback', 'loan', 'repayment', 'closing'));
+ALTER TABLE loans ADD CONSTRAINT loans_purpose_check CHECK (purpose IN ('consumer', 'car', 'renovation', 'education', 'refinance'));
+ALTER TABLE loans ADD CONSTRAINT loans_status_check CHECK (status IN ('active', 'repaid', 'overdue', 'written_off'));
+ALTER TABLE deposits ADD CONSTRAINT deposits_status_check CHECK (status IN ('active', 'matured', 'closed_early'));
+ALTER TABLE devices ADD CONSTRAINT devices_platform_check CHECK (platform IN ('ios', 'android', 'web'));
+ALTER TABLE logins ADD CONSTRAINT logins_result_check CHECK (result IN ('success', 'wrong_password', 'blocked'));
+ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_rule_check CHECK (rule IN ('cb_base', 'new_recipient_after_self', 'dropper_pattern', 'unusual_amount', 'social_engineering'));
+ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_decision_check CHECK (decision IN ('suspend', 'refuse'));
+ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_outcome_check CHECK (outcome IN ('released', 'cancelled', 'refused'));
+
+-- внешние ключи
+ALTER TABLE merchants ADD CONSTRAINT merchants_mcc_fkey FOREIGN KEY (mcc) REFERENCES mcc (code);
+ALTER TABLE merchants ADD CONSTRAINT merchants_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
+ALTER TABLE clients ADD CONSTRAINT clients_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
+ALTER TABLE clients ADD CONSTRAINT clients_employer_id_fkey FOREIGN KEY (employer_id) REFERENCES organizations (id);
+ALTER TABLE accounts ADD CONSTRAINT accounts_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE accounts ADD CONSTRAINT accounts_bank_id_fkey FOREIGN KEY (bank_id) REFERENCES banks (id);
+ALTER TABLE cards ADD CONSTRAINT cards_account_id_fkey FOREIGN KEY (account_id) REFERENCES accounts (id);
+ALTER TABLE cards ADD CONSTRAINT cards_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE cards ADD CONSTRAINT cards_replaces_card_id_fkey FOREIGN KEY (replaces_card_id) REFERENCES cards (id);
+ALTER TABLE card_operations ADD CONSTRAINT card_operations_card_id_fkey FOREIGN KEY (card_id) REFERENCES cards (id);
+ALTER TABLE card_operations ADD CONSTRAINT card_operations_account_id_fkey FOREIGN KEY (account_id) REFERENCES accounts (id);
+ALTER TABLE card_operations ADD CONSTRAINT card_operations_merchant_id_fkey FOREIGN KEY (merchant_id) REFERENCES merchants (id);
+ALTER TABLE card_operations ADD CONSTRAINT card_operations_parent_id_fkey FOREIGN KEY (parent_id) REFERENCES card_operations (id);
+ALTER TABLE transfers ADD CONSTRAINT transfers_sender_account_id_fkey FOREIGN KEY (sender_account_id) REFERENCES accounts (id);
+ALTER TABLE transfers ADD CONSTRAINT transfers_recipient_account_id_fkey FOREIGN KEY (recipient_account_id) REFERENCES accounts (id);
+ALTER TABLE transfers ADD CONSTRAINT transfers_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES organizations (id);
+ALTER TABLE transfers ADD CONSTRAINT transfers_merchant_id_fkey FOREIGN KEY (merchant_id) REFERENCES merchants (id);
+ALTER TABLE account_entries ADD CONSTRAINT account_entries_account_id_fkey FOREIGN KEY (account_id) REFERENCES accounts (id);
+ALTER TABLE account_entries ADD CONSTRAINT account_entries_operation_id_fkey FOREIGN KEY (operation_id) REFERENCES card_operations (id);
+ALTER TABLE account_entries ADD CONSTRAINT account_entries_transfer_id_fkey FOREIGN KEY (transfer_id) REFERENCES transfers (id);
+ALTER TABLE credit_cards ADD CONSTRAINT credit_cards_account_id_fkey FOREIGN KEY (account_id) REFERENCES accounts (id);
+ALTER TABLE credit_cards ADD CONSTRAINT credit_cards_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE card_statements ADD CONSTRAINT card_statements_account_id_fkey FOREIGN KEY (account_id) REFERENCES accounts (id);
+ALTER TABLE loans ADD CONSTRAINT loans_account_id_fkey FOREIGN KEY (account_id) REFERENCES accounts (id);
+ALTER TABLE loans ADD CONSTRAINT loans_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE loan_payments ADD CONSTRAINT loan_payments_loan_id_fkey FOREIGN KEY (loan_id) REFERENCES loans (id);
+ALTER TABLE loan_payments ADD CONSTRAINT loan_payments_transfer_id_fkey FOREIGN KEY (transfer_id) REFERENCES transfers (id);
+ALTER TABLE deposits ADD CONSTRAINT deposits_account_id_fkey FOREIGN KEY (account_id) REFERENCES accounts (id);
+ALTER TABLE deposits ADD CONSTRAINT deposits_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE cashback ADD CONSTRAINT cashback_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE cashback ADD CONSTRAINT cashback_account_id_fkey FOREIGN KEY (account_id) REFERENCES accounts (id);
+ALTER TABLE cashback ADD CONSTRAINT cashback_transfer_id_fkey FOREIGN KEY (transfer_id) REFERENCES transfers (id);
+ALTER TABLE devices ADD CONSTRAINT devices_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE logins ADD CONSTRAINT logins_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE logins ADD CONSTRAINT logins_device_id_fkey FOREIGN KEY (device_id) REFERENCES devices (id);
+ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_transfer_id_fkey FOREIGN KEY (transfer_id) REFERENCES transfers (id);
+ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+
+-- индексы (внешние ключи и поиск по времени)
+CREATE INDEX merchants_mcc_idx ON merchants (mcc);
+CREATE INDEX merchants_bank_id_idx ON merchants (bank_id);
+CREATE INDEX clients_bank_id_idx ON clients (bank_id);
+CREATE INDEX clients_employer_id_idx ON clients (employer_id);
+CREATE INDEX accounts_client_id_idx ON accounts (client_id);
+CREATE INDEX accounts_bank_id_idx ON accounts (bank_id);
+CREATE INDEX cards_account_id_idx ON cards (account_id);
+CREATE INDEX cards_client_id_idx ON cards (client_id);
+CREATE INDEX cards_replaces_card_id_idx ON cards (replaces_card_id);
+CREATE INDEX card_operations_card_id_idx ON card_operations (card_id);
+CREATE INDEX card_operations_account_id_idx ON card_operations (account_id);
+CREATE INDEX card_operations_merchant_id_idx ON card_operations (merchant_id);
+CREATE INDEX card_operations_parent_id_idx ON card_operations (parent_id);
+CREATE INDEX card_operations_reference_idx ON card_operations (reference);
+CREATE INDEX transfers_sender_account_id_idx ON transfers (sender_account_id);
+CREATE INDEX transfers_recipient_account_id_idx ON transfers (recipient_account_id);
+CREATE INDEX transfers_organization_id_idx ON transfers (organization_id);
+CREATE INDEX transfers_merchant_id_idx ON transfers (merchant_id);
+CREATE INDEX account_entries_account_id_idx ON account_entries (account_id);
+CREATE INDEX account_entries_operation_id_idx ON account_entries (operation_id);
+CREATE INDEX account_entries_transfer_id_idx ON account_entries (transfer_id);
+CREATE INDEX credit_cards_client_id_idx ON credit_cards (client_id);
+CREATE INDEX card_statements_account_id_idx ON card_statements (account_id);
+CREATE INDEX loans_account_id_idx ON loans (account_id);
+CREATE INDEX loans_client_id_idx ON loans (client_id);
+CREATE INDEX loan_payments_transfer_id_idx ON loan_payments (transfer_id);
+CREATE INDEX deposits_account_id_idx ON deposits (account_id);
+CREATE INDEX deposits_client_id_idx ON deposits (client_id);
+CREATE INDEX cashback_client_id_idx ON cashback (client_id);
+CREATE INDEX cashback_account_id_idx ON cashback (account_id);
+CREATE INDEX cashback_transfer_id_idx ON cashback (transfer_id);
+CREATE INDEX devices_client_id_idx ON devices (client_id);
+CREATE INDEX logins_client_id_idx ON logins (client_id);
+CREATE INDEX logins_device_id_idx ON logins (device_id);
+CREATE INDEX fraud_checks_transfer_id_idx ON fraud_checks (transfer_id);
+CREATE INDEX fraud_checks_client_id_idx ON fraud_checks (client_id);

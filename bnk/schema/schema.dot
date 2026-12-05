@@ -1,0 +1,78 @@
+// bnk-data-v1 — карта схемы: таблицы по группам без полей, связи между таблицами (одна на пару; в справочные группы — не рисуются).
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh bnk.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_world" {
+    label=<<B>Банки и справочники</B><BR/><FONT POINT-SIZE="10">справочник: связи с ним — на картинках групп</FONT>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "banks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>banks</B><BR/>Банки</TD></TR></TABLE>>];
+    "mcc" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>mcc</B><BR/>Категории точек</TD></TR></TABLE>>];
+    "merchants" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>merchants</B><BR/>Торговые точки</TD></TR></TABLE>>];
+    "organizations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>organizations</B><BR/>Организации</TD></TR></TABLE>>];
+    "fx_rates" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fx_rates</B><BR/>Курсы валют</TD></TR></TABLE>>];
+    "key_rates" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>key_rates</B><BR/>Ключевая ставка</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_clients" {
+    label=<<B>Клиенты, счета и карты</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "clients" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>clients</B><BR/>Клиенты</TD></TR></TABLE>>];
+    "accounts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>accounts</B><BR/>Счета</TD></TR></TABLE>>];
+    "cards" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cards</B><BR/>Карты</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_money" {
+    label=<<B>Деньги</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "card_operations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>card_operations</B><BR/>Операции по картам</TD></TR></TABLE>>];
+    "transfers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>transfers</B><BR/>Переводы</TD></TR></TABLE>>];
+    "account_entries" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>account_entries</B><BR/>Проводки</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_credit" {
+    label=<<B>Кредиты</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "credit_cards" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>credit_cards</B><BR/>Кредитные карты</TD></TR></TABLE>>];
+    "card_statements" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>card_statements</B><BR/>Выписки по кредиткам</TD></TR></TABLE>>];
+    "loans" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>loans</B><BR/>Кредиты</TD></TR></TABLE>>];
+    "loan_payments" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>loan_payments</B><BR/>График платежей</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_savings" {
+    label=<<B>Сбережения и валюта</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "deposits" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>deposits</B><BR/>Вклады</TD></TR></TABLE>>];
+    "cashback" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cashback</B><BR/>Кешбэк</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_security" {
+    label=<<B>Вход и антифрод</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "devices" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>devices</B><BR/>Устройства</TD></TR></TABLE>>];
+    "logins" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>logins</B><BR/>Входы</TD></TR></TABLE>>];
+    "fraud_checks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fraud_checks</B><BR/>Проверки антифрода</TD></TR></TABLE>>];
+  }
+  "clients" -> "accounts";
+  "accounts" -> "cards";
+  "clients" -> "cards";
+  "cards" -> "card_operations";
+  "accounts" -> "card_operations";
+  "accounts" -> "transfers" [style=dashed];
+  "accounts" -> "account_entries";
+  "card_operations" -> "account_entries" [style=dashed];
+  "transfers" -> "account_entries" [style=dashed];
+  "accounts" -> "credit_cards";
+  "clients" -> "credit_cards";
+  "accounts" -> "card_statements";
+  "accounts" -> "loans";
+  "clients" -> "loans";
+  "loans" -> "loan_payments";
+  "transfers" -> "loan_payments" [style=dashed];
+  "accounts" -> "deposits";
+  "clients" -> "deposits";
+  "clients" -> "cashback";
+  "accounts" -> "cashback";
+  "transfers" -> "cashback" [style=dashed];
+  "clients" -> "devices";
+  "clients" -> "logins";
+  "devices" -> "logins";
+  "transfers" -> "fraud_checks";
+  "clients" -> "fraud_checks";
+}

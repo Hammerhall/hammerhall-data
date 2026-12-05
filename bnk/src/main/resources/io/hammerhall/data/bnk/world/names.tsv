@@ -1,0 +1,100 @@
+country	field	values
+RUS	lang	ru
+RUS	core	Кедр|Лаванда|Ромашка|Улыбка|Огонёк|Радуга|Северная звезда|Берёзовая роща|Калинка|Рябинка|Забава|Былина|Дубрава|Сосновый бор|Жемчужина|Ладья|Парус|Маяк|Причал|Гавань|Каштан|Малахит|Самоцвет|Янтарь|Сапфир|Изумруд|Колос|Нива|Пшеничка|Лукошко|Самовар|Изба|Теремок|Горница|Светлица|Подкова|Ветерок|Рассвет|Заря|Зорька|Полярная звезда|Медвежий угол|Лисья нора|Сорока|Синица|Снегирь|Журавль|Ласточка|Соловей|Кречет|Волжанка|Камская|Уральский самоцвет|Таёжная|Сибирячка|Ладога|Онега|Валдай|Алтайский мёд|Байкальская|Добрый день|Добрые руки|Своя кухня|Домашний очаг|Тёплый дом|Уютный дом|Хлебосол|Хозяюшка|Гостеприимство|Семейный|Для своих|У Палыча|У Михалыча|Пять углов|Три медведя|Три пескаря|Семь пятниц|Седьмое небо|Летний сад|Зелёный двор|Белый лист|Синяя птица|Золотой колос|Серебряный бор|Медный всадник|Старый город|Новый квартал|Набережная|Слобода|Посад|Кремлёвская|Соборная|Почтовая|Вокзальная|Садовая|Луговая|Полевая|Лесная поляна|Озёрная|Речная|Родник|Ключ|Исток|Купель|Купава|Вербена|Флокс|Пион|Астра|Фиалка|Незабудка|Магнолия|Акация|Сирень|Черёмуха|Клевер|Мята|Шалфей|Тмин|Корица|Ваниль|Имбирь|Миндаль|Фисташка|Карамель|Пряник|Ватрушка|Калач|Каравай|Бублик|Сдоба|Мёд и лён|Лён|Хмель|Солод|Квасной двор|Самобранка|Скатерть|Чайная ложка|Самоварный двор|Старая мельница|Мельница|Жернов|Плотник|Мастеровой|Умелец|Кузнец|Гончар|Ремесло|Компас|Глобус|Спутник|Орбита|Импульс|Вектор плюс|Квадрат|Пиксель|Формула|Эталон|Кварц|Гранат|Аметист|Топаз
+RUS	a	Север|Юг|Восток|Запад|Волга|Урал|Сибирь|Кама|Ока|Дон|Нева|Амур|Енисей|Байкал|Ладога|Тайга|Степь|Кедр|Гранит|Базальт|Кристалл|Вектор|Спектр|Импульс|Прогресс|Альтаир|Вега|Орион|Сириус|Полюс|Меридиан|Горизонт|Феникс|Рубин|Агат|Яшма|Оникс|Атлант|Титан|Аргон|Неон|Кварц|Эталон|Квант|Сигма|Дельта|Омега|Гамма|Зенит|Азимут|Радиус|Контур|Модуль|Профиль|Ритм|Темп|Старт|Ирбис|Соболь|Беркут
+RUS	b	Строй|Монтаж|Сервис|Логистик|Трейд|Агро|Энерго|Тех|Пром|Маш|Снаб|Проект|Консалт|Медиа|Софт|Транс|Фарм|Мед|Пищепром|Хлеб|Металл|Пласт|Текстиль|Мебель|Девелопмент|Инжиниринг|Ресурс|Капитал|Групп|Систем
+RUS	legal	ООО|АО|ООО|ООО|АО|ПАО
+RUS	org	Строй|Логистик|Тех|Пром|Трейд|Мед|Пищепром|Энерго|Транс|Медиа|Софт|Инжиниринг|Консалт|Агро|Сервис
+RUS	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+RUS	tail	|||Плюс|Инвест|Групп|Центр|Комплекс|Регион|Альянс|Холдинг|Ресурс|Стандарт|Профи|Лидер|Партнёр|Союз|Юг|Запад|Восток|Север|Сити|Мир|Эксперт
+USA	lang	en
+USA	a	Maple|Harbor|Oak|River|Golden|Silver|Pine|Cedar|Bluebird|Summit|Willow|Ivy|Copper|Granite|Meadow|Hillside|Brookside|Sunset|Lakeside|Northgate|Elm|Birch|Aspen|Red Fox|Robin|Sparrow|Lantern|Anchor|Beacon|Crescent|Prairie|Canyon|Mesa|Liberty|Pioneer|Frontier|Hometown|Main Street|Old Mill|Two Rivers|Twin Oaks|Blue Ridge|Iron Bridge|Stone Creek|Cotton|Magnolia|Juniper|Sycamore|Redwood|Bayside|Driftwood|Lighthouse|Peachtree|Cardinal|Eagle Rock|Buffalo|Coyote|Hickory|Walnut Grove
+USA	b	|||||Street|Lane|Corner|Square|Point|& Co.|Brothers|Family|Station|Junction|Hill|Valley
+USA	legal	LLC|Inc.|Corp.|Co.|LLC
+USA	org	Builders|Logistics|Technologies|Manufacturing|Trading|Health|Foods|Energy|Transport|Media|Software|Engineering|Consulting|Farms|Services
+USA	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+USA	tail	|||International|Global|Group|Partners|Holdings|Solutions|Worldwide|Associates|Alliance|United|Pacific|Atlantic|National|Continental|Metro|Prime|Premier
+GBR	lang	en
+GBR	a	Hawthorn|Copper Kettle|Kingfisher|Bramble|Thistle|Heather|Rowan|Ivy|Oakwood|Ashford|Elmstead|Fernhill|Larkspur|Bluebell|Primrose|Foxglove|Willowbrook|Millstone|Wheatsheaf|Red Lion|White Hart|Rose & Crown|Royal Oak|Swan|Crown|Anchor|Riverside|Harbourside|Castle|Abbey|Priory|Market Cross|High Street|Church Lane|Station Road|Village|Old Bakery|Clockhouse|Lamplight|Weavers|Cobbler|Tinker|Saddler|Chandler|Kettle|Teapot|Lantern|Moorland|Dales|Fenland|Cotswold|Pennine|Highland|Bay Tree|Holly|Juniper|Mulberry|Damson|Quince
+GBR	b	||||||& Sons|Lane|House|Corner|Yard|Mews|Green|Row
+GBR	legal	Ltd|Ltd|PLC|LLP|Ltd
+GBR	org	Builders|Logistics|Technologies|Manufacturing|Trading|Healthcare|Foods|Energy|Transport|Media|Software|Engineering|Consulting|Farms|Services
+GBR	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+GBR	tail	|||International|Global|Group|Partners|Holdings|Solutions|Worldwide|Associates|Alliance|United|Pacific|Atlantic|National|Continental|Metro|Prime|Premier
+DEU	lang	de
+DEU	a	Linden|Sonnen|Eichen|Berg|Wald|Rosen|Stern|Mühlen|Brunnen|Kastanien|Ahorn|Tannen|Birken|Falken|Adler|Hirsch|Löwen|Schwanen|Rhein|Main|Elb|Isar|Spree|Weser|Neckar|Alpen|See|Heide|Garten|Kirsch|Apfel|Lerchen|Finken|Bären|Fuchs|Eulen|Hafen|Brücken|Burg|Kloster
+DEU	b	hof|eck|garten|blick|brück|haus|tal|feld|weg|stube|markt|quelle|winkel|grund|höhe
+DEU	legal	GmbH|GmbH & Co. KG|AG|KG|GmbH
+DEU	org	Bau|Logistik|Technik|Werke|Handel|Gesundheit|Lebensmittel|Energie|Transport|Medien|Software|Ingenieurbau|Consulting|Agrar|Service
+DEU	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+DEU	tail	|||International|Gruppe|Partner|Holding|Service|Nord|Süd|West|Ost|Plus|Union|Zentrum
+FRA	lang	fr
+FRA	core	du Moulin|des Tilleuls|de la Gare|du Marché|Les Glycines|La Belle Époque|du Parc|des Lilas|Le Petit Pont|de l'Étoile|du Soleil|Les Acacias|La Fontaine|du Port|des Arts|Le Coin Doré|La Treille|des Vignes|du Château|Saint-Clair|des Halles|du Centre|de la Place|Le Clos|La Grange|Le Vieux Four|Les Platanes|du Canal|des Remparts|La Cigale|Le Colibri|Le Rossignol|La Mouette|Les Mimosas|La Lavande|Le Romarin|du Lac|de la Côte|Le Phare|La Ruche|Les Marronniers|du Pressoir|La Bastide|Le Mas|Les Oliviers|La Source|Le Pré Vert|Le Chêne|L'Atelier|La Boussole|Le Galet|La Dune|Le Belvédère|Les Coquelicots|La Pivoine|Le Jardin|Le Panier|La Musette|Le Petit Prince
+FRA	a	Atlantique|Rhône|Loire|Seine|Garonne|Provence|Alpine|Normandie|Lumière|Horizon|Azur|Mistral|Cévennes|Armor|Jura|Vosges|Pyrénées|Océane
+FRA	legal	SAS|SARL|SA|SAS|SARL
+FRA	org	Bâtiment|Logistique|Technologies|Industries|Négoce|Santé|Alimentaire|Énergie|Transports|Médias|Logiciels|Ingénierie|Conseil|Agricole|Services
+FRA	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+FRA	tail	|||International|Groupe|Partenaires|Holding|Ouest|Sud|Est|Nord|Plus|Union|Centre|Avenir
+ITA	lang	it
+ITA	core	Il Girasole|La Pergola|San Lorenzo|Del Ponte|La Rondine|Il Melograno|Bella Vista|Il Faro|La Lanterna|Del Borgo|Il Cortile|La Quercia|Sole e Luna|Il Tiglio|La Torre|Il Mulino|La Fontana|Il Glicine|La Piazzetta|Il Castagno|La Vigna|Il Gabbiano|La Collina|Il Ruscello|La Corte|Il Portico|Lo Scrigno|La Bottega|Il Granaio|La Cantina|Del Corso|San Giorgio|Santa Lucia|Il Leone|La Stella|Il Pino|La Rosa|Il Ciliegio|La Conchiglia|Il Veliero|La Bussola|Il Mandorlo|La Mimosa|Il Basilico|La Salvia|Il Rosmarino|La Margherita|Il Capriccio|Il Sorriso|La Dolce Vita|Al Duomo|Al Ponte Vecchio|Dei Fiori|Delle Erbe|Del Sole|Del Mare
+ITA	a	Adriatica|Tirrenica|Padana|Alpina|Appennino|Laguna|Toscana|Etrusca|Lombarda|Ligure|Sicula|Aurora|Orizzonte|Meridiana|Fenice
+ITA	legal	S.r.l.|S.p.A.|S.r.l.|S.n.c.|S.r.l.
+ITA	org	Costruzioni|Logistica|Tecnologie|Industrie|Commercio|Sanità|Alimentari|Energia|Trasporti|Media|Software|Ingegneria|Consulenze|Agricola|Servizi
+ITA	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+ITA	tail	|||International|Gruppo|Partners|Holding|Nord|Sud|Centro|Italia|Plus|Unione|Futura
+ESP	lang	es
+ESP	core	La Espiga|El Olivo|Los Naranjos|La Plaza|El Faro|Sol y Mar|La Alameda|El Molino|Las Flores|La Ermita|San Telmo|El Roble|La Fuente|Mar Azul|El Puente|La Higuera|El Almendro|Los Pinos|La Brisa|El Mirador|La Bodega|El Rincón|La Esquina|Los Arcos|La Torre|El Patio|La Huerta|El Granero|La Vela|El Ancla|La Gaviota|El Jazmín|La Azucena|El Romero|La Lavanda|El Limonero|La Parra|El Cortijo|La Masía|El Mesón Viejo|Los Robles|La Cigüeña|El Gallo Rojo|La Luna|El Sol|Los Tres Caminos|La Rambla|El Paseo|La Marina|El Buen Gusto|La Tradición|El Horno de Leña|La Peña|Los Olmos|Del Barrio
+ESP	a	Ibérica|Cantábrica|Mediterránea|Atlántica|Castellana|Andaluza|Levante|Meseta|Aurora|Horizonte|Sierra|Costa|Fénix|Alborán|Guadiana
+ESP	legal	S.L.|S.A.|S.L.|S.L.U.|S.L.
+ESP	org	Construcciones|Logística|Tecnologías|Industrias|Comercial|Salud|Alimentación|Energía|Transportes|Medios|Software|Ingeniería|Consultoría|Agrícola|Servicios
+ESP	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+ESP	tail	|||Internacional|Grupo|Socios|Holding|Norte|Sur|Centro|Levante|Plus|Unión|Integral
+BRA	lang	pt
+BRA	core	Estrela|Bem-Estar|Sol Nascente|Primavera|Ipê Amarelo|Boa Vista|Recanto|Jardim|Mar Azul|Brisa|Aurora|Serra Verde|Pôr do Sol|Cajueiro|Bom Gosto|Sabor da Terra|Pé de Serra|Beira-Mar|Bela Vista|Coqueiral|Mangueira|Jabuticaba|Pitanga|Maracujá|Girassol|Beija-Flor|Sabiá|Tucano|Arara|Bem-te-vi|Canarinho|Vitória|Esperança|Harmonia|Alegria|Paraíso|Oásis|Encontro|Cantinho|Esquina|Praça|Ponte|Farol|Âncora|Veleiro|Vila Nova|Bairro Novo|Real|Imperial|Tropical|Amazônia|Cerrado|Pantanal|Sertão|Mata Atlântica
+BRA	a	Atlântico|Tropical|Amazonas|Paraná|Ipiranga|Serra|Litoral|Planalto|Aurora|Horizonte|Cruzeiro|Brasil Central|Nordeste|Pampa|Guanabara
+BRA	legal	Ltda.|S.A.|Ltda.|EIRELI|Ltda.
+BRA	org	Construções|Logística|Tecnologia|Indústria|Comércio|Saúde|Alimentos|Energia|Transportes|Mídia|Software|Engenharia|Consultoria|Agronegócio|Serviços
+BRA	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+BRA	tail	|||Internacional|Grupo|Parceiros|Holding|Norte|Sul|Centro|Nordeste|Plus|União|Integrada
+CHN	lang	en
+CHN	a	Hua|Jin|Long|Xin|Fu|Kang|Mei|Tai|Hong|Ming|Feng|Rui|Yi|An|Bao|Sheng|He|Jia|Yun|Lian|Chang|Xiang|Hai|Shan|Tian|Yu|Qing|Rong|Hui|De
+CHN	b	xing|long|shun|an|yuan|feng|da|li|hua|cheng|kang|fu|tai|sheng|xiang|hai|mei|bao
+CHN	legal	Co., Ltd.|Co., Ltd.|Group Co., Ltd.|Trading Co., Ltd.
+CHN	org	Construction|Logistics|Technology|Industrial|Trading|Pharmaceutical|Food|Energy|Transport|Media|Software|Engineering|Consulting|Agriculture|Services
+CHN	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+CHN	tail	|||International|Global|Group|Partners|Holdings|Solutions|Worldwide|Associates|Alliance|United|Pacific|Atlantic|National|Continental|Metro|Prime|Premier
+JPN	lang	ja
+JPN	core	Sakura|Midori|Hikari|Kaede|Tsubaki|Asahi|Hoshi|Sora|Yamabuki|Matsu|Take|Ume|Kiku|Kawa|Mori|Nami|Hinata|Komorebi|Yuzu|Akane|Aoi|Shiro|Kuro|Fuku|Kotobuki|Daikoku|Ebisu|Tanuki|Kitsune|Tsuru|Kame|Hanabi|Yuki|Kumo|Kaze|Iroha|Wakaba|Momiji|Suzuran|Ajisai|Hotaru|Minato|Oka|Hamabe|Yamate|Machiya|Shimizu|Nakamachi|Kitano|Minami|Higashi|Nishi
+JPN	a	Nihon|Toho|Daiwa|Kyokuto|Seiwa|Heisei|Taiyo|Chuo|Kanto|Kansai|Hokuto|Tokai|Sanyo|Meiwa|Kowa
+JPN	legal	K.K.|Co., Ltd.|K.K.|Inc.
+JPN	org	Kensetsu|Butsuryu|Gijutsu|Kogyo|Shoji|Seiyaku|Shokuhin|Energy|Unyu|Media|Software|Engineering|Consulting|Nosan|Service
+JPN	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+JPN	tail	|||Global|International|Holdings|Partners|Nishi|Higashi|Kita|Minami|Plus|Next|Sogo
+KOR	lang	en
+KOR	core	Hanbit|Saerom|Areum|Haneul|Sarang|Doore|Bom|Nuri|Garam|Byeol|Somang|Dasol|Hayan|Mirae|Purun|Jinju|Hangyeol|Sol|Baram|Dalbit|Haenim|Narae|Gaon|Yeoreum|Gaeul|Gyeoul|Sinbi|Mindeulle|Jindallae|Muguhwa|Sonamu|Eunhaeng|Bada|Sanmaeul|Hanok|Maeul|Golmok|Jangteo|Uri|Hamkke
+KOR	a	Daehan|Hanguk|Saehan|Dong-A|Samwoo|Hanseong|Gukje|Jungang|Seohae|Donghae|Namsan|Hanil|Daewon|Taeyang|Mirae
+KOR	legal	Co., Ltd.|Corp.|Co., Ltd.|Inc.
+KOR	org	Construction|Logistics|Tech|Industrial|Trading|Pharm|Foods|Energy|Transport|Media|Soft|Engineering|Consulting|Agro|Service
+KOR	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+KOR	tail	|||International|Global|Group|Partners|Holdings|Solutions|Worldwide|Associates|Alliance|United|Pacific|Atlantic|National|Continental|Metro|Prime|Premier
+TUR	lang	tr
+TUR	core	Yıldız|Deniz|Güneş|Lale|Çınar|Ay Işığı|Bereket|Huzur|Akdeniz|Gül|Sedef|Nar|Zeytin|Kardelen|Martı|Ada|Pınar|Yaprak|Bahar|Umut|Doğa|Elif|Kervan|Lezzet|Sofra|Saray|Köşk|Konak|Han|Çarşı|Meydan|Liman|Fener|Köprü|Kale|Bağ|Bahçe|Gökkuşağı|Şafak|Seher|Mavi|Beyaz|Altın|Gümüş|Zümrüt|İnci|Mercan|Nilüfer|Menekşe|Papatya|Sümbül|Defne|Ihlamur|Kestane|Fındık|Badem|Fıstık|Lokum
+TUR	a	Anadolu|Marmara|Ege|Toros|Kapadokya|Trakya|Karadeniz|Akdeniz|Fırat|Dicle|Ufuk|Yeni|Birlik|Özgür|Doruk
+TUR	legal	A.Ş.|Ltd. Şti.|A.Ş.|Ltd. Şti.
+TUR	org	İnşaat|Lojistik|Teknoloji|Sanayi|Ticaret|Sağlık|Gıda|Enerji|Taşımacılık|Medya|Yazılım|Mühendislik|Danışmanlık|Tarım|Hizmet
+TUR	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+TUR	tail	|||Uluslararası|Grup|Global|Holding|Yatırım|Kuzey|Güney|Doğu|Batı|Plus|Birlik|Merkez
+ARE	lang	en
+ARE	core	Al Noor|Al Waha|Al Bustan|Al Manara|Al Reem|Al Safa|Al Yasmin|Al Marjan|Al Majd|Al Diyar|Al Rayyan|Al Fajr|Al Sahel|Al Qamar|Al Nakhla|Al Dana|Al Lulu|Al Zahra|Al Shams|Al Bahar|Al Sanabel|Al Khaleej|Al Fanar|Al Sidra|Al Ghaf|Al Wadi|Al Jazira|Zahrat Al Sahra|Bait Al Khair|Dar Al Salam|Nujoom|Rimal|Sahara|Oasis|Pearl|Falcon|Golden Sands|Desert Rose|Palm Grove|Blue Lagoon
+ARE	a	Emirates|Gulf|Arabian|Desert|Falcon|Oasis|Dune|Crescent|Horizon|Pearl
+ARE	legal	LLC|L.L.C.|FZE|FZ-LLC|LLC
+ARE	org	Contracting|Logistics|Technologies|Industries|General Trading|Healthcare|Foodstuff|Energy|Transport|Media|Software|Engineering|Consultancy|Agriculture|Services
+ARE	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+ARE	tail	|||International|Global|Group|Partners|Holdings|Solutions|Worldwide|Associates|Alliance|United|Pacific|Atlantic|National|Continental|Metro|Prime|Premier
+IND	lang	en
+IND	core	Shree Ganesh|Sai|Lakshmi|Om Sai|Krishna|Balaji|Annapurna|Shanti|Gayatri|Ganga|Navrang|Sagar|Durga|Mahalaxmi|Siddhi Vinayak|Royal|Jai Hind|Sri Venkateswara|Vrindavan|Surya|Jyoti|Prakash|Anand|Kaveri|Narmada|Himalaya Valley|Kesar|Chandan|Tulsi|Mogra|Gulmohar|Ashoka|Kamal|Moti|Heera|Panna|Neelam|Rangoli|Utsav|Mangal|Shubh|Swastik|Kalpana|New Bharat|Desh|Vatika|Bagh|Mahal|Darbar
+IND	a	Bharat|Hindustan|Deccan|Ganga|Indus|Kaveri|Konkan|Malabar|Sahyadri|Vindhya|Shakti|Pragati|Udaan|Navyug|Tejas
+IND	legal	Pvt. Ltd.|Pvt. Ltd.|Ltd.|LLP|Pvt. Ltd.
+IND	org	Infra|Logistics|Technologies|Industries|Traders|Pharma|Foods|Energy|Transport|Media|Softech|Engineering|Consultants|Agro|Services
+IND	ind	construction|logistics|technology|manufacturing|trade|healthcare|food|energy|transport|media|software|engineering|consulting|agriculture|services
+IND	tail	|||International|Global|Group|Partners|Holdings|Solutions|Worldwide|Associates|Alliance|United|Pacific|Atlantic|National|Continental|Metro|Prime|Premier

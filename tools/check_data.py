@@ -168,6 +168,12 @@ def main(argv):
         print('НЕТ  manifest.json в', d, '— это не папка выпуска')
         return 2
     m = json.loads((d / 'manifest.json').read_text(encoding='utf-8'))
+    unglued = sorted({q.name[:-4] for q in d.glob('*.[0-9][0-9][0-9]') if not (d / q.name[:-4]).exists()})
+    if unglued:
+        for n in unglued:
+            print('НЕТ  %s лежит частями (%s.001, …) — склейте по порядку: cat %s.??? > %s '
+                  '(Windows: copy /b %s.001 + %s.002 %s)' % (n, n, n, n, n, n, n))
+        return 1
     if exp_path is None:
         exp_path = default_expected(m)
         if exp_path is None:
