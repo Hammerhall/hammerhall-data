@@ -63,7 +63,7 @@ Graphviz — `tools/schema-svg.sh auc`; те же картинки — в вып
 | `src/main/resources/io/hammerhall/data/auc/` | словари текстов лотов (`vocab/`) |
 | `src/test/java/io/hammerhall/data/auc/` | тесты JUnit 5: общие тесты набора (`AucContractTest`), выпуск (`AucReleaseTest`: два прогона — один выпуск, продление периода), правила торгов и движка, подготовка торгов, деньги, сайт, тексты |
 | `schema/` | DDL выпуска (`schema-tables.sql`, `schema-constraints.sql`), ER-диаграмма `schema.mmd`, поля `schema-fields.md`, картинки схемы `schema*.dot` — генерируются командой `schema`; тест и CI сверяют их с генератором; `schema*.svg` — из `schema*.dot` (`tools/schema-svg.sh auc`), тест сверяет отметку sha256 |
-| `expected/` | ожидания выпуска по профилям (`auc-data-v1-small.json`, `auc-data-v1-full.json`) — для проверки скачанного выпуска |
+| `expected/` | ожидания выпуска по профилям (`auc-data-v1-small.json`, `auc-data-v1-medium.json`, `auc-data-v1-full.json`) — для проверки скачанного выпуска |
 | `pg-check.sql` | контрольные запросы для `tools/pg-check.sh` (деньги — контрольные примеры и пересчёт счетов, оплат, депозитов и отчётов комитентам; торги — сетка шагов, мягкое закрытие, повторы запросов) |
 | `pom.xml` | модуль Maven `auc-gen` (для IDE; сборка — `build.sh` в корне) |
 

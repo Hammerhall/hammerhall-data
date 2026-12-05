@@ -66,7 +66,7 @@ Graphviz — `tools/schema-svg.sh sto`; те же картинки — в вып
 | `src/main/resources/io/hammerhall/data/sto/` | справочники мира (города, категории, виды товаров, характеристики) |
 | `src/test/java/io/hammerhall/data/sto/` | тесты JUnit 5: общие тесты набора (`StoContractTest`), два прогона — один выпуск, продление периода, проверка выпуска, правила заказов и склада |
 | `schema/` | DDL выпуска (`schema-tables.sql`, `schema-constraints.sql`), ER-диаграмма `schema.mmd`, поля `schema-fields.md`, картинки схемы `schema*.dot` — генерируются командой `schema`; тест и CI сверяют их с генератором; `schema*.svg` — из `schema*.dot` (`tools/schema-svg.sh sto`), тест сверяет отметку sha256 |
-| `expected/` | ожидания выпуска по профилям (`sto-data-v1-small.json`, `sto-data-v1-full.json`) — для проверки скачанного выпуска |
+| `expected/` | ожидания выпуска по профилям (`sto-data-v1-small.json`, `sto-data-v1-medium.json`, `sto-data-v1-full.json`) — для проверки скачанного выпуска |
 | `pg-check.sql` | контрольные запросы для `tools/pg-check.sh` (цены без разрывов, ступенька НДС, смартфоны в продаже) |
 | `pom.xml` | модуль Maven `sto-gen` (для IDE; сборка — `build.sh` в корне) |
 

@@ -1,0 +1,2418 @@
+{
+ "version": "auc-data-v1",
+ "profile": "medium",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "auc-data-v1",
+  "generator": "auc-gen 0.1.0",
+  "seed": 20261018,
+  "profile": "medium",
+  "scale": "0.1",
+  "period": {
+   "from": "2025-10-01",
+   "to": "2027-10-30",
+   "now": "2027-09-01T00:00:00Z",
+   "business_timezone": "Europe/Moscow"
+  },
+  "modules": [
+   "house",
+   "people",
+   "catalog",
+   "auction",
+   "clients",
+   "money",
+   "site"
+  ],
+  "inputs": [
+   {
+    "name": "cities.tsv.gz",
+    "release": "sto-data-v1",
+    "license": "MIT",
+    "sha256_tsv": "d8bbfdf8b08a6df360922c55698e2789835b71f2d1da81c967c9ccd3a8931cee"
+   }
+  ],
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0",
+   "money": "decimal string, 2 digits, rubles",
+   "milliseconds": "separate *_ms fields, 0-999"
+  }
+ },
+ "files": [
+  {
+   "name": "departments.tsv.gz",
+   "table": "departments",
+   "rows": 6,
+   "sha256_tsv": "60df410849581b778eddf45cd9ba999310f29a024161d1ae04182a94ee7c03dd",
+   "sha256_gz_reference": "e206f01ca46113b3ed7734b41e44354b9ac91a7f75bff0c626da6c0c4d417061"
+  },
+  {
+   "name": "categories.tsv.gz",
+   "table": "categories",
+   "rows": 125,
+   "sha256_tsv": "d4d2dbdd09872a35c38dded0e2c2b6d760b0fbc2c2b04aec4ba8d5bdacde1bde",
+   "sha256_gz_reference": "bf84b41d789dabb93031ef2ff4cf0b6d278edc4af1f5dced1669ac52019d7bfe"
+  },
+  {
+   "name": "cities.tsv.gz",
+   "table": "cities",
+   "rows": 149,
+   "sha256_tsv": "ee5763a2a326cff34026179a129d2f6abae3aed3dc910c0d030da231d215a414",
+   "sha256_gz_reference": "4480d8d8bdc0fc008f85670f66f8507990990ae3cb3a803999005d72ff9590a4"
+  },
+  {
+   "name": "offices.tsv.gz",
+   "table": "offices",
+   "rows": 8,
+   "sha256_tsv": "b043d5d74119376363f3208def90d6ce2b76cecd11df2a5e2d3d0c6697ae68f1",
+   "sha256_gz_reference": "15cd2e3dd89afa53d344bb816dd7d0dc4c0970d81a48820a46dc67ee2eab5e87"
+  },
+  {
+   "name": "staff.tsv.gz",
+   "table": "staff",
+   "rows": 234,
+   "sha256_tsv": "841680e984ee6097b132fd884371a024f881cae1f50e51eb7b9993849579880e",
+   "sha256_gz_reference": "7a7f0d49bfbe0c89f3ad159fe400e30ca08e3147861d9fb17efc6d2b55dd1180"
+  },
+  {
+   "name": "increment_bands.tsv.gz",
+   "table": "increment_bands",
+   "rows": 14,
+   "sha256_tsv": "484281a46718034fdf05f447f319ee9a9b78f7d6cae06b14ab14880ca9f43452",
+   "sha256_gz_reference": "1a11265603607b95828e51146cec2fc45144f7abb9d57a33d52ff7eb2b17e934"
+  },
+  {
+   "name": "fee_schedules.tsv.gz",
+   "table": "fee_schedules",
+   "rows": 11,
+   "sha256_tsv": "30343d0e77b84dea729e5db8c6d3e2303891c279b80c35bfb1db5f422c2bdaf6",
+   "sha256_gz_reference": "670dfff594a0dd73212b51f766e7297989da6cd164721e17329074fccd7e65fd"
+  },
+  {
+   "name": "fee_tiers.tsv.gz",
+   "table": "fee_tiers",
+   "rows": 10,
+   "sha256_tsv": "cb02ad83102cb7f6e5fa830d410cdf8681b472d66cfa4dce3fa61f66099c7bac",
+   "sha256_gz_reference": "1a9ce281d2e793a36a31ae2fd2e40d2296dfc35efe1d6cc3a8075729fda40211"
+  },
+  {
+   "name": "makers.tsv.gz",
+   "table": "makers",
+   "rows": 4208,
+   "sha256_tsv": "aba23ef93946f4cc530cc0652b94679e9951f69508fa0a642306838c0dedce2e",
+   "sha256_gz_reference": "f5fbbc30d6f128eaa153d348abaa573db1224305ff1985bc00b7aae7b63dbc60"
+  },
+  {
+   "name": "items.tsv.gz",
+   "table": "items",
+   "rows": 136857,
+   "sha256_tsv": "1348d29fd92b250b6b247265af985b3b35e3eb5c70901d21f10896d429d82d8d",
+   "sha256_gz_reference": "0d1cd16fdbbda131799a8ba827e789ab4bc0b4e5b35e625775d5b8030c98e4f6"
+  },
+  {
+   "name": "provenance.tsv.gz",
+   "table": "provenance",
+   "rows": 112349,
+   "sha256_tsv": "0462d6cc69d48758af2ad2ceb6ed0c05739e9072da8b3a5baf2f9dc23f0be9ec",
+   "sha256_gz_reference": "8989b1f8ebcd55ffe33df898edb984759275ac7b442c11fcae13d1e8dddd91e7"
+  },
+  {
+   "name": "consignments.tsv.gz",
+   "table": "consignments",
+   "rows": 29009,
+   "sha256_tsv": "599365545bb01cc456cfc4879933be8a4729491f312ca408f6d633512f5461e7",
+   "sha256_gz_reference": "41636b47796310d1a3547dd3407895a34fd73e580401bf904b2e11de8bdf04a1"
+  },
+  {
+   "name": "consignment_items.tsv.gz",
+   "table": "consignment_items",
+   "rows": 130048,
+   "sha256_tsv": "4a836b59e6bdcff37e9636530ca65f79696fafec5f3cb13edd516e56d36826e7",
+   "sha256_gz_reference": "aa5f9ad1a9897cbfcd908013e7ac33a436bc69e2a0e2e3b2106e6a9d170abdf8"
+  },
+  {
+   "name": "clients.tsv.gz",
+   "table": "clients",
+   "rows": 72766,
+   "sha256_tsv": "aadea2ece0de40dad9c63aeb257f6faaa5e32321996d2f5eb0537297dd8135b4",
+   "sha256_gz_reference": "a93cc71dc3ba04ddd2280d34d08e88beca9ed8e238563070857b8154dc5570ec"
+  },
+  {
+   "name": "sales.tsv.gz",
+   "table": "sales",
+   "rows": 982,
+   "sha256_tsv": "eb8354d2da65356f36bc3f815ccc27f0334d543e5b27884ea48a4a907cf1a2ae",
+   "sha256_gz_reference": "32e1254cf30507e6973dccb54612cfc4208c762f4958688389afd0a5c3bce273"
+  },
+  {
+   "name": "sale_sessions.tsv.gz",
+   "table": "sale_sessions",
+   "rows": 111,
+   "sha256_tsv": "58c85b8dcc6c3fd16a0b3581383a9e32bbc5cbef385a7b91e6f4410949eb9652",
+   "sha256_gz_reference": "f0be5c1940e6cb4689846fdaa54ae651a91940e699a0815d693b4072e2c07392"
+  },
+  {
+   "name": "lots.tsv.gz",
+   "table": "lots",
+   "rows": 140660,
+   "sha256_tsv": "75501431323e63c08429dd1e5e38bcbe7463a409d2344900643459b2ba516fbe",
+   "sha256_gz_reference": "c385bdb336dcdcbe816afb45846251887391d7f6cd3cd3c5107e9a38d774b8ba"
+  },
+  {
+   "name": "registrations.tsv.gz",
+   "table": "registrations",
+   "rows": 500414,
+   "sha256_tsv": "b7d6ff0ca1ff5ab801476131b566a8d14d25063f932ed513a22340923d3e0dca",
+   "sha256_gz_reference": "c0ecdbc25a3e5d68384ca7a63f8b562c20c4c4a4346f193d906c8af095eee9f5"
+  },
+  {
+   "name": "bid_orders.tsv.gz",
+   "table": "bid_orders",
+   "rows": 252396,
+   "sha256_tsv": "7527aa6ad939d0fed938c24f4e101b737c30e2815f79a299bac4f24fdbbb2f79",
+   "sha256_gz_reference": "ce19bc4bffca4b6b0a8cbeb2c9b8ae6a27583513e70fcc5c304eaa9e5011802d"
+  },
+  {
+   "name": "bids.tsv.gz",
+   "table": "bids",
+   "rows": 850175,
+   "sha256_tsv": "c6cde37ad398cc65977e1ec23391fa64fb5a0fc62154a597555f65d5dd875afe",
+   "sha256_gz_reference": "c748969f21128bb6e4668eba81cec268226c14348c6ed3eaa56930b268539e38"
+  },
+  {
+   "name": "lot_events.tsv.gz",
+   "table": "lot_events",
+   "rows": 582111,
+   "sha256_tsv": "82d8a02d4d64c15df06349b6b29ee655e386321d1101a0594a2667facab2d5fa",
+   "sha256_gz_reference": "ecba78dd759b20ee5260205cc2201f6f972e0833fe3218ec5adb8ec93327f97f"
+  },
+  {
+   "name": "item_status_log.tsv.gz",
+   "table": "item_status_log",
+   "rows": 795112,
+   "sha256_tsv": "c1881703d0f487f18a7d775ff961846da300938daa39e4fc4b6e09e38ce76fd0",
+   "sha256_gz_reference": "42cbf2ab7b815742a3c07bf73abbeb383da19d63ca84e65192d54854d3228eb5"
+  },
+  {
+   "name": "invoices.tsv.gz",
+   "table": "invoices",
+   "rows": 76287,
+   "sha256_tsv": "7fcf3af7444aebdf94c84ffbd6bacde1bf7e25f9f947ba8bd883ea8d7952d6cd",
+   "sha256_gz_reference": "ea0cceb0b8c23afef371930c699ead23ab070302bb23a670ee36398358040497"
+  },
+  {
+   "name": "invoice_lines.tsv.gz",
+   "table": "invoice_lines",
+   "rows": 104915,
+   "sha256_tsv": "c684c531bac720fe38945efcd66ffe37e74d48cdd6acf8073b73461b388ed9b4",
+   "sha256_gz_reference": "476653d55d447a6712c4154b701f87038363127f22ca40eb653820cd14ed6606"
+  },
+  {
+   "name": "payments.tsv.gz",
+   "table": "payments",
+   "rows": 164114,
+   "sha256_tsv": "a48e7909275b22be52ca8e40395cb7e566071febc6523a6687eb44c0af761cbc",
+   "sha256_gz_reference": "d4e3dffa55338aa6339d8891e699d04458fbfdc4bbfd7f5150ca4e0419f5130d"
+  },
+  {
+   "name": "settlements.tsv.gz",
+   "table": "settlements",
+   "rows": 109892,
+   "sha256_tsv": "7baf6026e73b44b8817aac17fb69281c71fb4c779f90213595811fe8f4b263ce",
+   "sha256_gz_reference": "5cd41ac6c7d50a7fd705b84b1c23052d776649c56b3422c27d83ce99352d5dbf"
+  },
+  {
+   "name": "settlement_lines.tsv.gz",
+   "table": "settlement_lines",
+   "rows": 138011,
+   "sha256_tsv": "10214a3399ba6ca84110f090b1fbbebffc91a5984e3093e587bdbe0769269bfd",
+   "sha256_gz_reference": "d2417ac7574b655a7ab63d2d98e5175a909872322199dcd057bae7ea8006e7e0"
+  },
+  {
+   "name": "watchlist.tsv.gz",
+   "table": "watchlist",
+   "rows": 340199,
+   "sha256_tsv": "6917400972ac82345354b23532994eadbfe68e48cb97e8dbd7b1c94f37ee12ef",
+   "sha256_gz_reference": "bbd96d86f32383d302db1eae8087c61649f325ee08fbfafc45e3e59fae4dc776"
+  },
+  {
+   "name": "sessions.tsv.gz",
+   "table": "sessions",
+   "rows": 869170,
+   "sha256_tsv": "18a27b778923666fcbcb3dc3adf3c8c837e694260bb8f66dda8eef782f62210e",
+   "sha256_gz_reference": "c44e6329057446bcb05f88e1a9409b403df648d380fdd85a7d5f48b30efda296"
+  },
+  {
+   "name": "session_events.tsv.gz",
+   "table": "session_events",
+   "rows": 5932043,
+   "sha256_tsv": "228ca2b8a67eb3702db9a4c469763f00b4bdf6c364cc8de299f41fbe6d61461a",
+   "sha256_gz_reference": "075c4184121d3331ebdbba381de5138fe766882c02bad0cb434a8173fb77eda0"
+  },
+  {
+   "name": "notifications.tsv.gz",
+   "table": "notifications",
+   "rows": 1985368,
+   "sha256_tsv": "0a116b47e1ecab444b53db11c7a3e6ce07a3d54078cfac05bf2596ba42f8054d",
+   "sha256_gz_reference": "d7b05c7aed68a56c1da8c6619d729878af1d6e67d12e1220a637ae3d88b1e00e"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "5ce64c2bc2e949427c77611f07a12b0a1e27586421edfe7c7975ffea2cfb09bd"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "79b7e5fafe2a8085b3f142172fe0516afe42dad0afc6bbc0f4adc2a7c9e517e6"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "0f559dc10ebcfe424a2a9de853072be6a906d0ab57ed0362fbf38c06f3f78332"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "c099f6f92d7c257d4ba3e55e9cef07447e451b1e5b8bf54e519e3f2f951bb0bd"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "f7c3a0e7fe2fe80b9b485d9791c219f79bea6686873e4ffa41164482030c6cb8"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "98d86267cd21412d1956d39c853521b1f1c6227962cfba87cf8293f2b6540808"
+  },
+  {
+   "name": "schema-house.svg",
+   "sha256": "62fed95ae89af45d13f0ee5911af6984fb24811a0e7a749436df9375899e5b29"
+  },
+  {
+   "name": "schema-catalog.svg",
+   "sha256": "94115729c4904f72b6d5618f8749333742866daad1e7ff6ea0d92dfad854fb1e"
+  },
+  {
+   "name": "schema-clients.svg",
+   "sha256": "5f0399e47e62e8f48ba526e422a055e5a974633b54684cc854aba5d0abfbec12"
+  },
+  {
+   "name": "schema-auction.svg",
+   "sha256": "5d2c207404a47debda92ae5f845e7a501cee5e6a3dfcfe64241198c9f970dfb1"
+  },
+  {
+   "name": "schema-money.svg",
+   "sha256": "140b6e1adf0f8e0c17226a4a1b3a9e3d227ac7823478f3948bcbabdc70e0b12c"
+  },
+  {
+   "name": "schema-site.svg",
+   "sha256": "18531a8cbb402b752c31ed7a8fc24d0406a507274022510a2f07e3bc6a8543fd"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "categories",
+   "op": "nulls",
+   "column": "parent_id",
+   "value": 26
+  },
+  {
+   "table": "categories",
+   "op": "distinct",
+   "column": "department_id",
+   "value": 6
+  },
+  {
+   "table": "cities",
+   "op": "sum",
+   "column": "population",
+   "scale": 0,
+   "value": "61157500"
+  },
+  {
+   "table": "offices",
+   "op": "nulls",
+   "column": "closed_on",
+   "value": 8
+  },
+  {
+   "table": "staff",
+   "op": "nulls",
+   "column": "department_id",
+   "value": 113
+  },
+  {
+   "table": "staff",
+   "op": "nulls",
+   "column": "left_on",
+   "value": 208
+  },
+  {
+   "table": "staff",
+   "op": "distinct",
+   "column": "role",
+   "value": 7
+  },
+  {
+   "table": "staff",
+   "op": "count_eq",
+   "column": "role",
+   "arg": "specialist",
+   "value": 113
+  },
+  {
+   "table": "staff",
+   "op": "count_eq",
+   "column": "role",
+   "arg": "auctioneer",
+   "value": 11
+  },
+  {
+   "table": "staff",
+   "op": "min",
+   "column": "hired_on",
+   "value": "2006-07-28"
+  },
+  {
+   "table": "staff",
+   "op": "max",
+   "column": "hired_on",
+   "value": "2027-07-06"
+  },
+  {
+   "table": "increment_bands",
+   "op": "sum",
+   "column": "from_amount",
+   "scale": 2,
+   "value": "21110000.00"
+  },
+  {
+   "table": "increment_bands",
+   "op": "sum",
+   "column": "step",
+   "scale": 2,
+   "value": "1944400.00"
+  },
+  {
+   "table": "fee_schedules",
+   "op": "nulls",
+   "column": "department_id",
+   "value": 10
+  },
+  {
+   "table": "fee_schedules",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 10
+  },
+  {
+   "table": "fee_schedules",
+   "op": "nulls",
+   "column": "rate_pct",
+   "value": 5
+  },
+  {
+   "table": "fee_schedules",
+   "op": "sum",
+   "column": "fixed_amount",
+   "scale": 2,
+   "value": "550.00"
+  },
+  {
+   "table": "fee_schedules",
+   "op": "nulls",
+   "column": "fixed_amount",
+   "value": 9
+  },
+  {
+   "table": "fee_tiers",
+   "op": "sum",
+   "column": "from_amount",
+   "scale": 2,
+   "value": "47330000.00"
+  },
+  {
+   "table": "fee_tiers",
+   "op": "sum",
+   "column": "rate_pct",
+   "scale": 3,
+   "value": "167.000"
+  },
+  {
+   "table": "makers",
+   "op": "nulls",
+   "column": "first_name",
+   "value": 1503
+  },
+  {
+   "table": "makers",
+   "op": "nulls",
+   "column": "patronymic",
+   "value": 2759
+  },
+  {
+   "table": "makers",
+   "op": "nulls",
+   "column": "last_name",
+   "value": 1503
+  },
+  {
+   "table": "makers",
+   "op": "nulls",
+   "column": "active_to",
+   "value": 608
+  },
+  {
+   "table": "makers",
+   "op": "nulls",
+   "column": "city_ru",
+   "value": 158
+  },
+  {
+   "table": "makers",
+   "op": "nulls",
+   "column": "school_ru",
+   "value": 2248
+  },
+  {
+   "table": "makers",
+   "op": "nulls",
+   "column": "specialty_ru",
+   "value": 0
+  },
+  {
+   "table": "makers",
+   "op": "nulls",
+   "column": "mark_ru",
+   "value": 0
+  },
+  {
+   "table": "makers",
+   "op": "count_eq",
+   "column": "tier",
+   "arg": "A",
+   "value": 124
+  },
+  {
+   "table": "makers",
+   "op": "distinct",
+   "column": "kind",
+   "value": 20
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "decline_reason",
+   "value": 128150
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "maker_id",
+   "value": 29942
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "dating_ru",
+   "value": 0
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "year_from",
+   "value": 0
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "year_to",
+   "value": 0
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "origin_place_ru",
+   "value": 5520
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "material_ru",
+   "value": 16234
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "technique_ru",
+   "value": 22873
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "height_mm",
+   "value": 49774
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "width_mm",
+   "value": 62221
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "depth_mm",
+   "value": 129633
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "diameter_mm",
+   "value": 110101
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "weight_g",
+   "value": 99317
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "metal_fineness",
+   "value": 103574
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "signed",
+   "value": 34513
+  },
+  {
+   "table": "items",
+   "op": "count_eq",
+   "column": "accepted",
+   "arg": "f",
+   "value": 8707
+  },
+  {
+   "table": "items",
+   "op": "count_eq",
+   "column": "attribution",
+   "arg": "by",
+   "value": 104094
+  },
+  {
+   "table": "items",
+   "op": "count_eq",
+   "column": "attribution",
+   "arg": "unknown",
+   "value": 29942
+  },
+  {
+   "table": "items",
+   "op": "distinct",
+   "column": "consignor_id",
+   "value": 13206
+  },
+  {
+   "table": "items",
+   "op": "distinct",
+   "column": "maker_id",
+   "value": 3950
+  },
+  {
+   "table": "items",
+   "op": "min",
+   "column": "received_at",
+   "scale": 0,
+   "value": "1748865469"
+  },
+  {
+   "table": "items",
+   "op": "max",
+   "column": "received_at",
+   "scale": 0,
+   "value": "1819728261"
+  },
+  {
+   "table": "items",
+   "op": "sum",
+   "column": "pieces",
+   "scale": 0,
+   "value": "1355792"
+  },
+  {
+   "table": "items",
+   "op": "count_eq",
+   "column": "office_id",
+   "arg": "1",
+   "value": 72689
+  },
+  {
+   "table": "provenance",
+   "op": "nulls",
+   "column": "year_from",
+   "value": 3981
+  },
+  {
+   "table": "provenance",
+   "op": "nulls",
+   "column": "year_to",
+   "value": 3981
+  },
+  {
+   "table": "provenance",
+   "op": "nulls",
+   "column": "place_ru",
+   "value": 6307
+  },
+  {
+   "table": "provenance",
+   "op": "nulls",
+   "column": "owner_name_ru",
+   "value": 42648
+  },
+  {
+   "table": "provenance",
+   "op": "distinct",
+   "column": "item_id",
+   "value": 67893
+  },
+  {
+   "table": "provenance",
+   "op": "distinct",
+   "column": "kind",
+   "value": 8
+  },
+  {
+   "table": "consignments",
+   "op": "nulls",
+   "column": "commission_rate",
+   "value": 28665
+  },
+  {
+   "table": "consignment_items",
+   "op": "sum",
+   "column": "agreed_low",
+   "scale": 2,
+   "value": "5477438600.00"
+  },
+  {
+   "table": "consignment_items",
+   "op": "sum",
+   "column": "agreed_high",
+   "scale": 2,
+   "value": "8755154300.00"
+  },
+  {
+   "table": "consignment_items",
+   "op": "sum",
+   "column": "agreed_reserve",
+   "scale": 2,
+   "value": "3912681150.00"
+  },
+  {
+   "table": "consignment_items",
+   "op": "nulls",
+   "column": "agreed_reserve",
+   "value": 23154
+  },
+  {
+   "table": "consignment_items",
+   "op": "nulls",
+   "column": "ended_at",
+   "value": 16758
+  },
+  {
+   "table": "consignment_items",
+   "op": "nulls",
+   "column": "outcome",
+   "value": 16758
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "first_name",
+   "value": 4407
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "patronymic",
+   "value": 17870
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "last_name",
+   "value": 4407
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "company_name",
+   "value": 68359
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "gender",
+   "value": 4407
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "birth_year",
+   "value": 4407
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "verified_at",
+   "value": 8511
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "enhanced_verified_at",
+   "value": 72531
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "blocked_at",
+   "value": 69615
+  },
+  {
+   "table": "clients",
+   "op": "nulls",
+   "column": "block_reason",
+   "value": 69615
+  },
+  {
+   "table": "clients",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "company",
+   "value": 4407
+  },
+  {
+   "table": "clients",
+   "op": "count_eq",
+   "column": "is_dealer",
+   "arg": "t",
+   "value": 549
+  },
+  {
+   "table": "clients",
+   "op": "count_eq",
+   "column": "language",
+   "arg": "en",
+   "value": 2868
+  },
+  {
+   "table": "clients",
+   "op": "count_eq",
+   "column": "marketing_consent",
+   "arg": "t",
+   "value": 47322
+  },
+  {
+   "table": "clients",
+   "op": "count_eq",
+   "column": "block_reason",
+   "arg": "non_payment",
+   "value": 2987
+  },
+  {
+   "table": "clients",
+   "op": "count_eq",
+   "column": "block_reason",
+   "arg": "shill_suspected",
+   "value": 31
+  },
+  {
+   "table": "clients",
+   "op": "count_eq",
+   "column": "block_reason",
+   "arg": "own_request",
+   "value": 133
+  },
+  {
+   "table": "clients",
+   "op": "distinct",
+   "column": "city_id",
+   "value": 141
+  },
+  {
+   "table": "clients",
+   "op": "min",
+   "column": "registered_at",
+   "scale": 0,
+   "value": "1325403133"
+  },
+  {
+   "table": "clients",
+   "op": "max",
+   "column": "registered_at",
+   "scale": 0,
+   "value": "1819745212"
+  },
+  {
+   "table": "clients",
+   "op": "sum",
+   "column": "birth_year",
+   "scale": 0,
+   "value": "134830721"
+  },
+  {
+   "table": "sales",
+   "op": "nulls",
+   "column": "published_at",
+   "value": 90
+  },
+  {
+   "table": "sales",
+   "op": "nulls",
+   "column": "bidding_opens_at",
+   "value": 90
+  },
+  {
+   "table": "sales",
+   "op": "nulls",
+   "column": "preview_from",
+   "value": 852
+  },
+  {
+   "table": "sales",
+   "op": "nulls",
+   "column": "preview_to",
+   "value": 852
+  },
+  {
+   "table": "sales",
+   "op": "nulls",
+   "column": "ends_at",
+   "value": 105
+  },
+  {
+   "table": "sales",
+   "op": "nulls",
+   "column": "lots_per_group",
+   "value": 130
+  },
+  {
+   "table": "sales",
+   "op": "nulls",
+   "column": "group_interval_s",
+   "value": 130
+  },
+  {
+   "table": "sales",
+   "op": "nulls",
+   "column": "extension_window_s",
+   "value": 130
+  },
+  {
+   "table": "sales",
+   "op": "nulls",
+   "column": "extension_s",
+   "value": 130
+  },
+  {
+   "table": "sales",
+   "op": "nulls",
+   "column": "extension_cap_s",
+   "value": 130
+  },
+  {
+   "table": "sale_sessions",
+   "op": "nulls",
+   "column": "ended_at",
+   "value": 2
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "previous_lot_id",
+   "value": 119391
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "session_no",
+   "value": 137555
+  },
+  {
+   "table": "lots",
+   "op": "sum",
+   "column": "low_estimate",
+   "scale": 2,
+   "value": "5836613600.00"
+  },
+  {
+   "table": "lots",
+   "op": "sum",
+   "column": "high_estimate",
+   "scale": 2,
+   "value": "9407181300.00"
+  },
+  {
+   "table": "lots",
+   "op": "sum",
+   "column": "starting_price",
+   "scale": 2,
+   "value": "3943988450.00"
+  },
+  {
+   "table": "lots",
+   "op": "sum",
+   "column": "reserve",
+   "scale": 2,
+   "value": "4196483250.00"
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "reserve",
+   "value": 24249
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "closes_at_planned",
+   "value": 3105
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "opened_at",
+   "value": 530
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "closed_at",
+   "value": 4085
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "closed_ms",
+   "value": 4085
+  },
+  {
+   "table": "lots",
+   "op": "sum",
+   "column": "hammer_price",
+   "scale": 2,
+   "value": "4094634900.00"
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "hammer_price",
+   "value": 40280
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "winning_bid_id",
+   "value": 40280
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "buyer_registration_id",
+   "value": 37314
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "underbidder_registration_id",
+   "value": 48864
+  },
+  {
+   "table": "lots",
+   "op": "sum",
+   "column": "after_sale_price",
+   "scale": 2,
+   "value": "194826600.00"
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "after_sale_price",
+   "value": 137694
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "after_sale_at",
+   "value": 137694
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "withdrawn_at",
+   "value": 139329
+  },
+  {
+   "table": "lots",
+   "op": "nulls",
+   "column": "withdrawn_by",
+   "value": 139329
+  },
+  {
+   "table": "lots",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "sold",
+   "value": 100380
+  },
+  {
+   "table": "lots",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "bought_in",
+   "value": 33229
+  },
+  {
+   "table": "lots",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "withdrawn",
+   "value": 1331
+  },
+  {
+   "table": "lots",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "sold_after_sale",
+   "value": 2966
+  },
+  {
+   "table": "lots",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "open",
+   "value": 2754
+  },
+  {
+   "table": "lots",
+   "op": "sum",
+   "column": "extensions",
+   "scale": 0,
+   "value": "76401"
+  },
+  {
+   "table": "lots",
+   "op": "sum",
+   "column": "bid_count",
+   "scale": 0,
+   "value": "803619"
+  },
+  {
+   "table": "lots",
+   "op": "max",
+   "column": "bid_count",
+   "scale": 0,
+   "value": "46"
+  },
+  {
+   "table": "lots",
+   "op": "min",
+   "column": "published_at",
+   "scale": 0,
+   "value": "1759334400"
+  },
+  {
+   "table": "lots",
+   "op": "max",
+   "column": "closed_at",
+   "scale": 0,
+   "value": "1819730272"
+  },
+  {
+   "table": "registrations",
+   "op": "nulls",
+   "column": "decided_at",
+   "value": 21
+  },
+  {
+   "table": "registrations",
+   "op": "nulls",
+   "column": "decided_by_id",
+   "value": 479617
+  },
+  {
+   "table": "registrations",
+   "op": "nulls",
+   "column": "reject_reason",
+   "value": 492165
+  },
+  {
+   "table": "registrations",
+   "op": "sum",
+   "column": "bid_limit",
+   "scale": 2,
+   "value": "95064000000.00"
+  },
+  {
+   "table": "registrations",
+   "op": "nulls",
+   "column": "bid_limit",
+   "value": 183534
+  },
+  {
+   "table": "registrations",
+   "op": "nulls",
+   "column": "premium_approved_at",
+   "value": 500172
+  },
+  {
+   "table": "registrations",
+   "op": "sum",
+   "column": "deposit_required",
+   "scale": 2,
+   "value": "142575000.00"
+  },
+  {
+   "table": "registrations",
+   "op": "nulls",
+   "column": "deposit_required",
+   "value": 500172
+  },
+  {
+   "table": "bid_orders",
+   "op": "nulls",
+   "column": "replaces_id",
+   "value": 252395
+  },
+  {
+   "table": "bid_orders",
+   "op": "sum",
+   "column": "max_amount",
+   "scale": 2,
+   "value": "8016849300.00"
+  },
+  {
+   "table": "bid_orders",
+   "op": "nulls",
+   "column": "max_amount",
+   "value": 302
+  },
+  {
+   "table": "bid_orders",
+   "op": "nulls",
+   "column": "revision_reason",
+   "value": 252395
+  },
+  {
+   "table": "bid_orders",
+   "op": "nulls",
+   "column": "ended_at",
+   "value": 499
+  },
+  {
+   "table": "bid_orders",
+   "op": "nulls",
+   "column": "phone_outcome",
+   "value": 251700
+  },
+  {
+   "table": "bid_orders",
+   "op": "nulls",
+   "column": "clerk_id",
+   "value": 251700
+  },
+  {
+   "table": "bids",
+   "op": "nulls",
+   "column": "registration_id",
+   "value": 1304
+  },
+  {
+   "table": "bids",
+   "op": "nulls",
+   "column": "bid_order_id",
+   "value": 335486
+  },
+  {
+   "table": "bids",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "31558810683.00"
+  },
+  {
+   "table": "bids",
+   "op": "nulls",
+   "column": "reject_reason",
+   "value": 803619
+  },
+  {
+   "table": "bids",
+   "op": "nulls",
+   "column": "request_key",
+   "value": 518749
+  },
+  {
+   "table": "bids",
+   "op": "nulls",
+   "column": "clerk_id",
+   "value": 841496
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "accepted",
+   "arg": "t",
+   "value": 803619
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "manual",
+   "value": 336005
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "max",
+   "value": 250895
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "auto",
+   "value": 258003
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "absentee",
+   "value": 3968
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "vendor",
+   "value": 1304
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "channel",
+   "arg": "online",
+   "value": 840324
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "channel",
+   "arg": "room",
+   "value": 2756
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "channel",
+   "arg": "phone",
+   "value": 2184
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "reject_reason",
+   "arg": "duplicate",
+   "value": 1505
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "reject_reason",
+   "arg": "race_lost",
+   "value": 672
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "reject_reason",
+   "arg": "after_close",
+   "value": 273
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "reject_reason",
+   "arg": "tied",
+   "value": 26597
+  },
+  {
+   "table": "bids",
+   "op": "count_eq",
+   "column": "extended_close",
+   "arg": "t",
+   "value": 76401
+  },
+  {
+   "table": "bids",
+   "op": "min",
+   "column": "placed_at",
+   "scale": 0,
+   "value": "1759604391"
+  },
+  {
+   "table": "bids",
+   "op": "max",
+   "column": "placed_at",
+   "scale": 0,
+   "value": "1819756547"
+  },
+  {
+   "table": "lot_events",
+   "op": "nulls",
+   "column": "bid_id",
+   "value": 324264
+  },
+  {
+   "table": "lot_events",
+   "op": "nulls",
+   "column": "new_close_at",
+   "value": 505710
+  },
+  {
+   "table": "lot_events",
+   "op": "nulls",
+   "column": "new_close_ms",
+   "value": 505710
+  },
+  {
+   "table": "lot_events",
+   "op": "sum",
+   "column": "price",
+   "scale": 2,
+   "value": "6289638900.00"
+  },
+  {
+   "table": "lot_events",
+   "op": "nulls",
+   "column": "price",
+   "value": 397699
+  },
+  {
+   "table": "lot_events",
+   "op": "nulls",
+   "column": "staff_id",
+   "value": 570861
+  },
+  {
+   "table": "lot_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "extended",
+   "value": 76401
+  },
+  {
+   "table": "lot_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "extension_capped",
+   "value": 0
+  },
+  {
+   "table": "lot_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "reserve_met",
+   "value": 81066
+  },
+  {
+   "table": "lot_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "fair_warning",
+   "value": 2982
+  },
+  {
+   "table": "lot_events",
+   "op": "max",
+   "column": "seq",
+   "scale": 0,
+   "value": "23"
+  },
+  {
+   "table": "item_status_log",
+   "op": "nulls",
+   "column": "lot_id",
+   "value": 275320
+  },
+  {
+   "table": "item_status_log",
+   "op": "nulls",
+   "column": "consignment_id",
+   "value": 145555
+  },
+  {
+   "table": "item_status_log",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "buyer_default",
+   "value": 3796
+  },
+  {
+   "table": "item_status_log",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "reoffer_planned",
+   "value": 23230
+  },
+  {
+   "table": "item_status_log",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "returned",
+   "value": 14361
+  },
+  {
+   "table": "item_status_log",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "released",
+   "value": 97540
+  },
+  {
+   "table": "item_status_log",
+   "op": "max",
+   "column": "seq",
+   "scale": 0,
+   "value": "21"
+  },
+  {
+   "table": "invoices",
+   "op": "sum",
+   "column": "hammer_total",
+   "scale": 2,
+   "value": "4320444300.00"
+  },
+  {
+   "table": "invoices",
+   "op": "sum",
+   "column": "premium_total",
+   "scale": 2,
+   "value": "997352936.00"
+  },
+  {
+   "table": "invoices",
+   "op": "sum",
+   "column": "platform_fee_total",
+   "scale": 2,
+   "value": "4957225.00"
+  },
+  {
+   "table": "invoices",
+   "op": "sum",
+   "column": "vat_total",
+   "scale": 2,
+   "value": "218418941.41"
+  },
+  {
+   "table": "invoices",
+   "op": "sum",
+   "column": "total",
+   "scale": 2,
+   "value": "5541173402.41"
+  },
+  {
+   "table": "invoices",
+   "op": "sum",
+   "column": "late_fee",
+   "scale": 2,
+   "value": "5362097.55"
+  },
+  {
+   "table": "invoices",
+   "op": "sum",
+   "column": "paid_total",
+   "scale": 2,
+   "value": "5379160491.77"
+  },
+  {
+   "table": "invoices",
+   "op": "nulls",
+   "column": "paid_at",
+   "value": 4598
+  },
+  {
+   "table": "invoices",
+   "op": "nulls",
+   "column": "cancelled_at",
+   "value": 72467
+  },
+  {
+   "table": "invoices",
+   "op": "nulls",
+   "column": "cancel_reason",
+   "value": 72467
+  },
+  {
+   "table": "invoices",
+   "op": "nulls",
+   "column": "related_invoice_id",
+   "value": 74781
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "sale",
+   "value": 71815
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "after_sale",
+   "value": 2966
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "second_chance",
+   "value": 404
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "shortfall",
+   "value": 973
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "reissue",
+   "value": 129
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "issued",
+   "value": 618
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "part_paid",
+   "value": 1
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "paid",
+   "value": 71689
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "overdue",
+   "value": 159
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "cancelled",
+   "value": 3820
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "cancel_reason",
+   "arg": "non_payment",
+   "value": 3691
+  },
+  {
+   "table": "invoices",
+   "op": "count_eq",
+   "column": "cancel_reason",
+   "arg": "house_error",
+   "value": 129
+  },
+  {
+   "table": "invoices",
+   "op": "min",
+   "column": "issued_at",
+   "scale": 0,
+   "value": "1760289249"
+  },
+  {
+   "table": "invoices",
+   "op": "max",
+   "column": "issued_at",
+   "scale": 0,
+   "value": "1819748693"
+  },
+  {
+   "table": "invoices",
+   "op": "max",
+   "column": "number",
+   "value": "INV-2027-028197"
+  },
+  {
+   "table": "invoice_lines",
+   "op": "sum",
+   "column": "price",
+   "scale": 2,
+   "value": "4320444300.00"
+  },
+  {
+   "table": "invoice_lines",
+   "op": "sum",
+   "column": "premium",
+   "scale": 2,
+   "value": "997352936.00"
+  },
+  {
+   "table": "invoice_lines",
+   "op": "sum",
+   "column": "platform_fee",
+   "scale": 2,
+   "value": "4957225.00"
+  },
+  {
+   "table": "invoice_lines",
+   "op": "sum",
+   "column": "vat",
+   "scale": 2,
+   "value": "218418941.41"
+  },
+  {
+   "table": "invoice_lines",
+   "op": "sum",
+   "column": "line_total",
+   "scale": 2,
+   "value": "5541173402.41"
+  },
+  {
+   "table": "invoice_lines",
+   "op": "count_eq",
+   "column": "vat_rate",
+   "arg": "20",
+   "value": 12981
+  },
+  {
+   "table": "invoice_lines",
+   "op": "count_eq",
+   "column": "vat_rate",
+   "arg": "22",
+   "value": 91934
+  },
+  {
+   "table": "invoice_lines",
+   "op": "count_eq",
+   "column": "premium_schedule_id",
+   "arg": "1",
+   "value": 38922
+  },
+  {
+   "table": "invoice_lines",
+   "op": "count_eq",
+   "column": "premium_schedule_id",
+   "arg": "2",
+   "value": 47210
+  },
+  {
+   "table": "invoice_lines",
+   "op": "count_eq",
+   "column": "premium_schedule_id",
+   "arg": "3",
+   "value": 18783
+  },
+  {
+   "table": "invoice_lines",
+   "op": "max",
+   "column": "line_no",
+   "scale": 0,
+   "value": "18"
+  },
+  {
+   "table": "payments",
+   "op": "nulls",
+   "column": "invoice_id",
+   "value": 79258
+  },
+  {
+   "table": "payments",
+   "op": "nulls",
+   "column": "registration_id",
+   "value": 163630
+  },
+  {
+   "table": "payments",
+   "op": "nulls",
+   "column": "settlement_id",
+   "value": 85279
+  },
+  {
+   "table": "payments",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "9383175226.28"
+  },
+  {
+   "table": "payments",
+   "op": "nulls",
+   "column": "failure_reason",
+   "value": 152430
+  },
+  {
+   "table": "payments",
+   "op": "nulls",
+   "column": "provider_ref",
+   "value": 96064
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "deposit",
+   "value": 242
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "deposit_applied",
+   "value": 60
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "deposit_refund",
+   "value": 181
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "deposit_forfeit",
+   "value": 1
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "invoice",
+   "value": 84780
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "refund",
+   "value": 15
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "payout",
+   "value": 78835
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "method",
+   "arg": "card",
+   "value": 37468
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "method",
+   "arg": "sbp",
+   "value": 30582
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "method",
+   "arg": "bank_transfer",
+   "value": 91869
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "method",
+   "arg": "cash",
+   "value": 4134
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "method",
+   "arg": "deposit",
+   "value": 61
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "failed",
+   "value": 11684
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "failure_reason",
+   "arg": "declined",
+   "value": 4090
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "failure_reason",
+   "arg": "insufficient_funds",
+   "value": 3469
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "failure_reason",
+   "arg": "timeout",
+   "value": 2342
+  },
+  {
+   "table": "payments",
+   "op": "count_eq",
+   "column": "failure_reason",
+   "arg": "limit",
+   "value": 1783
+  },
+  {
+   "table": "payments",
+   "op": "min",
+   "column": "at",
+   "scale": 0,
+   "value": "1760293589"
+  },
+  {
+   "table": "payments",
+   "op": "max",
+   "column": "at",
+   "scale": 0,
+   "value": "1819745396"
+  },
+  {
+   "table": "settlements",
+   "op": "sum",
+   "column": "hammer_total",
+   "scale": 2,
+   "value": "4208735400.00"
+  },
+  {
+   "table": "settlements",
+   "op": "sum",
+   "column": "commission_total",
+   "scale": 2,
+   "value": "592777898.25"
+  },
+  {
+   "table": "settlements",
+   "op": "sum",
+   "column": "fees_total",
+   "scale": 2,
+   "value": "87890947.00"
+  },
+  {
+   "table": "settlements",
+   "op": "sum",
+   "column": "vat_total",
+   "scale": 2,
+   "value": "148249049.36"
+  },
+  {
+   "table": "settlements",
+   "op": "sum",
+   "column": "net_total",
+   "scale": 2,
+   "value": "3379817505.39"
+  },
+  {
+   "table": "settlements",
+   "op": "sum",
+   "column": "paid_total",
+   "scale": 2,
+   "value": "3251304348.90"
+  },
+  {
+   "table": "settlements",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "awaiting_buyers",
+   "value": 5081
+  },
+  {
+   "table": "settlements",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "part_paid",
+   "value": 51
+  },
+  {
+   "table": "settlements",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "paid",
+   "value": 80937
+  },
+  {
+   "table": "settlements",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "owed_by_consignor",
+   "value": 23823
+  },
+  {
+   "table": "settlements",
+   "op": "max",
+   "column": "created_at",
+   "scale": 0,
+   "value": "1819627092"
+  },
+  {
+   "table": "settlement_lines",
+   "op": "sum",
+   "column": "price",
+   "scale": 2,
+   "value": "4208735400.00"
+  },
+  {
+   "table": "settlement_lines",
+   "op": "nulls",
+   "column": "price",
+   "value": 38110
+  },
+  {
+   "table": "settlement_lines",
+   "op": "sum",
+   "column": "commission",
+   "scale": 2,
+   "value": "592777898.25"
+  },
+  {
+   "table": "settlement_lines",
+   "op": "sum",
+   "column": "insurance_fee",
+   "scale": 2,
+   "value": "63131031.00"
+  },
+  {
+   "table": "settlement_lines",
+   "op": "sum",
+   "column": "catalogue_fee",
+   "scale": 2,
+   "value": "20856400.00"
+  },
+  {
+   "table": "settlement_lines",
+   "op": "sum",
+   "column": "withdrawal_fee",
+   "scale": 2,
+   "value": "3903516.00"
+  },
+  {
+   "table": "settlement_lines",
+   "op": "sum",
+   "column": "vat",
+   "scale": 2,
+   "value": "148249049.36"
+  },
+  {
+   "table": "settlement_lines",
+   "op": "sum",
+   "column": "net",
+   "scale": 2,
+   "value": "3379817505.39"
+  },
+  {
+   "table": "settlement_lines",
+   "op": "nulls",
+   "column": "payable_at",
+   "value": 39087
+  },
+  {
+   "table": "settlement_lines",
+   "op": "nulls",
+   "column": "paid_at",
+   "value": 35685
+  },
+  {
+   "table": "settlement_lines",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "sold",
+   "value": 96531
+  },
+  {
+   "table": "settlement_lines",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "sold_after_sale",
+   "value": 2966
+  },
+  {
+   "table": "settlement_lines",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "second_chance",
+   "value": 404
+  },
+  {
+   "table": "settlement_lines",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "bought_in",
+   "value": 33168
+  },
+  {
+   "table": "settlement_lines",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "withdrawn",
+   "value": 1314
+  },
+  {
+   "table": "settlement_lines",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "buyer_default",
+   "value": 3628
+  },
+  {
+   "table": "settlement_lines",
+   "op": "max",
+   "column": "line_no",
+   "scale": 0,
+   "value": "16"
+  },
+  {
+   "table": "watchlist",
+   "op": "nulls",
+   "column": "removed_at",
+   "value": 307604
+  },
+  {
+   "table": "watchlist",
+   "op": "count_eq",
+   "column": "via",
+   "arg": "app",
+   "value": 78149
+  },
+  {
+   "table": "watchlist",
+   "op": "min",
+   "column": "added_at",
+   "scale": 0,
+   "value": "1759335634"
+  },
+  {
+   "table": "watchlist",
+   "op": "max",
+   "column": "added_at",
+   "scale": 0,
+   "value": "1819755946"
+  },
+  {
+   "table": "sessions",
+   "op": "nulls",
+   "column": "client_id",
+   "value": 285274
+  },
+  {
+   "table": "sessions",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 49722
+  },
+  {
+   "table": "sessions",
+   "op": "count_eq",
+   "column": "device",
+   "arg": "app",
+   "value": 152037
+  },
+  {
+   "table": "sessions",
+   "op": "count_eq",
+   "column": "device",
+   "arg": "mobile_web",
+   "value": 329636
+  },
+  {
+   "table": "sessions",
+   "op": "count_eq",
+   "column": "source",
+   "arg": "push",
+   "value": 45553
+  },
+  {
+   "table": "sessions",
+   "op": "count_eq",
+   "column": "source",
+   "arg": "search",
+   "value": 241002
+  },
+  {
+   "table": "sessions",
+   "op": "min",
+   "column": "started_at",
+   "scale": 0,
+   "value": "1759334578"
+  },
+  {
+   "table": "sessions",
+   "op": "max",
+   "column": "ended_at",
+   "scale": 0,
+   "value": "1819756797"
+  },
+  {
+   "table": "session_events",
+   "op": "nulls",
+   "column": "sale_id",
+   "value": 230417
+  },
+  {
+   "table": "session_events",
+   "op": "nulls",
+   "column": "lot_id",
+   "value": 1122493
+  },
+  {
+   "table": "session_events",
+   "op": "nulls",
+   "column": "query",
+   "value": 5701626
+  },
+  {
+   "table": "session_events",
+   "op": "nulls",
+   "column": "results",
+   "value": 5701626
+  },
+  {
+   "table": "session_events",
+   "op": "nulls",
+   "column": "page",
+   "value": 5039967
+  },
+  {
+   "table": "session_events",
+   "op": "nulls",
+   "column": "bid_id",
+   "value": 5705959
+  },
+  {
+   "table": "session_events",
+   "op": "nulls",
+   "column": "bid_order_id",
+   "value": 5932043
+  },
+  {
+   "table": "session_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "lot_view",
+   "value": 4097384
+  },
+  {
+   "table": "session_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "search",
+   "value": 230417
+  },
+  {
+   "table": "session_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "catalogue_page",
+   "value": 892076
+  },
+  {
+   "table": "session_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "watch_add",
+   "value": 237266
+  },
+  {
+   "table": "session_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "watch_remove",
+   "value": 22732
+  },
+  {
+   "table": "session_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "bid_form",
+   "value": 226084
+  },
+  {
+   "table": "session_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "bid_submit",
+   "value": 226084
+  },
+  {
+   "table": "session_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "order_set",
+   "value": 0
+  },
+  {
+   "table": "session_events",
+   "op": "sum",
+   "column": "results",
+   "scale": 0,
+   "value": "13475922"
+  },
+  {
+   "table": "session_events",
+   "op": "sum",
+   "column": "page",
+   "scale": 0,
+   "value": "6588811"
+  },
+  {
+   "table": "session_events",
+   "op": "max",
+   "column": "seq",
+   "scale": 0,
+   "value": "160"
+  },
+  {
+   "table": "notifications",
+   "op": "nulls",
+   "column": "sale_id",
+   "value": 0
+  },
+  {
+   "table": "notifications",
+   "op": "nulls",
+   "column": "lot_id",
+   "value": 1126121
+  },
+  {
+   "table": "notifications",
+   "op": "nulls",
+   "column": "invoice_id",
+   "value": 1780420
+  },
+  {
+   "table": "notifications",
+   "op": "nulls",
+   "column": "sent_at",
+   "value": 128056
+  },
+  {
+   "table": "notifications",
+   "op": "nulls",
+   "column": "delivered_at",
+   "value": 135203
+  },
+  {
+   "table": "notifications",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "outbid",
+   "value": 423981
+  },
+  {
+   "table": "notifications",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "closing_soon",
+   "value": 307487
+  },
+  {
+   "table": "notifications",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "lot_won",
+   "value": 127779
+  },
+  {
+   "table": "notifications",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "payment_reminder",
+   "value": 30575
+  },
+  {
+   "table": "notifications",
+   "op": "count_eq",
+   "column": "channel",
+   "arg": "push",
+   "value": 251476
+  },
+  {
+   "table": "notifications",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "suppressed",
+   "value": 128377
+  },
+  {
+   "table": "notifications",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "failed",
+   "value": 6824
+  },
+  {
+   "table": "notifications",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "pending",
+   "value": 2
+  },
+  {
+   "table": "notifications",
+   "op": "sum",
+   "column": "attempts",
+   "scale": 0,
+   "value": "1916527"
+  }
+ ]
+}

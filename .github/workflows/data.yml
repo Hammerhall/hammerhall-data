@@ -269,11 +269,16 @@ jobs:
           if [ -n "$STRICT" ]; then exit 1; fi
           echo "::warning::full не совпал с $CODE/expected/ — для ручного запуска это справка"
 
+      - name: Внутренних имён платформы в full нет
+        # на small их может не быть, а на сотнях миллионов строк короткие коды источников случайно складываются в слова
+        run: ./build.sh "$CODE" exec names work/full
+
       - name: medium — если он есть в паспорте
         if: needs.dataset.outputs.medium == '1'
         run: |
           ./build.sh "$CODE" exec generate --profile medium --out work/medium --inputs strict \
             | { grep -v '^  OK ' || true; }
+          ./build.sh "$CODE" exec names work/medium
           if python -X utf8 -I tools/check_data.py work/medium; then exit 0; fi
           if [ -n "$STRICT" ]; then exit 1; fi
           echo "::warning::medium не совпал с $CODE/expected/ — для ручного запуска это справка"
