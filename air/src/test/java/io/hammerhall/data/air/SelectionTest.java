@@ -96,10 +96,41 @@ class SelectionTest {
                 TinyDump.Flight f = fl.get(id);
                 if (f == null) continue;
                 TinyDump.Flight cur = first.get(t.book());
-                if (cur == null || f.dep() < cur.dep()) first.put(t.book(), f);
+                if (cur == null || f.dep() < cur.dep()
+                        || (f.dep() == cur.dep() && f.depAirport().compareTo(cur.depAirport()) < 0)) {
+                    first.put(t.book(), f);
+                }
             }
         }
         return first;
+    }
+
+    /**
+     * Поля брони из билетов и перелётов — независимым счётом по выпуску и модели TinyDump: пассажиров — разных
+     * документов, первый пассажир — билет с наименьшим номером (имя, страна документа alpha-2 → alpha-3 крошечного
+     * «Мира»), аэропорт первого вылета — как у отбора.
+     */
+    @Test
+    void bookingDetailsMatchTicketsAndFirstDeparture() throws IOException {
+        Map<String, String> iso3 = new HashMap<>();
+        for (String[] k : TinyDump.COUNTRIES) iso3.put(k[1], k[0]);
+        var departures = firstDeparture();
+        Map<String, Set<String>> documents = new HashMap<>();
+        Map<String, String[]> first = new HashMap<>();
+        for (String[] ticket : rows(full, "tickets")) {
+            documents.computeIfAbsent(ticket[1], k -> new HashSet<>()).add(ticket[2]);
+            first.merge(ticket[1], ticket, (a, b) -> a[0].compareTo(b[0]) < 0 ? a : b);
+        }
+        List<String[]> bookings = rows(full, "bookings");
+        assertTrue(bookings.stream().anyMatch(b -> Integer.parseInt(b[3]) > 1), "нет брони на нескольких пассажиров");
+        for (String[] booking : bookings) {
+            String ref = booking[0];
+            String[] payer = first.get(ref);
+            assertEquals(documents.get(ref).size(), Integer.parseInt(booking[3]), ref);
+            assertEquals(payer[3], booking[4], ref);
+            assertEquals(iso3.get(payer[2].substring(0, 2)), booking[5], ref);
+            assertEquals(departures.get(ref).depAirport(), booking[6], ref);
+        }
     }
 
     @Test

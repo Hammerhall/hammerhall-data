@@ -116,14 +116,22 @@ COMMENT ON COLUMN flights.actual_arrival IS 'Фактический прилёт
 -- Продажи: брони, билеты, перелёты, посадочные талоны
 
 CREATE TABLE bookings (
-    book_ref     text NOT NULL,
-    book_date    timestamptz NOT NULL,
-    total_amount numeric(14,2) NOT NULL
+    book_ref                     text NOT NULL,
+    book_date                    timestamptz NOT NULL,
+    total_amount                 numeric(14,2) NOT NULL,
+    passenger_count              integer NOT NULL,
+    first_passenger_name         text NOT NULL,
+    first_passenger_country_code text NOT NULL,
+    first_departure_airport      text NOT NULL
 );
 COMMENT ON TABLE bookings IS 'Брони; отобраны целиком по модели сезонности (см. SOURCE.md)';
 COMMENT ON COLUMN bookings.book_ref IS 'Номер брони';
 COMMENT ON COLUMN bookings.book_date IS 'Момент бронирования (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN bookings.total_amount IS 'Сумма брони — сумма цен её перелётов';
+COMMENT ON COLUMN bookings.passenger_count IS 'Пассажиров в брони — разных документов её билетов';
+COMMENT ON COLUMN bookings.first_passenger_name IS 'Первый пассажир — имя на билете с наименьшим номером';
+COMMENT ON COLUMN bookings.first_passenger_country_code IS 'Страна документа первого пассажира — ISO 3166-1 alpha-3 (countries.code набора «Мир»): код alpha-2 из номера документа → alpha-3 по «Миру»';
+COMMENT ON COLUMN bookings.first_departure_airport IS 'Аэропорт первого вылета брони — самого раннего планового вылета её перелётов; при равном времени — меньший код';
 
 CREATE TABLE tickets (
     ticket_no      text NOT NULL,

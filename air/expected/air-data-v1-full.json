@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "air-data-v1",
-  "generator": "air-gen 0.2.0",
+  "generator": "air-gen 0.3.0",
   "seed": 20250901,
   "profile": "full",
   "scale": "1.0",
@@ -542,8 +542,8 @@
    "name": "bookings.tsv.gz",
    "table": "bookings",
    "rows": 22095484,
-   "sha256_tsv": "a4f65dd440b96b7e973457e4e51a61516c60ac6b4cff52581db5b2b28ccb0a6a",
-   "sha256_gz_reference": "1cf32fc80bb3777f704fe86b56241f40ef3078112367cee0248b93699a5a8d1e"
+   "sha256_tsv": "fb814eb92f4bdbfa250147fbcd3ea8a71dea2ffdf45a9d5eb8e1fc6ba2f62da4",
+   "sha256_gz_reference": "d073675fd19f95fb4fd744a3e2f195fe24e4d0ddb8115811d84e67af18159dca"
   },
   {
    "name": "tickets.tsv.gz",
@@ -574,23 +574,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "69655a4f24fcaa53516ab857ab68e261a7c431b7958577236f742115684af15f"
+   "sha256": "5a64474705e14b8bf160daab19e1650acb3b66ca43a34a566a486182db07e15b"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "07ce364cadb27727fbfc622f8cc7301acc2473593fc6e1968b02134b78a955f1"
+   "sha256": "eef1c826e3894fb49b17abff89c8b5f1b036f0bc62e3a7cdc31ed506892d6266"
   },
   {
    "name": "schema.mmd",
-   "sha256": "7630ff2701547f294a1886ee94bd30b9575c633666d46e2a4f89e5c2db9ada77"
+   "sha256": "9763007e1d77e4af3642c585c3cf25291612e98a9edf2f8e3ca7b17fa9ce6a27"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "8a09a45d8f998828300d1b62f8284adae5621fc0c1c3d832b6def6cc7a1a8024"
+   "sha256": "7dcbaef9a72b3f230bb587e5002f31dd75111dfa98a8434acba5d4f8729b9747"
   },
   {
    "name": "schema.svg",
-   "sha256": "758f265a5d1ae3c4d09a30a6f891eb5711ef32685651925c3af75b448be8006a"
+   "sha256": "acce000841cd3894deac0e0bc64bd52609450838b1a1042cdb8f9e48b7d1ee9b"
   }
  ],
  "reference_only": [

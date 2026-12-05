@@ -198,7 +198,8 @@ public final class AirDocs implements Release.Docs {
                 {"seats", "`airplane_code`, `seat_no`, `fare_conditions` (Economy, Comfort, Business)"},
                 {"routes", "`route_no`, `valid_from`, `valid_to` — период [с, по), `departure_airport`, `arrival_airport`, `airplane_code`, `days_of_week` (1 — пн … 7 — вс, через запятую), `scheduled_time` — местное время вылета, `duration_min`"},
                 {"flights", "`flight_id`, `route_no`, `status`, `scheduled_departure`, `scheduled_arrival`, `actual_departure`, `actual_arrival`"},
-                {"bookings", "`book_ref`, `book_date`, `total_amount`"},
+                {"bookings", "`book_ref`, `book_date`, `total_amount`, `passenger_count`, `first_passenger_name`, "
+                        + "`first_passenger_country_code`, `first_departure_airport`"},
                 {"tickets", "`ticket_no`, `book_ref`, `passenger_id`, `passenger_name`, `outbound` (t / f)"},
                 {"segments", "`ticket_no`, `flight_id`, `fare_conditions`, `price`"},
                 {"boarding_passes", "`ticket_no`, `flight_id`, `seat_no`, `boarding_no`, `boarding_time`"}};
@@ -211,7 +212,11 @@ public final class AirDocs implements Release.Docs {
         sb.append("""
 
                 Версия маршрута для рейса — та, чей период действия содержит плановый вылет рейса. Сумма брони
-                равна сумме цен её сегментов. Контрольные суммы — в `manifest.json` (`sha256` — сжатого файла,
+                равна сумме цен её сегментов. Пассажиров брони столько, сколько разных документов у её билетов (билет
+                обратно пассажира не добавляет). Первый пассажир — с билета с наименьшим номером; страна его документа —
+                код alpha-2 из номера документа, в выпуске — alpha-3, как `countries.code` набора «Мир» и
+                `airports.country_code`. Аэропорт первого вылета — у самого раннего планового вылета перелётов брони, при
+                равном времени — меньший код. Контрольные суммы — в `manifest.json` (`sha256` — сжатого файла,
                 `sha256_tsv` — содержимого).
 
                 ## Схема

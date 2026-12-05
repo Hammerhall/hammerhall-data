@@ -321,6 +321,11 @@ final class TinyDump {
         return c;
     }
 
+    /** Страна документа пассажира (alpha-2 крошечного «Мира») — по номерам брони и билета, без случайных чисел. */
+    static String document(int booking, int ticket) {
+        return COUNTRIES[(booking + ticket) % COUNTRIES.length][1];
+    }
+
     static void writeWorld(Path citiesGz, Path countriesGz) throws IOException {
         try (Writer w = new BufferedWriter(new OutputStreamWriter(new GZIPOutputStream(Files.newOutputStream(countriesGz)),
                 StandardCharsets.UTF_8))) {
@@ -435,7 +440,7 @@ final class TinyDump {
                 fl.add(flights.get(f1).id());
                 if (two) fl.add(flights.get(f2).id());
                 tickets.add(new Ticket(tno, ref, fl));
-                ticketRows.add(tno + "\t" + ref + "\t" + "TS " + (1_000_000 + r.nextInt(9_000_000)) + "\t" + "Passenger "
+                ticketRows.add(tno + "\t" + ref + "\t" + document(b, t) + " " + (1_000_000 + r.nextInt(9_000_000)) + "\t" + "Passenger "
                         + (b * 3 + t) + (b % 50 == 1 ? " Ñuñez" : "") + "\t" + (t % 2 == 0 ? "t" : "f"));
                 for (int id : fl) {
                     long price = 1000 + 250L * r.nextInt(40);
@@ -453,7 +458,7 @@ final class TinyDump {
             if (b % 41 == 0 && b % 97 != 0) {
                 String tno = String.format(Locale.ROOT, "%013d", ticketNo++);
                 tickets.add(new Ticket(tno, ref, List.of(999_999)));
-                ticketRows.add(tno + "\t" + ref + "\tTS 1\tPassenger X\tt");
+                ticketRows.add(tno + "\t" + ref + "\t" + document(b, 9) + " 1\tPassenger X\tt");
                 segRows.add(tno + "\t999999\tEconomy\t100.00");
                 total += 100;
             }

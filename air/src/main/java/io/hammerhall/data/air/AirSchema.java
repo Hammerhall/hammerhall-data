@@ -99,7 +99,7 @@ public final class AirSchema {
                 .pk("airplane_code", "seat_no"));
 
         s.add(Table.of("routes", "network", "Маршруты: версия маршрута действует в периоде [valid_from, valid_to)")
-                .title("Маршруты").rows("≈ 7 тыс.")
+                .title("Маршруты").rows("≈ 43 тыс.")
                 .col("route_no", TEXT, "Номер маршрута (рейса)").source(SRC).verbatimSource()
                 .col("valid_from", MOMENT, "Начало периода действия версии").source(SRC)
                 .col("valid_to", MOMENT, "Конец периода действия (не включая)").source(SRC)
@@ -113,7 +113,7 @@ public final class AirSchema {
                 .check("valid", "valid_from < valid_to"));
 
         s.add(Table.of("flights", "network", "Рейсы: вылеты по расписанию и фактически").title("Рейсы")
-                .rows("≈ 136 тыс.")
+                .rows("≈ 589 тыс.")
                 .col("flight_id", INT, "Рейс").source(SRC).verbatimSource()
                 .col("route_no", TEXT, "Номер маршрута; версия — та, чей период содержит плановый вылет").source(SRC).verbatimSource()
                 .col("status", TEXT, "Состояние рейса на «сейчас» выгрузки").values(STATUSES).source(SRC).verbatimSource()
@@ -130,15 +130,26 @@ public final class AirSchema {
                 .check("schedule", "scheduled_departure < scheduled_arrival"));
 
         s.add(Table.of("bookings", "sales", "Брони; отобраны целиком по модели сезонности (см. SOURCE.md)")
-                .title("Бронирования").rows("≈ 8,5 млн")
+                .title("Бронирования").rows("≈ 22 млн")
                 .col("book_ref", TEXT, "Номер брони").source(SRC).verbatimSource()
                 .col("book_date", MOMENT, "Момент бронирования").source(SRC)
                 .col("total_amount", MONEY, "Сумма брони — сумма цен её перелётов").source(SRC).verbatimSource()
+                .col("passenger_count", INT, "Пассажиров в брони — разных документов её билетов")
+                .source(SRC + ", tickets.passenger_id")
+                .col("first_passenger_name", TEXT, "Первый пассажир — имя на билете с наименьшим номером")
+                .source(SRC + ", tickets.passenger_name").verbatimSource()
+                .col("first_passenger_country_code", TEXT, "Страна документа первого пассажира — ISO 3166-1 alpha-3 "
+                        + "(countries.code набора «Мир»): код alpha-2 из номера документа → alpha-3 по «Миру»")
+                .source(SRC + ", tickets.passenger_id и «Мир» (wld-data-v1)")
+                .col("first_departure_airport", TEXT, "Аэропорт первого вылета брони — самого раннего планового вылета её "
+                        + "перелётов; при равном времени — меньший код").ref("airports").source(SRC + ", routes.departure_airport")
+                .verbatimSource()
+                .check("passengers", "passenger_count > 0")
                 .pk("book_ref")
                 .orderBy("book_date", "book_ref")
                 .index("book_date"));
 
-        s.add(Table.of("tickets", "sales", "Билеты: пассажир брони и направление").title("Билеты").rows("≈ 18 млн")
+        s.add(Table.of("tickets", "sales", "Билеты: пассажир брони и направление").title("Билеты").rows("≈ 47 млн")
                 .col("ticket_no", TEXT, "Номер билета").source(SRC).verbatimSource()
                 .col("book_ref", TEXT, "Бронь").ref("bookings").source(SRC).verbatimSource()
                 .col("passenger_id", TEXT, "Документ пассажира").source(SRC).verbatimSource()
@@ -146,14 +157,14 @@ public final class AirSchema {
                 .col("outbound", BOOL, "Туда (t) или обратно (f)").source(SRC).verbatimSource()
                 .pk("ticket_no"));
 
-        s.add(Table.of("segments", "sales", "Перелёты билета: рейс, класс, цена").title("Перелёты").rows("≈ 24 млн")
+        s.add(Table.of("segments", "sales", "Перелёты билета: рейс, класс, цена").title("Перелёты").rows("≈ 71 млн")
                 .col("ticket_no", TEXT, "Билет").ref("tickets").source(SRC).verbatimSource()
                 .col("flight_id", INT, "Рейс").ref("flights").source(SRC).verbatimSource()
                 .col("fare_conditions", TEXT, "Класс обслуживания").values(FARES).source(SRC).verbatimSource()
                 .col("price", MONEY, "Цена перелёта").source(SRC).verbatimSource()
                 .pk("ticket_no", "flight_id"));
 
-        s.add(Table.of("boarding_passes", "sales", "Посадочные талоны").title("Посадочные талоны").rows("≈ 23 млн")
+        s.add(Table.of("boarding_passes", "sales", "Посадочные талоны").title("Посадочные талоны").rows("≈ 68 млн")
                 .col("ticket_no", TEXT, "Билет").source(SRC).verbatimSource()
                 .col("flight_id", INT, "Рейс").source(SRC).verbatimSource()
                 .col("seat_no", TEXT, "Место").source(SRC).verbatimSource()

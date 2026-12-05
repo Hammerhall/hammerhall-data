@@ -7,6 +7,8 @@ import io.hammerhall.data.air.dump.DumpSource;
 import io.hammerhall.data.air.dump.PgValues;
 import io.hammerhall.data.air.select.LongSet;
 import io.hammerhall.data.air.select.Selection;
+import io.hammerhall.data.air.world.World;
+import io.hammerhall.data.air.world.WorldSource;
 import io.hammerhall.data.core.check.Aggregate;
 import io.hammerhall.data.core.check.CheckReport;
 import io.hammerhall.data.core.gen.GenContext;
@@ -16,6 +18,7 @@ import io.hammerhall.data.core.io.TableSink;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -32,10 +35,12 @@ public final class SalesModule implements Module {
     static final int RUN_ROWS = 1_000_000;
 
     private final DumpSource source;
+    private final WorldSource world;
     private long bookingsMissing = -1;
 
-    public SalesModule(DumpSource source) {
+    public SalesModule(DumpSource source, WorldSource world) {
         this.source = source;
+        this.world = world;
     }
 
     @Override
@@ -83,7 +88,10 @@ public final class SalesModule implements Module {
         DumpScan first = source.scan(ctx.config());
         List<Path> parts = source.paths();
         ctx.log("выгрузка: второй проход (брони, билеты, перелёты, посадочные талоны отбора)…");
-        try {
+        World w = world.load(ctx.config().input("cities"), ctx.config().input("countries"));
+        Map<String, String> iso3ByIso2 = new HashMap<>();
+        for (World.Country k : w.countries().values()) iso3ByIso2.put(k.code2(), k.code());
+        try (BookingDetails details = new BookingDetails(tmpDir, spiller, iso3ByIso2)) {
             CopyDump.Result r = CopyDump.read(parts, (table, header) -> {
                 List<String> want = DumpScan.COLUMNS.get(table);
                 if (want == null || !sorters.containsKey(table)) return null;
@@ -94,14 +102,18 @@ public final class SalesModule implements Module {
                 RowSorter out = sorters.get(table);
                 return switch (table) {
                     case "bookings" -> (CopyRow row) -> {
-                        if (books.contains(row.key(c[0]))) {
-                            out.add(new Object[]{row.text(c[0]), PgValues.epoch(row.text(c[1])), PgValues.moneyAsIs(row.text(c[2]))});
+                        long book = row.key(c[0]);
+                        if (books.contains(book)) {
+                            details.booking(row.text(c[0]), PgValues.epoch(row.text(c[1])),
+                                    PgValues.moneyAsIs(row.text(c[2])), sel.firstDepartureAirport(book));
                         }
                     };
                     case "tickets" -> (CopyRow row) -> {
                         if (books.contains(row.key(c[1]))) {
-                            out.add(new Object[]{row.text(c[0]), row.text(c[1]), row.text(c[2]), row.text(c[3]),
-                                    PgValues.bool(row.text(c[4]))});
+                            String ticket = row.text(c[0]), ref = row.text(c[1]);
+                            String document = row.text(c[2]), name = row.text(c[3]);
+                            details.ticket(ref, ticket, document, name);
+                            out.add(new Object[]{ticket, ref, document, name, PgValues.bool(row.text(c[4]))});
                         }
                     };
                     case "segments" -> (CopyRow row) -> {
@@ -118,19 +130,21 @@ public final class SalesModule implements Module {
                     };
                 };
             });
-            for (RowSorter s : sorters.values()) s.await();
             if (!r.sha256s().equals(first.result.sha256s())) {
                 throw new IOException("выгрузка " + parts + " изменилась между проходами (sha256 " + first.result.sha256s()
                         + " → " + r.sha256s() + ")");
             }
+            long selected = books.size();
+            sel.dropSets();
+            details.writeTo(sorters.get("bookings"));
+            for (RowSorter s : sorters.values()) s.await();
             StringBuilder sb = new StringBuilder();
             for (Map.Entry<String, RowSorter> e : sorters.entrySet()) {
                 sb.append(' ').append(e.getKey()).append('=').append(e.getValue().rows()).append(" (отрезков ")
                         .append(e.getValue().runs()).append(", ").append(e.getValue().spilledBytes() >> 20).append(" МБ)");
             }
             ctx.log("второй проход: строк отбора —" + sb);
-            bookingsMissing = books.size() - sorters.get("bookings").rows();
-            sel.dropSets();
+            bookingsMissing = selected - sorters.get("bookings").rows();
             write(ctx, sorters);
         } finally {
             for (RowSorter s : sorters.values()) s.close();

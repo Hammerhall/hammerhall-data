@@ -96,6 +96,10 @@
 | `book_ref` | text |  | Номер брони | demo-20250901-730d, как есть |
 | `book_date` | moment |  | Момент бронирования | demo-20250901-730d |
 | `total_amount` | money |  | Сумма брони — сумма цен её перелётов | demo-20250901-730d, как есть |
+| `passenger_count` | int |  | Пассажиров в брони — разных документов её билетов | demo-20250901-730d, tickets.passenger_id |
+| `first_passenger_name` | text |  | Первый пассажир — имя на билете с наименьшим номером | demo-20250901-730d, tickets.passenger_name, как есть |
+| `first_passenger_country_code` | text |  | Страна документа первого пассажира — ISO 3166-1 alpha-3 (countries.code набора «Мир»): код alpha-2 из номера документа → alpha-3 по «Миру» | demo-20250901-730d, tickets.passenger_id и «Мир» (wld-data-v1) |
+| `first_departure_airport` | text → `airports` |  | Аэропорт первого вылета брони — самого раннего планового вылета её перелётов; при равном времени — меньший код | demo-20250901-730d, routes.departure_airport, как есть |
 
 #### `tickets` — Билеты: пассажир брони и направление
 
