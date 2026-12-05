@@ -14,9 +14,13 @@ manifest.json выпуска, код набора — её начало до «-
 manifest.json того же выпуска — это проверка скачивания. Байты .tsv.gz, manifest.json целиком и SOURCE.md —
 справочно: другая сборка zlib даёт другие байты того же содержимого.
 
+Готовая база Postgres — дамп <версия>-<профиль>.dump (в папке или рядом с папкой профиля) — только упоминается: это
+способ доставки, а не часть тождества (байты дампа от сборки к сборке разные).
+
 Нужен только Python 3.8+ (стандартная библиотека). Счёт агрегатов совпадает с генератором (Aggregates.java):
 числа — целые со шкалой, текст — побайтно UTF-8, пустое поле — NULL.
 """
+import glob
 import gzip
 import hashlib
 import json
@@ -129,6 +133,18 @@ def scan(path, specs):
     return lines - 1, plain.hexdigest(), packed.hexdigest(), [a.value() for a in accs], accs
 
 
+def dumps_near(d):
+    """Дампы pg_dump при выпуске: *.dump в папке и <папка>.dump рядом с ней — [(путь, [части])]; частей нет — файл
+    целый."""
+    here = d.resolve()
+    sibling = glob.escape(here.name) + '.dump'
+    whole = set(here.glob('*.dump')) | set(here.parent.glob(sibling))
+    split = {}
+    for q in list(here.glob('*.dump.[0-9][0-9][0-9]')) + list(here.parent.glob(sibling + '.[0-9][0-9][0-9]')):
+        split.setdefault(q.with_name(q.name[:-4]), []).append(q)
+    return sorted([(w, []) for w in whole] + [(w, sorted(qs)) for w, qs in split.items() if w not in whole])
+
+
 def parse(argv):
     """→ (папка, файл ожиданий или None, с агрегатами); неверный вызов — None."""
     rest, expected, with_aggs = [], None, True
@@ -168,7 +184,9 @@ def main(argv):
         print('НЕТ  manifest.json в', d, '— это не папка выпуска')
         return 2
     m = json.loads((d / 'manifest.json').read_text(encoding='utf-8'))
-    unglued = sorted({q.name[:-4] for q in d.glob('*.[0-9][0-9][0-9]') if not (d / q.name[:-4]).exists()})
+    # дамп частями — не таблица: о нём ниже, справкой
+    unglued = sorted({q.name[:-4] for q in d.glob('*.[0-9][0-9][0-9]')
+                      if not (d / q.name[:-4]).exists() and not q.name[:-4].endswith('.dump')})
     if unglued:
         for n in unglued:
             print('НЕТ  %s лежит частями (%s.001, …) — склейте по порядку: cat %s.??? > %s '
@@ -242,6 +260,12 @@ def main(argv):
     if gz_differ:
         print('справочно: у %d файлов .tsv.gz сжатые байты не те, что при заморозке (другая сборка zlib); '
               'содержимое — то же, это не ошибка' % gz_differ)
+    for path, pieces in dumps_near(d):
+        size = sum(q.stat().st_size for q in pieces or [path])
+        print('справочно: готовая база Postgres — %s (%s МБ%s): дамп pg_dump — способ доставки, в тождество не входит '
+              '(тождество — rows и sha256_tsv таблиц выше; sha256 дампа — в заметках к выпуску)'
+              % (path.name, ('%.1f' % (size / 1e6)).replace('.', ','),
+                 ', частями — склейте перед pg_restore' if pieces else ''))
     print('ВЫПУСК В ПОРЯДКЕ' if ok else 'ВЫПУСК НЕ СОВПАЛ С ОЖИДАНИЯМИ')
     return 0 if ok else 1
 

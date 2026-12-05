@@ -21,6 +21,9 @@ __pycache__/
 *.rar
 *.duckdb
 *.duckdb.wal
+# готовая база Postgres (pg_dump -Fc) — тоже только в выпусках
+*.dump
+*.dump.[0-9][0-9][0-9]
 # папки выпусков любого набора (<код>-data-vN, <код>-data-vN-small) и рабочие папки сборки авиа
 *-data-v*/
 air-build-*/

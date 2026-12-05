@@ -2,6 +2,9 @@
 # манифестов, full на Ubuntu с замером времени и памяти, проверка выпуска против <код>/expected/, выгрузка в GitHub Release.
 # Профиль medium — только у наборов, у которых он есть в паспорте (profiles=small medium full): собирается там же, где
 # full, сверяется со своими ожиданиями и идёт в выпуск архивом <тег>-medium.tar, как small.
+# Готовая база Postgres — дамп pg_dump -Fc рядом с архивом профиля: <тег>-small.dump (задача small, Linux) и
+# <тег>-medium.dump (задача full, если medium в паспорте); у full дампа нет. Дамп делает, восстанавливает в чистую базу
+# и сверяет с загруженной из TSV tools/pg-check.sh (DUMP=…); тождество выпуска — по-прежнему sha256_tsv.
 # Всё доменное — из паспорта набора <код>/dataset.properties (tools/ci/dataset.sh, tools/ci/inputs.sh).
 #
 #   тег sto-data-v1         → набор sto, всё выше; проверка против ожиданий — обязательна; выпуск — после одобрения
@@ -171,9 +174,10 @@ jobs:
           if [ -n "$STRICT" ]; then exit 1; fi
           echo "::warning::small не совпал с $CODE/expected/ — для ручного запуска это справка; новые ожидания — в артефакте expected-small"
 
-      - name: Загрузка в Postgres
+      - name: Загрузка в Postgres и готовая база (дамп, восстановление, сверка с загруженной)
         if: runner.os == 'Linux'
-        run: bash tools/pg-check.sh work/small-a /usr/lib/postgresql/16/bin
+        # дамп — вне work/small-a: иначе он попадёт в архив small
+        run: DUMP="work/dump/$VERSION-small.dump" bash tools/pg-check.sh work/small-a /usr/lib/postgresql/16/bin
 
       - name: Новые ожидания (freeze)
         if: github.event_name == 'workflow_dispatch' && runner.os == 'Linux'
@@ -185,6 +189,15 @@ jobs:
           path: work/small-a/
           retention-days: 7
           compression-level: 0
+
+      - uses: actions/upload-artifact@v6
+        if: runner.os == 'Linux'
+        with:
+          name: dump-small
+          path: work/dump/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
 
       - uses: actions/upload-artifact@v6
         if: github.event_name == 'workflow_dispatch' && runner.os == 'Linux'
@@ -275,6 +288,9 @@ jobs:
 
       - name: medium — если он есть в паспорте
         if: needs.dataset.outputs.medium == '1'
+        # куча — как у full: первый проход авиа держит ключи всех билетов и перелётов выгрузки при любом профиле
+        env:
+          JAVA_XMX: ${{ needs.dataset.outputs.xmx }}
         run: |
           ./build.sh "$CODE" exec generate --profile medium --out work/medium --inputs strict \
             | { grep -v '^  OK ' || true; }
@@ -282,6 +298,15 @@ jobs:
           if python -X utf8 -I tools/check_data.py work/medium; then exit 0; fi
           if [ -n "$STRICT" ]; then exit 1; fi
           echo "::warning::medium не совпал с $CODE/expected/ — для ручного запуска это справка"
+
+      - name: medium в Postgres и готовая база (дамп, восстановление, сверка с загруженной)
+        if: needs.dataset.outputs.medium == '1'
+        # кластер — на /mnt (work → /mnt/work): у medium банка (31 млн строк) две базы с WAL — пик ≈ 11,6 ГБ, дамп — 0,58 ГБ,
+        # весь шаг — ≈ 7,5 мин (замер 05.12, 2 ядра)
+        run: |
+          DUMP="work/dump/$VERSION-medium.dump" PGCHECK_WORK=work/pg \
+            bash tools/pg-check.sh work/medium /usr/lib/postgresql/16/bin
+          df -h /mnt
 
       - name: Новые ожидания (freeze)
         if: github.event_name == 'workflow_dispatch'
@@ -312,6 +337,15 @@ jobs:
           path: work/medium/
           retention-days: 3
           compression-level: 0
+
+      - uses: actions/upload-artifact@v6
+        if: needs.dataset.outputs.medium == '1'
+        with:
+          name: dump-medium
+          path: work/dump/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
 
   publish:
     name: Выпуск GitHub
@@ -352,6 +386,16 @@ jobs:
         with:
           name: medium
           path: work/${{ github.ref_name }}-medium
+      # готовая база: <тег>-small.dump (и <тег>-medium.dump) — в work/, рядом с архивами профилей
+      - uses: actions/download-artifact@v7
+        with:
+          name: dump-small
+          path: work
+      - uses: actions/download-artifact@v7
+        if: needs.dataset.outputs.medium == '1'
+        with:
+          name: dump-medium
+          path: work
       - name: small (и medium, если есть) — одним архивом каждый (tar без отметок времени и владельцев)
         run: |
           for p in small medium; do
@@ -362,10 +406,11 @@ jobs:
           done
       - name: Файлы больше 1900 МиБ — частями .001, .002, … (предел GitHub — 2 ГиБ на файл выпуска)
         # Часть — кусок байт файла: склеенные по порядку, части дают тот самый файл манифеста (sha256 — тот же).
-        # Таблица не меняется и не урезается: меняется только то, как файл лежит в выпуске.
+        # Таблица не меняется и не урезается: меняется только то, как файл лежит в выпуске. Так же — архивы профилей и
+        # дампы <тег>-*.dump (05.12 самый большой — medium банка, ≈ 0,6 ГБ: частей пока нет).
         run: |
           LIMIT=$((1900 * 1024 * 1024))
-          for f in work/full/* "work/$TAG"-*.tar; do
+          for f in work/full/* "work/$TAG"-*.tar "work/$TAG"-*.dump; do
             [ -f "$f" ] || continue
             size=$(stat -c %s "$f")
             [ "$size" -gt "$LIMIT" ] || continue
@@ -388,11 +433,11 @@ jobs:
         # выпуска — всегда его тег, заметки — от этой сборки.
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber work/full/* "work/$TAG"-*.tar*
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber work/full/* "work/$TAG"-*.tar* "work/$TAG"-*.dump*
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file work/notes.md
           else
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --notes-file work/notes.md
-            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber work/full/* "work/$TAG"-*.tar*
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber work/full/* "work/$TAG"-*.tar* "work/$TAG"-*.dump*
           fi
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json name,assets \
             --jq '"выпуск «\(.name)»: файлов \(.assets | length)"'
