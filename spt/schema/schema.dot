@@ -1,0 +1,113 @@
+// spt-data-v1 — карта схемы: таблицы по группам без полей, связи между таблицами (одна на пару; в справочные группы — не рисуются).
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh spt.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_league" {
+    label=<<B>Лига</B><BR/><FONT POINT-SIZE="10">справочник: связи с ним — на картинках групп</FONT>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "competitions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>competitions</B><BR/>Соревнования</TD></TR></TABLE>>];
+    "seasons" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>seasons</B><BR/>Сезоны</TD></TR></TABLE>>];
+    "stadiums" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>stadiums</B><BR/>Стадионы</TD></TR></TABLE>>];
+    "stadium_sectors" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>stadium_sectors</B><BR/>Секторы стадионов</TD></TR></TABLE>>];
+    "clubs" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>clubs</B><BR/>Клубы</TD></TR></TABLE>>];
+    "coaches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>coaches</B><BR/>Тренеры</TD></TR></TABLE>>];
+    "coach_spells" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>coach_spells</B><BR/>Тренеры в клубах</TD></TR></TABLE>>];
+    "referees" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>referees</B><BR/>Судьи</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_players" {
+    label=<<B>Игроки</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "players" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>players</B><BR/>Игроки</TD></TR></TABLE>>];
+    "contracts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>contracts</B><BR/>Контракты</TD></TR></TABLE>>];
+    "transfers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>transfers</B><BR/>Переходы</TD></TR></TABLE>>];
+    "registrations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>registrations</B><BR/>Заявки</TD></TR></TABLE>>];
+    "injuries" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>injuries</B><BR/>Травмы</TD></TR></TABLE>>];
+    "suspensions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>suspensions</B><BR/>Дисквалификации</TD></TR></TABLE>>];
+    "suspension_matches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>suspension_matches</B><BR/>Пропущенные матчи</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_matches" {
+    label=<<B>Матчи</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "rounds" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>rounds</B><BR/>Туры</TD></TR></TABLE>>];
+    "matches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>matches</B><BR/>Матчи</TD></TR></TABLE>>];
+    "schedule_changes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>schedule_changes</B><BR/>Журнал календаря</TD></TR></TABLE>>];
+    "squads" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>squads</B><BR/>Составы на матч</TD></TR></TABLE>>];
+    "standings" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>standings</B><BR/>Таблица</TD></TR></TABLE>>];
+    "sanctions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>sanctions</B><BR/>Санкции</TD></TR></TABLE>>];
+    "team_trips" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>team_trips</B><BR/>Выезды команд</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_events" {
+    label=<<B>События матча</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "match_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>match_events</B><BR/>События матча</TD></TR></TABLE>>];
+    "shots" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>shots</B><BR/>Удары</TD></TR></TABLE>>];
+    "feed_messages" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>feed_messages</B><BR/>Лента поставщиков</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_awards" {
+    label=<<B>Награды и статистика</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "awards" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>awards</B><BR/>Награды</TD></TR></TABLE>>];
+    "scorer_standings" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>scorer_standings</B><BR/>Гонка бомбардиров</TD></TR></TABLE>>];
+    "best_elevens" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>best_elevens</B><BR/>Команды тура и сезона</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_stadium" {
+    label=<<B>Стадион</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "fans" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fans</B><BR/>Болельщики</TD></TR></TABLE>>];
+    "ticket_orders" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>ticket_orders</B><BR/>Заказы</TD></TR></TABLE>>];
+    "season_tickets" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>season_tickets</B><BR/>Абонементы</TD></TR></TABLE>>];
+    "match_prices" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>match_prices</B><BR/>Цены матчей</TD></TR></TABLE>>];
+    "tickets" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>tickets</B><BR/>Билеты</TD></TR></TABLE>>];
+    "entries" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>entries</B><BR/>Проходы</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_tv" {
+    label=<<B>Трансляции</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "broadcasts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>broadcasts</B><BR/>Эфиры</TD></TR></TABLE>>];
+    "broadcast_views" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>broadcast_views</B><BR/>Просмотры эфиров</TD></TR></TABLE>>];
+  }
+  "players" -> "contracts";
+  "players" -> "transfers";
+  "players" -> "registrations";
+  "players" -> "injuries";
+  "matches" -> "injuries" [style=dashed];
+  "players" -> "suspensions";
+  "matches" -> "suspensions" [style=dashed];
+  "suspensions" -> "suspension_matches";
+  "matches" -> "suspension_matches";
+  "rounds" -> "matches";
+  "matches" -> "schedule_changes";
+  "matches" -> "squads";
+  "players" -> "squads";
+  "rounds" -> "standings";
+  "matches" -> "sanctions" [style=dashed];
+  "matches" -> "team_trips";
+  "matches" -> "match_events";
+  "players" -> "match_events" [style=dashed];
+  "matches" -> "shots";
+  "players" -> "shots" [style=dashed];
+  "match_events" -> "shots";
+  "matches" -> "feed_messages";
+  "players" -> "feed_messages" [style=dashed];
+  "players" -> "awards" [style=dashed];
+  "rounds" -> "scorer_standings";
+  "players" -> "scorer_standings";
+  "rounds" -> "best_elevens" [style=dashed];
+  "players" -> "best_elevens";
+  "fans" -> "ticket_orders";
+  "matches" -> "ticket_orders" [style=dashed];
+  "ticket_orders" -> "season_tickets";
+  "fans" -> "season_tickets";
+  "matches" -> "match_prices";
+  "ticket_orders" -> "tickets";
+  "matches" -> "tickets";
+  "fans" -> "tickets";
+  "matches" -> "entries";
+  "tickets" -> "entries" [style=dashed];
+  "season_tickets" -> "entries" [style=dashed];
+  "fans" -> "entries";
+  "matches" -> "broadcasts";
+  "broadcasts" -> "broadcast_views";
+}

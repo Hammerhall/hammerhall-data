@@ -1,0 +1,30 @@
+// spt-data-v1 — группа «Награды и статистика»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh spt.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_awards" {
+    label=<<B>Награды и статистика</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "awards" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>awards</B><BR/>Награды</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="season_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>season_id</TD></TR><TR><TD ALIGN="LEFT" PORT="kind"><FONT FACE="DejaVu Sans Mono">∗ </FONT>kind</TD></TR><TR><TD ALIGN="LEFT" PORT="month"><FONT FACE="DejaVu Sans Mono">○ </FONT>month</TD></TR><TR><TD ALIGN="LEFT" PORT="player_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>player_id</TD></TR><TR><TD ALIGN="LEFT" PORT="coach_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>coach_id</TD></TR><TR><TD ALIGN="LEFT" PORT="club_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>club_id</TD></TR><TR><TD ALIGN="LEFT" PORT="value"><FONT FACE="DejaVu Sans Mono">∗ </FONT>value</TD></TR><TR><TD ALIGN="LEFT" PORT="announced_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>announced_at</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "scorer_standings" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>scorer_standings</B><BR/>Гонка бомбардиров</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="round_id"><FONT FACE="DejaVu Sans Mono"># </FONT>round_id</TD></TR><TR><TD ALIGN="LEFT" PORT="player_id"><FONT FACE="DejaVu Sans Mono"># </FONT>player_id</TD></TR><TR><TD ALIGN="LEFT" PORT="place"><FONT FACE="DejaVu Sans Mono">∗ </FONT>place</TD></TR><TR><TD ALIGN="LEFT" PORT="club_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>club_id</TD></TR><TR><TD ALIGN="LEFT" PORT="goals"><FONT FACE="DejaVu Sans Mono">∗ </FONT>goals</TD></TR><TR><TD ALIGN="LEFT" PORT="penalties"><FONT FACE="DejaVu Sans Mono">∗ </FONT>penalties</TD></TR><TR><TD ALIGN="LEFT" PORT="assists"><FONT FACE="DejaVu Sans Mono">∗ </FONT>assists</TD></TR><TR><TD ALIGN="LEFT" PORT="matches"><FONT FACE="DejaVu Sans Mono">∗ </FONT>matches</TD></TR><TR><TD ALIGN="LEFT" PORT="minutes"><FONT FACE="DejaVu Sans Mono">∗ </FONT>minutes</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "best_elevens" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>best_elevens</B><BR/>Команды тура и сезона</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="season_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>season_id</TD></TR><TR><TD ALIGN="LEFT" PORT="round_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>round_id</TD></TR><TR><TD ALIGN="LEFT" PORT="slot"><FONT FACE="DejaVu Sans Mono">∗ </FONT>slot</TD></TR><TR><TD ALIGN="LEFT" PORT="position"><FONT FACE="DejaVu Sans Mono">∗ </FONT>position</TD></TR><TR><TD ALIGN="LEFT" PORT="player_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>player_id</TD></TR><TR><TD ALIGN="LEFT" PORT="club_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>club_id</TD></TR><TR><TD ALIGN="LEFT" PORT="rating"><FONT FACE="DejaVu Sans Mono">∗ </FONT>rating</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "seasons" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">seasons<BR/>Сезоны</FONT></TD></TR></TABLE>>];
+  "clubs" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">clubs<BR/>Клубы</FONT></TD></TR></TABLE>>];
+  "coaches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">coaches<BR/>Тренеры</FONT></TD></TR></TABLE>>];
+  "players" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">players<BR/>Игроки</FONT></TD></TR></TABLE>>];
+  "rounds" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">rounds<BR/>Туры</FONT></TD></TR></TABLE>>];
+  "seasons" -> "awards":"season_id";
+  "players" -> "awards":"player_id" [style=dashed];
+  "coaches" -> "awards":"coach_id" [style=dashed];
+  "clubs" -> "awards":"club_id";
+  "rounds" -> "scorer_standings":"round_id";
+  "players" -> "scorer_standings":"player_id";
+  "clubs" -> "scorer_standings":"club_id";
+  "seasons" -> "best_elevens":"season_id";
+  "rounds" -> "best_elevens":"round_id" [style=dashed];
+  "players" -> "best_elevens":"player_id";
+  "clubs" -> "best_elevens":"club_id";
+}

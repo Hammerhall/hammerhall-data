@@ -1,0 +1,16 @@
+// spt-data-v1 — группа «Трансляции»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh spt.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_tv" {
+    label=<<B>Трансляции</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "broadcasts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>broadcasts</B><BR/>Эфиры</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="match_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>match_id</TD></TR><TR><TD ALIGN="LEFT" PORT="starts_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>starts_at</TD></TR><TR><TD ALIGN="LEFT" PORT="ends_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>ends_at</TD></TR><TR><TD ALIGN="LEFT" PORT="replay_until"><FONT FACE="DejaVu Sans Mono">∗ </FONT>replay_until</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "broadcast_views" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>broadcast_views</B><BR/>Просмотры эфиров</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="broadcast_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>broadcast_id</TD></TR><TR><TD ALIGN="LEFT" PORT="user_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>user_id</TD></TR><TR><TD ALIGN="LEFT" PORT="device_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>device_id</TD></TR><TR><TD ALIGN="LEFT" PORT="started_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>started_at</TD></TR><TR><TD ALIGN="LEFT" PORT="ended_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>ended_at</TD></TR><TR><TD ALIGN="LEFT" PORT="mode"><FONT FACE="DejaVu Sans Mono">∗ </FONT>mode</TD></TR><TR><TD ALIGN="LEFT" PORT="quality"><FONT FACE="DejaVu Sans Mono">∗ </FONT>quality</TD></TR><TR><TD ALIGN="LEFT" PORT="ad_breaks"><FONT FACE="DejaVu Sans Mono">∗ </FONT>ad_breaks</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "matches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">matches<BR/>Матчи</FONT></TD></TR></TABLE>>];
+  "matches" -> "broadcasts":"match_id";
+  "broadcasts":"id" -> "broadcast_views":"broadcast_id";
+}

@@ -1,0 +1,1089 @@
+{
+ "version": "spt-data-v1",
+ "profile": "medium",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "spt-data-v1",
+  "generator": "spt-gen 0.1.0",
+  "seed": 20261206,
+  "profile": "medium",
+  "scale": "0.1",
+  "period": {
+   "from": "2025-10-01",
+   "to": "2027-10-30",
+   "now": "2027-09-01T00:00:00Z",
+   "business_timezone": "Europe/Moscow"
+  },
+  "modules": [
+   "league",
+   "players",
+   "matches",
+   "events",
+   "awards",
+   "stadium",
+   "tv"
+  ],
+  "inputs": [
+   {
+    "name": "cities.tsv.gz",
+    "input": "cities",
+    "release": "wld-data-v1",
+    "rows": 138355,
+    "sha256_tsv": "1536ea827a88fca5692e974d3314bbe296b55a03d6ae692528e22e012e9e792f"
+   },
+   {
+    "name": "countries.tsv.gz",
+    "input": "countries",
+    "release": "wld-data-v1",
+    "rows": 244,
+    "sha256_tsv": "d1092f7e875d2cc9146b212529e36a242ed770a8bcbf72d7481832682419c1d1"
+   },
+   {
+    "name": "airports.tsv.gz",
+    "input": "airports",
+    "release": "air-data-v1",
+    "rows": 5453,
+    "sha256_tsv": "97cc510bc0c24e7eb14abf0c44b9f0cae875e4bcec66cf8cf46e2d0eca89aa10"
+   },
+   {
+    "name": "routes.tsv.gz",
+    "input": "routes",
+    "release": "air-data-v1",
+    "rows": 42850,
+    "sha256_tsv": "68aacb81d848f833998af876eb3cc0069e41dc7bb38ed400d29180894b0b9d14"
+   },
+   {
+    "name": "flights.tsv.gz",
+    "input": "flights",
+    "release": "air-data-v1",
+    "rows": 589334,
+    "sha256_tsv": "4c1bf9ffb08e5cb85e1637cbbed0f5e88bb5d96873bb3818a8b8c68b54a4ba28"
+   },
+   {
+    "name": "cities.tsv.gz",
+    "input": "store_cities",
+    "release": "sto-data-v1",
+    "rows": 149,
+    "sha256_tsv": "d8bbfdf8b08a6df360922c55698e2789835b71f2d1da81c967c9ccd3a8931cee"
+   },
+   {
+    "name": "customers.tsv.gz",
+    "input": "store_customers",
+    "release": "sto-data-v1",
+    "rows": 2101561,
+    "sha256_tsv": "680921a43b98a29438a28654af497342fd557b8321df709656409c970c64eaa5"
+   },
+   {
+    "name": "users.tsv.gz",
+    "input": "movie_users",
+    "release": "mov-data-v1",
+    "rows": 173453,
+    "sha256_tsv": "8dcfbeb7dc791ec5a13b52624d02ca2d8066926172f2efa396c9f952ba9d3339"
+   },
+   {
+    "name": "subscriptions.tsv.gz",
+    "input": "movie_subscriptions",
+    "release": "mov-data-v1",
+    "rows": 146131,
+    "sha256_tsv": "388b6eb71f2411b992380d66b788f98f3721ff7454d66e8a02f41bd949d96c4d"
+   },
+   {
+    "name": "devices.tsv.gz",
+    "input": "movie_devices",
+    "release": "mov-data-v1",
+    "rows": 276800,
+    "sha256_tsv": "36c6ee8b1ae43fe171590ce75b9bc18f15cd5f9c00f2563e078042874b5efd2b"
+   },
+   {
+    "name": "plans.tsv.gz",
+    "input": "movie_plans",
+    "release": "mov-data-v1",
+    "rows": 7,
+    "sha256_tsv": "9a509499589962b1422f8ae3bb116a3a08185edf6d436fd7346b18df1f4aa7ce"
+   },
+   {
+    "name": "views.tsv.gz",
+    "input": "movie_views",
+    "release": "mov-data-v1",
+    "rows": 1526838,
+    "sha256_tsv": "46f446e30bb49e6af79552fd947ffcd8b1bc3e211addeac6405232a06e1e9041"
+   }
+  ],
+  "selection": "лига, матчи, события и лента — целиком во всех профилях; болельщики — по хешу компании, зрители эфиров — по хешу id пользователя «Свартальвхейма» (доля — scale)",
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0"
+  }
+ },
+ "files": [
+  {
+   "name": "competitions.tsv.gz",
+   "table": "competitions",
+   "rows": 5,
+   "sha256_tsv": "f141594c6190ce17eebaa112d85a7cf8a9b7fd5b9b41c78fb52d25e77b7bd6c3",
+   "sha256_gz_reference": "c3018341e8fd01ea34cf1044ca8a175ea3d2ac2d17bf970ad16390e6a27d8b97"
+  },
+  {
+   "name": "seasons.tsv.gz",
+   "table": "seasons",
+   "rows": 14,
+   "sha256_tsv": "e4392b9d96ae0e0fcb60b1928a94d1fe83018bc6893d5b926c26912e39ea9a4a",
+   "sha256_gz_reference": "c45761c451ba7b4949a66df84e3a69607824e14c86789710c38c9cc284a97928"
+  },
+  {
+   "name": "stadiums.tsv.gz",
+   "table": "stadiums",
+   "rows": 37,
+   "sha256_tsv": "fa84cd89edbab2430356ca87cfcd5ed780c415e1110985a9fdd71c621fac1c4f",
+   "sha256_gz_reference": "d90535a027e6529a5fc14a9ee16df61d2eeaa663d145a2f6152464dbec37ff73"
+  },
+  {
+   "name": "stadium_sectors.tsv.gz",
+   "table": "stadium_sectors",
+   "rows": 740,
+   "sha256_tsv": "0d50b52bd6663f601a67a53bb95981b183d4ea634803cf66cf19a1da5caeaa13",
+   "sha256_gz_reference": "31fa412d869db54d11f69ee843e31ceb65fe2b91c2b059256a8f420ef2c12571"
+  },
+  {
+   "name": "clubs.tsv.gz",
+   "table": "clubs",
+   "rows": 38,
+   "sha256_tsv": "9fc6a8c0493013dc75c0cea3bbc6b3a1710f524b5ef29e1f6be97e72f0666cdd",
+   "sha256_gz_reference": "bdb1f80a3d1a56b8c1177ec0f690cc34262a28461b7552c96052e8f405ddee99"
+  },
+  {
+   "name": "coaches.tsv.gz",
+   "table": "coaches",
+   "rows": 54,
+   "sha256_tsv": "6f72cd751126a788e102477374046543009786c5e5ca13cfd009cd7dfdbf3542",
+   "sha256_gz_reference": "c6b992223ab23e200b58129bc84b0f3a3f1b97fd85646eb68993eb12ccd13aa6"
+  },
+  {
+   "name": "coach_spells.tsv.gz",
+   "table": "coach_spells",
+   "rows": 68,
+   "sha256_tsv": "58295f3dfde1963339eb487394219f2983550a335e2b3a8572bc3d77abda9857",
+   "sha256_gz_reference": "573e5f3444bca63ba5df1a3b26ec2e688237a09064dee73a26465c24ef026864"
+  },
+  {
+   "name": "referees.tsv.gz",
+   "table": "referees",
+   "rows": 60,
+   "sha256_tsv": "75958ad7d047a6b7ac04d429b693cded50a827ed3d9c035e0e8109dfa02f3c66",
+   "sha256_gz_reference": "0f64a8ad70f90929299003ac693ab9e3d04c94c5b6ea733bf4491eba9497ad25"
+  },
+  {
+   "name": "players.tsv.gz",
+   "table": "players",
+   "rows": 1543,
+   "sha256_tsv": "3692733823105af1d590b4fec0a9aaa791d60373c473104a86fd6548cbb86739",
+   "sha256_gz_reference": "11c330be76dfa76fa142a2a9307acfea95191ffe62138ec176d35d28a510589a"
+  },
+  {
+   "name": "contracts.tsv.gz",
+   "table": "contracts",
+   "rows": 2061,
+   "sha256_tsv": "d8a69738d9c153ab7f6178e434029fb204fb3f08933c66e182a521df527c7702",
+   "sha256_gz_reference": "1406b9e3968dd2e96c6cba4b07a85fb68dac8b3f7c36b9fa01250bf83d4dbdd1"
+  },
+  {
+   "name": "transfers.tsv.gz",
+   "table": "transfers",
+   "rows": 1177,
+   "sha256_tsv": "bc3be3668b7cd5caf4c34812eb053bfa2c8d0faa5c4cb82785b11fd7befd4f90",
+   "sha256_gz_reference": "933f82050247b98e181af2bbffc332aeb081c9dc1818af1c3b476b8e7896f7a8"
+  },
+  {
+   "name": "registrations.tsv.gz",
+   "table": "registrations",
+   "rows": 3344,
+   "sha256_tsv": "755a5b49f9c272e120be85df6a1549e922f2643bb63277303a100d8c1776060c",
+   "sha256_gz_reference": "e4261c779ecdeb384304839b19ea70154cd04f7b7b87264a68dec86f12611d15"
+  },
+  {
+   "name": "injuries.tsv.gz",
+   "table": "injuries",
+   "rows": 2184,
+   "sha256_tsv": "5ed5146cd46faaf51c75356ed3f878d89ac13a85952579882e5eca8110c705de",
+   "sha256_gz_reference": "03f8fa44dad33ece0ef4f94edf73957ed92c30c6fc9f7fc11e04b553102770b0"
+  },
+  {
+   "name": "suspensions.tsv.gz",
+   "table": "suspensions",
+   "rows": 767,
+   "sha256_tsv": "f19f545d835d7d8b2c43503be918c1da1d035b6d95154d2f251fa2bcdd5df94f",
+   "sha256_gz_reference": "7a5671cecb40e8b4ec75c432eabf62506b1231d7071779f518a278d6e15b9d1a"
+  },
+  {
+   "name": "suspension_matches.tsv.gz",
+   "table": "suspension_matches",
+   "rows": 772,
+   "sha256_tsv": "a4311c7eb22b4c5ba14897849716656d6e461e5d5a7c747128ea05629a7abfdf",
+   "sha256_gz_reference": "0c909a21d22a073f090563ef98016c28935e6273811f905f4a7a275ee29084e9"
+  },
+  {
+   "name": "rounds.tsv.gz",
+   "table": "rounds",
+   "rows": 180,
+   "sha256_tsv": "6d3b4d709076d3ea648ff68339855453bfa12b1ff74d05e1c584546fd9fc4b72",
+   "sha256_gz_reference": "972e425811310257dc9475bee3fd2fd1e9a913fcfa9c1add8f76d1b55176937b"
+  },
+  {
+   "name": "matches.tsv.gz",
+   "table": "matches",
+   "rows": 1434,
+   "sha256_tsv": "13d7ed98979b581f50e0157602c7f89861a5c3278529cac687af0a7e9a25366f",
+   "sha256_gz_reference": "52cdc5b0ad47ca8fb42d80580e050402bf3117e21ff3c54e79c08c11bf1e69aa"
+  },
+  {
+   "name": "schedule_changes.tsv.gz",
+   "table": "schedule_changes",
+   "rows": 2286,
+   "sha256_tsv": "d0d966208c42122007d3c6302ccb6c85ffe6a1f62928ed662c7c1343fe8131a2",
+   "sha256_gz_reference": "cf83a3fd41e0d4ef0cb1c3684938c7e601da0123ff4c3cf2ab02deddbf6eb341"
+  },
+  {
+   "name": "squads.tsv.gz",
+   "table": "squads",
+   "rows": 52285,
+   "sha256_tsv": "3462e3f6d5ee08993e299554064ffedc258301a479e9352ae58f5a528462cc64",
+   "sha256_gz_reference": "0afe8f8dc0e4610b6f68ce0af839928ed4e1228987001e745c9b76be53ce81fe"
+  },
+  {
+   "name": "standings.tsv.gz",
+   "table": "standings",
+   "rows": 2458,
+   "sha256_tsv": "850634afb0a0e422ec0f31383042872389e63cc662014bb7595383ba523e2b19",
+   "sha256_gz_reference": "205dfeb02bd12be2bc86dcb5223dcade385ba4016cccd9ceaef3a86ae85ab815"
+  },
+  {
+   "name": "sanctions.tsv.gz",
+   "table": "sanctions",
+   "rows": 28,
+   "sha256_tsv": "e2c322cdb1208725f110b4e0ed00c6b315523dcd8e28ef2cbd4d308d160d28e7",
+   "sha256_gz_reference": "cacdca46b322496691b09fd4fa93b47a5c7f390c5767d1ad7141fcc6d5da1002"
+  },
+  {
+   "name": "team_trips.tsv.gz",
+   "table": "team_trips",
+   "rows": 2623,
+   "sha256_tsv": "cdda1431edca0ed783f8c6c863f3cd16c432e0e01bb1b3e60f2927514de593f2",
+   "sha256_gz_reference": "2a7dd0cfca35270dd4a3cab8b5b4fab867a27ac8093092627e21bec9c95e8c89"
+  },
+  {
+   "name": "match_events.tsv.gz",
+   "table": "match_events",
+   "rows": 2494638,
+   "sha256_tsv": "6386f8bd10d581d2ae13ef0c61517c6b8f31901041d351708d1410a1d48aee42",
+   "sha256_gz_reference": "2f4f33f54a92f884e1c63c5c169665a5a8053167af01aa607d6beb361de075ce"
+  },
+  {
+   "name": "shots.tsv.gz",
+   "table": "shots",
+   "rows": 29951,
+   "sha256_tsv": "1ff7d6e93c517b66d2cf6d1b0bce70806c8e0deea12676c514fc1d093ae41474",
+   "sha256_gz_reference": "c0c9e796ffe7b5e2eb252c23734568347a0ff3efc790d19606d58b5c068ba456"
+  },
+  {
+   "name": "feed_messages.tsv.gz",
+   "table": "feed_messages",
+   "rows": 356408,
+   "sha256_tsv": "57d932fe09c9b72858e46618e5694422908d0b0075f84df42dfa88ae2e8bc419",
+   "sha256_gz_reference": "fe672d887244b4acb3bf9317419fb5d1eb9fd21050983aabeb2c6e6da25b16aa"
+  },
+  {
+   "name": "awards.tsv.gz",
+   "table": "awards",
+   "rows": 82,
+   "sha256_tsv": "f42bc5aeb981836ab68f3832ce387a3962e440409919c7a3c0a1566b6b4351ce",
+   "sha256_gz_reference": "a49df1ee1ccb72d36c09073e76f245281e1206485359343e0f56eadf8a66ba88"
+  },
+  {
+   "name": "scorer_standings.tsv.gz",
+   "table": "scorer_standings",
+   "rows": 2874,
+   "sha256_tsv": "800166ee8510ad8d7513f85fbff4ebbba56892d7027e18316ee524b8f7bc8ba4",
+   "sha256_gz_reference": "cbc8cb17034998dcc1634524feffddf617f8fc047b5e0543969fe2b9f9e49f84"
+  },
+  {
+   "name": "best_elevens.tsv.gz",
+   "table": "best_elevens",
+   "rows": 1628,
+   "sha256_tsv": "f0a1eb3d816818d32bb149ed3a0310456537336fb7e0dbc0e55b247b80f00d49",
+   "sha256_gz_reference": "e7c19261be15d64277202afac532d7dcb6f43fff0a670980258587acfc7202cd"
+  },
+  {
+   "name": "fans.tsv.gz",
+   "table": "fans",
+   "rows": 150495,
+   "sha256_tsv": "1093bb3b42c6ed358a17f5ae3d56e730331be34e32621681a0d477e160e49292",
+   "sha256_gz_reference": "284aa82b57787b9fa4ed11eeb6c98f8782ad34df866612c3d9a1634e91054cac"
+  },
+  {
+   "name": "ticket_orders.tsv.gz",
+   "table": "ticket_orders",
+   "rows": 596685,
+   "sha256_tsv": "15c3a0606f77737620bb36551a94fbd78517cb87ba6e268ae3fce581d4d4795a",
+   "sha256_gz_reference": "fa7c475fdd83a389cdb99e7f48d3705b2685b0e9225acdd42bee7dec871e581c"
+  },
+  {
+   "name": "season_tickets.tsv.gz",
+   "table": "season_tickets",
+   "rows": 24624,
+   "sha256_tsv": "e1c01ab92ac90254cae42b45d0f36582b4c3c7378a4cd910822199e4b287a5f0",
+   "sha256_gz_reference": "51a1af9f28b178d882d69c80d6e69b5ff3ace3f2369e7fb21e3ef7b35204e9a1"
+  },
+  {
+   "name": "match_prices.tsv.gz",
+   "table": "match_prices",
+   "rows": 4576,
+   "sha256_tsv": "618f2d06e7f70101c2d65fe73944110cddfbe48b0255692466e89a66425a01a9",
+   "sha256_gz_reference": "3cdcfe89e182b77a24439fa684fa157d0e8a13518d84e8b82a24c2928408c741"
+  },
+  {
+   "name": "tickets.tsv.gz",
+   "table": "tickets",
+   "rows": 925481,
+   "sha256_tsv": "b87f7b72f1ee187a00e6c959747d37b89ab657153ba6bff40b679294e1c21198",
+   "sha256_gz_reference": "de22e3492121297c3695f2f13f0180eb1668108a9853cffb3692332e6f112a56"
+  },
+  {
+   "name": "entries.tsv.gz",
+   "table": "entries",
+   "rows": 1025769,
+   "sha256_tsv": "068f487ccebd1bc22b01620f72334b9173dc5bc511990cab750987b25f35bb43",
+   "sha256_gz_reference": "6b2ecde9bbd84980c675e704d9ffd03fca1f991c933adcea357e6b5c2f251480"
+  },
+  {
+   "name": "broadcasts.tsv.gz",
+   "table": "broadcasts",
+   "rows": 561,
+   "sha256_tsv": "c6989aa15e7652193ec08a3d60c0f9397818eb13df7b4573c5a873ec57a9b8a5",
+   "sha256_gz_reference": "6788f5283c9cdd2c5a77d85c909cb808601bdd93d6271f66f317c42e4d6fe9f4"
+  },
+  {
+   "name": "broadcast_views.tsv.gz",
+   "table": "broadcast_views",
+   "rows": 134231,
+   "sha256_tsv": "1e91157f4cf30524040a11dcadc64f018cc8c8fb99637ea6f3666e608b69fbc9",
+   "sha256_gz_reference": "2e0f749f58c1230fc01985dcb04090b4e6353eb1fa5a7cd1dc7365ced17305a2"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "2d46962941d79f909997e6db67c16dbb696f9b5002f3107948c9fb469e529110"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "595aeb6d44759d107e08992da45ea0fa0d637c7dd5927c76eaf9eff96a73abe1"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "04917ae6cc665d479d7b01b14fb5f35b7950499cfbaad6089347032d5d197d62"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "eba0716587e1f4d9f081d4cf3b658b4b3831dec58b10ea9f98bed3859a561b74"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "c0fc5f528036d026ed5a97889b13c85514dae4d1d8dae542c4b5646c6f0a1454"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "0a8735ec9aee1a25ad50eb07542a8f8632ccc9af32f989476589648a9e0abce3"
+  },
+  {
+   "name": "schema-league.svg",
+   "sha256": "f513e5c6c241ef21ee851540a17369641311c97a094e883b39537abd15f22444"
+  },
+  {
+   "name": "schema-players.svg",
+   "sha256": "4bc5f4095f3579ab951d8d02ea8cccea450e650a1c04326fd1e9cb324871c146"
+  },
+  {
+   "name": "schema-matches.svg",
+   "sha256": "12315f86ff818d1f02a9e16a0a3ef93b94f58acfb1634aee71470f727896e61d"
+  },
+  {
+   "name": "schema-events.svg",
+   "sha256": "13863b6782b514c9fe20e086653c2f1349852e90a83343b05a8daebab855ab4f"
+  },
+  {
+   "name": "schema-awards.svg",
+   "sha256": "9ae0e29b35065f5dfd7c3f3e37e8f4452bfb235d9e680afa9d2c8f748125ef32"
+  },
+  {
+   "name": "schema-stadium.svg",
+   "sha256": "7d97a5fb2aab2c6e1b76a4d68dee1be1740fe3d98a726eb947c5b195d30972ca"
+  },
+  {
+   "name": "schema-tv.svg",
+   "sha256": "39ddec870f7fd2e6e4923ec3afd8c84544fb004b8a04186d8705d570eeb310a0"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "competitions",
+   "op": "nulls",
+   "column": "level",
+   "value": 3
+  },
+  {
+   "table": "seasons",
+   "op": "nulls",
+   "column": "points_win",
+   "value": 8
+  },
+  {
+   "table": "seasons",
+   "op": "nulls",
+   "column": "points_draw",
+   "value": 8
+  },
+  {
+   "table": "seasons",
+   "op": "nulls",
+   "column": "tiebreak",
+   "value": 8
+  },
+  {
+   "table": "seasons",
+   "op": "nulls",
+   "column": "promoted",
+   "value": 11
+  },
+  {
+   "table": "seasons",
+   "op": "nulls",
+   "column": "relegated",
+   "value": 8
+  },
+  {
+   "table": "seasons",
+   "op": "nulls",
+   "column": "playoff_places",
+   "value": 8
+  },
+  {
+   "table": "stadiums",
+   "op": "sum",
+   "column": "capacity",
+   "scale": 0,
+   "value": "827692"
+  },
+  {
+   "table": "coach_spells",
+   "op": "nulls",
+   "column": "ended_on",
+   "value": 34
+  },
+  {
+   "table": "coach_spells",
+   "op": "nulls",
+   "column": "end_reason",
+   "value": 34
+  },
+  {
+   "table": "coach_spells",
+   "op": "distinct",
+   "column": "coach_id",
+   "value": 54
+  },
+  {
+   "table": "coach_spells",
+   "op": "count_eq",
+   "column": "end_reason",
+   "arg": "sacked",
+   "value": 22
+  },
+  {
+   "table": "players",
+   "op": "count_eq",
+   "column": "position",
+   "arg": "GK",
+   "value": 176
+  },
+  {
+   "table": "players",
+   "op": "distinct",
+   "column": "country_code",
+   "value": 22
+  },
+  {
+   "table": "contracts",
+   "op": "nulls",
+   "column": "terminated_on",
+   "value": 1752
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "from_club_id",
+   "value": 452
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "to_club_id",
+   "value": 341
+  },
+  {
+   "table": "transfers",
+   "op": "sum",
+   "column": "fee",
+   "scale": 2,
+   "value": "33399100000.00"
+  },
+  {
+   "table": "transfers",
+   "op": "nulls",
+   "column": "fee",
+   "value": 417
+  },
+  {
+   "table": "transfers",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "loan",
+   "value": 108
+  },
+  {
+   "table": "registrations",
+   "op": "nulls",
+   "column": "deregistered_on",
+   "value": 992
+  },
+  {
+   "table": "registrations",
+   "op": "count_eq",
+   "column": "foreign_player",
+   "arg": "t",
+   "value": 668
+  },
+  {
+   "table": "injuries",
+   "op": "nulls",
+   "column": "match_id",
+   "value": 1837
+  },
+  {
+   "table": "injuries",
+   "op": "nulls",
+   "column": "returned_on",
+   "value": 76
+  },
+  {
+   "table": "injuries",
+   "op": "sum",
+   "column": "expected_days",
+   "scale": 0,
+   "value": "40809"
+  },
+  {
+   "table": "suspensions",
+   "op": "nulls",
+   "column": "match_id",
+   "value": 1
+  },
+  {
+   "table": "suspensions",
+   "op": "sum",
+   "column": "matches",
+   "scale": 0,
+   "value": "803"
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "referee_id",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "scheduled_at",
+   "value": 65
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "started_at",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "home_goals",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "away_goals",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "home_goals_ht",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "away_goals_ht",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "home_goals_et",
+   "value": 1418
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "away_goals_et",
+   "value": 1418
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "home_pens",
+   "value": 1427
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "away_pens",
+   "value": 1427
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "added_1h",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "added_2h",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "attendance",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "temperature_c",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "precipitation",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "wind_ms",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "nulls",
+   "column": "pitch",
+   "value": 126
+  },
+  {
+   "table": "matches",
+   "op": "sum",
+   "column": "home_goals",
+   "scale": 0,
+   "value": "2086"
+  },
+  {
+   "table": "matches",
+   "op": "sum",
+   "column": "away_goals",
+   "scale": 0,
+   "value": "1501"
+  },
+  {
+   "table": "matches",
+   "op": "sum",
+   "column": "attendance",
+   "scale": 0,
+   "value": "11828024"
+  },
+  {
+   "table": "matches",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "played",
+   "value": 1307
+  },
+  {
+   "table": "schedule_changes",
+   "op": "nulls",
+   "column": "old_at",
+   "value": 1369
+  },
+  {
+   "table": "schedule_changes",
+   "op": "nulls",
+   "column": "new_at",
+   "value": 0
+  },
+  {
+   "table": "squads",
+   "op": "nulls",
+   "column": "on_minute",
+   "value": 11892
+  },
+  {
+   "table": "squads",
+   "op": "nulls",
+   "column": "off_minute",
+   "value": 40401
+  },
+  {
+   "table": "squads",
+   "op": "nulls",
+   "column": "rating",
+   "value": 16381
+  },
+  {
+   "table": "squads",
+   "op": "sum",
+   "column": "minutes",
+   "scale": 0,
+   "value": "2590646"
+  },
+  {
+   "table": "standings",
+   "op": "sum",
+   "column": "points",
+   "scale": 0,
+   "value": "52045"
+  },
+  {
+   "table": "sanctions",
+   "op": "nulls",
+   "column": "match_id",
+   "value": 2
+  },
+  {
+   "table": "sanctions",
+   "op": "nulls",
+   "column": "points",
+   "value": 26
+  },
+  {
+   "table": "team_trips",
+   "op": "nulls",
+   "column": "flight_id",
+   "value": 1631
+  },
+  {
+   "table": "team_trips",
+   "op": "count_eq",
+   "column": "mode",
+   "arg": "flight",
+   "value": 992
+  },
+  {
+   "table": "match_events",
+   "op": "nulls",
+   "column": "club_id",
+   "value": 5994
+  },
+  {
+   "table": "match_events",
+   "op": "nulls",
+   "column": "player_id",
+   "value": 5994
+  },
+  {
+   "table": "match_events",
+   "op": "nulls",
+   "column": "outcome",
+   "value": 1083199
+  },
+  {
+   "table": "match_events",
+   "op": "nulls",
+   "column": "x",
+   "value": 23525
+  },
+  {
+   "table": "match_events",
+   "op": "nulls",
+   "column": "y",
+   "value": 23525
+  },
+  {
+   "table": "match_events",
+   "op": "nulls",
+   "column": "end_x",
+   "value": 436581
+  },
+  {
+   "table": "match_events",
+   "op": "nulls",
+   "column": "end_y",
+   "value": 436581
+  },
+  {
+   "table": "match_events",
+   "op": "nulls",
+   "column": "player2_id",
+   "value": 1052443
+  },
+  {
+   "table": "match_events",
+   "op": "nulls",
+   "column": "related_seq",
+   "value": 2449197
+  },
+  {
+   "table": "match_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "goal",
+   "value": 3502
+  },
+  {
+   "table": "match_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "pass",
+   "value": 1338777
+  },
+  {
+   "table": "shots",
+   "op": "nulls",
+   "column": "goalkeeper_id",
+   "value": 0
+  },
+  {
+   "table": "shots",
+   "op": "sum",
+   "column": "xg",
+   "scale": 3,
+   "value": "3644.652"
+  },
+  {
+   "table": "feed_messages",
+   "op": "nulls",
+   "column": "stoppage",
+   "value": 321323
+  },
+  {
+   "table": "feed_messages",
+   "op": "nulls",
+   "column": "club_id",
+   "value": 12140
+  },
+  {
+   "table": "feed_messages",
+   "op": "nulls",
+   "column": "player_id",
+   "value": 12140
+  },
+  {
+   "table": "feed_messages",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "delete",
+   "value": 356
+  },
+  {
+   "table": "awards",
+   "op": "nulls",
+   "column": "month",
+   "value": 16
+  },
+  {
+   "table": "awards",
+   "op": "nulls",
+   "column": "player_id",
+   "value": 33
+  },
+  {
+   "table": "awards",
+   "op": "nulls",
+   "column": "coach_id",
+   "value": 49
+  },
+  {
+   "table": "awards",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "season_top_scorer",
+   "value": 4
+  },
+  {
+   "table": "scorer_standings",
+   "op": "sum",
+   "column": "goals",
+   "scale": 0,
+   "value": "18644"
+  },
+  {
+   "table": "best_elevens",
+   "op": "nulls",
+   "column": "round_id",
+   "value": 44
+  },
+  {
+   "table": "fans",
+   "op": "nulls",
+   "column": "club_id",
+   "value": 0
+  },
+  {
+   "table": "fans",
+   "op": "distinct",
+   "column": "club_id",
+   "value": 38
+  },
+  {
+   "table": "ticket_orders",
+   "op": "nulls",
+   "column": "match_id",
+   "value": 20806
+  },
+  {
+   "table": "ticket_orders",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "2619013450.00"
+  },
+  {
+   "table": "ticket_orders",
+   "op": "sum",
+   "column": "service_fee",
+   "scale": 2,
+   "value": "107067392.00"
+  },
+  {
+   "table": "ticket_orders",
+   "op": "nulls",
+   "column": "refunded_at",
+   "value": 581897
+  },
+  {
+   "table": "ticket_orders",
+   "op": "sum",
+   "column": "refund_amount",
+   "scale": 2,
+   "value": "56250950.00"
+  },
+  {
+   "table": "ticket_orders",
+   "op": "nulls",
+   "column": "refund_amount",
+   "value": 581897
+  },
+  {
+   "table": "ticket_orders",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "refunded",
+   "value": 14788
+  },
+  {
+   "table": "ticket_orders",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "season",
+   "value": 20806
+  },
+  {
+   "table": "season_tickets",
+   "op": "sum",
+   "column": "price",
+   "scale": 2,
+   "value": "683406500.00"
+  },
+  {
+   "table": "match_prices",
+   "op": "sum",
+   "column": "price",
+   "scale": 2,
+   "value": "15148900.00"
+  },
+  {
+   "table": "tickets",
+   "op": "sum",
+   "column": "price",
+   "scale": 2,
+   "value": "1935606950.00"
+  },
+  {
+   "table": "tickets",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "valid",
+   "value": 887685
+  },
+  {
+   "table": "entries",
+   "op": "nulls",
+   "column": "ticket_id",
+   "value": 194707
+  },
+  {
+   "table": "entries",
+   "op": "nulls",
+   "column": "season_ticket_id",
+   "value": 831062
+  },
+  {
+   "table": "entries",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "ok",
+   "value": 1020399
+  },
+  {
+   "table": "broadcast_views",
+   "op": "count_eq",
+   "column": "mode",
+   "arg": "replay",
+   "value": 19918
+  },
+  {
+   "table": "broadcast_views",
+   "op": "distinct",
+   "column": "user_id",
+   "value": 1779
+  },
+  {
+   "table": "broadcast_views",
+   "op": "sum",
+   "column": "ad_breaks",
+   "scale": 0,
+   "value": "137908"
+  }
+ ]
+}
