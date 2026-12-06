@@ -1,0 +1,753 @@
+{
+ "version": "gam-data-v1",
+ "profile": "medium",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "gam-data-v1",
+  "generator": "gam-gen 0.1.0",
+  "seed": 20261206,
+  "profile": "medium",
+  "scale": "0.1",
+  "period": {
+   "from": "2025-10-01",
+   "to": "2027-10-30",
+   "now": "2027-09-01T00:00:00Z",
+   "business_timezone": "Z"
+  },
+  "modules": [
+   "world",
+   "people",
+   "play",
+   "replay"
+  ],
+  "inputs": [
+   {
+    "name": "cities.tsv.gz",
+    "input": "cities",
+    "release": "wld-data-v1",
+    "rows": 138355,
+    "sha256_tsv": "1536ea827a88fca5692e974d3314bbe296b55a03d6ae692528e22e012e9e792f"
+   },
+   {
+    "name": "countries.tsv.gz",
+    "input": "countries",
+    "release": "wld-data-v1",
+    "rows": 244,
+    "sha256_tsv": "d1092f7e875d2cc9146b212529e36a242ed770a8bcbf72d7481832682419c1d1"
+   },
+   {
+    "name": "users.tsv.gz",
+    "input": "movie_users",
+    "release": "mov-data-v1",
+    "rows": 173453,
+    "sha256_tsv": "8dcfbeb7dc791ec5a13b52624d02ca2d8066926172f2efa396c9f952ba9d3339"
+   },
+   {
+    "name": "subscriptions.tsv.gz",
+    "input": "movie_subscriptions",
+    "release": "mov-data-v1",
+    "rows": 146131,
+    "sha256_tsv": "388b6eb71f2411b992380d66b788f98f3721ff7454d66e8a02f41bd949d96c4d"
+   },
+   {
+    "name": "devices.tsv.gz",
+    "input": "movie_devices",
+    "release": "mov-data-v1",
+    "rows": 276800,
+    "sha256_tsv": "36c6ee8b1ae43fe171590ce75b9bc18f15cd5f9c00f2563e078042874b5efd2b"
+   }
+  ],
+  "recorded_duels": 100,
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0"
+  }
+ },
+ "files": [
+  {
+   "name": "regions.tsv.gz",
+   "table": "regions",
+   "rows": 10,
+   "sha256_tsv": "54a89c49b5de6cf45b2767d0cad08b11373d4afea738380c6b569b0d9fe88317",
+   "sha256_gz_reference": "e99cc463824f8ce80d98ab9c9928754c198e18bd84cc57413fef02033c06fb06"
+  },
+  {
+   "name": "servers.tsv.gz",
+   "table": "servers",
+   "rows": 200,
+   "sha256_tsv": "475fff838cd3c76c20f39e88d0537a9e791de07aab2d4b6f1dd9d3d614517303",
+   "sha256_gz_reference": "680bf61fa84e2f9bdf03fb0342c88c6d67c30f543588c3cedf231c36360f9009"
+  },
+  {
+   "name": "region_latency.tsv.gz",
+   "table": "region_latency",
+   "rows": 277040,
+   "sha256_tsv": "acd45139bc093270f5421992c9f6c4348525cf2e5db3c22a625ea113063d1cc2",
+   "sha256_gz_reference": "eced83a8c4d1db211bd260fb06e646cb3c48b7311e3dae04388bf1bef078acb6"
+  },
+  {
+   "name": "heroes.tsv.gz",
+   "table": "heroes",
+   "rows": 48,
+   "sha256_tsv": "de4bd5d8bab67874ed8b835dcba196a26ebbe43e57fa15c993546267e116b7b6",
+   "sha256_gz_reference": "9c6834bd67823c85791fdb843f6299884819b029e357aaad837a952e74a30fd7"
+  },
+  {
+   "name": "maps.tsv.gz",
+   "table": "maps",
+   "rows": 12,
+   "sha256_tsv": "6389887e39349cba0cd437a64b6b08f046284dac6cdd5c32be4ee0482062ed33",
+   "sha256_gz_reference": "1bcfa8b7b948a98dd31c87f1ff53e95062bc0a6ccee555e0a9ba012fd473e603"
+  },
+  {
+   "name": "seasons.tsv.gz",
+   "table": "seasons",
+   "rows": 13,
+   "sha256_tsv": "e41fc948893e6d8f0bfb7516398701f64d771c5f06c005674f19ecde3164cf6b",
+   "sha256_gz_reference": "abb781b63c3cd9c57adce0d604b6a3aacf6eb8313beec1dbae8bab4e0901d70c"
+  },
+  {
+   "name": "patches.tsv.gz",
+   "table": "patches",
+   "rows": 63,
+   "sha256_tsv": "df5a819699f50764f7476a0ca535a565042da7a673035be962ddf54d41521308",
+   "sha256_gz_reference": "0f91b689598e079099a6704b8a82a3fc12c5907a801608df9434e3632b68c579"
+  },
+  {
+   "name": "balance_changes.tsv.gz",
+   "table": "balance_changes",
+   "rows": 606,
+   "sha256_tsv": "4826fbeef51a06fdf355343b20362dc7d4bcde8a17fc24369ccc798c7bf9003d",
+   "sha256_gz_reference": "dc620895c96b683e200bd559d8b4be100d16d4ecec71697b02e9a5985394e465"
+  },
+  {
+   "name": "events.tsv.gz",
+   "table": "events",
+   "rows": 38,
+   "sha256_tsv": "fd2c4af124c030d6f68a06e66d414f176c011e918a2b7460cb87b16b1d68c672",
+   "sha256_gz_reference": "fac5b3e943fb1791868abff8053b30c8aa718c75891bc4b9c9cee4686350175b"
+  },
+  {
+   "name": "incidents.tsv.gz",
+   "table": "incidents",
+   "rows": 25,
+   "sha256_tsv": "73c5050a29a5d3aa091116ef1efe4ff3eca6635eb1e9691bcad16fdb07c14e1c",
+   "sha256_gz_reference": "e69b80640e8121ab0d0d1a065e7a1ab514b0c34d8c3f48b7f749ad5f0e8b60d8"
+  },
+  {
+   "name": "players.tsv.gz",
+   "table": "players",
+   "rows": 183311,
+   "sha256_tsv": "efcfc9a99cf623985ebe538aab8cac5ac520a8c7163b7e58e08587b01f828f3d",
+   "sha256_gz_reference": "8fd67c3b3c6f439cd7a54489b7be78dbc2628135ddb8ab6690b5331498ebd65d"
+  },
+  {
+   "name": "nickname_changes.tsv.gz",
+   "table": "nickname_changes",
+   "rows": 18138,
+   "sha256_tsv": "2d4c574102d8e2d7be762105f4e06bc4ad52c98e6bd5b668ffb29f6ca2f7c09b",
+   "sha256_gz_reference": "fde22e178d34fac75bbc70b23c6eb462a3517c521f6ad64135b378e61dea9445"
+  },
+  {
+   "name": "platforms.tsv.gz",
+   "table": "platforms",
+   "rows": 201316,
+   "sha256_tsv": "d2c0f96fbf1860d5c533e4d29a84a64693a0aa147cf759bc9c1973a938c7dc01",
+   "sha256_gz_reference": "deba48418130a5e965473ff78c157164d6a427f0606336bc31dd6bc9be24f8d5"
+  },
+  {
+   "name": "account_links.tsv.gz",
+   "table": "account_links",
+   "rows": 3122,
+   "sha256_tsv": "bfdaf10c373f5808ae96976a9829c48d269c1e3f4c7a5466da9627bfe9cab705",
+   "sha256_gz_reference": "954ee0b81259f11d3156c04c25319def1e89cdf8d6544d96b391fa2adcb7df2b"
+  },
+  {
+   "name": "perk_claims.tsv.gz",
+   "table": "perk_claims",
+   "rows": 25495,
+   "sha256_tsv": "8d0a287bda50cad80ad342f815f255999707baaac124de19d91871cbecaf5568",
+   "sha256_gz_reference": "f11ecb422832efa67e3759903ba926b5ee574cec912e9a0267c7d4dd5590be4a"
+  },
+  {
+   "name": "friendships.tsv.gz",
+   "table": "friendships",
+   "rows": 327069,
+   "sha256_tsv": "a26d61f198eafb4ee9c1aa13af04945ebf95527f3bceb76a24783d773d2cd47b",
+   "sha256_gz_reference": "aece5b5b349bf50f2ebdd300bbb641f0b8e8632a5e39350c4b34b74678f1fab2"
+  },
+  {
+   "name": "clans.tsv.gz",
+   "table": "clans",
+   "rows": 3314,
+   "sha256_tsv": "2c205c2db8ba5f995efe6db3790024aab64d9fd26392734597e73272b6b88f94",
+   "sha256_gz_reference": "62ea2499c9498817e69e5dc3b335e948b40751ee108c82a62a943e7893147123"
+  },
+  {
+   "name": "clan_members.tsv.gz",
+   "table": "clan_members",
+   "rows": 34957,
+   "sha256_tsv": "665067bce135c05b11acddec4eb0f8a0181741a82e4933514387a7fc816cc08b",
+   "sha256_gz_reference": "8d7dc888c55c2aa5ad42c3ef7252bacb48d18ee84e343fbbdeccac96480cc17a"
+  },
+  {
+   "name": "sessions.tsv.gz",
+   "table": "sessions",
+   "rows": 3991386,
+   "sha256_tsv": "6c398d2512142932752f1f0de703ba5719792f3c052f5775c9236a5a8b9aad83",
+   "sha256_gz_reference": "8f05246831c18ec630a40c2b0cd62301b31e8b887a7f03d00b2523f2165c5a96"
+  },
+  {
+   "name": "party_members.tsv.gz",
+   "table": "party_members",
+   "rows": 357435,
+   "sha256_tsv": "4f651431047e0de04233b5dc980107f723ab9c49e5ef12e1a37520e687ba421d",
+   "sha256_gz_reference": "41cad466760fcc477ff18ebf78698a3088774c4fe6bde25937e30a41bb6848f1"
+  },
+  {
+   "name": "tickets.tsv.gz",
+   "table": "tickets",
+   "rows": 6036836,
+   "sha256_tsv": "2bc7e941ab2374fb0a682689cfc1562bf46d1a850a4a28317b973fec432b2269",
+   "sha256_gz_reference": "ba7d010a97b6817f0b10352dac8829c701fa17773a30de63e5b057d7c07569f1"
+  },
+  {
+   "name": "matches.tsv.gz",
+   "table": "matches",
+   "rows": 1376762,
+   "sha256_tsv": "31c77fd5c5cfbb3a1dc9209cbe328c1f22a6ba28ead72b3e5d15a28617e07de8",
+   "sha256_gz_reference": "943c0bbdefef734a3bc371930d5cbcbb6b456937a4599768e1e3fd7e30136af4"
+  },
+  {
+   "name": "participants.tsv.gz",
+   "table": "participants",
+   "rows": 11473868,
+   "sha256_tsv": "721b95e62d0e47e3a5378018cf1d1db4c637247cccd9a5a0b76dd3f713a1ddb1",
+   "sha256_gz_reference": "4bbea4b4828acba52097264adc74b47fef1103a599c8f1cc9f9605e21bb0a1be"
+  },
+  {
+   "name": "season_ratings.tsv.gz",
+   "table": "season_ratings",
+   "rows": 124705,
+   "sha256_tsv": "503e22ccc7c117c4fa6d60bca4dbe1df1fdfd2ab5b1bcb8a85de29fdef1c934f",
+   "sha256_gz_reference": "81a7dfdceea755a736052424352a2d055ad7ac4360651ab0fcbe62d73a0accf6"
+  },
+  {
+   "name": "items.tsv.gz",
+   "table": "items",
+   "rows": 3291,
+   "sha256_tsv": "7d7ba828577661bdf3cde8784106d2a61223db419dd7d8343eba709fa6b862f8",
+   "sha256_gz_reference": "a923af54cee91b470fecb0df44662f27d66708a89ff18015d94d4a3bcc1bb1b9"
+  },
+  {
+   "name": "offers.tsv.gz",
+   "table": "offers",
+   "rows": 91,
+   "sha256_tsv": "a29c7709933a09a8e4099701ff3818a907fca7c224342f1abf90316983485591",
+   "sha256_gz_reference": "a55cf5f97b9418e59b02c6c81573defea9d7bd3bade1177670c5fcaa5a30f902"
+  },
+  {
+   "name": "offer_prices.tsv.gz",
+   "table": "offer_prices",
+   "rows": 974,
+   "sha256_tsv": "2cde5259cfe292a656f24a5425307c31f4d21dcd8580a95b76ddd05aac99774f",
+   "sha256_gz_reference": "c8ca4a09a018b2fe8bbf0c9527bee4222af4ba8f330f1cdc7951008382d08849"
+  },
+  {
+   "name": "shop_rotations.tsv.gz",
+   "table": "shop_rotations",
+   "rows": 7788,
+   "sha256_tsv": "0310032ee6623c8342b4db47e95eb08a27fcb4cd40d8f8ae64b5ef95c65873f4",
+   "sha256_gz_reference": "f9b7b56e742ecddd9eecbe91696f295ec9a8e4ee84f717b97cdc18e22eef7eb3"
+  },
+  {
+   "name": "purchases.tsv.gz",
+   "table": "purchases",
+   "rows": 29785,
+   "sha256_tsv": "f596b4273e1201d3154aca41f81873962fcc143eedf414ef643676207be5f223",
+   "sha256_gz_reference": "eb0f6b1db599342b80fdb9b036589546688d8060fa6dfd37ada5af7df4579f7a"
+  },
+  {
+   "name": "ledger.tsv.gz",
+   "table": "ledger",
+   "rows": 2122666,
+   "sha256_tsv": "22e2d88fcd0b58d09e1299339ef81f2c9dc6221d9de632d5f060555c23551bdc",
+   "sha256_gz_reference": "2af8b6f9de5beb5dcf2cc4dd392ebbde7a73c7c8291756f1dbf46ea8e369760b"
+  },
+  {
+   "name": "inventory.tsv.gz",
+   "table": "inventory",
+   "rows": 821643,
+   "sha256_tsv": "663567e7b4e449310469cbd0622adcedd0df4f42a03063d8ad333b8b5ac7e3cd",
+   "sha256_gz_reference": "36f23d39c57fb5aed98156ef97f74932bdeba383f25a664651af0d7116f42ac0"
+  },
+  {
+   "name": "saga_progress.tsv.gz",
+   "table": "saga_progress",
+   "rows": 134535,
+   "sha256_tsv": "1a711e6ef03e9b8d4d339f39afdcfcbee61dfa5c97ef53cafda2776154f175b9",
+   "sha256_gz_reference": "6a61081c792edc440596392944cc254fe6f70d23a351bdee4d6cbec77cfeb682"
+  },
+  {
+   "name": "reports.tsv.gz",
+   "table": "reports",
+   "rows": 73977,
+   "sha256_tsv": "1a723be937ac5b87dd6e88190da0307fcb27d61d2529ac739e93a3047141b2c2",
+   "sha256_gz_reference": "a627533478f59e1a6c2b5ec19708dbc19b124d0812af626390582a28ffe95d40"
+  },
+  {
+   "name": "detections.tsv.gz",
+   "table": "detections",
+   "rows": 13777,
+   "sha256_tsv": "ec595477dc99a0e853f73add933f03c0584fa9977aa0d1c0bd598d91822ceae1",
+   "sha256_gz_reference": "f239e3e87cf05318d71b78720952e7c1194d44d0770c37790e2540f1aca0980f"
+  },
+  {
+   "name": "sanctions.tsv.gz",
+   "table": "sanctions",
+   "rows": 5740,
+   "sha256_tsv": "da1bbaa79ddf91437c7130c64ada0f041c6d13e6c2e80e6130108a301f5d9760",
+   "sha256_gz_reference": "f5ca0404327699dd407f863a25e60b0532d3311c21c6d52cbc7d74db769d33ce"
+  },
+  {
+   "name": "replay_ticks.tsv.gz",
+   "table": "replay_ticks",
+   "rows": 320426,
+   "sha256_tsv": "f73b411e042f0fa5783f84a537e941fcefd694142be139bd7771402aea20cccb",
+   "sha256_gz_reference": "d6fdd3efe9388bfe3821bc2ab068f50526a6d41413330e33f007df63c7d74574"
+  },
+  {
+   "name": "replay_inputs.tsv.gz",
+   "table": "replay_inputs",
+   "rows": 325223,
+   "sha256_tsv": "17534a6e45fbc3bd22a712b65569cc5288d686fd77e4bbc75f179c35f3f3280f",
+   "sha256_gz_reference": "479906dd52e245a5ee1191db9d595c9ec3530b7fcb16fd69b7d9e6a7d0f81518"
+  },
+  {
+   "name": "replay_snapshots.tsv.gz",
+   "table": "replay_snapshots",
+   "rows": 320388,
+   "sha256_tsv": "1a71ba4d89b42f3c29686d9289f4eb9d719ed659202d8d506289fa94de013365",
+   "sha256_gz_reference": "eda7aa54395396442da9071b82d338dc67bd24be5773403ce5ac4ed8eeb4feb6"
+  },
+  {
+   "name": "replay_shots.tsv.gz",
+   "table": "replay_shots",
+   "rows": 16520,
+   "sha256_tsv": "748d880bfaae9c94ceb9ed3c9165cce9f991595dac6fece28675f2172f71d89f",
+   "sha256_gz_reference": "ce8bdcf67f35da490d47beb21294f8d77d56bdc14a233a25333cb43c04eaf3f5"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "071b2bf08178797792d67677653f04b4abe5035cc2bd4c5d661376f58045a1ab"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "97c472c7dbde68353f3b639d5b3418bf121de6a600f082fd8bb4a2adde44188b"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "c757f373464063da869042c1d0b073f004f99d59bd87764caaf7dded787b6187"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "6109119455cd4cf88ebe3123b8b6bdc0fd68293dd0abacd0121092f35d8560d8"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "5ac704a58a23fea7b49f2047622d7769028ae0e5401bbc0023d304757c4eea19"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "1ad6b1d40c6357090a223679f18df05090480045d2007d41860537f1865294c9"
+  },
+  {
+   "name": "schema-world.svg",
+   "sha256": "df15749c6c8d9f07e24e3d263dbb9e8904ffd5ac40ff4a172316453c1fb17112"
+  },
+  {
+   "name": "schema-players.svg",
+   "sha256": "5a100462f37c48ae492d43ddd1282f6afb53f19dcc19cc19d4b210a173a635f9"
+  },
+  {
+   "name": "schema-play.svg",
+   "sha256": "6e15945fe1eeb813f28e2145bf07b834fe28ed47120243be0ed076b0c160ec8f"
+  },
+  {
+   "name": "schema-economy.svg",
+   "sha256": "210e1347debf3d2f82e6504c74121b9e0bb82fd4184086e4a73f63cb67ec017e"
+  },
+  {
+   "name": "schema-fair.svg",
+   "sha256": "fccd781c8d414e72be7859e74509175ada785605f83a4a48c78413ffa3766ee0"
+  },
+  {
+   "name": "schema-replay.svg",
+   "sha256": "d3d8a21ae5f99ad1e85d643baf515fc540c6f67c0c74c8fadbd437c59bb0e67f"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "servers",
+   "op": "nulls",
+   "column": "closed_on",
+   "value": 193
+  },
+  {
+   "table": "heroes",
+   "op": "nulls",
+   "column": "retired_on",
+   "value": 48
+  },
+  {
+   "table": "maps",
+   "op": "nulls",
+   "column": "retired_on",
+   "value": 11
+  },
+  {
+   "table": "patches",
+   "op": "nulls",
+   "column": "maintenance_from",
+   "value": 8
+  },
+  {
+   "table": "patches",
+   "op": "nulls",
+   "column": "maintenance_to",
+   "value": 8
+  },
+  {
+   "table": "events",
+   "op": "nulls",
+   "column": "mode",
+   "value": 29
+  },
+  {
+   "table": "incidents",
+   "op": "nulls",
+   "column": "compensation_silver",
+   "value": 7
+  },
+  {
+   "table": "players",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 5472
+  },
+  {
+   "table": "players",
+   "op": "nulls",
+   "column": "inviter_id",
+   "value": 144004
+  },
+  {
+   "table": "players",
+   "op": "nulls",
+   "column": "deleted_at",
+   "value": 176598
+  },
+  {
+   "table": "account_links",
+   "op": "nulls",
+   "column": "unlinked_at",
+   "value": 3073
+  },
+  {
+   "table": "perk_claims",
+   "op": "nulls",
+   "column": "movie_subscription_id",
+   "value": 22978
+  },
+  {
+   "table": "friendships",
+   "op": "nulls",
+   "column": "until",
+   "value": 294149
+  },
+  {
+   "table": "clans",
+   "op": "nulls",
+   "column": "disbanded_at",
+   "value": 3100
+  },
+  {
+   "table": "clan_members",
+   "op": "nulls",
+   "column": "left_at",
+   "value": 13604
+  },
+  {
+   "table": "sessions",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 116504
+  },
+  {
+   "table": "sessions",
+   "op": "nulls",
+   "column": "logout_at",
+   "value": 56
+  },
+  {
+   "table": "sessions",
+   "op": "nulls",
+   "column": "end_reason",
+   "value": 56
+  },
+  {
+   "table": "party_members",
+   "op": "nulls",
+   "column": "left_at",
+   "value": 4
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "party_id",
+   "value": 5779025
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "match_id",
+   "value": 2638778
+  },
+  {
+   "table": "participants",
+   "op": "nulls",
+   "column": "player_id",
+   "value": 7932443
+  },
+  {
+   "table": "participants",
+   "op": "nulls",
+   "column": "ticket_id",
+   "value": 7932443
+  },
+  {
+   "table": "participants",
+   "op": "nulls",
+   "column": "left_minute",
+   "value": 11392507
+  },
+  {
+   "table": "participants",
+   "op": "nulls",
+   "column": "rating_before",
+   "value": 10191996
+  },
+  {
+   "table": "participants",
+   "op": "nulls",
+   "column": "rating_after",
+   "value": 10191996
+  },
+  {
+   "table": "participants",
+   "op": "nulls",
+   "column": "rd_before",
+   "value": 10191996
+  },
+  {
+   "table": "participants",
+   "op": "nulls",
+   "column": "rd_after",
+   "value": 10191996
+  },
+  {
+   "table": "participants",
+   "op": "nulls",
+   "column": "volatility",
+   "value": 10191996
+  },
+  {
+   "table": "participants",
+   "op": "nulls",
+   "column": "ping_ms",
+   "value": 7932443
+  },
+  {
+   "table": "season_ratings",
+   "op": "nulls",
+   "column": "rank",
+   "value": 50834
+  },
+  {
+   "table": "season_ratings",
+   "op": "nulls",
+   "column": "peak_rank",
+   "value": 50813
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "hero_id",
+   "value": 1455
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "price_runes",
+   "value": 1406
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "price_silver",
+   "value": 2512
+  },
+  {
+   "table": "items",
+   "op": "nulls",
+   "column": "season_id",
+   "value": 2745
+  },
+  {
+   "table": "offers",
+   "op": "nulls",
+   "column": "item_id",
+   "value": 49
+  },
+  {
+   "table": "offers",
+   "op": "nulls",
+   "column": "price_runes",
+   "value": 78
+  },
+  {
+   "table": "offers",
+   "op": "nulls",
+   "column": "season_id",
+   "value": 78
+  },
+  {
+   "table": "offers",
+   "op": "nulls",
+   "column": "ends_at",
+   "value": 12
+  },
+  {
+   "table": "offer_prices",
+   "op": "sum",
+   "column": "price",
+   "scale": 2,
+   "value": "14049424.08"
+  },
+  {
+   "table": "shop_rotations",
+   "op": "nulls",
+   "column": "price_runes",
+   "value": 2820
+  },
+  {
+   "table": "shop_rotations",
+   "op": "nulls",
+   "column": "price_silver",
+   "value": 4968
+  },
+  {
+   "table": "purchases",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "58960109.39"
+  },
+  {
+   "table": "purchases",
+   "op": "nulls",
+   "column": "platform_receipt",
+   "value": 19429
+  },
+  {
+   "table": "purchases",
+   "op": "nulls",
+   "column": "refunded_at",
+   "value": 29518
+  },
+  {
+   "table": "inventory",
+   "op": "nulls",
+   "column": "ledger_id",
+   "value": 632195
+  },
+  {
+   "table": "inventory",
+   "op": "nulls",
+   "column": "revoked_at",
+   "value": 821639
+  },
+  {
+   "table": "saga_progress",
+   "op": "nulls",
+   "column": "paid",
+   "value": 130008
+  },
+  {
+   "table": "detections",
+   "op": "nulls",
+   "column": "match_id",
+   "value": 199
+  },
+  {
+   "table": "sanctions",
+   "op": "nulls",
+   "column": "wave",
+   "value": 5485
+  },
+  {
+   "table": "sanctions",
+   "op": "nulls",
+   "column": "until",
+   "value": 795
+  },
+  {
+   "table": "sanctions",
+   "op": "nulls",
+   "column": "appealed_at",
+   "value": 5649
+  },
+  {
+   "table": "sanctions",
+   "op": "nulls",
+   "column": "revoked_at",
+   "value": 5649
+  },
+  {
+   "table": "replay_inputs",
+   "op": "nulls",
+   "column": "applied_tick",
+   "value": 8438
+  },
+  {
+   "table": "replay_inputs",
+   "op": "nulls",
+   "column": "aim_x",
+   "value": 308284
+  },
+  {
+   "table": "replay_inputs",
+   "op": "nulls",
+   "column": "aim_y",
+   "value": 308284
+  },
+  {
+   "table": "replay_snapshots",
+   "op": "nulls",
+   "column": "received_ms",
+   "value": 6364
+  }
+ ]
+}

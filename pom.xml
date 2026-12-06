@@ -21,6 +21,7 @@
         <module>mov</module>
         <module>bnk</module>
         <module>spt</module>
+        <module>gam</module>
     </modules>
 
     <properties>

@@ -1,0 +1,106 @@
+// gam-data-v1 — карта схемы: таблицы по группам без полей, связи между таблицами (одна на пару; в справочные группы — не рисуются).
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh gam.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_world" {
+    label=<<B>Мир игры</B><BR/><FONT POINT-SIZE="10">справочник: связи с ним — на картинках групп</FONT>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "regions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>regions</B><BR/>Регионы</TD></TR></TABLE>>];
+    "servers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>servers</B><BR/>Сервера</TD></TR></TABLE>>];
+    "region_latency" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>region_latency</B><BR/>Задержки до регионов</TD></TR></TABLE>>];
+    "heroes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>heroes</B><BR/>Герои</TD></TR></TABLE>>];
+    "maps" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>maps</B><BR/>Карты</TD></TR></TABLE>>];
+    "seasons" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>seasons</B><BR/>Сезоны</TD></TR></TABLE>>];
+    "patches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>patches</B><BR/>Патчи</TD></TR></TABLE>>];
+    "balance_changes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>balance_changes</B><BR/>Правки баланса</TD></TR></TABLE>>];
+    "events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>events</B><BR/>События</TD></TR></TABLE>>];
+    "incidents" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>incidents</B><BR/>Инциденты</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_players" {
+    label=<<B>Игроки</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "players" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>players</B><BR/>Игроки</TD></TR></TABLE>>];
+    "nickname_changes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>nickname_changes</B><BR/>Смены ников</TD></TR></TABLE>>];
+    "platforms" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>platforms</B><BR/>Устройства</TD></TR></TABLE>>];
+    "account_links" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>account_links</B><BR/>Привязки подписки</TD></TR></TABLE>>];
+    "perk_claims" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>perk_claims</B><BR/>Награды подписчикам</TD></TR></TABLE>>];
+    "friendships" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>friendships</B><BR/>Друзья</TD></TR></TABLE>>];
+    "clans" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>clans</B><BR/>Кланы</TD></TR></TABLE>>];
+    "clan_members" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>clan_members</B><BR/>Члены кланов</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_play" {
+    label=<<B>Игра</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "sessions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>sessions</B><BR/>Сессии</TD></TR></TABLE>>];
+    "party_members" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>party_members</B><BR/>Группы</TD></TR></TABLE>>];
+    "tickets" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>tickets</B><BR/>Заявки</TD></TR></TABLE>>];
+    "matches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>matches</B><BR/>Матчи</TD></TR></TABLE>>];
+    "participants" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>participants</B><BR/>Участия</TD></TR></TABLE>>];
+    "season_ratings" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>season_ratings</B><BR/>Сезонный рейтинг</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_economy" {
+    label=<<B>Экономика</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "items" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>items</B><BR/>Предметы</TD></TR></TABLE>>];
+    "offers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>offers</B><BR/>Предложения</TD></TR></TABLE>>];
+    "offer_prices" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>offer_prices</B><BR/>Цены предложений</TD></TR></TABLE>>];
+    "shop_rotations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>shop_rotations</B><BR/>Витрина</TD></TR></TABLE>>];
+    "purchases" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>purchases</B><BR/>Покупки</TD></TR></TABLE>>];
+    "ledger" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>ledger</B><BR/>Журнал кошелька</TD></TR></TABLE>>];
+    "inventory" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>inventory</B><BR/>Инвентарь</TD></TR></TABLE>>];
+    "saga_progress" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>saga_progress</B><BR/>«Сага»</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_fair" {
+    label=<<B>Честная игра</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "reports" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>reports</B><BR/>Жалобы</TD></TR></TABLE>>];
+    "detections" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>detections</B><BR/>Сигналы античита</TD></TR></TABLE>>];
+    "sanctions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>sanctions</B><BR/>Санкции</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_replay" {
+    label=<<B>Записи поединков</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "replay_ticks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>replay_ticks</B><BR/>Тики записей</TD></TR></TABLE>>];
+    "replay_inputs" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>replay_inputs</B><BR/>Команды записей</TD></TR></TABLE>>];
+    "replay_snapshots" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>replay_snapshots</B><BR/>Снимки записей</TD></TR></TABLE>>];
+    "replay_shots" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>replay_shots</B><BR/>Выстрелы записей</TD></TR></TABLE>>];
+  }
+  "players" -> "nickname_changes";
+  "players" -> "platforms";
+  "players" -> "account_links";
+  "players" -> "perk_claims";
+  "players" -> "friendships";
+  "players" -> "clans";
+  "clans" -> "clan_members";
+  "players" -> "clan_members";
+  "players" -> "sessions";
+  "players" -> "party_members";
+  "players" -> "tickets";
+  "matches" -> "tickets" [style=dashed];
+  "party_members" -> "tickets" [style=dashed];
+  "matches" -> "participants";
+  "players" -> "participants" [style=dashed];
+  "tickets" -> "participants" [style=dashed];
+  "players" -> "season_ratings";
+  "items" -> "offers" [style=dashed];
+  "offers" -> "offer_prices";
+  "items" -> "shop_rotations";
+  "players" -> "purchases";
+  "offers" -> "purchases";
+  "players" -> "ledger";
+  "players" -> "inventory";
+  "items" -> "inventory";
+  "ledger" -> "inventory" [style=dashed];
+  "players" -> "saga_progress";
+  "players" -> "reports";
+  "matches" -> "reports";
+  "players" -> "detections";
+  "matches" -> "detections" [style=dashed];
+  "players" -> "sanctions";
+  "matches" -> "replay_ticks";
+  "matches" -> "replay_inputs";
+  "matches" -> "replay_snapshots";
+  "matches" -> "replay_shots";
+}

@@ -1,0 +1,22 @@
+// gam-data-v1 — группа «Честная игра»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh gam.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_fair" {
+    label=<<B>Честная игра</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "reports" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>reports</B><BR/>Жалобы</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="reporter_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>reporter_id</TD></TR><TR><TD ALIGN="LEFT" PORT="target_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>target_id</TD></TR><TR><TD ALIGN="LEFT" PORT="match_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>match_id</TD></TR><TR><TD ALIGN="LEFT" PORT="reason"><FONT FACE="DejaVu Sans Mono">∗ </FONT>reason</TD></TR><TR><TD ALIGN="LEFT" PORT="reported_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>reported_at</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "detections" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>detections</B><BR/>Сигналы античита</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="player_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>player_id</TD></TR><TR><TD ALIGN="LEFT" PORT="match_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>match_id</TD></TR><TR><TD ALIGN="LEFT" PORT="signal"><FONT FACE="DejaVu Sans Mono">∗ </FONT>signal</TD></TR><TR><TD ALIGN="LEFT" PORT="strength"><FONT FACE="DejaVu Sans Mono">∗ </FONT>strength</TD></TR><TR><TD ALIGN="LEFT" PORT="detected_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>detected_at</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "sanctions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>sanctions</B><BR/>Санкции</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="player_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>player_id</TD></TR><TR><TD ALIGN="LEFT" PORT="kind"><FONT FACE="DejaVu Sans Mono">∗ </FONT>kind</TD></TR><TR><TD ALIGN="LEFT" PORT="reason"><FONT FACE="DejaVu Sans Mono">∗ </FONT>reason</TD></TR><TR><TD ALIGN="LEFT" PORT="wave"><FONT FACE="DejaVu Sans Mono">○ </FONT>wave</TD></TR><TR><TD ALIGN="LEFT" PORT="issued_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>issued_at</TD></TR><TR><TD ALIGN="LEFT" PORT="until"><FONT FACE="DejaVu Sans Mono">○ </FONT>until</TD></TR><TR><TD ALIGN="LEFT" PORT="appealed_at"><FONT FACE="DejaVu Sans Mono">○ </FONT>appealed_at</TD></TR><TR><TD ALIGN="LEFT" PORT="revoked_at"><FONT FACE="DejaVu Sans Mono">○ </FONT>revoked_at</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "players" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">players<BR/>Игроки</FONT></TD></TR></TABLE>>];
+  "matches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">matches<BR/>Матчи</FONT></TD></TR></TABLE>>];
+  "players" -> "reports":"reporter_id";
+  "players" -> "reports":"target_id";
+  "matches" -> "reports":"match_id";
+  "players" -> "detections":"player_id";
+  "matches" -> "detections":"match_id" [style=dashed];
+  "players" -> "sanctions":"player_id";
+}
