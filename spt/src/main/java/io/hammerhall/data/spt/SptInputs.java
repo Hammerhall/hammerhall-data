@@ -3,6 +3,7 @@ package io.hammerhall.data.spt;
 import io.hammerhall.data.core.gen.Config;
 import io.hammerhall.data.core.gen.Dataset;
 import io.hammerhall.data.core.random.RandomStreams;
+import io.hammerhall.data.core.world.StoreFans;
 import io.hammerhall.data.spt.io.TsvIn;
 import io.hammerhall.data.spt.league.Clubs;
 
@@ -207,7 +208,8 @@ public final class SptInputs {
         }));
         l.flights.sort(Comparator.comparingLong(Flight::schedDep).thenComparingInt(Flight::id));
 
-        // клиенты «Кременъ»: словарь имён (все люди) и болельщики — по правилу StoreFans (город клуба, не юрлицо)
+        // клиенты «Кременъ»: словарь имён (все люди) и болельщики — по общему правилу core.world.StoreFans
+        // (город клуба, не юрлицо)
         Map<Integer, Integer> clubStoreCityWorld = new HashMap<>();
         for (ClubCity cc : l.clubCities.values()) clubStoreCityWorld.put(cc.storeCityId(), cc.world().id());
         got.put("store_customers", TsvIn.read(cfg.input("store_customers"), r -> {

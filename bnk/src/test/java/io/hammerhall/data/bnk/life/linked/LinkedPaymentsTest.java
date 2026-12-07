@@ -54,6 +54,15 @@ class LinkedPaymentsTest {
     static final long MOVIE_REFUND = t("2026-04-02T08:00:00");
     static final long AIR_HOME = t("2026-05-05T07:15:00");
     static final long AIR_FOREIGN = t("2026-05-06T07:15:00");
+    static final long GAME_CARD = t("2026-07-01T19:00:05");
+    static final long GAME_REFUND = t("2026-07-03T10:00:00");
+    static final long GAME_SBP = t("2026-07-02T21:10:00");
+    static final long GAME_FAIL = t("2026-07-04T22:00:00");
+    static final long GAME_CHARGEBACK = t("2026-08-20T12:00:00");
+    static final long SPORT_SITE = t("2026-08-01T09:00:00");
+    static final long SPORT_REFUND = t("2026-08-05T15:30:00");
+    static final long SPORT_BOX = t("2026-08-09T16:45:00");
+    static final long SPORT_SBP = t("2026-08-10T08:00:00");
     static final long BEFORE = t("2025-06-01T10:00:00");
     static final long ORPHAN = t("2026-06-01T10:00:00");
 
@@ -91,6 +100,18 @@ class LinkedPaymentsTest {
             a.linked.add(new Linked("movie", "pay", "card", true, MOVIE_CARD, 449_00, "77"));
             a.linked.add(new Linked("movie", "refund", "card", true, MOVIE_REFUND, 449_00, "77"));
             a.linked.add(new Linked("air", "pay", "card", true, AIR_HOME, 950_000_00, "A1B2C3"));
+            a.linked.add(new Linked("game", "pay", "card", true, GAME_CARD, 599_00, "VG-0000000101"));
+            a.linked.add(new Linked("game", "refund", "card", true, GAME_REFUND, 599_00, "VG-0000000101"));
+            a.linked.add(new Linked("game", "pay", "sbp", true, GAME_SBP, 1_490_00, "VG-0000000102"));
+            a.linked.add(new Linked("game", "pay", "card", false, GAME_FAIL, 2_990_00, "VG-0000000103"));
+            a.linked.add(new Linked("game", "pay", "card", true, GAME_FAIL + 200, 2_990_00, "VG-0000000104"));
+            a.linked.add(new Linked("game", "chargeback", "card", true, GAME_CHARGEBACK, 2_990_00, "VG-0000000104"));
+            a.linked.add(new Linked("sport", "pay", "card", true, SPORT_SITE, 2_550_00, "5000001", 4, false));
+            a.linked.add(new Linked("sport", "refund", "card", true, SPORT_REFUND, 2_400_00, "5000001", 4, false));
+            a.linked.add(new Linked("sport", "pay", "card", true, SPORT_BOX, 1_800_00, "5000002", 4, true));
+            a.linked.add(new Linked("sport", "pay", "sbp", true, SPORT_SBP, 125_400_00, "5000003", 1, false));
+            a.linked.add(new Linked("sport", "pay", "sbp", false, SPORT_SBP + 60, 900_00, "5000004", 1, false));
+            a.linked.sort(io.hammerhall.data.bnk.BankInputs.LINKED_ORDER);
             cs.add(a);
             Client b = client(2, 2, w);
             b.linked.add(new Linked("air", "pay", "card", true, AIR_FOREIGN, 81_000_00, "Z9Y8X7"));
@@ -186,7 +207,9 @@ class LinkedPaymentsTest {
         Map<String, java.nio.file.Path> world = new java.util.LinkedHashMap<>();
         for (Map.Entry<String, java.nio.file.Path> in : io.hammerhall.data.core.gen.Cli.inputPaths(
                 new io.hammerhall.data.bnk.BankDataset()).entrySet()) {
-            if (in.getKey().equals("cities") || in.getKey().equals("countries")) world.put(in.getKey(), in.getValue());
+            if (in.getKey().equals("cities") || in.getKey().equals("countries") || in.getKey().equals("sport_clubs")) {
+                world.put(in.getKey(), in.getValue());
+            }
         }
         for (java.nio.file.Path p : world.values()) {
             org.junit.jupiter.api.Assumptions.assumeTrue(java.nio.file.Files.isRegularFile(p), "нет входа " + p);
@@ -294,6 +317,71 @@ class LinkedPaymentsTest {
         assertTrue(usd > 800 && usd < 1200, op.toString());
     }
 
+    static World world() {
+        return result.context().get(World.KEY);
+    }
+
+    @Test
+    void gameCardSbpDeclineRefundAndChargeback() throws IOException {
+        String game = Long.toString(world().game().id());
+        var ops = find("card_operations", "reference", "VG-0000000101");
+        assertEquals(2, ops.size(), ops.toString());
+        assertEquals(game, ops.get(0).get("merchant_id"));
+        assertEquals("599.00", ops.get(0).get("amount"));
+        assertEquals("RUB", ops.get(0).get("currency"));
+        assertEquals(Long.toString(GAME_CARD), ops.get(0).get("operated_at"));
+        assertEquals("refund", ops.get(1).get("kind"));
+        assertEquals(Long.toString(GAME_REFUND), ops.get(1).get("operated_at"));
+        var tr = find("transfers", "reference", "VG-0000000102");
+        assertEquals(1, tr.size(), tr.toString());
+        assertEquals("c2b", tr.get(0).get("kind"));
+        assertEquals(game, tr.get(0).get("merchant_id"));
+        assertEquals("1490.00", tr.get(0).get("amount"));
+        var fail = find("card_operations", "reference", "VG-0000000103");
+        assertEquals(1, fail.size());
+        assertEquals("declined", fail.get(0).get("status"));
+        var cb = find("card_operations", "reference", "VG-0000000104");
+        assertEquals(2, cb.size(), cb.toString());
+        assertEquals("refund", cb.get(1).get("kind"));
+        assertEquals("2990.00", cb.get(1).get("amount"));
+        assertEquals(cb.get(0).get("id"), cb.get(1).get("parent_id"));
+        assertEquals(Long.toString(GAME_CHARGEBACK), cb.get(1).get("operated_at"));
+        assertEquals("5816", world().game().mcc());
+    }
+
+    @Test
+    void sportOrdersAtClubPoints() throws IOException {
+        World w = world();
+        var ops = find("card_operations", "reference", "5000001");
+        assertEquals(2, ops.size(), ops.toString());
+        assertEquals(Long.toString(w.club(4, false).id()), ops.get(0).get("merchant_id"));
+        assertEquals("2550.00", ops.get(0).get("amount"));
+        assertEquals(Long.toString(SPORT_SITE), ops.get(0).get("operated_at"));
+        assertEquals("refund", ops.get(1).get("kind"));
+        assertEquals("2400.00", ops.get(1).get("amount"), "возврат — без сервисного сбора");
+        var box = find("card_operations", "reference", "5000002");
+        assertEquals(1, box.size());
+        assertEquals(Long.toString(w.club(4, true).id()), box.get(0).get("merchant_id"));
+        assertTrue(!w.club(4, true).online() && w.club(4, true).cityId() != 0 && w.club(4, false).online());
+        var tr = find("transfers", "reference", "5000003");
+        assertEquals(1, tr.size(), tr.toString());
+        assertEquals("c2b", tr.get(0).get("kind"));
+        assertEquals("125400.00", tr.get(0).get("amount"));
+        assertEquals(Long.toString(w.club(1, false).id()), tr.get(0).get("merchant_id"));
+        assertTrue(find("transfers", "reference", "5000004").isEmpty(), "неудачная оплата по СБП — следа нет");
+        assertEquals("7941", w.club(1, false).mcc());
+        assertTrue(w.gameOrClub(w.club(1, true).id()) && w.gameOrClub(w.game().id()) && !w.gameOrClub(w.kremen().id()));
+    }
+
+    @Test
+    void gameAndSportRowsAuditedOneByOne() {
+        long[] a = LinkedStats.of(result.context()).auditSizes();
+        // «Вигрид»: 2 + 1 + 1 + 2; лига: 2 + 1 + 1
+        assertEquals(10, a[0]);
+        assertEquals(a[0], a[1]);
+        assertTrue(result.report().render().contains("linked: «Вигрид» и «Девять миров»"), result.report().render());
+    }
+
     @Test
     void outsideWindowAndOrphanRefundAreSkipped() throws IOException {
         assertTrue(find("card_operations", "reference", "1000004").isEmpty());
@@ -302,7 +390,7 @@ class LinkedPaymentsTest {
         assertEquals(1, tt[LinkedStats.OUTSIDE]);
         assertEquals(1, tt[LinkedStats.ORPHAN_REFUND]);
         assertEquals(tt[LinkedStats.EXPECTED_OK], tt[LinkedStats.PLACED_OK]);
-        assertEquals(1, tt[LinkedStats.EXPECTED_DECLINED]);
-        assertEquals(1, tt[LinkedStats.PLACED_DECLINED]);
+        assertEquals(2, tt[LinkedStats.EXPECTED_DECLINED]);
+        assertEquals(2, tt[LinkedStats.PLACED_DECLINED]);
     }
 }

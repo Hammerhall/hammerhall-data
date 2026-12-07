@@ -18,11 +18,13 @@ import java.util.Map;
 
 /**
  * Платежи связанных наборов в банке: оплата заказа «Кременъ», подписки и проката
- * «Свартальвхейма», брони авиа — ровно на сумму и в момент источника, ключ источника — в {@code reference}.
+ * «Свартальвхейма», брони авиа, покупки в веб-магазине «Вигрида», заказа билетов или абонементов клуба лиги «Девять
+ * миров» — ровно на сумму и в момент источника, ключ источника — в {@code reference}.
  * <ul>
  *   <li>картой — покупка в точке набора; неудачная оплата картой — отклонённая операция; по СБП — C2B в точку;
  *       неудачная по СБП — в банке следа нет;</li>
- *   <li>возврат — на карту (возврат по покупке) или, если платили по СБП, поступлением от точки;</li>
+ *   <li>возврат (и оспаривание покупки «Вигрида») — на карту (возврат по покупке) или, если платили по СБП,
+ *       поступлением от точки; у билетов — без сервисного сбора, как в источнике;</li>
  *   <li>авиа у иностранных банков — в валюте счёта по курсу дня, рубли источника — в {@code original_amount};</li>
  *   <li>платёж — динамическое событие в момент источника: не хватает своих денег — сначала пополнение «себе из
  *       другого банка», затем платёж (движок исполняет их подряд), поэтому движок связанный платёж не отклоняет;</li>
@@ -126,8 +128,9 @@ public final class LinkedPayments implements Behavior {
                 n[LinkedStats.OUTSIDE]++;
                 continue;
             }
-            Merchant m = merchant(c.world, l.source());
+            Merchant m = merchant(c.world, l);
             String key = l.source() + "/" + l.reference();
+            boolean audited = audited(l);
             if (l.kind().equals("pay")) {
                 if (!l.ok()) {
                     if (!byCard(l)) {
@@ -135,10 +138,19 @@ public final class LinkedPayments implements Behavior {
                         continue;
                     }
                     n[LinkedStats.EXPECTED_DECLINED]++;
+                    if (audited) stats.expect(cl.id, LinkedStats.opRow(main.id(), m.id(), "purchase", "declined",
+                            l.amountRub(), "RUB", null, l.at(), l.reference()));
                     declined(c, p, stats, n, main, m, l);
                     continue;
                 }
                 n[LinkedStats.EXPECTED_OK]++;
+                if (audited) {
+                    stats.expect(cl.id, byCard(l)
+                            ? LinkedStats.opRow(main.id(), m.id(), "purchase", "approved", l.amountRub(), "RUB", null,
+                            l.at(), l.reference())
+                            : LinkedStats.transferRow(main.id(), m.id(), "c2b", "completed", l.amountRub(), "RUB", l.at(),
+                            l.at(), l.reference()));
+                }
                 Paid pd = new Paid(l);
                 paid.computeIfAbsent(key, k -> new ArrayList<>()).add(pd);
                 pay(c, p, stats, n, main, m, l, pd);
@@ -176,18 +188,32 @@ public final class LinkedPayments implements Behavior {
                     }
                 }
                 n[LinkedStats.EXPECTED_OK]++;
+                if (audited) {
+                    stats.expect(cl.id, parent.sbp
+                            ? LinkedStats.transferRow(main.id(), m.id(), "refund", "completed", l.amountRub(), "RUB", at,
+                            at, l.reference())
+                            : LinkedStats.opRow(main.id(), m.id(), "refund", "approved", l.amountRub(), "RUB", null, at,
+                            l.reference()));
+                }
                 refund(c, p, stats, n, main, m, l, parent, at);
             }
         }
     }
 
-    static Merchant merchant(World w, String source) {
-        return switch (source) {
+    static Merchant merchant(World w, Linked l) {
+        return switch (l.source()) {
             case "store" -> w.kremen();
             case "movie" -> w.cinema();
             case "air" -> w.airline();
-            default -> throw new IllegalArgumentException("источник " + source);
+            case "game" -> w.game();
+            case "sport" -> w.club(l.club(), l.boxOffice());
+            default -> throw new IllegalArgumentException("источник " + l.source());
         };
+    }
+
+    /** Платёж игры или лиги («Вигрид», «Девять миров»): строки в банке сверяет {@link LinkedStats#check} — каждая ровно раз. */
+    static boolean audited(Linked l) {
+        return l.source().equals("game") || l.source().equals("sport");
     }
 
     static boolean isNumber(String s) {

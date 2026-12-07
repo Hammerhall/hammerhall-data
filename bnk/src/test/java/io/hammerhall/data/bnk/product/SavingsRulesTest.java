@@ -60,6 +60,21 @@ class SavingsRulesTest {
         }
 
         @Override
+        public Merchant game() {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public Merchant club(int clubId, boolean boxOffice) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public boolean gameOrClub(long merchantId) {
+            return false;
+        }
+
+        @Override
         public Bank bankOf(String country) {
             throw new UnsupportedOperationException();
         }

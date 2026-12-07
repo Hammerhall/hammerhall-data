@@ -5,6 +5,7 @@ import io.hammerhall.data.bnk.model.Linked;
 import io.hammerhall.data.core.gen.Config;
 import io.hammerhall.data.core.gen.Dataset;
 import io.hammerhall.data.core.random.RandomStreams;
+import io.hammerhall.data.core.world.StoreFans;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -19,10 +20,12 @@ import java.util.Set;
 import java.util.TreeMap;
 
 /**
- * Входы набора — полные выпуски «Мира», авиа, «Кременъ» и Movie. Каждый файл читается один раз: сумма sha256_tsv
- * сверяется с паспортом, а из строк берётся только нужное людям банка — сначала выбор людей по хешу ключа (доля ×
- * масштаб профиля), потом заказы и платежи только выбранных. Итог разбора — {@link Loaded}: его берёт модуль
- * {@code people} ({@link #load}).
+ * Входы набора — полные выпуски «Мира», авиа, «Кременъ», Movie, игры «Вигрид» и лиги «Девять миров». Каждый файл
+ * читается один раз: сумма sha256_tsv сверяется с паспортом, а из строк берётся только нужное людям банка — сначала
+ * выбор людей по хешу ключа (доля × масштаб профиля), потом заказы и платежи только выбранных. Покупки игры — у учётных
+ * записей, привязанных к зрителям банка (тот же человек); заказы билетов — у болельщиков, которые по общему правилу
+ * {@link StoreFans} — клиенты «Кременъ» в банке. Итог разбора — {@link Loaded}: его берёт модуль {@code people}
+ * ({@link #load}).
  */
 public final class BankInputs {
     /** Вход: имя в паспорте, файл, выпуск, эталон sha256_tsv. */
@@ -44,7 +47,14 @@ public final class BankInputs {
             new In("store_codes", "activation_codes.tsv.gz", "sto-data-v1", "1cf20144df1e7dd11598ad5e336822f64b04258b789571692d7103ef689dd6e5"),
             new In("movie_users", "users.tsv.gz", "mov-data-v1", "8dcfbeb7dc791ec5a13b52624d02ca2d8066926172f2efa396c9f952ba9d3339"),
             new In("movie_payments", "payments.tsv.gz", "mov-data-v1", "5bdcc0e3b72afd4ac1a029678be464c9a168641557eea2630a40b93302754f40"),
-            new In("movie_activations", "activations.tsv.gz", "mov-data-v1", "8f9c37e01dde0556366f7ab98c6a945bfea5e24bd8657eb2a5f3e5df3b1825ee"));
+            new In("movie_activations", "activations.tsv.gz", "mov-data-v1", "8f9c37e01dde0556366f7ab98c6a945bfea5e24bd8657eb2a5f3e5df3b1825ee"),
+            new In("game_links", "account_links.tsv.gz", "gam-data-v1", "224522358176fde3dd42a26270196b3b224a8f1bd34d5277b5094fa99ac90cfa"),
+            new In("game_purchases", "purchases.tsv.gz", "gam-data-v1", "a7a4c9e7b56e1cce64ab200e0918d2d71fde1a13d461737bf728bd00695a7965"),
+            new In("sport_clubs", "clubs.tsv.gz", "spt-data-v1", "9fc6a8c0493013dc75c0cea3bbc6b3a1710f524b5ef29e1f6be97e72f0666cdd"),
+            new In("sport_matches", "matches.tsv.gz", "spt-data-v1", "13d7ed98979b581f50e0157602c7f89861a5c3278529cac687af0a7e9a25366f"),
+            new In("sport_fans", "fans.tsv.gz", "spt-data-v1", "a155d7600682e56c91a283aaa1e99e7affb6aa0cf3149f1488fe25dcf83543de"),
+            new In("sport_orders", "ticket_orders.tsv.gz", "spt-data-v1", "1e33d5a0c94a9d8646777593d130f06c1d1c0fe955b25152c1a70208f2d2d76d"),
+            new In("sport_season_tickets", "season_tickets.tsv.gz", "spt-data-v1", "7f24fba35eab63eb03b787f158890399b7d878dfed1fc60f427b75fc5d567aac"));
 
     // ---------------------------------------------------------------- доли выбора (full; × масштаб профиля)
 
@@ -97,11 +107,29 @@ public final class BankInputs {
         public final List<MoviePerson> movie = new ArrayList<>();
         /** Брони по стране первого пассажира. */
         public final Map<String, List<AirPick>> air = new HashMap<>();
-        /** Платежи по людям: «Кременъ» — ключ id клиента магазина, Movie — id зрителя. */
+        /**
+         * Платежи по людям: «Кременъ» — ключ id клиента магазина, Movie — id зрителя, «Вигрид» — id зрителя, к которому
+         * привязана учётная запись игры, «Девять миров» — id клиента магазина, который болельщик.
+         */
         public final Map<Long, List<Linked>> storeLinked = new HashMap<>();
         public final Map<Long, List<Linked>> movieLinked = new HashMap<>();
+        public final Map<Long, List<Linked>> gameLinked = new HashMap<>();
+        public final Map<Long, List<Linked>> sportLinked = new HashMap<>();
         /** Совпавших «покупатель кода = активатор» (всего во входах). */
         public long sameBuyerViewer;
+        /** «Вигрид»: учётных записей, привязанных к зрителям банка. */
+        public long gamePlayers;
+        /**
+         * «Девять миров»: клиентов «Кременъ» в банке, которые по правилу — болельщики; из них найдены однозначно,
+         * неоднозначно (тёзки — заказы не связаны), не найдены (нарушение правила); болельщик, найденный двоим.
+         */
+        public long sportRuleFans;
+        public long sportUnique;
+        public long sportAmbiguous;
+        public long sportMissing;
+        public long sportConflicts;
+        /** «Девять миров»: городов клубов, которым в «Кременъ» соответствует не один город (нарушение правила). */
+        public final List<String> sportCityProblems = new ArrayList<>();
         public List<Map<String, Object>> manifest;
     }
 
@@ -307,8 +335,12 @@ public final class BankInputs {
             list.sort(Comparator.comparingDouble(AirPick::u).thenComparing(AirPick::bookRef));
             l.air.put(e.getKey(), list);
         }
+        game(cfg, l, got, movieIds.keySet(), from, now);
+        sport(cfg, l, got, storeCityToWorld, from, now);
         for (List<Linked> v : l.storeLinked.values()) v.sort(LINKED_ORDER);
         for (List<Linked> v : l.movieLinked.values()) v.sort(LINKED_ORDER);
+        for (List<Linked> v : l.gameLinked.values()) v.sort(LINKED_ORDER);
+        for (List<Linked> v : l.sportLinked.values()) v.sort(LINKED_ORDER);
 
         // сверка и манифест — в порядке паспорта
         List<Map<String, Object>> out = new ArrayList<>();
@@ -331,6 +363,140 @@ public final class BankInputs {
         }
         l.manifest = out;
         return l;
+    }
+
+    /**
+     * «Вигрид»: учётная запись, привязанная к зрителю банка, — тот же человек (связь {@code account_links} однозначна, в
+     * любой момент — и до привязки, и после отвязки). В банк идут его покупки в веб-магазине игры в рублях картой или по
+     * СБП: момент — {@code completed_at} (оплата или отказ), сумма — {@code amount}, ключ — номер {@code VG-…}; возврат и
+     * оспаривание — в момент {@code refunded_at}. Покупки на платформах и электронным кошельком в банк не идут.
+     */
+    private static void game(Config cfg, Loaded l, Map<String, TsvIn.Result> got, Set<Long> viewers, long from, long now)
+            throws IOException {
+        Map<Long, Long> playerViewer = new HashMap<>();
+        got.put("game_links", TsvIn.read(cfg.input("game_links"), r -> {
+            long u = r.getLong("movie_user_id");
+            if (viewers.contains(u)) playerViewer.put(r.getLong("player_id"), u);
+        }));
+        l.gamePlayers = playerViewer.size();
+        got.put("game_purchases", TsvIn.read(cfg.input("game_purchases"), r -> {
+            Long u = playerViewer.get(r.getLong("player_id"));
+            if (u == null || !r.get("channel").equals("web") || !r.get("currency").equals("RUB")) return;
+            String method = r.get("method");
+            if (!method.equals("card") && !method.equals("sbp")) return;
+            long at = r.getLong("completed_at");
+            long amount = r.getMinor("amount");
+            String ref = r.get("number");
+            List<Linked> out = l.gameLinked.computeIfAbsent(u, k -> new ArrayList<>());
+            String status = r.get("status");
+            switch (status) {
+                case "succeeded" -> add(out, new Linked("game", "pay", method, true, at, amount, ref), from, now);
+                case "failed" -> add(out, new Linked("game", "pay", method, false, at, amount, ref), from, now);
+                case "refunded", "chargeback" -> {
+                    add(out, new Linked("game", "pay", method, true, at, amount, ref), from, now);
+                    add(out, new Linked("game", status.equals("refunded") ? "refund" : "chargeback", method, true,
+                            r.getLong("refunded_at"), amount, ref), from, now);
+                }
+                default -> throw new IllegalStateException("game_purchases: статус " + status);
+            }
+        }));
+    }
+
+    /**
+     * «Девять миров»: клиент «Кременъ» в банке из города клуба, который по общему правилу {@link StoreFans#isFan} —
+     * болельщик, ищется среди болельщиков по тому, что спорт берёт из магазина: имя, пол и год рождения — те же,
+     * фамилия — та же или со швом ({@link StoreFans#sameLastName}), любимый клуб — клуб его города (город болельщика
+     * мог смениться — переезд). Найден один болельщик — это он; несколько (тёзки) — заказы не связываются. В банк идут
+     * его заказы картой или по СБП (наличные в кассе — нет): момент — {@code ordered_at}, сумма — билеты и сервисный
+     * сбор, ключ — номер заказа; возврат (без сбора) — в момент {@code refunded_at}. Точка — клуб: у билетов на матч —
+     * хозяин матча, у абонементов — клуб абонемента; касса стадиона — своя точка клуба.
+     */
+    private static void sport(Config cfg, Loaded l, Map<String, TsvIn.Result> got, Map<Long, Long> storeCityToWorld,
+                              long from, long now) throws IOException {
+        Map<Long, Set<Integer>> clubsByCity = new HashMap<>();
+        got.put("sport_clubs", TsvIn.read(cfg.input("sport_clubs"),
+                r -> clubsByCity.computeIfAbsent(r.getLong("city_id"), k -> new java.util.TreeSet<>()).add(r.getInt("id"))));
+        // город клуба — ровно один город «Кременъ» (через аэропорт): иначе нельзя сказать, чьи клиенты — болельщики
+        Map<Long, Integer> storeCities = new TreeMap<>();
+        for (long w : storeCityToWorld.values()) if (clubsByCity.containsKey(w)) storeCities.merge(w, 1, Integer::sum);
+        for (Map.Entry<Long, Integer> e : storeCities.entrySet()) {
+            if (e.getValue() > 1) l.sportCityProblems.add(e.getKey() + ": городов «Кременъ» " + e.getValue());
+        }
+        Map<String, List<StorePerson>> wanted = new HashMap<>();
+        for (StorePerson p : l.store) {
+            if (!clubsByCity.containsKey(p.cityId()) || !StoreFans.isFan(p.customerId())) continue;
+            wanted.computeIfAbsent(p.firstName() + "|" + p.sex() + "|" + p.birthYear(), k -> new ArrayList<>()).add(p);
+            l.sportRuleFans++;
+        }
+        Map<Long, List<Long>> candidates = new HashMap<>();
+        got.put("sport_fans", TsvIn.read(cfg.input("sport_fans"), r -> {
+            List<StorePerson> ps = wanted.get(r.get("first_name") + "|" + r.get("sex") + "|" + r.get("birth_year"));
+            if (ps == null || r.isNull("club_id")) return;
+            int club = r.getInt("club_id");
+            String last = r.get("last_name");
+            for (StorePerson p : ps) {
+                if (clubsByCity.get(p.cityId()).contains(club) && StoreFans.sameLastName(p.lastName(), last)) {
+                    candidates.computeIfAbsent(p.customerId(), k -> new ArrayList<>()).add(r.getLong("id"));
+                }
+            }
+        }));
+        Map<Long, Long> fanCustomer = new HashMap<>();
+        for (List<StorePerson> ps : wanted.values()) {
+            for (StorePerson p : ps) {
+                List<Long> c = candidates.get(p.customerId());
+                if (c == null) {
+                    l.sportMissing++;
+                } else if (c.size() > 1) {
+                    l.sportAmbiguous++;
+                } else if (fanCustomer.putIfAbsent(c.getFirst(), p.customerId()) != null) {
+                    l.sportConflicts++;
+                } else {
+                    l.sportUnique++;
+                }
+            }
+        }
+        Map<Integer, Integer> matchClub = new HashMap<>();
+        got.put("sport_matches", TsvIn.read(cfg.input("sport_matches"),
+                r -> matchClub.put(r.getInt("id"), r.getInt("home_club_id"))));
+        record Order(long customer, String id, boolean season, int match, long at, boolean box, long paid, String method,
+                     String status, long refundedAt, long refund) {
+        }
+        List<Order> orders = new ArrayList<>();
+        Map<String, Integer> seasonClub = new HashMap<>();
+        got.put("sport_orders", TsvIn.read(cfg.input("sport_orders"), r -> {
+            Long c = fanCustomer.get(r.getLong("fan_id"));
+            if (c == null) return;
+            String method = r.get("method");
+            if (!method.equals("card") && !method.equals("sbp")) return;
+            boolean season = r.get("kind").equals("season");
+            boolean refunded = r.get("status").equals("refunded");
+            Order o = new Order(c, r.get("id"), season, season ? 0 : r.getInt("match_id"), r.getLong("ordered_at"),
+                    r.get("channel").equals("box_office"), r.getMinor("amount") + r.getMinor("service_fee"), method,
+                    r.get("status"), refunded ? r.getLong("refunded_at") : 0, refunded ? r.getMinor("refund_amount") : 0);
+            orders.add(o);
+            if (season) seasonClub.put(o.id(), 0);
+        }));
+        got.put("sport_season_tickets", TsvIn.read(cfg.input("sport_season_tickets"), r -> {
+            String order = r.get("order_id");
+            if (seasonClub.containsKey(order)) seasonClub.put(order, r.getInt("club_id"));
+        }));
+        for (Order o : orders) {
+            Integer club = o.season() ? seasonClub.get(o.id()) : matchClub.get(o.match());
+            if (club == null || club == 0) throw new IllegalStateException("sport_orders " + o.id() + ": клуба нет во входах");
+            List<Linked> out = l.sportLinked.computeIfAbsent(o.customer(), k -> new ArrayList<>());
+            switch (o.status()) {
+                case "paid" -> add(out, new Linked("sport", "pay", o.method(), true, o.at(), o.paid(), o.id(), club, o.box()),
+                        from, now);
+                case "declined" -> add(out, new Linked("sport", "pay", o.method(), false, o.at(), o.paid(), o.id(), club,
+                        o.box()), from, now);
+                case "refunded" -> {
+                    add(out, new Linked("sport", "pay", o.method(), true, o.at(), o.paid(), o.id(), club, o.box()), from, now);
+                    add(out, new Linked("sport", "refund", o.method(), true, o.refundedAt(), o.refund(), o.id(), club, o.box()),
+                            from, now);
+                }
+                default -> throw new IllegalStateException("sport_orders " + o.id() + ": статус " + o.status());
+            }
+        }
     }
 
     /** Порядок связанных платежей: момент, ключ, вид (оплата раньше возврата в ту же секунду). */

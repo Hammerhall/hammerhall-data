@@ -32,7 +32,9 @@ import java.util.TreeMap;
  * Модуль {@code people}: клиенты-люди четырнадцати банков. «Драупнир» — люди «Кременъ» (доля по
  * хешу), зрители Movie (совпавший с покупателем кода — тот же человек), первые пассажиры броней с документом RUS и свои
  * (≈ четверть). Иностранные банки — первые пассажиры с документом своей страны и свои. Id клиентов — по дню прихода.
- * Швы сопоставления малой долей: «ё/е», опечатка в фамилии, переезд.
+ * Платежи связанных наборов — у тех же людей: «Кременъ» и билеты «Девяти миров» — у человека магазина, подписки
+ * Movie и покупки «Вигрида» — у зрителя (и у человека магазина, если зритель — он же). Швы сопоставления малой долей:
+ * «ё/е», опечатка в фамилии, переезд.
  */
 public final class PeopleModule implements Module {
     public static final String NAME = "people";
@@ -53,10 +55,17 @@ public final class PeopleModule implements Module {
             Map.entry("ARE", 14_000.0));
 
     static final LocalDate EARLIEST = LocalDate.of(2008, 1, 1);
+    /**
+     * Платёж игры или лиги раньше этого возраста клиента (по дате рождения в банке; с запасом на приход в банк за месяц до
+     * первого платежа) — не его картой, а родителей: в банк не идёт (клиент банка — с 16 лет).
+     */
+    static final int OWN_CARD_AGE = 16;
 
     /** Итоги для проверок и манифеста. */
     public record Stats(Map<String, Long> byOrigin, Map<Integer, Long> byBank, Map<String, Long> linked, long seams,
-                        long sameBuyerViewer) {
+                        long sameBuyerViewer, long gamePlayers, long gameClients, long sportRuleFans, long sportUnique,
+                        long sportAmbiguous, long sportMissing, long sportConflicts, long sportClients,
+                        List<String> sportCityProblems, long minorDropped) {
     }
 
     public static final io.hammerhall.data.core.gen.Key<Stats> STATS = io.hammerhall.data.core.gen.Key.of("bnk.people.stats");
@@ -99,6 +108,7 @@ public final class PeopleModule implements Module {
         LocalDate now = Period.localDate(period.nowEpoch(), Period.MOSCOW);
         List<Draft> drafts = new ArrayList<>();
         Bank home = w.bank(1);
+        long minorDropped = 0;
 
         // «Драупнир»: люди «Кременъ» (с зрителями — тем же человеком)
         Map<Long, List<MoviePerson>> mergedViewers = new TreeMap<>();
@@ -114,11 +124,14 @@ public final class PeopleModule implements Module {
             c.cityId = p.cityId() != 0 ? p.cityId() : city(in, cityCum, "RUS", r);
             c.stoCustomerId = p.customerId();
             c.linked.addAll(in.storeLinked.getOrDefault(p.customerId(), List.of()));
+            c.linked.addAll(in.sportLinked.getOrDefault(p.customerId(), List.of()));
             for (MoviePerson v : mergedViewers.getOrDefault(p.customerId(), List.of())) {
                 if (c.movUserId == 0) c.movUserId = v.userId();
                 c.linked.addAll(in.movieLinked.getOrDefault(v.userId(), List.of()));
+                c.linked.addAll(in.gameLinked.getOrDefault(v.userId(), List.of()));
             }
             c.linked.sort(BankInputs.LINKED_ORDER);
+            minorDropped += dropMinor(c);
             joinedNear(c, Period.localDate(p.registeredAt(), Period.MOSCOW), from, now, r);
             drafts.add(new Draft(c, key));
         }
@@ -143,6 +156,9 @@ public final class PeopleModule implements Module {
             c.cityId = v.cityId() != 0 && in.cities.containsKey(v.cityId()) ? v.cityId() : city(in, cityCum, "RUS", r);
             c.movUserId = v.userId();
             c.linked.addAll(in.movieLinked.getOrDefault(v.userId(), List.of()));
+            c.linked.addAll(in.gameLinked.getOrDefault(v.userId(), List.of()));
+            c.linked.sort(BankInputs.LINKED_ORDER);
+            minorDropped += dropMinor(c);
             joinedNear(c, Period.localDate(v.registeredAt(), Period.MOSCOW), from, now, r);
             drafts.add(new Draft(c, key));
         }
@@ -294,10 +310,38 @@ public final class PeopleModule implements Module {
             byBank.merge(c.bankId, 1L, Long::sum);
             for (Linked l : c.linked) linked.merge(l.source() + "." + l.kind() + "." + l.method() + (l.ok() ? "" : ".failed"), 1L, Long::sum);
         }
-        ctx.put(STATS, new Stats(byOrigin, byBank, linked, seams, in.sameBuyerViewer));
+        long gameClients = out.stream().filter(c -> c.linked.stream().anyMatch(x -> x.source().equals("game"))).count();
+        long sportClients = out.stream().filter(c -> c.linked.stream().anyMatch(x -> x.source().equals("sport"))).count();
+        ctx.put(STATS, new Stats(byOrigin, byBank, linked, seams, in.sameBuyerViewer, in.gamePlayers, gameClients,
+                in.sportRuleFans, in.sportUnique, in.sportAmbiguous, in.sportMissing, in.sportConflicts, sportClients,
+                List.copyOf(in.sportCityProblems), minorDropped));
         long both = out.stream().filter(c -> c.stoCustomerId != 0 && c.movUserId != 0).count();
         ctx.log("people: клиентов " + out.size() + " по происхождению " + byOrigin + ", по банкам " + byBank
                 + ", покупатель кода = зритель " + both + ", связанных платежей " + linked + ", швов " + seams);
+        ctx.log("people: «Вигрид» — учётных записей зрителей банка " + in.gamePlayers + ", клиентов с покупками "
+                + gameClients + "; «Девять миров» — клиентов-болельщиков по правилу " + in.sportRuleFans
+                + ", найдены однозначно " + in.sportUnique + ", тёзки " + in.sportAmbiguous + ", не найдены "
+                + in.sportMissing + ", клиентов с заказами " + sportClients + "; платежей игры и лиги до "
+                + OWN_CARD_AGE + " лет — не в банке " + minorDropped);
+    }
+
+    /**
+     * Убирает платежи игры и лиги, оплаченные до {@link #OWN_CARD_AGE} лет клиента (с запасом 31 день), вместе с их
+     * возвратами; возвращает, сколько убрано.
+     */
+    static int dropMinor(Client c) {
+        LocalDate own = c.birthDate.plusYears(OWN_CARD_AGE).plusDays(31);
+        java.util.Set<String> minor = new java.util.HashSet<>();
+        for (Linked l : c.linked) {
+            if ((l.source().equals("game") || l.source().equals("sport")) && l.kind().equals("pay")
+                    && Period.localDate(l.at(), Period.MOSCOW).isBefore(own)) {
+                minor.add(l.source() + "/" + l.reference());
+            }
+        }
+        if (minor.isEmpty()) return 0;
+        int before = c.linked.size();
+        c.linked.removeIf(l -> minor.contains(l.source() + "/" + l.reference()));
+        return before - c.linked.size();
     }
 
     private static Rng rng(GenContext ctx, String key) {
@@ -427,5 +471,17 @@ public final class PeopleModule implements Module {
         Stats s = ctx.get(STATS);
         report.expect("people: зрители-активаторы, совпавшие с покупателем кода, — тем же клиентом",
                 s.sameBuyerViewer() > 0, "совпадений во входах " + s.sameBuyerViewer());
+        report.expect("people: «Вигрид» — покупки учётных записей, привязанных к зрителям банка, у тех же клиентов",
+                s.gamePlayers() > 0,
+                "учётных записей " + s.gamePlayers() + ", клиентов с покупками " + s.gameClients()
+                        + "; платежей игры и лиги до " + OWN_CARD_AGE + " лет клиента (картой родителей) — не в банке "
+                        + s.minorDropped());
+        List<String> sport = new ArrayList<>(s.sportCityProblems());
+        if (s.sportMissing() > 0) sport.add("болельщик по правилу не найден среди болельщиков: " + s.sportMissing());
+        if (s.sportConflicts() > 0) sport.add("один болельщик найден двоим: " + s.sportConflicts());
+        report.expectNone("people: «Девять миров» — клиент «Кременъ» в банке, болельщик по правилу, найден среди болельщиков; "
+                        + "связан только однозначный", sport,
+                "по правилу " + s.sportRuleFans() + ", однозначно " + s.sportUnique() + " (с заказами в окне "
+                        + s.sportClients() + "), тёзки — не связаны " + s.sportAmbiguous());
     }
 }

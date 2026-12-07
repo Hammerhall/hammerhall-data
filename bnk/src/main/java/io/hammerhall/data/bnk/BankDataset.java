@@ -17,7 +17,7 @@ import java.util.Map;
 /** Набор {@code bnk-data-v1}: банки «Драупнир» и тринадцать иностранных. */
 public final class BankDataset implements Dataset {
     public static final String CODE = "bnk";
-    public static final String GENERATOR_VERSION = "bnk-gen 0.1.0";
+    public static final String GENERATOR_VERSION = "bnk-gen 0.2.0";
     public static final long DEFAULT_SEED = 20261205L;
     static final Period PERIOD = Period.common(Period.MOSCOW);
 

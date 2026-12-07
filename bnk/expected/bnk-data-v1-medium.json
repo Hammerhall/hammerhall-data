@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "bnk-data-v1",
-  "generator": "bnk-gen 0.1.0",
+  "generator": "bnk-gen 0.2.0",
   "seed": 20261205,
   "profile": "medium",
   "scale": "0.1",
@@ -103,6 +103,55 @@
     "release": "mov-data-v1",
     "rows": 25178,
     "sha256_tsv": "8f9c37e01dde0556366f7ab98c6a945bfea5e24bd8657eb2a5f3e5df3b1825ee"
+   },
+   {
+    "name": "account_links.tsv.gz",
+    "input": "game_links",
+    "release": "gam-data-v1",
+    "rows": 30961,
+    "sha256_tsv": "224522358176fde3dd42a26270196b3b224a8f1bd34d5277b5094fa99ac90cfa"
+   },
+   {
+    "name": "purchases.tsv.gz",
+    "input": "game_purchases",
+    "release": "gam-data-v1",
+    "rows": 315407,
+    "sha256_tsv": "a7a4c9e7b56e1cce64ab200e0918d2d71fde1a13d461737bf728bd00695a7965"
+   },
+   {
+    "name": "clubs.tsv.gz",
+    "input": "sport_clubs",
+    "release": "spt-data-v1",
+    "rows": 38,
+    "sha256_tsv": "9fc6a8c0493013dc75c0cea3bbc6b3a1710f524b5ef29e1f6be97e72f0666cdd"
+   },
+   {
+    "name": "matches.tsv.gz",
+    "input": "sport_matches",
+    "release": "spt-data-v1",
+    "rows": 1434,
+    "sha256_tsv": "13d7ed98979b581f50e0157602c7f89861a5c3278529cac687af0a7e9a25366f"
+   },
+   {
+    "name": "fans.tsv.gz",
+    "input": "sport_fans",
+    "release": "spt-data-v1",
+    "rows": 1499997,
+    "sha256_tsv": "a155d7600682e56c91a283aaa1e99e7affb6aa0cf3149f1488fe25dcf83543de"
+   },
+   {
+    "name": "ticket_orders.tsv.gz",
+    "input": "sport_orders",
+    "release": "spt-data-v1",
+    "rows": 5965301,
+    "sha256_tsv": "1e33d5a0c94a9d8646777593d130f06c1d1c0fe955b25152c1a70208f2d2d76d"
+   },
+   {
+    "name": "season_tickets.tsv.gz",
+    "input": "sport_season_tickets",
+    "release": "spt-data-v1",
+    "rows": 247492,
+    "sha256_tsv": "7f24fba35eab63eb03b787f158890399b7d878dfed1fc60f427b75fc5d567aac"
    }
   ],
   "format": {
@@ -134,9 +183,9 @@
   {
    "name": "merchants.tsv.gz",
    "table": "merchants",
-   "rows": 59806,
-   "sha256_tsv": "daf81024d17a6c6533297d0a763c64ba8a7dd266be387e9075cf439226c4de05",
-   "sha256_gz_reference": "bc24f215af96bb4654f5ef248b6a230ce55c40e70667fcabec5af0ff091c6cd3"
+   "rows": 59883,
+   "sha256_tsv": "2a4550bc6221dd4570664e890940df91013c89f6f2fe9c4af172637496b9edc6",
+   "sha256_gz_reference": "d14720f905d7f39f46d5edec3e5aa711dcf3ba954409de6321d3ecc35e00cddd"
   },
   {
    "name": "organizations.tsv.gz",
@@ -163,106 +212,106 @@
    "name": "clients.tsv.gz",
    "table": "clients",
    "rows": 44715,
-   "sha256_tsv": "f45d46ec78f31582e49b01a6f367f4302433b424aa231f37f8918caedc62d1c1",
-   "sha256_gz_reference": "201d0b33e2baa18a7944f8021f6416bca17d64c19808ba2fdc5ce435e4893005"
+   "sha256_tsv": "4a3b417e3d0007862548929771944f68f32b6908d116b099b00d9a2166866fd9",
+   "sha256_gz_reference": "9e37390d7e751bed1c248a7ef4e4a3e34d52f7a6ff77612fbde39c70da7d521d"
   },
   {
    "name": "accounts.tsv.gz",
    "table": "accounts",
-   "rows": 79842,
-   "sha256_tsv": "50fc3603c646b3a4f2cad2e4840822f0477b869b8846122f15f495bb83adb8aa",
-   "sha256_gz_reference": "4d2404793166dbf74735f1dcd2188a979765e28ec6fe669cc85dd60d667cd04f"
+   "rows": 79832,
+   "sha256_tsv": "e2f15c3aa94b6a6a28ee89cddf793fa455ad02a0c718779106003e88d3aaa2ba",
+   "sha256_gz_reference": "4d32207467a2c325d4d5b17eba08a0b564608e95fdb65ca2b47965ba8b3bb0c3"
   },
   {
    "name": "cards.tsv.gz",
    "table": "cards",
-   "rows": 84445,
-   "sha256_tsv": "144744681c4f9d6a38349a827196c9f262d1626d173cb87104eb10dae90bcbe1",
-   "sha256_gz_reference": "72603c67f28e85fc725c34fd8cc9dfe5a300b5b1b7950aebea48782ac7846ebc"
+   "rows": 84505,
+   "sha256_tsv": "6e368314d8764bef273ffc89d42eca7abe67bed39318cb91f84f7af5137b524f",
+   "sha256_gz_reference": "cf1745ed1e50cc5d3b591e7262c8509097882f4e44aa2961b7baf18d3b47ef3a"
   },
   {
    "name": "card_operations.tsv.gz",
    "table": "card_operations",
-   "rows": 9749566,
-   "sha256_tsv": "0793f35d27da9b10600a62d518d07c434a6d4c4c43a2a6f81685180cc13fc4f8",
-   "sha256_gz_reference": "18bbaa828aeb6b6d091450002e7fb1af14287bcce5dd0c89e3ec133388fab0ed"
+   "rows": 9767526,
+   "sha256_tsv": "141609f5265469164d503390d368cd33da70362972135ad331f43fc95afdce2c",
+   "sha256_gz_reference": "1287e2c2d4aabbe9d9a878b2d3e8c07c208db99fad8ac3a25c7d9e54d48c1dd7"
   },
   {
    "name": "transfers.tsv.gz",
    "table": "transfers",
-   "rows": 3884674,
-   "sha256_tsv": "4ca8a218dd3fef4fac96e05eed41413f2a0485b18465e9a251dcf434a7955330",
-   "sha256_gz_reference": "a51fcfc237fd1001429cc7a73389bb0deef7d321a3cb1ae733a1c9dd07d2b20a"
+   "rows": 3894488,
+   "sha256_tsv": "240b97a5698d8b6661b2af15a062d8553b0ecba1e3cd278dc115f43c1a2b4f73",
+   "sha256_gz_reference": "99b6ee954bc890d6f7c47859f76291361aaf68a1e3e70bd513d140cbecb22798"
   },
   {
    "name": "account_entries.tsv.gz",
    "table": "account_entries",
-   "rows": 14506924,
-   "sha256_tsv": "f1c9f6dfb5943a61305e7771ab27028b638c4ddb064fa395c47d707889cc553e",
-   "sha256_gz_reference": "7f0eac298a349e75398722a8e65afdf685c536e0ae497138699065a11efa6353"
+   "rows": 14536668,
+   "sha256_tsv": "0782e0baa93c58b701ca8a5f06fd526c5e01e0844efd9cff8a29b6de9d177020",
+   "sha256_gz_reference": "c0f83576416b89164a92824ef2084e9f3030373637bcc256853b3ded05b2edec"
   },
   {
    "name": "credit_cards.tsv.gz",
    "table": "credit_cards",
-   "rows": 5540,
-   "sha256_tsv": "8e8921def749a32890996c535c679afd938b9d07330eb71903a3e88238963ae2",
-   "sha256_gz_reference": "9c807ebadbe0130d21addbeb01e18aaa0d837a34f00693291936ec2051e438cc"
+   "rows": 5539,
+   "sha256_tsv": "a78b95b6208284d62b70811e5eab0b9580a0f83ec08cd5b246d26c9d2af47842",
+   "sha256_gz_reference": "8583ba9439c6a88d379fd417758afd40ac8d21024d383baa46a697ad291cd58f"
   },
   {
    "name": "card_statements.tsv.gz",
    "table": "card_statements",
-   "rows": 71061,
-   "sha256_tsv": "add524b7f498482b18d6e4add0bb234df1d65777eea62904a6adb655b43bca72",
-   "sha256_gz_reference": "21b406a38a932030aa71039e7c12a26f735ffd41224ac1403007a961aee19c8a"
+   "rows": 71064,
+   "sha256_tsv": "c1db7fe3089badb21b22ff3e8cd58c3bf47d744eee77f1b5111c8230e9154fb6",
+   "sha256_gz_reference": "104dc3acfc42094acaa642160bf9865699eabd28f097c1931f15cd60bfe0c834"
   },
   {
    "name": "loans.tsv.gz",
    "table": "loans",
-   "rows": 4508,
-   "sha256_tsv": "4138dee447d6dad04706d99a98a4dd6e2dbc35a5b93d8877e5a5cbfcd003c35a",
-   "sha256_gz_reference": "8f3035a23ab934b18673cf33d58e5573a82c67087d2e0914cabb99656a0ed8ae"
+   "rows": 4560,
+   "sha256_tsv": "4f89c3d760ac8e3fe99651958a230480a4e8b0ef6db44b085291cc9504d262da",
+   "sha256_gz_reference": "c2838c6da100fb653da0860b931c1eaf4bdc21939f94f70080c18ac12bb4d0e2"
   },
   {
    "name": "loan_payments.tsv.gz",
    "table": "loan_payments",
-   "rows": 148596,
-   "sha256_tsv": "dae37952ae38a3d30c85dfc5c8d438bc3968e0594fd5e653bbf82e5269ec49ec",
-   "sha256_gz_reference": "6b4e6ca67466544f22babbe2272e282abfef9683cb1f1a06c130f18cc0e2db58"
+   "rows": 150534,
+   "sha256_tsv": "37765dbc0cb1bbb8160a1e694a415d1ea3252ed39fed7a8e4801bd55a6a7d3c4",
+   "sha256_gz_reference": "d1741ea4449d1d6aa86734e9ef0bae2be8bb8356046c05b9a7953cb99abef012"
   },
   {
    "name": "deposits.tsv.gz",
    "table": "deposits",
-   "rows": 2287,
-   "sha256_tsv": "043e658b6abd8192be1e4e10c48ed304268ac0ebb8d06bc42868d5de3d53d930",
-   "sha256_gz_reference": "82c19e05c2d021c0a8c9c0597d5277a4d23374e1e9f682369cda60241a130114"
+   "rows": 2276,
+   "sha256_tsv": "6dbfe454fd9582445270a0870beaca4bebac5e0708e9c27ebc9832b175527048",
+   "sha256_gz_reference": "183c9c27ffe0e85808c4991f10f73d5329dffd7c70aaf974f40dc6f7db2d10c4"
   },
   {
    "name": "cashback.tsv.gz",
    "table": "cashback",
-   "rows": 786575,
-   "sha256_tsv": "890a622f0c65fdb9a59a031bbf3c7ac6e15564bafa85b74815494ea4760da05c",
-   "sha256_gz_reference": "0659161f274cd7ad5bdc9fde84e35c369b6c71583d19ff05a4625d3759ab39e7"
+   "rows": 791661,
+   "sha256_tsv": "db4b76703c66656fd5bed55d621cda4bec8b6e8137a3c2265eb3d2102834af97",
+   "sha256_gz_reference": "af47174068a7b112575b499cba4e2ce73f3f70492a93aeaf1c05af8b1b011414"
   },
   {
    "name": "devices.tsv.gz",
    "table": "devices",
    "rows": 70296,
-   "sha256_tsv": "67d632592d32f7c26994f91a96793bcb02f17ae9e7f496e30bee20a52061ae67",
-   "sha256_gz_reference": "041a29120adc13f4e27209cacd616a7e229b4813a1168aa4e6266419319a0b0e"
+   "sha256_tsv": "5eb43ba6acc8a0085601cee8f29c1394baf63b76d875af9b22366fec579ded50",
+   "sha256_gz_reference": "208dc7d24cb3a65dbe720172bbe5c3a5d50dd19177db9766f5fa2e2604bb056e"
   },
   {
    "name": "logins.tsv.gz",
    "table": "logins",
-   "rows": 1605232,
-   "sha256_tsv": "2d7652bb8bb68aed9b7a283f4eac9e84fdf168ee86bc30bb96854a97ff3dcd0b",
-   "sha256_gz_reference": "34c0e35342d0bcdacda14a7df47189c084b3f4e7940717b27130fdbfe0f162b2"
+   "rows": 1606380,
+   "sha256_tsv": "5357dd53fcc94e70e47de4406223d4dec442c8781029f2ced85418a00b6ec336",
+   "sha256_gz_reference": "1a719c59d0a122c6685856946829aad56c33952913d18a3cc6d0f43cadadd82a"
   },
   {
    "name": "fraud_checks.tsv.gz",
    "table": "fraud_checks",
-   "rows": 801,
-   "sha256_tsv": "b3de89a2fb568e44619946bd08b7e3432c5f38f54885cd1de14c0e9405f226b6",
-   "sha256_gz_reference": "f747bee1382262caecb7abfbfc896e39c2db5b4f3be572dda753653e17578a6a"
+   "rows": 804,
+   "sha256_tsv": "e8f444d3c31a6fb78293643b6bd6615f96a086b434de122e2ba8c47edc8837fd",
+   "sha256_gz_reference": "fe1ea13836278d630523c61b9000afa8cc22f4c1bf2d5531bf6df883e91bc68e"
   }
  ],
  "texts": [
@@ -272,7 +321,7 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "734b6d003d7096b782f66df77d8b25c338f2fa76674d265cb78c40fb0965b4e2"
+   "sha256": "3e6149da49d3c0b99b5422781219e4d7564be67b3cab5683842430d12a22c486"
   },
   {
    "name": "schema-constraints.sql",
@@ -280,7 +329,7 @@
   },
   {
    "name": "schema.mmd",
-   "sha256": "16e413433482c4d7f13d6d98d39f777cc27ec5205ffedd224d92894d5f8eadec"
+   "sha256": "0e8c334fe12d618692e1b4938b6f31c5bb6b959350dde079ce351a779c35aa11"
   },
   {
    "name": "load-postgres.psql",
@@ -324,13 +373,13 @@
    "table": "merchants",
    "op": "nulls",
    "column": "city_id",
-   "value": 7507
+   "value": 7546
   },
   {
    "table": "merchants",
    "op": "nulls",
    "column": "bank_id",
-   "value": 58024
+   "value": 58101
   },
   {
    "table": "organizations",
@@ -354,44 +403,44 @@
    "table": "clients",
    "op": "nulls",
    "column": "left_on",
-   "value": 43440
+   "value": 43449
   },
   {
    "table": "accounts",
    "op": "nulls",
    "column": "closed_on",
-   "value": 76539
+   "value": 76563
   },
   {
    "table": "cards",
    "op": "nulls",
    "column": "replaces_card_id",
-   "value": 62582
+   "value": 62636
   },
   {
    "table": "cards",
    "op": "nulls",
    "column": "blocked_at",
-   "value": 81268
+   "value": 81325
   },
   {
    "table": "cards",
    "op": "nulls",
    "column": "block_reason",
-   "value": 81268
+   "value": 81325
   },
   {
    "table": "card_operations",
    "op": "nulls",
    "column": "decline_reason",
-   "value": 9687405
+   "value": 9705205
   },
   {
    "table": "card_operations",
    "op": "sum",
    "column": "amount",
    "scale": 2,
-   "value": "39692163973.33"
+   "value": "39830733834.19"
   },
   {
    "table": "card_operations",
@@ -404,234 +453,234 @@
    "table": "card_operations",
    "op": "nulls",
    "column": "original_amount",
-   "value": 9741772
+   "value": 9759732
   },
   {
    "table": "card_operations",
    "op": "nulls",
    "column": "original_currency",
-   "value": 9741772
+   "value": 9759732
   },
   {
    "table": "card_operations",
    "op": "nulls",
    "column": "reference",
-   "value": 9714491
+   "value": 9727384
   },
   {
    "table": "card_operations",
    "op": "nulls",
    "column": "parent_id",
-   "value": 9693134
+   "value": 9710792
   },
   {
    "table": "transfers",
    "op": "nulls",
    "column": "sender_account_id",
-   "value": 2042645
+   "value": 2046641
   },
   {
    "table": "transfers",
    "op": "nulls",
    "column": "recipient_account_id",
-   "value": 962514
+   "value": 966189
   },
   {
    "table": "transfers",
    "op": "nulls",
    "column": "organization_id",
-   "value": 2999806
+   "value": 3008077
   },
   {
    "table": "transfers",
    "op": "nulls",
    "column": "merchant_id",
-   "value": 3606357
+   "value": 3613505
   },
   {
    "table": "transfers",
    "op": "nulls",
    "column": "external_bank",
-   "value": 2659529
+   "value": 2667466
   },
   {
    "table": "transfers",
    "op": "nulls",
    "column": "external_name",
-   "value": 2650027
+   "value": 2657693
   },
   {
    "table": "transfers",
    "op": "sum",
    "column": "amount",
    "scale": 2,
-   "value": "354940727977.51"
+   "value": "355972656765.10"
   },
   {
    "table": "transfers",
    "op": "sum",
    "column": "recipient_amount",
    "scale": 2,
-   "value": "389203304.09"
+   "value": "376107860.19"
   },
   {
    "table": "transfers",
    "op": "nulls",
    "column": "recipient_amount",
-   "value": 3871467
+   "value": 3881446
   },
   {
    "table": "transfers",
    "op": "nulls",
    "column": "recipient_currency",
-   "value": 3871467
+   "value": 3881446
   },
   {
    "table": "transfers",
    "op": "sum",
    "column": "fee",
    "scale": 2,
-   "value": "3695279.12"
+   "value": "3621814.11"
   },
   {
    "table": "transfers",
    "op": "nulls",
    "column": "completed_at",
-   "value": 1353
+   "value": 1375
   },
   {
    "table": "transfers",
    "op": "nulls",
    "column": "reference",
-   "value": 3767505
+   "value": 3774788
   },
   {
    "table": "account_entries",
    "op": "sum",
    "column": "amount",
    "scale": 2,
-   "value": "77712885643.11"
+   "value": "77978955650.78"
   },
   {
    "table": "account_entries",
    "op": "sum",
    "column": "balance_after",
    "scale": 2,
-   "value": "8437526772341.82"
+   "value": "8457281874411.43"
   },
   {
    "table": "account_entries",
    "op": "nulls",
    "column": "operation_id",
-   "value": 4819519
+   "value": 4831463
   },
   {
    "table": "account_entries",
    "op": "nulls",
    "column": "transfer_id",
-   "value": 9738775
+   "value": 9756614
   },
   {
    "table": "credit_cards",
    "op": "sum",
    "column": "credit_limit",
    "scale": 2,
-   "value": "1417333200.00"
+   "value": "1424181100.00"
   },
   {
    "table": "credit_cards",
    "op": "nulls",
    "column": "closed_on",
-   "value": 5540
+   "value": 5539
   },
   {
    "table": "card_statements",
    "op": "sum",
    "column": "debt",
    "scale": 2,
-   "value": "6042820978.52"
+   "value": "6125432894.12"
   },
   {
    "table": "card_statements",
    "op": "sum",
    "column": "min_payment",
    "scale": 2,
-   "value": "246155900.97"
+   "value": "251166188.13"
   },
   {
    "table": "card_statements",
    "op": "sum",
    "column": "paid",
    "scale": 2,
-   "value": "2555034560.77"
+   "value": "2635606813.38"
   },
   {
    "table": "card_statements",
    "op": "sum",
    "column": "interest",
    "scale": 2,
-   "value": "118795669.92"
+   "value": "118442898.00"
   },
   {
    "table": "loans",
    "op": "sum",
    "column": "principal",
    "scale": 2,
-   "value": "2506618700.00"
+   "value": "2548551100.00"
   },
   {
    "table": "loan_payments",
    "op": "sum",
    "column": "principal",
    "scale": 2,
-   "value": "2506618700.00"
+   "value": "2548551100.00"
   },
   {
    "table": "loan_payments",
    "op": "sum",
    "column": "interest",
    "scale": 2,
-   "value": "546647644.34"
+   "value": "550140954.67"
   },
   {
    "table": "loan_payments",
    "op": "sum",
    "column": "total",
    "scale": 2,
-   "value": "3053266344.34"
+   "value": "3098692054.67"
   },
   {
    "table": "loan_payments",
    "op": "nulls",
    "column": "paid_at",
-   "value": 105279
+   "value": 106792
   },
   {
    "table": "loan_payments",
    "op": "nulls",
    "column": "transfer_id",
-   "value": 105279
+   "value": 106792
   },
   {
    "table": "deposits",
    "op": "sum",
    "column": "amount",
    "scale": 2,
-   "value": "920880000.00"
+   "value": "849536500.00"
   },
   {
    "table": "cashback",
    "op": "sum",
    "column": "spent",
    "scale": 2,
-   "value": "7115234810.74"
+   "value": "7223776205.77"
   },
   {
    "table": "cashback",
    "op": "sum",
    "column": "amount",
    "scale": 2,
-   "value": "90118366.85"
+   "value": "91482988.24"
   },
   {
    "table": "cashback",

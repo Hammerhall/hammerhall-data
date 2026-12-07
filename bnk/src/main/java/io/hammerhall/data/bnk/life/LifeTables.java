@@ -74,8 +74,9 @@ public final class LifeTables {
                 .col("original_amount", MONEY, "Сумма в валюте точки, если она другая").nullable()
                 .col("original_currency", TEXT, "Валюта точки, если она другая").nullable()
                 .col("operated_at", MOMENT, "Момент операции")
-                .col("reference", TEXT, "Ключ точки: номер заказа «Кременъ», id платежа «Свартальвхейма», номер брони авиа")
-                .nullable().source("sto-data-v1, mov-data-v1, air-data-v1").verbatimSource()
+                .col("reference", TEXT, "Ключ точки: номер заказа «Кременъ», id платежа «Свартальвхейма», номер брони авиа, "
+                        + "номер покупки «Вигрида» (VG-…), номер заказа билетов «Девяти миров»")
+                .nullable().source("sto-data-v1, mov-data-v1, air-data-v1, gam-data-v1, spt-data-v1").verbatimSource()
                 .col("parent_id", BIGINT, "Какую операцию возвращает или отменяет").nullable().ref("card_operations")
                 .pk("id").index("account_id").index("reference").orderBy("id"));
         s.add(Table.of("transfers", MONEY_GROUP, "Переводы: себе, людям, по QR в точку (C2B), зарплата и поступления; "
@@ -100,7 +101,8 @@ public final class LifeTables {
                 .col("created_at", MOMENT, "Момент запроса перевода")
                 .col("completed_at", MOMENT, "Момент зачисления (у приостановленных антифродом — позже запроса); "
                         + "у отклонённых — пусто").nullable()
-                .col("reference", TEXT, "Назначение — ключ точки (номер заказа) или номер договора").nullable()
+                .col("reference", TEXT, "Назначение — ключ точки (номер заказа «Кременъ», id платежа «Свартальвхейма», "
+                        + "номер покупки «Вигрида», номер заказа билетов «Девяти миров») или номер договора").nullable()
                 .pk("id").index("sender_account_id").index("recipient_account_id").orderBy("id"));
         s.add(Table.of("account_entries", MONEY_GROUP, "Проводки: каждое движение денег по счёту и остаток после него")
                 .title("Проводки").rows("≈ 144 млн")

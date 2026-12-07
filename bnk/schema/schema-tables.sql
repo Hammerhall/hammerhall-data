@@ -45,7 +45,7 @@ CREATE TABLE merchants (
     is_online    boolean NOT NULL,
     bank_id      integer
 );
-COMMENT ON TABLE merchants IS 'Торговые точки: выдуманные, по странам и городам; три связанные — «Кременъ», «Свартальвхейм», авиакомпания PG';
+COMMENT ON TABLE merchants IS 'Торговые точки: выдуманные, по странам и городам; связанные — «Кременъ», «Свартальвхейм», авиакомпания PG (id 1–3), в конце — игра «Вигрид» и клубы лиги «Девять миров» (сайт и приложение, касса стадиона)';
 COMMENT ON COLUMN merchants.id IS 'Точка';
 COMMENT ON COLUMN merchants.name IS 'Название на вывеске / в выписке';
 COMMENT ON COLUMN merchants.mcc IS 'Категория';
@@ -201,7 +201,7 @@ COMMENT ON COLUMN card_operations.currency IS 'Валюта счёта';
 COMMENT ON COLUMN card_operations.original_amount IS 'Сумма в валюте точки, если она другая';
 COMMENT ON COLUMN card_operations.original_currency IS 'Валюта точки, если она другая';
 COMMENT ON COLUMN card_operations.operated_at IS 'Момент операции (в TSV — секунды Unix, UTC)';
-COMMENT ON COLUMN card_operations.reference IS 'Ключ точки: номер заказа «Кременъ», id платежа «Свартальвхейма», номер брони авиа';
+COMMENT ON COLUMN card_operations.reference IS 'Ключ точки: номер заказа «Кременъ», id платежа «Свартальвхейма», номер брони авиа, номер покупки «Вигрида» (VG-…), номер заказа билетов «Девяти миров»';
 COMMENT ON COLUMN card_operations.parent_id IS 'Какую операцию возвращает или отменяет';
 
 CREATE TABLE transfers (
@@ -242,7 +242,7 @@ COMMENT ON COLUMN transfers.fee IS 'Комиссия отправителя';
 COMMENT ON COLUMN transfers.status IS 'completed / declined: completed, declined';
 COMMENT ON COLUMN transfers.created_at IS 'Момент запроса перевода (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN transfers.completed_at IS 'Момент зачисления (у приостановленных антифродом — позже запроса); у отклонённых — пусто (в TSV — секунды Unix, UTC)';
-COMMENT ON COLUMN transfers.reference IS 'Назначение — ключ точки (номер заказа) или номер договора';
+COMMENT ON COLUMN transfers.reference IS 'Назначение — ключ точки (номер заказа «Кременъ», id платежа «Свартальвхейма», номер покупки «Вигрида», номер заказа билетов «Девяти миров») или номер договора';
 
 CREATE TABLE account_entries (
     id            bigint NOT NULL,

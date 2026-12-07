@@ -45,7 +45,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>io.hammerhall.data.sto.Main</mainClass>
+                            <mainClass>io.hammerhall.data.bnk.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>

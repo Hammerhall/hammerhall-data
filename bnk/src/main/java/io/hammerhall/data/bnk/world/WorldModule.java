@@ -30,8 +30,10 @@ import java.util.TreeMap;
 
 /**
  * Модуль {@code world}: 14 банков, 70 MCC, ≈ 60 тыс. выдуманных точек (по городам «Мира»), ≈ 20 тыс. организаций,
- * синтетические курсы 10 валют к рублю по дням окна, ключевая ставка. Справочник одинаков во всех профилях: от профиля
- * не зависит ничего, кроме окна (курсы — по дням окна).
+ * синтетические курсы 10 валют к рублю по дням окна, ключевая ставка. Связанные точки — «Кременъ», «Свартальвхейм» и
+ * авиакомпания (id 1–3), а в конце справочника — «Вигрид» и клубы лиги «Девять миров» (сайт и приложение клуба, касса
+ * стадиона): в них платят только связанные платежи, повседневные покупки их не выбирают. Справочник одинаков во всех
+ * профилях: от профиля не зависит ничего, кроме окна (курсы — по дням окна).
  */
 public final class WorldModule implements Module {
     public static final String NAME = "world";
@@ -66,6 +68,9 @@ public final class WorldModule implements Module {
     static final double OWN_CITY = 0.85;
     /** Как часто работодатель — в городе клиента. */
     static final double OWN_CITY_EMPLOYER = 0.70;
+    /** MCC связанных точек игры и лиги: игра — цифровые товары: игры; клубы лиги — спортивные клубы. */
+    static final String GAME_MCC = "5816";
+    static final String CLUB_MCC = "7941";
 
     /** Уровень цен страны к России (для медианного чека). */
     static final Map<String, Double> PRICE_LEVEL = Map.ofEntries(Map.entry("RUS", 1.0), Map.entry("USA", 2.6),
@@ -215,6 +220,18 @@ public final class WorldModule implements Module {
         report.expectNone("world: курсы положительны", badFx, FX.length + " валют × " + world.days + " дн.");
         report.expect("world: связанные точки — 1, 2, 3", world.kremen.id() == 1 && world.cinema.id() == 2
                 && world.airline.id() == 3, world.kremen.name() + ", " + world.cinema.name() + ", " + world.airline.name());
+        // в пулах повседневных покупок — только точки [3, ordinaryEnd)
+        List<int[]> pools = new ArrayList<>();
+        for (int[][][] pool : new int[][][][]{world.offline, world.online, world.cityMcc}) {
+            for (int[][] byMcc : pool) for (int[] l : byMcc) if (l != null) pools.add(l);
+        }
+        List<String> pooled = new ArrayList<>();
+        for (int[] l : pools) for (int i : l) if (i < 3 || i >= world.ordinaryEnd) pooled.add("#" + (i + 1));
+        int clubs = world.clubOnline.size();
+        report.expectNone("world: «Вигрид» и клубы лиги — в конце справочника (MCC " + GAME_MCC + " и " + CLUB_MCC
+                        + "), вне повседневных покупок", pooled,
+                world.game.name() + " #" + world.game.id() + ", клубов " + clubs + " (точек " + 2 * clubs + ", #"
+                        + (world.game.id() + 1) + "–" + world.merchants.size() + ")");
     }
 
     // ---------------------------------------------------------------- справочники из ресурсов
@@ -304,6 +321,12 @@ public final class WorldModule implements Module {
         Merchant kremen;
         Merchant cinema;
         Merchant airline;
+        /** Повседневные точки и банкоматы — номера [3, ordinaryEnd); дальше — «Вигрид» и клубы лиги. */
+        int ordinaryEnd;
+        Merchant game;
+        /** Клуб лиги ({@code clubs.id}) → точки: сайт и приложение, касса стадиона. */
+        final Map<Integer, Merchant> clubOnline = new TreeMap<>();
+        final Map<Integer, Merchant> clubBox = new TreeMap<>();
         int onlineCount;
         int atmCount;
         final Map<String, Map<String, Double>> weightsByCountry = new HashMap<>();
@@ -466,6 +489,21 @@ public final class WorldModule implements Module {
                     }
                 }
             }
+            // «Вигрид» и клубы лиги — в конце справочника: только связанные платежи (повседневные покупки их не выбирают)
+            ordinaryEnd = merchants.size();
+            game = addMerchant(new Merchant(merchants.size() + 1, "Вигрид", GAME_MCC, "RUS", 0, true), 0);
+            atmBanks.add(0);
+            for (SportClub c : sportClubs(ctx)) {
+                if (!"RUS".equals(cityCountry(c.cityId()))) {
+                    throw new IllegalStateException("клуб " + c.id() + ": город " + c.cityId() + " не в России");
+                }
+                clubOnline.put(c.id(), addMerchant(new Merchant(merchants.size() + 1, "ФК «" + c.nameRu() + "»", CLUB_MCC,
+                        "RUS", 0, true), 0));
+                atmBanks.add(0);
+                clubBox.put(c.id(), addMerchant(new Merchant(merchants.size() + 1, "ФК «" + c.nameRu() + "», касса стадиона",
+                        CLUB_MCC, "RUS", c.cityId(), false), 0));
+                atmBanks.add(0);
+            }
             atmBank = atmBanks.stream().mapToInt(Integer::intValue).toArray();
             // индексы для выбора: в порядке создания (случайном по отношению к имени) — первые популярнее
             offline = new int[BANKS.size()][nm][];
@@ -485,7 +523,7 @@ public final class WorldModule implements Module {
             Map<Long, List<List<Integer>>> byCity = new LinkedHashMap<>();
             Map<Integer, List<Integer>> atms = new TreeMap<>();
             Map<Long, List<Integer>> atmsCity = new LinkedHashMap<>();
-            for (int i = 3; i < merchants.size(); i++) {
+            for (int i = 3; i < ordinaryEnd; i++) {
                 Merchant m = merchants.get(i);
                 int ci = countryIdx.get(m.country());
                 int mi = mccByCode.get(m.mcc()).idx;
@@ -524,6 +562,22 @@ public final class WorldModule implements Module {
             }
             for (var e : atms.entrySet()) atmsByBank.put(e.getKey(), toArray(e.getValue()));
             for (var e : atmsCity.entrySet()) atmsByBankCity.put(e.getKey(), toArray(e.getValue()));
+        }
+
+        /** Клуб лиги «Девять миров» из входа {@code sport_clubs}. */
+        record SportClub(int id, String nameRu, long cityId) {
+        }
+
+        private static List<SportClub> sportClubs(GenContext ctx) {
+            List<SportClub> out = new ArrayList<>();
+            try {
+                TsvIn.read(ctx.config().input("sport_clubs"),
+                        r -> out.add(new SportClub(r.getInt("id"), r.get("name_ru"), r.getLong("city_id"))));
+            } catch (IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
+            out.sort(java.util.Comparator.comparingInt(SportClub::id));
+            return out;
         }
 
         private static int[] toArray(List<Integer> l) {
@@ -838,6 +892,23 @@ public final class WorldModule implements Module {
         @Override
         public Merchant airline() {
             return airline;
+        }
+
+        @Override
+        public Merchant game() {
+            return game;
+        }
+
+        @Override
+        public Merchant club(int clubId, boolean boxOffice) {
+            Merchant m = (boxOffice ? clubBox : clubOnline).get(clubId);
+            if (m == null) throw new IllegalArgumentException("нет клуба " + clubId);
+            return m;
+        }
+
+        @Override
+        public boolean gameOrClub(long merchantId) {
+            return merchantId > ordinaryEnd && merchantId <= merchants.size();
         }
 
         @Override

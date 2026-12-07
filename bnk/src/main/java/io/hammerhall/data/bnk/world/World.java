@@ -73,6 +73,18 @@ public interface World {
 
     Merchant airline();
 
+    /** Веб-магазин игры «Вигрид» (MCC 5816, онлайн). */
+    Merchant game();
+
+    /**
+     * Точка клуба лиги «Девять миров» ({@code clubs.id} spt-data-v1; MCC 7941): сайт и приложение клуба (онлайн) или
+     * касса стадиона (в городе клуба).
+     */
+    Merchant club(int clubId, boolean boxOffice);
+
+    /** Точка «Вигрида» или клуба лиги — в ней платят только связанные платежи игры и лиги. */
+    boolean gameOrClub(long merchantId);
+
     /** Банкомат своего банка (MCC 6011) — в городе клиента, если там есть, иначе любой банкомат банка. */
     Merchant atm(int bankId, long cityId, Rng r);
 

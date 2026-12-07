@@ -1,6 +1,7 @@
 package io.hammerhall.data.bnk.life;
 
 import io.hammerhall.data.bnk.model.Bank;
+import io.hammerhall.data.bnk.life.linked.LinkedStats;
 import io.hammerhall.data.bnk.model.Client;
 import io.hammerhall.data.bnk.people.People;
 import io.hammerhall.data.bnk.world.World;
@@ -109,6 +110,8 @@ public final class LifeModule implements Module {
         TableSink entries = ctx.streamSink("account_entries");
         java.util.Map<String, TableSink> extra = new java.util.LinkedHashMap<>();
         for (Behavior b : behaviors) for (String t : b.tables()) extra.put(t, ctx.streamSink(t));
+        // строки в точках «Вигрида» и клубов лиги — в сверку связанных платежей игры и лиги (LinkedStats.check)
+        LinkedStats audit = LinkedStats.of(ctx);
         Exec.Rows rows = new Exec.Rows() {
             @Override
             public void op(long id, long cardId, long accountId, long merchantId, String kind, String status,
@@ -116,6 +119,10 @@ public final class LifeModule implements Module {
                            String reference, Long parentId) throws IOException {
                 ops.add(id, cardId, accountId, merchantId, kind, status, reason, amount, currency,
                         origCurrency == null ? null : origAmount, origCurrency, at, reference, parentId);
+                if (world.gameOrClub(merchantId)) {
+                    audit.written(LinkedStats.opRow(accountId, merchantId, kind, status, amount, currency, origCurrency,
+                            at, reference));
+                }
             }
 
             @Override
@@ -125,6 +132,10 @@ public final class LifeModule implements Module {
                                  long createdAt, Long completedAt, String reference) throws IOException {
                 transfers.add(id, kind, rail, sender, recipient, orgId, merchantId, extBank, extName, amount, currency,
                         recipientAmount, recipientCurrency, fee, status, createdAt, completedAt, reference);
+                if (merchantId != null && world.gameOrClub(merchantId)) {
+                    audit.written(LinkedStats.transferRow(sender != null ? sender : recipient, merchantId, kind, status,
+                            amount, currency, createdAt, completedAt, reference));
+                }
             }
 
             @Override
@@ -192,7 +203,7 @@ public final class LifeModule implements Module {
     public void check(GenContext ctx, CheckReport report) {
         Stats s = ctx.has(STATS) ? ctx.get(STATS) : null;
         report.expect("life: проходы прошли", s != null, s == null ? "нет итогов" : s.toString());
-        io.hammerhall.data.bnk.life.linked.LinkedStats.check(ctx, report);
+        LinkedStats.check(ctx, report);
         for (Behavior b : behaviors) b.check(ctx, report);
     }
 
