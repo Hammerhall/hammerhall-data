@@ -77,22 +77,22 @@
     "name": "users.tsv.gz",
     "input": "movie_users",
     "release": "mov-data-v1",
-    "rows": 173453,
-    "sha256_tsv": "8dcfbeb7dc791ec5a13b52624d02ca2d8066926172f2efa396c9f952ba9d3339"
+    "rows": 173454,
+    "sha256_tsv": "db960fbae57790607294fc8cef64ad104acdee4147ac375d7181066b7fe69517"
    },
    {
     "name": "subscriptions.tsv.gz",
     "input": "movie_subscriptions",
     "release": "mov-data-v1",
-    "rows": 146131,
-    "sha256_tsv": "388b6eb71f2411b992380d66b788f98f3721ff7454d66e8a02f41bd949d96c4d"
+    "rows": 146115,
+    "sha256_tsv": "6756b19451603c5503dfe064683fe914fd638537097c953022b3b9d39e1dda0d"
    },
    {
     "name": "devices.tsv.gz",
     "input": "movie_devices",
     "release": "mov-data-v1",
-    "rows": 276800,
-    "sha256_tsv": "36c6ee8b1ae43fe171590ce75b9bc18f15cd5f9c00f2563e078042874b5efd2b"
+    "rows": 276830,
+    "sha256_tsv": "f1f811e549803cd199211fc859cf6beb0d4967de17dee5cf2bdcbcb7a85e934d"
    },
    {
     "name": "plans.tsv.gz",
@@ -105,8 +105,8 @@
     "name": "views.tsv.gz",
     "input": "movie_views",
     "release": "mov-data-v1",
-    "rows": 1526838,
-    "sha256_tsv": "46f446e30bb49e6af79552fd947ffcd8b1bc3e211addeac6405232a06e1e9041"
+    "rows": 1526710,
+    "sha256_tsv": "45610fc8315f0270f90af016c66e2b00dfc96423b7743cc5e4cc90031fc55a69"
    }
   ],
   "selection": "лига, матчи, события и лента — целиком во всех профилях; болельщики — по хешу компании, зрители эфиров — по хешу id пользователя «Свартальвхейма» (доля — scale)",
@@ -370,9 +370,9 @@
   {
    "name": "broadcast_views.tsv.gz",
    "table": "broadcast_views",
-   "rows": 12379,
-   "sha256_tsv": "01dca9e96a8261772b5c9b1e09048297998660968bc9828b28b0f1904402f431",
-   "sha256_gz_reference": "516ab18f3c71f1988f8e1481fb9efd73de71aa2696a73d1444d2932ad700c148"
+   "rows": 12374,
+   "sha256_tsv": "80436d76ccc68d58f032682d6931e5bd1548fccbf396bbcc27844e6234eb3ed9",
+   "sha256_gz_reference": "d9e56b11b5e6f7f9210d0210a0d1b11a0a4025d1a952bfeb50cb00053d592bae"
   }
  ],
  "texts": [
@@ -1070,20 +1070,20 @@
    "op": "count_eq",
    "column": "mode",
    "arg": "replay",
-   "value": 1961
+   "value": 1954
   },
   {
    "table": "broadcast_views",
    "op": "distinct",
    "column": "user_id",
-   "value": 169
+   "value": 171
   },
   {
    "table": "broadcast_views",
    "op": "sum",
    "column": "ad_breaks",
    "scale": 0,
-   "value": "12828"
+   "value": "12830"
   }
  ]
 }

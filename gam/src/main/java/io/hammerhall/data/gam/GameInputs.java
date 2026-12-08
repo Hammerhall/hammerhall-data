@@ -27,9 +27,9 @@ public final class GameInputs {
     public static final List<In> INPUTS = List.of(
             new In("cities", "cities.tsv.gz", "wld-data-v1", "1536ea827a88fca5692e974d3314bbe296b55a03d6ae692528e22e012e9e792f"),
             new In("countries", "countries.tsv.gz", "wld-data-v1", "d1092f7e875d2cc9146b212529e36a242ed770a8bcbf72d7481832682419c1d1"),
-            new In("movie_users", "users.tsv.gz", "mov-data-v1", "8dcfbeb7dc791ec5a13b52624d02ca2d8066926172f2efa396c9f952ba9d3339"),
-            new In("movie_subscriptions", "subscriptions.tsv.gz", "mov-data-v1", "388b6eb71f2411b992380d66b788f98f3721ff7454d66e8a02f41bd949d96c4d"),
-            new In("movie_devices", "devices.tsv.gz", "mov-data-v1", "36c6ee8b1ae43fe171590ce75b9bc18f15cd5f9c00f2563e078042874b5efd2b"));
+            new In("movie_users", "users.tsv.gz", "mov-data-v1", "db960fbae57790607294fc8cef64ad104acdee4147ac375d7181066b7fe69517"),
+            new In("movie_subscriptions", "subscriptions.tsv.gz", "mov-data-v1", "6756b19451603c5503dfe064683fe914fd638537097c953022b3b9d39e1dda0d"),
+            new In("movie_devices", "devices.tsv.gz", "mov-data-v1", "f1f811e549803cd199211fc859cf6beb0d4967de17dee5cf2bdcbcb7a85e934d"));
 
     /** Город «Мира». */
     public record City(long id, String country, long population, double lat, double lon, String zone) {

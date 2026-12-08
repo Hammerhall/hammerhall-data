@@ -39,11 +39,11 @@ public final class SptInputs {
             new In("flights", "flights.tsv.gz", "air-data-v1", "4c1bf9ffb08e5cb85e1637cbbed0f5e88bb5d96873bb3818a8b8c68b54a4ba28"),
             new In("store_cities", "cities.tsv.gz", "sto-data-v1", "d8bbfdf8b08a6df360922c55698e2789835b71f2d1da81c967c9ccd3a8931cee"),
             new In("store_customers", "customers.tsv.gz", "sto-data-v1", "680921a43b98a29438a28654af497342fd557b8321df709656409c970c64eaa5"),
-            new In("movie_users", "users.tsv.gz", "mov-data-v1", "8dcfbeb7dc791ec5a13b52624d02ca2d8066926172f2efa396c9f952ba9d3339"),
-            new In("movie_subscriptions", "subscriptions.tsv.gz", "mov-data-v1", "388b6eb71f2411b992380d66b788f98f3721ff7454d66e8a02f41bd949d96c4d"),
-            new In("movie_devices", "devices.tsv.gz", "mov-data-v1", "36c6ee8b1ae43fe171590ce75b9bc18f15cd5f9c00f2563e078042874b5efd2b"),
+            new In("movie_users", "users.tsv.gz", "mov-data-v1", "db960fbae57790607294fc8cef64ad104acdee4147ac375d7181066b7fe69517"),
+            new In("movie_subscriptions", "subscriptions.tsv.gz", "mov-data-v1", "6756b19451603c5503dfe064683fe914fd638537097c953022b3b9d39e1dda0d"),
+            new In("movie_devices", "devices.tsv.gz", "mov-data-v1", "f1f811e549803cd199211fc859cf6beb0d4967de17dee5cf2bdcbcb7a85e934d"),
             new In("movie_plans", "plans.tsv.gz", "mov-data-v1", "9a509499589962b1422f8ae3bb116a3a08185edf6d436fd7346b18df1f4aa7ce"),
-            new In("movie_views", "views.tsv.gz", "mov-data-v1", "46f446e30bb49e6af79552fd947ffcd8b1bc3e211addeac6405232a06e1e9041"));
+            new In("movie_views", "views.tsv.gz", "mov-data-v1", "45610fc8315f0270f90af016c66e2b00dfc96423b7743cc5e4cc90031fc55a69"));
 
     /** Доля пользователей «Свартальвхейма», смотрящих футбол (во всём мире набора; профиль отбирает из них по хешу). */
     public static final double VIEWER_SHARE = 0.20;

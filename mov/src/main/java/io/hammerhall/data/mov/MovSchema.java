@@ -297,6 +297,7 @@ public final class MovSchema {
                 .col("city_id", INT, "Город места (places.city_id): " + CITY_OF_PLACE).nullable().source(WD_WLD)
                 .pk("movie_id", "place_id"));
         SiteSchema.addTo(s);
+        io.hammerhall.data.mov.player.PlayerSchema.addTo(s);
         return s;
     }
 }

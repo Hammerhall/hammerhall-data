@@ -10,10 +10,16 @@ import io.hammerhall.data.core.gen.GenContext;
 import io.hammerhall.data.core.gen.Key;
 import io.hammerhall.data.core.gen.Module;
 import io.hammerhall.data.core.io.TableSink;
+import io.hammerhall.data.core.schema.ColType;
+import io.hammerhall.data.core.schema.Column;
+import io.hammerhall.data.core.schema.Table;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Модуль {@code life}: жизнь клиентов — счета, карты, операции, переводы, проводки. Три прохода по клиентам в порядке
@@ -30,6 +36,8 @@ public final class LifeModule implements Module {
     }
 
     private final List<Behavior> behaviors;
+    /** Самопроверка id в строках таблиц поведений (проход 2). */
+    private IdCheck idCheck = new IdCheck();
 
     public LifeModule(List<Behavior> behaviors) {
         this.behaviors = List.copyOf(behaviors);
@@ -105,6 +113,7 @@ public final class LifeModule implements Module {
         ctx.log("life: проход 1 — переводов между нашими клиентами " + incoming.size());
 
         // проход 2 — запись
+        idCheck = new IdCheck();
         TableSink ops = ctx.streamSink("card_operations");
         TableSink transfers = ctx.streamSink("transfers");
         TableSink entries = ctx.streamSink("account_entries");
@@ -148,6 +157,7 @@ public final class LifeModule implements Module {
             public void extra(String table, Object[] values) throws IOException {
                 TableSink s = extra.get(table);
                 if (s == null) throw new IllegalStateException("таблица " + table + " не объявлена поведением");
+                idCheck.row(s.table(), values);
                 s.add(values);
             }
         };
@@ -188,6 +198,42 @@ public final class LifeModule implements Module {
         return new ClientLife(c, world.bank(c.bankId), world, ctx, dir);
     }
 
+    /**
+     * Id в строках таблиц поведений: поля {@code id} и {@code *_id} (BIGINT) — не 0 и не меньше. Такие id выдают
+     * динамические события ({@link Exec.View#nextId}) и держат до следующих событий клиента (кредит: id — с выдачи,
+     * строки — в конце окна); событие, которого движок не исполнил (до начала окна), оставило бы 0.
+     */
+    static final class IdCheck {
+        private final Map<Table, int[]> columns = new IdentityHashMap<>();
+        long rows;
+        long values;
+        long unset;
+        final List<String> examples = new ArrayList<>();
+
+        void row(Table t, Object[] row) {
+            rows++;
+            for (int i : columns.computeIfAbsent(t, IdCheck::idColumns)) {
+                if (!(row[i] instanceof Number n)) continue; // NULL — допустимость проверяет приёмник
+                values++;
+                if (n.longValue() > 0) continue;
+                unset++;
+                if (examples.size() < 5) {
+                    examples.add(t.name() + "." + t.columns().get(i).name() + " = " + n + ": " + Arrays.toString(row));
+                }
+            }
+        }
+
+        static int[] idColumns(Table t) {
+            List<Column> cols = t.columns();
+            List<Integer> out = new ArrayList<>();
+            for (int i = 0; i < cols.size(); i++) {
+                Column c = cols.get(i);
+                if (c.type() == ColType.BIGINT && (c.name().equals("id") || c.name().endsWith("_id"))) out.add(i);
+            }
+            return out.stream().mapToInt(Integer::intValue).toArray();
+        }
+    }
+
     /** Маска номера счёта: у «Драупнира» — 20 цифр счёта физлица, у иностранных — по-своему; видны 4 последние. */
     static String mask(Bank bank, Plan.Acc a) {
         String tail = String.format("%04d", a.id() % 10_000);
@@ -203,6 +249,8 @@ public final class LifeModule implements Module {
     public void check(GenContext ctx, CheckReport report) {
         Stats s = ctx.has(STATS) ? ctx.get(STATS) : null;
         report.expect("life: проходы прошли", s != null, s == null ? "нет итогов" : s.toString());
+        report.expectNone("life: id и ссылки на id в таблицах поведений заданы (не 0)", idCheck.unset, idCheck.examples,
+                "строк " + idCheck.rows + ", полей id " + idCheck.values);
         LinkedStats.check(ctx, report);
         for (Behavior b : behaviors) b.check(ctx, report);
     }

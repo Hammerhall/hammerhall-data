@@ -19,11 +19,11 @@ import java.util.List;
 
 /**
  * Потребкредиты (шаг 2): ссудный счёт {@code loan} с лимитом на сумму кредита; выдача — переводом
- * {@code loan_disbursement} на текущий счёт; ставка — ключевая Банка России (у иностранных — база страны) плюс
- * надбавка; аннуитет 12–60 мес. В срок банк начисляет проценты месяца на ссудный счёт ({@code interest}), заёмщик
- * платёж переводит с текущего ({@code loan_payment}), если хватает своего остатка; нет — позже, с просрочкой; 90 дней
- * просрочки — кредит списан ({@code written_off}), дальше не платят. Будущие строки графика — без оплаты. Таблицы —
- * {@code loans}, {@code loan_payments}.
+ * {@code loan_disbursement} на текущий счёт (10–18 ч местного дня выдачи, не раньше начала окна); ставка — ключевая
+ * Банка России (у иностранных — база страны) плюс надбавка; аннуитет 12–60 мес. В срок банк начисляет проценты месяца
+ * на ссудный счёт ({@code interest}), заёмщик платёж переводит с текущего ({@code loan_payment}), если хватает своего
+ * остатка; нет — позже, с просрочкой; 90 дней просрочки — кредит списан ({@code written_off}), дальше не платят.
+ * Будущие строки графика — без оплаты. Таблицы — {@code loans}, {@code loan_payments}.
  */
 public final class ConsumerLoans implements Behavior {
     static final String LOANS = "loans";
@@ -44,7 +44,10 @@ public final class ConsumerLoans implements Behavior {
     private long scheduleMismatch;
     private long negativeOverdue;
     private long paidWithoutTransfer;
+    private long notIssued;
+    private long movedIssues;
     private final List<String> examples = new ArrayList<>();
+    private final List<String> notIssuedExamples = new ArrayList<>();
 
     @Override
     public String name() {
@@ -110,9 +113,17 @@ public final class ConsumerLoans implements Behavior {
         State st = new State(plan);
         String ref = "LN-" + loan.id();
         Rng r = c.rng("credit.loan.issue");
-        long issueAt = c.at(o.issued(), 10 + r.nextInt(8), r.nextInt(60), r.nextInt(60));
+        long drawn = c.at(o.issued(), 10 + r.nextInt(8), r.nextInt(60), r.nextInt(60));
+        // выдача — не раньше начала окна: восточнее UTC+10 утро его первого дня (CreditTerms.earliest) — ещё до
+        // начала, и движок отбросил бы и выдачу, и id кредита (строка loans ушла бы с id 0)
+        long issueAt = c.notBeforeStart(drawn);
+        boolean moved = issueAt != drawn;
 
-        p.dynamic(issueAt, (v, pl) -> st.loanId = v.nextId(LOANS));
+        p.dynamic(issueAt, (v, pl) -> {
+            st.issued = true;
+            st.id(v);
+            if (moved && v.writing()) movedIssues++;
+        });
         p.self(issueAt, loan, main, o.principal(), "internal", "loan_disbursement", ref);
 
         for (CreditMath.Installment ins : plan) {
@@ -153,16 +164,24 @@ public final class ConsumerLoans implements Behavior {
                 }
             }
             String status = st.writtenOff ? "written_off" : allPaid ? "repaid" : overdue ? "overdue" : "active";
+            long id = st.id(v);
             if (v.writing()) {
                 loans++;
                 long sum = 0;
                 for (CreditMath.Installment ins : plan) sum += ins.principal();
                 if (sum != o.principal()) {
                     scheduleMismatch++;
-                    if (examples.size() < 5) examples.add("кредит " + st.loanId + ": Σ основного " + sum + " ≠ " + o.principal());
+                    if (examples.size() < 5) examples.add("кредит " + id + ": Σ основного " + sum + " ≠ " + o.principal());
+                }
+                if (!st.issued) {
+                    notIssued++;
+                    if (notIssuedExamples.size() < 5) {
+                        notIssuedExamples.add("кредит " + id + " (счёт " + loan.id() + ", клиент " + c.client.id
+                                + ", пояс " + c.zone + "): выдача " + o.issued() + " в " + issueAt + " не исполнена");
+                    }
                 }
             }
-            v.row(LOANS, st.loanId, loan.id(), c.client.id, o.principal(), dec(o.ratePct()), o.term(), o.issued(),
+            v.row(LOANS, id, loan.id(), c.client.id, o.principal(), dec(o.ratePct()), o.term(), o.issued(),
                     o.purpose(), status);
         });
     }
@@ -202,15 +221,16 @@ public final class ConsumerLoans implements Behavior {
 
     private void emitPayment(Exec.View v, State st, CreditMath.Installment ins, Long paidAt, Long transferId, long overdue)
             throws IOException {
+        long loanId = st.id(v);
         if (v.writing()) {
             rows++;
             if (overdue < 0) {
                 negativeOverdue++;
-                if (examples.size() < 5) examples.add("кредит " + st.loanId + " №" + ins.n() + ": просрочка < 0");
+                if (examples.size() < 5) examples.add("кредит " + loanId + " №" + ins.n() + ": просрочка < 0");
             }
             if (paidAt != null && transferId == null) paidWithoutTransfer++;
         }
-        v.row(PAYMENTS, v.nextId(PAYMENTS), st.loanId, ins.n(), ins.due(), ins.principal(), ins.interest(), ins.total(),
+        v.row(PAYMENTS, v.nextId(PAYMENTS), loanId, ins.n(), ins.due(), ins.principal(), ins.interest(), ins.total(),
                 paidAt, transferId, (int) overdue);
     }
 
@@ -223,16 +243,29 @@ public final class ConsumerLoans implements Behavior {
         report.expectNone("кредиты: Σ основного графика = сумме кредита, просрочка ≥ 0, оплата — с переводом",
                 scheduleMismatch + negativeOverdue + paidWithoutTransfer, examples,
                 "кредитов " + loans + ", строк графика " + rows);
+        report.expectNone("кредиты: выдача исполнена у каждого кредита (id кредита — с выдачи)", notIssued,
+                notIssuedExamples, "кредитов " + loans + ", выдач сдвинуто к началу окна " + movedIssues);
     }
 
     /** Состояние кредита внутри плана одного клиента. */
     static final class State {
-        long loanId;
+        private long loanId;
+        /** Событие выдачи исполнено: id кредита взят (перевод выдачи — в тот же момент). */
+        boolean issued;
         boolean writtenOff;
         final boolean[] paid;
 
         State(List<CreditMath.Installment> plan) {
             this.paid = new boolean[plan.size()];
+        }
+
+        /**
+         * Id кредита: берётся событием выдачи; если бы оно не исполнилось — при первой строке, чтобы строки не ушли с
+         * id 0 (такой кредит ловит самопроверка выдачи). Кредит у клиента один — номер тот же, где бы его ни взяли.
+         */
+        long id(Exec.View v) {
+            if (loanId == 0) loanId = v.nextId(LOANS);
+            return loanId;
         }
     }
 }

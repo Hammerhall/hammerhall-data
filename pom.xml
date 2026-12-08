@@ -22,6 +22,8 @@
         <module>bnk</module>
         <module>spt</module>
         <module>gam</module>
+        <module>net</module>
+        <module>crp</module>
     </modules>
 
     <properties>

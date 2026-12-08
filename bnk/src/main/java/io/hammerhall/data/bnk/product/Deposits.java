@@ -2,6 +2,7 @@ package io.hammerhall.data.bnk.product;
 
 import io.hammerhall.data.bnk.life.Behavior;
 import io.hammerhall.data.bnk.life.ClientLife;
+import io.hammerhall.data.bnk.life.Exec;
 import io.hammerhall.data.bnk.life.Plan;
 import io.hammerhall.data.bnk.model.Client;
 import io.hammerhall.data.bnk.world.World;
@@ -25,6 +26,11 @@ public final class Deposits implements Behavior {
     static final double HOME_SHARE = 0.07;
     static final double FOREIGN_SHARE = 0.025;
     static final int[] TERMS = {3, 6, 6, 12, 12, 12, 18, 24};
+
+    // самопроверка номера вклада — копится в проходе 2
+    private long openedCount;
+    private long beforeOpening;
+    private final List<String> examples = new ArrayList<>();
 
     /** Вклад клиента: даты и условия — решаются в {@code open} и {@code plan} одинаково. */
     record Spec(LocalDate opened, int term, LocalDate matures, LocalDate early, boolean capitalization, long amount) {
@@ -109,6 +115,8 @@ public final class Deposits implements Behavior {
     @Override
     public void check(io.hammerhall.data.core.gen.GenContext ctx, io.hammerhall.data.core.check.CheckReport report) {
         SavingsChecks.deposits(ctx, report);
+        report.expectNone("deposits: движения по вкладу — после его открытия (номер D-<id> задан)", beforeOpening,
+                examples, "вкладов " + openedCount);
     }
 
     @Override
@@ -147,6 +155,7 @@ public final class Deposits implements Behavior {
         long openAt = c.at(s.opened(), 11 + r.nextInt(7), r.nextInt(60), r.nextInt(60));
         p.dynamic(openAt, (v, pl) -> {
             depositId[0] = v.nextId("deposits");
+            if (v.writing()) openedCount++;
             String ref = "D-" + depositId[0];
             long fromMain = Math.max(0, Math.min(s.amount(), v.balance(main) - reserve));
             if (!cur.equals("RUB") && World.wholeUnits(cur)) fromMain = fromMain / 100 * 100;
@@ -168,6 +177,7 @@ public final class Deposits implements Behavior {
                 long days = ChronoUnit.DAYS.between(prev, d);
                 prev = d;
                 p.dynamic(c.at(d, payHour, 0, 0), (v, pl) -> {
+                    unopened(v, depositId[0], dep, "проценты " + d);
                     long interest = SavingsRates.interest(v.balance(dep), pct, days, cur);
                     if (interest > 0) {
                         pl.income(v.at(), dep, 0, null, null, interest, "interest", "internal", "D-" + depositId[0]);
@@ -179,6 +189,7 @@ public final class Deposits implements Behavior {
         long totalDays = ChronoUnit.DAYS.between(s.opened(), end);
         double finalPct = s.early() != null ? SavingsRates.DEMAND_PCT : pct;
         p.dynamic(c.at(end, 10, r.nextInt(60), r.nextInt(60)), (v, pl) -> {
+            unopened(v, depositId[0], dep, "закрытие " + end);
             String ref = "D-" + depositId[0];
             if (!s.capitalization()) {
                 long interest = SavingsRates.interest(v.balance(dep), finalPct, totalDays, cur);
@@ -187,5 +198,15 @@ public final class Deposits implements Behavior {
             long bal = v.balance(dep);
             if (bal > 0) pl.self(v.at(), dep, main, bal, "internal", "withdrawal", 0, ref);
         });
+    }
+
+    /**
+     * Номер вклада берёт событие открытия; движение по вкладу без него (открытие не исполнено — например, до начала
+     * окна) ушло бы с назначением {@code D-0} — в самопроверку.
+     */
+    private void unopened(Exec.View v, long depositId, Plan.Acc dep, String what) {
+        if (depositId != 0 || !v.writing()) return;
+        beforeOpening++;
+        if (examples.size() < 5) examples.add("счёт вклада " + dep.id() + ": " + what + " до открытия");
     }
 }

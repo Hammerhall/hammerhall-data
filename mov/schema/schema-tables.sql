@@ -797,3 +797,181 @@ COMMENT ON COLUMN movie_tags.user_id IS 'Пользователь';
 COMMENT ON COLUMN movie_tags.movie_id IS 'Фильм';
 COMMENT ON COLUMN movie_tags.tag_id IS 'Тег';
 COMMENT ON COLUMN movie_tags.tagged_at IS 'Момент (в TSV — секунды Unix, UTC)';
+
+-- ======================================================================
+-- Приложения и доставка: версии приложения по платформам, лестница качеств, точки CDN, версии на устройствах
+
+CREATE TABLE app_versions (
+    id            integer NOT NULL,
+    platform      text NOT NULL,
+    version       text NOT NULL,
+    released_at   timestamptz NOT NULL,
+    rollout_until timestamptz NOT NULL,
+    withdrawn_at  timestamptz
+);
+COMMENT ON TABLE app_versions IS 'Версии приложения «Свартальвхейма» по платформам (у приставки — прошивка): выпуск, конец поэтапной раскатки, отзыв';
+COMMENT ON COLUMN app_versions.id IS 'Версия — по моменту выпуска';
+COMMENT ON COLUMN app_versions.platform IS 'Платформа: телефоны и планшеты Android и iOS, Android TV, приставка «Свартальвхейм Бокс» (прошивка), приставки tvOS, телевизоры Tizen и webOS, сайт: android, ios, android_tv, box, tvos, tizen, webos, web';
+COMMENT ON COLUMN app_versions.version IS 'Номер: major.minor.patch';
+COMMENT ON COLUMN app_versions.released_at IS 'Выпущена: начало раскатки (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN app_versions.rollout_until IS 'Конец поэтапной раскатки — с него версия доступна всем устройствам платформы (у сайта и магазинов телевизоров — сразу) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN app_versions.withdrawn_at IS 'Отозвана: новых установок нет (у сайта — откат) (в TSV — секунды Unix, UTC)';
+
+CREATE TABLE renditions (
+    id      integer NOT NULL,
+    quality text NOT NULL,
+    width   smallint NOT NULL,
+    height  smallint NOT NULL,
+    kbps    integer NOT NULL,
+    codec   text NOT NULL,
+    hdr     boolean NOT NULL
+);
+COMMENT ON TABLE renditions IS 'Лестница качеств потока: качество, кадр, битрейт, кодек, HDR — ступени SD … UHD просмотров (views.quality)';
+COMMENT ON COLUMN renditions.id IS 'Ступень: сначала H.264 по битрейту, затем HEVC';
+COMMENT ON COLUMN renditions.quality IS 'Качество (как views.quality): SD, HD, FHD, UHD';
+COMMENT ON COLUMN renditions.width IS 'Ширина кадра, пикселей';
+COMMENT ON COLUMN renditions.height IS 'Высота кадра, пикселей';
+COMMENT ON COLUMN renditions.kbps IS 'Битрейт, кбит/с';
+COMMENT ON COLUMN renditions.codec IS 'Кодек: H.264 (avc) или HEVC: avc, hevc';
+COMMENT ON COLUMN renditions.hdr IS 'HDR';
+
+CREATE TABLE cdn_edges (
+    id            integer NOT NULL,
+    code          text NOT NULL,
+    city_id       integer NOT NULL,
+    country_code  text NOT NULL,
+    opened_at     timestamptz NOT NULL,
+    closed_at     timestamptz,
+    capacity_gbps smallint NOT NULL
+);
+COMMENT ON TABLE cdn_edges IS 'Точки CDN: 24 в России и 6 за рубежом — в городах с наибольшим числом ожидаемых зрителей; код — ИАТА главного аэропорта города и номер';
+COMMENT ON COLUMN cdn_edges.id IS 'Точка: сначала Россия, затем зарубежные — по ожидаемым зрителям';
+COMMENT ON COLUMN cdn_edges.code IS 'Код: ИАТА главного аэропорта города (air-data-v1) и номер точки в городе';
+COMMENT ON COLUMN cdn_edges.city_id IS 'Город — id города World (wld-data-v1, cities.id = geonameid); мягкая ссылка';
+COMMENT ON COLUMN cdn_edges.country_code IS 'Страна — ISO 3166-1 alpha-3';
+COMMENT ON COLUMN cdn_edges.opened_at IS 'Открыта (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN cdn_edges.closed_at IS 'Закрыта; пусто — работает на срез (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN cdn_edges.capacity_gbps IS 'Пропускная способность, Гбит/с';
+
+CREATE TABLE device_apps (
+    device_id    integer NOT NULL,
+    seq          smallint NOT NULL,
+    version_id   integer NOT NULL,
+    installed_at timestamptz NOT NULL
+);
+COMMENT ON TABLE device_apps IS 'Версия приложения на устройстве с момента: установки и обновления; у сайта — с первой сессии после выпуска';
+COMMENT ON COLUMN device_apps.device_id IS 'Устройство';
+COMMENT ON COLUMN device_apps.seq IS 'Номер установки на устройстве, с 1';
+COMMENT ON COLUMN device_apps.version_id IS 'Версия';
+COMMENT ON COLUMN device_apps.installed_at IS 'Стоит с этого момента (у устройств старше таблицы версий — первая строка — установка первой версии платформы) (в TSV — секунды Unix, UTC)';
+
+-- ======================================================================
+-- Плеер: сессии воспроизведения, события плеера, отсчёты раз в минуту
+
+CREATE TABLE player_sessions (
+    id               integer NOT NULL,
+    view_id          integer,
+    user_id          integer NOT NULL,
+    device_id        integer NOT NULL,
+    version_id       integer NOT NULL,
+    edge_id          integer NOT NULL,
+    movie_id         integer,
+    original_id      integer,
+    episode_no       smallint,
+    started_at       timestamptz NOT NULL,
+    startup_ms       integer,
+    ended_at         timestamptz,
+    outcome          text NOT NULL,
+    end_reason       text,
+    start_position_s integer NOT NULL,
+    end_position_s   integer,
+    play_s           integer NOT NULL,
+    pause_s          integer NOT NULL,
+    ad_s             integer NOT NULL,
+    stalls           integer NOT NULL,
+    stall_ms         integer NOT NULL,
+    switches         integer NOT NULL,
+    avg_kbps         integer,
+    top_quality      text,
+    mb               integer,
+    network          text NOT NULL,
+    error_code       text
+);
+COMMENT ON TABLE player_sessions IS 'Сессии плеера: у каждого просмотра (views) — ровно одна удачная (played), сверх — отказы старта (failed) и уходы до первого кадра (abandoned); версия, точка CDN, сеть, старт, игра, паузы, остановки, качество, объём';
+COMMENT ON COLUMN player_sessions.id IS 'Сессия — по началу';
+COMMENT ON COLUMN player_sessions.view_id IS 'Просмотр (у played); у неудачных — пусто';
+COMMENT ON COLUMN player_sessions.user_id IS 'Пользователь';
+COMMENT ON COLUMN player_sessions.device_id IS 'Устройство';
+COMMENT ON COLUMN player_sessions.version_id IS 'Версия приложения на устройстве в момент начала';
+COMMENT ON COLUMN player_sessions.edge_id IS 'Точка CDN';
+COMMENT ON COLUMN player_sessions.movie_id IS 'Фильм; пусто — своё';
+COMMENT ON COLUMN player_sessions.original_id IS 'Свой сериал или фильм';
+COMMENT ON COLUMN player_sessions.episode_no IS 'Серия своего сериала';
+COMMENT ON COLUMN player_sessions.started_at IS 'Начало — запрос воспроизведения (у played — views.started_at) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN player_sessions.startup_ms IS 'До первого кадра, мс; пусто — первого кадра не было';
+COMMENT ON COLUMN player_sessions.ended_at IS 'Конец; пусто — идёт на срез (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN player_sessions.outcome IS 'Исход: сыграла, отказ старта, уход до первого кадра: played, failed, abandoned';
+COMMENT ON COLUMN player_sessions.end_reason IS 'Чем кончилась: дошла до конца, закрыта на титрах, «далее», не ответили «вы ещё смотрите?», закрыл зритель, ошибка; пусто — идёт на срез: completed, credits, next_episode, still_watching, user_exit, error';
+COMMENT ON COLUMN player_sessions.start_position_s IS 'Позиция в фильме или серии в начале, с (продолжение — с прежней)';
+COMMENT ON COLUMN player_sessions.end_position_s IS 'Позиция в конце, с; пусто — идёт на срез';
+COMMENT ON COLUMN player_sessions.play_s IS 'Секунд игры содержимого (без рекламы, пауз и остановок)';
+COMMENT ON COLUMN player_sessions.pause_s IS 'Секунд на паузе';
+COMMENT ON COLUMN player_sessions.ad_s IS 'Секунд рекламы (у бесплатного доступа)';
+COMMENT ON COLUMN player_sessions.stalls IS 'Остановок на подгрузку';
+COMMENT ON COLUMN player_sessions.stall_ms IS 'Остановки, мс';
+COMMENT ON COLUMN player_sessions.switches IS 'Переключений качества';
+COMMENT ON COLUMN player_sessions.avg_kbps IS 'Средний битрейт содержимого, кбит/с; пусто — без игры';
+COMMENT ON COLUMN player_sessions.top_quality IS 'Верхнее качество за сессию (у played — views.quality): SD, HD, FHD, UHD';
+COMMENT ON COLUMN player_sessions.mb IS 'Получено содержимого, МБ';
+COMMENT ON COLUMN player_sessions.network IS 'Сеть устройства: wifi, cellular, ethernet';
+COMMENT ON COLUMN player_sessions.error_code IS 'Код ошибки, которой кончилась сессия: vsf_edge_timeout, vsf_http_5xx, vsf_drm_license, vsf_decoder_init, mid_decoder_error, mid_network_lost';
+
+CREATE TABLE player_events (
+    session_id   integer NOT NULL,
+    seq          smallint NOT NULL,
+    kind         text NOT NULL,
+    at           timestamptz NOT NULL,
+    ms           smallint NOT NULL,
+    received_at  timestamptz NOT NULL,
+    position_s   integer NOT NULL,
+    rendition_id integer,
+    value        bigint,
+    error_code   text
+);
+COMMENT ON TABLE player_events IS 'События плеера за всё окно: запрос, первый кадр, пауза и продолжение, перемотка, пропуск заставки, остановка и её конец, смена качества, реклама, ошибка, «вы ещё смотрите?», «далее», конец; момент по часам устройства и приход на сервер';
+COMMENT ON COLUMN player_events.session_id IS 'Сессия';
+COMMENT ON COLUMN player_events.seq IS 'Номер события в сессии, с 1';
+COMMENT ON COLUMN player_events.kind IS 'Событие: request, first_frame, pause, resume, seek, skip_intro, stall_start, stall_end, quality_change, ad_start, ad_end, error, still_watching, next_episode, end';
+COMMENT ON COLUMN player_events.at IS 'Момент по часам устройства (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN player_events.ms IS 'Миллисекунды момента at (0–999)';
+COMMENT ON COLUMN player_events.received_at IS 'Пришло на сервер (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN player_events.position_s IS 'Позиция в фильме или серии, с';
+COMMENT ON COLUMN player_events.rendition_id IS 'Ступень качества после события; пусто — до первого кадра';
+COMMENT ON COLUMN player_events.value IS 'Значение: first_frame — до кадра, мс; resume — пауза, мс; seek и skip_intro — куда, с; stall_end — остановка, мс; quality_change — прежняя ступень; ad_start — блок рекламы, с; still_watching — ответ, мс (пусто — не ответили)';
+COMMENT ON COLUMN player_events.error_code IS 'Код ошибки (у error): vsf_edge_timeout, vsf_http_5xx, vsf_drm_license, vsf_decoder_init, mid_decoder_error, mid_network_lost';
+
+CREATE TABLE player_heartbeats (
+    session_id     integer NOT NULL,
+    seq            integer NOT NULL,
+    at             timestamptz NOT NULL,
+    ms             smallint NOT NULL,
+    received_at    timestamptz NOT NULL,
+    position_s     integer NOT NULL,
+    rendition_id   integer NOT NULL,
+    bandwidth_kbps integer NOT NULL,
+    buffer_ms      integer NOT NULL,
+    stall_ms       integer NOT NULL,
+    dropped_frames integer NOT NULL
+);
+COMMENT ON TABLE player_heartbeats IS 'Отсчёты плеера раз в 60 с игры (и остановок, и рекламы) за всё окно: позиция, ступень, оценка канала, буфер; поздние — пачкой, копии — при повторе отправки';
+COMMENT ON COLUMN player_heartbeats.session_id IS 'Сессия';
+COMMENT ON COLUMN player_heartbeats.seq IS 'Номер отсчёта в сессии, с 1 (у копии — тот же)';
+COMMENT ON COLUMN player_heartbeats.at IS 'Момент по часам устройства (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN player_heartbeats.ms IS 'Миллисекунды момента at (0–999)';
+COMMENT ON COLUMN player_heartbeats.received_at IS 'Пришёл на сервер (копия — позже первой) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN player_heartbeats.position_s IS 'Позиция в фильме или серии, с';
+COMMENT ON COLUMN player_heartbeats.rendition_id IS 'Ступень качества';
+COMMENT ON COLUMN player_heartbeats.bandwidth_kbps IS 'Оценка канала плеером, кбит/с';
+COMMENT ON COLUMN player_heartbeats.buffer_ms IS 'Буфер впереди позиции, мс';
+COMMENT ON COLUMN player_heartbeats.stall_ms IS 'Остановки с прошлого отсчёта, мс';
+COMMENT ON COLUMN player_heartbeats.dropped_frames IS 'Потерянных кадров с прошлого отсчёта';

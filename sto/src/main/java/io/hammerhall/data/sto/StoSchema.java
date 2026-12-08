@@ -43,7 +43,9 @@ public final class StoSchema {
                 .group("market", "Маркетплейс")
                 .group("customers", "Клиенты")
                 .group("orders", "Заказы")
-                .group("site", "Сайт и приложение");
+                .group("site", "Сайт и приложение")
+                .group("search", "Поиск по сайту")
+                .group("feedback", "Отзывы и вопросы");
 
         // ============================================================ каталог
         s.add(Table.of("categories", "catalog", "Категории — дерево с одним корнем, до 6 уровней").title("Категории")
@@ -476,6 +478,147 @@ public final class StoSchema {
                 .col("product_id", INT, "Товар").nullable().ref("products")
                 .col("query", TEXT, "Поисковый запрос").nullable()
                 .pk("session_id", "seq"));
+        searchTables(s);
+        feedbackTables(s);
         return s;
+    }
+
+    public static final String[] PLATFORMS = {"desktop", "mobile_web", "tablet", "app"};
+    public static final String[] SEARCH_CLIENTS = {"browser_desktop", "browser_mobile", "app_android", "app_ios", "script"};
+    public static final String[] CORRECTIONS = {"none", "typo", "layout", "translit"};
+    public static final String[] SORTS = {"relevance", "price_asc", "price_desc", "new"};
+    public static final String[] SUBMISSION_STATUSES = {"published", "rejected", "pending", "withdrawn"};
+    public static final String[] REJECT_REASONS = {"no_purchase", "spam_links", "profanity", "personal_data", "off_topic",
+            "duplicate", "suspicious_device"};
+
+    /** Поиск по сайту (модуль {@code search}): журнал сервера поиска — все запросы, первый экран выдачи, клики. */
+    private static void searchTables(Schema s) {
+        s.add(Table.of("search_queries", "search",
+                        "Журнал сервера поиска: все запросы — и посетителей без согласия на аналитику, и ботов")
+                .title("Поисковые запросы").rows("≈ 12 млн")
+                .col("id", INT, "Запрос (по моменту)")
+                .col("at", MOMENT, "Момент")
+                .col("visitor_id", BIGINT, "Посетитель: cookie браузера или установка приложения (стабилен на устройстве)")
+                .col("customer_id", INT, "Клиент; NULL — не вошёл").nullable().ref("customers")
+                .col("session_id", INT, "Сессия журнала аналитики; NULL — посетитель без согласия на аналитику или бот")
+                .nullable().ref("sessions")
+                .col("event_seq", INT, "Событие search этой сессии; NULL — уточнение на странице выдачи (счётчик аналитики "
+                        + "его не видит) или запрос без сессии").nullable()
+                .col("platform", TEXT, "Площадка").values(PLATFORMS)
+                .col("client", TEXT, "Класс клиента по User-Agent").values(SEARCH_CLIENTS)
+                .col("query_raw", TEXT, "Запрос как набран")
+                .col("query_norm", TEXT, "Запрос после нормализации (нижний регистр, «ё» → «е») и исправления")
+                .col("correction", TEXT, "Что исправил движок").values(CORRECTIONS)
+                .col("refines_id", INT, "Какой запрос уточняет (тот же посетитель, раньше)").nullable().ref("search_queries")
+                .col("page", SMALLINT, "Страница выдачи: 1, 2, …")
+                .col("sort", TEXT, "Сортировка").values(SORTS)
+                .col("filters", SMALLINT, "Фильтров выдачи выбрано")
+                .col("found", INT, "Найдено товаров")
+                .col("shown", SMALLINT, "Показано на первом экране страницы (строк в search_impressions)")
+                .col("took_ms", INT, "Время ответа сервера, мс")
+                .col("engine", TEXT, "Версия движка поиска")
+                .col("ab_bucket", TEXT, "Корзина эксперимента: b — верхние три позиции перемешаны").values("a", "b")
+                .pk("id").index("at").index("session_id", "event_seq")
+                .link(java.util.List.of("session_id", "event_seq"), "session_events")
+                .check("refines", "refines_id IS NULL OR refines_id < id")
+                .check("event", "event_seq IS NULL OR session_id IS NOT NULL")
+                .check("shown", "shown >= 0 AND shown <= found AND page >= 1"));
+
+        s.add(Table.of("search_impressions", "search",
+                        "Первый экран выдачи: до 6 позиций у телефона и приложения, до 8 у планшета, до 12 у компьютера")
+                .title("Показы в выдаче").rows("≈ 85 млн")
+                .col("query_id", INT, "Запрос").ref("search_queries")
+                .col("position", SMALLINT, "Позиция на экране: 1, 2, …")
+                .col("product_id", INT, "Товар").ref("products")
+                .col("offer_id", INT, "Предложение продавца в карточке; NULL — товар магазина или продавцов сейчас нет")
+                .nullable().ref("offers")
+                .col("is_ad", BOOL, "Реклама продавца (оплаченное место)")
+                .pk("query_id", "position"));
+
+        s.add(Table.of("search_clicks", "search", "Клики по выдаче: товар с первого экрана, переход в карточку")
+                .title("Клики в выдаче").rows("≈ 6 млн")
+                .col("query_id", INT, "Запрос")
+                .col("position", SMALLINT, "Позиция на экране")
+                .col("product_id", INT, "Товар").ref("products")
+                .col("clicked_at", MOMENT, "Момент клика (у согласившихся — момент события view)")
+                .col("view_seq", INT, "Событие view той же сессии (у запросов из журнала аналитики)").nullable()
+                .col("added_to_cart", BOOL, "Товар положили в корзину после клика")
+                .col("order_id", INT, "Заказ с этим товаром, пришедший из поиска").nullable().ref("orders")
+                .pk("query_id", "position").fk(java.util.List.of("query_id", "position"), "search_impressions"));
+    }
+
+    /** Отзывы и вопросы (модуль {@code feedback}): модерация отзывов, ответы и голоса, вопросы о товаре. */
+    private static void feedbackTables(Schema s) {
+        s.add(Table.of("review_submissions", "feedback",
+                        "Всё поданное в отзывы: опубликованное (reviews) и отклонённое модерацией, в очереди, отозванное")
+                .title("Поданные отзывы").rows("≈ 2 млн")
+                .col("id", INT, "Подача (по моменту)")
+                .col("customer_id", INT, "Автор").ref("customers")
+                .col("product_id", INT, "Товар").ref("products")
+                .col("order_id", INT, "Заказ с этим товаром; NULL — автор товар не покупал").nullable().ref("orders")
+                .col("review_id", INT, "Опубликованный отзыв").nullable().ref("reviews")
+                .col("submitted_at", MOMENT, "Подан (у опубликованных — reviews.created_at)")
+                .col("score", SMALLINT, "Оценка 1–5")
+                .col("text", TEXT, "Текст — только у неопубликованных (у опубликованных — в reviews); ссылки и телефоны "
+                        + "скрыты модерацией: [ссылка], [телефон]").nullable()
+                .col("device_fp", BIGINT, "Отпечаток устройства")
+                .col("channel", TEXT, "Откуда подан: сайт, приложение, ссылка из письма после получения")
+                .values("web", "app", "email")
+                .col("status", TEXT, "Статус на «сейчас»").values(SUBMISSION_STATUSES)
+                .col("reason", TEXT, "Причина отклонения").nullable().values(REJECT_REASONS)
+                .col("moderated_at", MOMENT, "Промодерирован; NULL — ещё в очереди или отозван").nullable()
+                .col("moderated_by", TEXT, "Кем: правила (секунды) или модератор (часы)").nullable().values("auto", "human")
+                .pk("id").unique("review_id").index("product_id").index("submitted_at")
+                .check("score", "score BETWEEN 1 AND 5")
+                .check("published", "(status = 'published') = (review_id IS NOT NULL)")
+                .check("rejected_reason", "(status = 'rejected') = (reason IS NOT NULL)")
+                .check("moderated", "(moderated_at IS NULL) = (moderated_by IS NULL)"
+                        + " AND (moderated_at IS NULL) = (status IN ('pending', 'withdrawn'))"
+                        + " AND (moderated_at IS NULL OR moderated_at >= submitted_at)")
+                .check("buyers_only", "status <> 'published' OR order_id IS NOT NULL"));
+
+        s.add(Table.of("review_answers", "feedback", "Ответы на отзывы: магазин (свой товар) или продавец строки заказа")
+                .title("Ответы на отзывы").rows("≈ 0,76 млн")
+                .col("review_id", INT, "Отзыв").ref("reviews")
+                .col("answered_at", MOMENT, "Момент — reviews.answered_at")
+                .col("author", TEXT, "Кто ответил").values("shop", "seller")
+                .col("seller_id", INT, "Продавец (у author = seller)").nullable().ref("sellers")
+                .col("text", TEXT, "Текст ответа")
+                .pk("review_id")
+                .check("seller", "(author = 'seller') = (seller_id IS NOT NULL)"));
+
+        s.add(Table.of("review_votes", "feedback", "Голоса «полезно / бесполезно» за отзывы: не автора, после публикации")
+                .title("Голоса за отзывы").rows("≈ 4,5 млн")
+                .col("review_id", INT, "Отзыв").ref("reviews")
+                .col("customer_id", INT, "Голосующий").ref("customers")
+                .col("voted_at", MOMENT, "Момент")
+                .col("helpful", BOOL, "Полезно (t) или нет (f)")
+                .pk("review_id", "customer_id").index("customer_id"));
+
+        s.add(Table.of("product_questions", "feedback", "Вопросы о товаре в карточке")
+                .title("Вопросы о товарах").rows("≈ 0,26 млн")
+                .col("id", INT, "Вопрос (по моменту)")
+                .col("product_id", INT, "Товар").ref("products")
+                .col("customer_id", INT, "Кто спросил").ref("customers")
+                .col("asked_at", MOMENT, "Момент")
+                .col("topic", TEXT, "О чём").values("spec", "warranty", "compatibility", "usage", "delivery")
+                .col("spec_key", TEXT, "Характеристика, о которой вопрос (topic = spec)").nullable().ref("spec_keys")
+                .col("text", TEXT, "Текст вопроса")
+                .col("status", TEXT, "Статус на «сейчас»").values("published", "rejected", "pending")
+                .pk("id").index("product_id")
+                .check("spec", "(topic = 'spec') = (spec_key IS NOT NULL)"));
+
+        s.add(Table.of("product_answers", "feedback",
+                        "Ответы на вопросы: магазин (свой товар), продавец предложения или покупатель, получивший товар")
+                .title("Ответы на вопросы").rows("≈ 0,4 млн")
+                .col("question_id", INT, "Вопрос").ref("product_questions")
+                .col("seq", SMALLINT, "Номер ответа по времени: 1, 2, …")
+                .col("answered_at", MOMENT, "Момент")
+                .col("author", TEXT, "Кто ответил").values("shop", "seller", "buyer")
+                .col("seller_id", INT, "Продавец (у author = seller)").nullable().ref("sellers")
+                .col("customer_id", INT, "Покупатель (у author = buyer)").nullable().ref("customers")
+                .col("text", TEXT, "Текст ответа")
+                .pk("question_id", "seq")
+                .check("author_ref", "(author = 'seller') = (seller_id IS NOT NULL) AND (author = 'buyer') = (customer_id IS NOT NULL)"));
     }
 }

@@ -11,6 +11,7 @@ import io.hammerhall.data.core.schema.Schema;
 import io.hammerhall.data.core.time.Period;
 import io.hammerhall.data.mov.MovDataset;
 import io.hammerhall.data.mov.MovSchema;
+import io.hammerhall.data.mov.player.PlayerModule;
 import io.hammerhall.data.mov.site.text.SiteTexts;
 import io.hammerhall.data.mov.site.text.StubTexts;
 
@@ -31,6 +32,8 @@ final class SiteOnlyDataset implements Dataset {
     final SiteTexts texts;
     final StoreCodes codes;
     SiteModule site;
+    /** С модулем {@code player} (плеер) после {@code site} — как у набора. */
+    boolean player;
 
     SiteOnlyDataset(SiteInput input) {
         this(input, new StubTexts());
@@ -48,6 +51,12 @@ final class SiteOnlyDataset implements Dataset {
         this.input = input;
         this.texts = texts;
         this.codes = codes;
+    }
+
+    /** Тот же набор с модулем {@code player} после {@code site}. */
+    SiteOnlyDataset withPlayer() {
+        player = true;
+        return this;
     }
 
     /** Выпуск профиля в папку; {@code to} — конец окна или {@code null}. */
@@ -97,6 +106,7 @@ final class SiteOnlyDataset implements Dataset {
     @Override
     public List<Module> modules() {
         site = new SiteModule(List.of("cinema"), ctx -> input, ctx -> codes, ctx -> StubInput.flights(), texts);
+        if (player) return List.of(new MoviesOnly(input), site, new PlayerModule(ctx -> null, ctx -> null));
         return List.of(new MoviesOnly(input), site);
     }
 

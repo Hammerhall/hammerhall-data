@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "mov-data-v1",
-  "generator": "mov-gen 0.1.0",
+  "generator": "mov-gen 0.2.0",
   "seed": 20261123,
   "profile": "full",
   "scale": "1.0",
@@ -16,7 +16,8 @@
   },
   "modules": [
    "cinema",
-   "site"
+   "site",
+   "player"
   ],
   "inputs": [
    {
@@ -39,7 +40,7 @@
     "release": "sto-data-v1",
     "license": "MIT, via sto-data-v1",
     "rows": 44184,
-    "sha256_tsv": "1cf20144df1e7dd11598ad5e336822f64b04258b789571692d7103ef689dd6e5"
+    "sha256_tsv": "9496844e265692d63bfdadd8491c50a0c6d3581c131364020448f528dee94a6a"
    },
    {
     "name": "customers.tsv.gz",
@@ -148,8 +149,13 @@
    "catalog_share_by_2031": "0.19",
    "catalog_movies": 64197,
    "texts": "SiteTextsRu",
-   "store_codes_of_profile": 25923,
-   "activations": 25178
+   "store_codes_of_profile": 25924,
+   "activations": 25179
+  },
+  "player": {
+   "kind": "synthetic player telemetry of every view: sessions, events, heartbeats; app versions, CDN edges",
+   "heartbeat_every_s": 60,
+   "cdn_edges": 30
   },
   "format": {
    "encoding": "UTF-8",
@@ -365,8 +371,8 @@
    "name": "originals.tsv.gz",
    "table": "originals",
    "rows": 14,
-   "sha256_tsv": "30d3eaa72af6cffcdbae78ade9528165815bd4322c67fb97d8cec35b265c1cd8",
-   "sha256_gz_reference": "3acea3ec89f99fb2143fb5e67971dc8b74a6bba9e7fab3f8919f6baf30892e44"
+   "sha256_tsv": "d6edb9e0242a9fcd98b530c852591d6aa18c8dfc87bfeb88b394667433f5e742",
+   "sha256_gz_reference": "90e62acd5b6024275bc0f1bda2ee4ce72fa760cae30fadd49a78a834dedc356b"
   },
   {
    "name": "original_episodes.tsv.gz",
@@ -386,8 +392,8 @@
    "name": "shoot_blocks.tsv.gz",
    "table": "shoot_blocks",
    "rows": 51,
-   "sha256_tsv": "e0fd58e9bad0428f660b4c7a9aeb2e8ed3fe48ad66092ad2c399a179e8ddbc84",
-   "sha256_gz_reference": "969d6c220e0cc0600ae5e08b75865112aea3d05489e8914d58d59434a7c0cbd7"
+   "sha256_tsv": "de483154cc0e74295d8511e87e2655cf4631a82a9574cd45ac2136937188fa28",
+   "sha256_gz_reference": "c10244d7a6728247ba9439fd5cbb2f321d4efe9a6c9dfe9dc2aada7a5f63186e"
   },
   {
    "name": "production_trips.tsv.gz",
@@ -399,44 +405,44 @@
   {
    "name": "users.tsv.gz",
    "table": "users",
-   "rows": 173453,
-   "sha256_tsv": "8dcfbeb7dc791ec5a13b52624d02ca2d8066926172f2efa396c9f952ba9d3339",
-   "sha256_gz_reference": "827d721099f5d5bd1a017cef1402947878998d1b54575ce3c8726754f647f6c2"
+   "rows": 173454,
+   "sha256_tsv": "db960fbae57790607294fc8cef64ad104acdee4147ac375d7181066b7fe69517",
+   "sha256_gz_reference": "92a6440903ad97712eb8c00560d9992a08b69d5a6a7f25378058978b29ed0103"
   },
   {
    "name": "devices.tsv.gz",
    "table": "devices",
-   "rows": 276800,
-   "sha256_tsv": "36c6ee8b1ae43fe171590ce75b9bc18f15cd5f9c00f2563e078042874b5efd2b",
-   "sha256_gz_reference": "8dd69065a8a698153b595e82dd78cb0cb18625620d1b01ce661b157da3aec70f"
+   "rows": 276830,
+   "sha256_tsv": "f1f811e549803cd199211fc859cf6beb0d4967de17dee5cf2bdcbcb7a85e934d",
+   "sha256_gz_reference": "814047e2f62e0f089a50f19a48a1bac9ca3ea51912d7c7cc6aac07438ee4fdf4"
   },
   {
    "name": "subscriptions.tsv.gz",
    "table": "subscriptions",
-   "rows": 146131,
-   "sha256_tsv": "388b6eb71f2411b992380d66b788f98f3721ff7454d66e8a02f41bd949d96c4d",
-   "sha256_gz_reference": "3d7306e6c419151273bddef5f8603eaf21ca2229f8fd0995be06b58b2aa45555"
+   "rows": 146115,
+   "sha256_tsv": "6756b19451603c5503dfe064683fe914fd638537097c953022b3b9d39e1dda0d",
+   "sha256_gz_reference": "1e45024415372a0610db182721e4625caa94717d2023127426f9a6f46e1172dc"
   },
   {
    "name": "activations.tsv.gz",
    "table": "activations",
-   "rows": 25178,
-   "sha256_tsv": "8f9c37e01dde0556366f7ab98c6a945bfea5e24bd8657eb2a5f3e5df3b1825ee",
-   "sha256_gz_reference": "d47c64e61895abad881fd55a090f3cbe907faf8a0065ba051a1a0f02d96fd776"
+   "rows": 25179,
+   "sha256_tsv": "7c144c9ef916e9dab8abc63eb046affd3e04d3f7a096fc51a69c23b4fe79f6a9",
+   "sha256_gz_reference": "2372a0a7c23dc0a9196cc2ae66421a6daad2a7d6463bb6a58bcbc77cd5a17e62"
   },
   {
    "name": "activation_attempts.tsv.gz",
    "table": "activation_attempts",
-   "rows": 27040,
-   "sha256_tsv": "e48c679e79acefded9b82efbabf0e2e9815bb0e7e0954e6c659219770f2372a6",
-   "sha256_gz_reference": "c033f58abd9fe87f68698efa179920a0c5a3b970bb394161b6ddd6f379220d6f"
+   "rows": 27041,
+   "sha256_tsv": "7d587da8d35e769128396acc9ffba58366e1e018e5cab0b4f91a4d5b434d5b77",
+   "sha256_gz_reference": "5e62f949279bfb277143a209285bceea9bbb8cfbfdb4fb73b6021a9f44989ee9"
   },
   {
    "name": "payments.tsv.gz",
    "table": "payments",
-   "rows": 855525,
-   "sha256_tsv": "5bdcc0e3b72afd4ac1a029678be464c9a168641557eea2630a40b93302754f40",
-   "sha256_gz_reference": "93ebcf59cd6fed399d5f5023f7eeba2f9c38b5a3958602fec7e000ad5a5af019"
+   "rows": 855514,
+   "sha256_tsv": "e475104810b508b9d5cbace9e2476ca06bfd227f4e30432f91f96d8f781c4e20",
+   "sha256_gz_reference": "eb515966f59cb37f24a33da591d29d3dd55b77ec587b638db02e15c175164bd7"
   },
   {
    "name": "catalog.tsv.gz",
@@ -448,65 +454,65 @@
   {
    "name": "purchases.tsv.gz",
    "table": "purchases",
-   "rows": 83337,
-   "sha256_tsv": "0f805c80403ff91d81dfd70c710803d9f94178c88e71edf5ae85be8d1bf20d99",
-   "sha256_gz_reference": "9d3c19d163c3d370bb1f50b999af27312dcf15b433a8b57cd0a55ac06b8041db"
+   "rows": 83331,
+   "sha256_tsv": "8fbf32e641bf0b96711f076cf58b383e951fdba76bb193a2a966b3c07e44823f",
+   "sha256_gz_reference": "4bcf31009691710d5dc82c3de1adac149c4a8e3e7f2dd945f0d3bdfba5dd346a"
   },
   {
    "name": "views.tsv.gz",
    "table": "views",
-   "rows": 1526838,
-   "sha256_tsv": "46f446e30bb49e6af79552fd947ffcd8b1bc3e211addeac6405232a06e1e9041",
-   "sha256_gz_reference": "e2878723db948e88a676952ea035ee579d2660c785a7f6fb7cf2e5d993b1d602"
+   "rows": 1526710,
+   "sha256_tsv": "45610fc8315f0270f90af016c66e2b00dfc96423b7743cc5e4cc90031fc55a69",
+   "sha256_gz_reference": "12a737aee05da0c8f0ee198d4dd6047e83823405a03f8598f0ff0720ac6b5342"
   },
   {
    "name": "ratings.tsv.gz",
    "table": "ratings",
-   "rows": 568034,
-   "sha256_tsv": "e24b9066812b3d65e3a81559aef32011d217de0b65c3703a28be0fcbce6b7a7b",
-   "sha256_gz_reference": "3c15127ffef63341b2786c21dfa855ddbff1ed6020e3b327b158b988988e7cf9"
+   "rows": 568080,
+   "sha256_tsv": "0531a4ededb2237e1ef4dd7b7869b3ed17053db3aa2d3b2e2940b64cad5cfbb0",
+   "sha256_gz_reference": "8edf68f89687efd35d00ccc13ca69b75fc8a526295c19d502d20d8e4edea2794"
   },
   {
    "name": "reviews.tsv.gz",
    "table": "reviews",
-   "rows": 35518,
-   "sha256_tsv": "ed053c403b4e15038d9741e814e8b0d7559a71cd6c545a38c335f4d9c4f11904",
-   "sha256_gz_reference": "89b70a0e168715c4fba82eadee6bbe5f088ede843d4b28bd1b7b2f4bc00d6733"
+   "rows": 35549,
+   "sha256_tsv": "1c7565f2c4188f3128069750960657d1b16dbffcbe1251350067e757a2977876",
+   "sha256_gz_reference": "959cd5e41f5f953864abd83d5ac67a204508645572633e5ad82c1fffe2e5178a"
   },
   {
    "name": "review_votes.tsv.gz",
    "table": "review_votes",
-   "rows": 510925,
-   "sha256_tsv": "3775ab5186f0eaf50ca9ca33c5bfb3702d0cf3cdac9ddcd794ad4d13036c559a",
-   "sha256_gz_reference": "4b347105087123851c4dc24f37513eeb26831516eed23f2a1b3d392347ec7c7d"
+   "rows": 510458,
+   "sha256_tsv": "23d1d2543a2acb8e225c8d64946fcc4bece01125a3450480910e5467ff44adf5",
+   "sha256_gz_reference": "874a537ec7631a963620b26162853eb03d4e4cbc9dcede001ff84afeb3d8b1a3"
   },
   {
    "name": "watchlist.tsv.gz",
    "table": "watchlist",
-   "rows": 532878,
-   "sha256_tsv": "9612c57ea36b3218bcffe501f33e41f198c4cc228405735278a0fb8689acff18",
-   "sha256_gz_reference": "ee4fbe98ccd98e88a0aaa6bb43874fe137c22d220f82c7331da8f0414a2eb39d"
+   "rows": 532938,
+   "sha256_tsv": "6d1bdfc06b55c0e1c70b32cd683b43f8864cfba0d449fce386b373d198d90a86",
+   "sha256_gz_reference": "8ea64d098bea5f07ebccc9bcef15ed3ddbe353720efa6c0ca2df51fa8618e484"
   },
   {
    "name": "follows.tsv.gz",
    "table": "follows",
-   "rows": 253601,
-   "sha256_tsv": "0313c912d032edf5cd37b295d8a48510d09c4b5e9b28c07bdb41467ab011a617",
-   "sha256_gz_reference": "294097d596acd384980098f51df87418f673f52e5f1a4ed6c0b18b0c5407d7cf"
+   "rows": 253520,
+   "sha256_tsv": "b5dcb98d2c97fdb06c10786d2986be951b7a298f3b8e39d4d4be3f62e6f0f9cb",
+   "sha256_gz_reference": "b047930104fdfd788ad0e64ab1886937b537c8a432cb77206efee9b910685af0"
   },
   {
    "name": "collections.tsv.gz",
    "table": "collections",
-   "rows": 17721,
-   "sha256_tsv": "4095077ab465f72301db933c80c2191098a0e427d484422faa1df6a58c0f96fd",
-   "sha256_gz_reference": "e444509c64e412f36bacd7fb5aac84c75612584875782724ba3f393c922ed6a5"
+   "rows": 17732,
+   "sha256_tsv": "fee47c1910224042b381c1e329f3baaf1a2f7b8a4275832bdf3de293f1b96d6c",
+   "sha256_gz_reference": "f421e649bd98ea1fa2417168c90776d3efa2b892314cb47f5b55172ceebb399e"
   },
   {
    "name": "collection_items.tsv.gz",
    "table": "collection_items",
-   "rows": 232550,
-   "sha256_tsv": "76ce86a81a158ab2f0893ce79ca35b53f36ed20ecca87d48d9e6a858067d9070",
-   "sha256_gz_reference": "3502111fb1ba392232f313299205232f21a82298a7f752b271ff0a3475882a5e"
+   "rows": 232691,
+   "sha256_tsv": "ac6d5e7a8deed5fe5d2906c3716a30e66e4b99d17758ad6eb14adccb0d1e4195",
+   "sha256_gz_reference": "9135ebd679b2789253186f4d4d312f524d3c62957f5a902835b6d933982ea2a5"
   },
   {
    "name": "tags.tsv.gz",
@@ -518,9 +524,58 @@
   {
    "name": "movie_tags.tsv.gz",
    "table": "movie_tags",
-   "rows": 214993,
-   "sha256_tsv": "ba453a3b1a96d4febedcd4812ea820a84e2e8d628fc9000da5be300f6c992387",
-   "sha256_gz_reference": "539ac413805cf07024cd342bfce4e45804f0dae29b4b7bf4d30fdf24ea00d313"
+   "rows": 215004,
+   "sha256_tsv": "7d7d8abc2f311e2798a4d2b98171ee25653c229860df9572837a3b54f49f6244",
+   "sha256_gz_reference": "b0b8467130b85887fbfe9c2f6689509163e3c43b98227c6cb0912c50b47b305c"
+  },
+  {
+   "name": "app_versions.tsv.gz",
+   "table": "app_versions",
+   "rows": 223,
+   "sha256_tsv": "84399833325744c0e54ec54623e28da320db47d1686fffa5ef1f277c7e5c3683",
+   "sha256_gz_reference": "22e4e263fec72bdd3a2003b3152328782ae6fd389ede2147a6cd7df2d4c44abe"
+  },
+  {
+   "name": "renditions.tsv.gz",
+   "table": "renditions",
+   "rows": 13,
+   "sha256_tsv": "346e0fdb571833800824552d5e4f77e0d7bec7ceb8b183565d8474f64347a97d",
+   "sha256_gz_reference": "a7cf4015fe9ad5b820b8c64102eb122712ab09ea3209a420cc274d5459472bab"
+  },
+  {
+   "name": "cdn_edges.tsv.gz",
+   "table": "cdn_edges",
+   "rows": 30,
+   "sha256_tsv": "8a8e6caa0249deb3fe45aa33d84020c18ba0a9c98d22563f4ca25bea9020b737",
+   "sha256_gz_reference": "36f138d59b7f83a8393b8d406e9b41ff40a47177270b89e629294b5f8ef8df0d"
+  },
+  {
+   "name": "device_apps.tsv.gz",
+   "table": "device_apps",
+   "rows": 1709746,
+   "sha256_tsv": "930d203130fe0aea9867dab41889357c8c9590bd94f3e3f91565ef06abad17e0",
+   "sha256_gz_reference": "2ed6fc7a98f15977e570edc9022ceb211ef862b91f7ab6b69caad520a37cdadf"
+  },
+  {
+   "name": "player_sessions.tsv.gz",
+   "table": "player_sessions",
+   "rows": 1670997,
+   "sha256_tsv": "71fd1180010f3d76ba06f1d0ff44c9f2fa4b0d10dc7d9dde6adcd0e7b00f3b42",
+   "sha256_gz_reference": "de778d43841b7a5f4e2df05a0b4a015506c06566b1ff1fcaeb31ae442d529a87"
+  },
+  {
+   "name": "player_events.tsv.gz",
+   "table": "player_events",
+   "rows": 35008575,
+   "sha256_tsv": "06e9cec30eff1a97cd458a6f09e98a8da0ae6fa2b38d77bb3054902bf12cff3f",
+   "sha256_gz_reference": "2f121a5374a192715e82809bbc1a6c18724997264ba9c33390aea7f62d9cf4bd"
+  },
+  {
+   "name": "player_heartbeats.tsv.gz",
+   "table": "player_heartbeats",
+   "rows": 130383826,
+   "sha256_tsv": "389492786595e69e280825bd8a35d8e7ceb84c9dd54e114281a5754fbd6957db",
+   "sha256_gz_reference": "e4664b35282c8c7930da5a51a5fac7935a0e333e58e8702de673a7070e8ea2d7"
   }
  ],
  "texts": [
@@ -530,23 +585,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "c6527dae2cee460087922577e4b97afcbc1953ccb9665a709a6bd69ea15a7f90"
+   "sha256": "2c336548491b306aeb5db467e959f54b4877f3f6d0c2c7e7565adc6feb380161"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "0ac5cc0666028922159da3ac7ffdbaa397a14c835f5053a19e0b5ac386e72c10"
+   "sha256": "87efebe4dffbd410777fd5a2c9fff93610c75f1acaeb6c0cfa511c905173baf3"
   },
   {
    "name": "schema.mmd",
-   "sha256": "526237e29f902636f187dc5f76ef6eb1ff8dd5f5b9403993aa03886500eadf60"
+   "sha256": "f2684205a553d16daf7917c6230f262b0a1c9f99e6cb2cbd9452d1ee8b29e290"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "fa6ab5dd0ff64de12930771b0bfdc178c7a33581a7b7ee73b6db362b9bc4e711"
+   "sha256": "bd2584af2ef8872b913619cb2efd87f612b385e2589c5a93fb675a09710c950d"
   },
   {
    "name": "schema.svg",
-   "sha256": "32a003aa75569ed5c046d8eff7effc74fc795be5bda39fcb4f17e9cd5ea126b4"
+   "sha256": "9e0a8ecdf8a63efdacc884cdd38ee6ab81a7454e07d6d8c48ddd731eb2fef640"
   },
   {
    "name": "schema-cinema.svg",
@@ -583,6 +638,14 @@
   {
    "name": "schema-community.svg",
    "sha256": "1eeefb11ad2eebd8a32ddf7cfc9e79f307abf58a7419cf4b29b6f0e0414840b7"
+  },
+  {
+   "name": "schema-delivery.svg",
+   "sha256": "8c728e03e637fe5d5d78062f71fc82f418fc4dffd025a01626f4f5f00623a7f8"
+  },
+  {
+   "name": "schema-player.svg",
+   "sha256": "267460bd6d30f232e55c2173da4c085b35dbf56192c2e7e79b39114543d6cc76"
   }
  ],
  "reference_only": [
@@ -1040,26 +1103,26 @@
    "table": "users",
    "op": "nulls",
    "column": "referrer_id",
-   "value": 151642
+   "value": 151654
   },
   {
    "table": "users",
    "op": "nulls",
    "column": "promo_code_id",
-   "value": 142847
+   "value": 142857
   },
   {
    "table": "users",
    "op": "nulls",
    "column": "deleted_at",
-   "value": 168732
+   "value": 168733
   },
   {
    "table": "users",
    "op": "count_eq",
    "column": "channel",
    "arg": "referral",
-   "value": 21811
+   "value": 21800
   },
   {
    "table": "users",
@@ -1079,7 +1142,7 @@
    "table": "devices",
    "op": "nulls",
    "column": "model",
-   "value": 268989
+   "value": 269019
   },
   {
    "table": "devices",
@@ -1099,47 +1162,47 @@
    "table": "subscriptions",
    "op": "nulls",
    "column": "trial_ends_at",
-   "value": 78639
+   "value": 78637
   },
   {
    "table": "subscriptions",
    "op": "nulls",
    "column": "cancelled_at",
-   "value": 52765
+   "value": 52758
   },
   {
    "table": "subscriptions",
    "op": "nulls",
    "column": "cancel_reason",
-   "value": 52765
+   "value": 52758
   },
   {
    "table": "subscriptions",
    "op": "count_eq",
    "column": "status",
    "arg": "active",
-   "value": 49114
+   "value": 49103
   },
   {
    "table": "subscriptions",
    "op": "count_eq",
    "column": "status",
    "arg": "trial",
-   "value": 3651
+   "value": 3655
   },
   {
    "table": "subscriptions",
    "op": "count_eq",
    "column": "status",
    "arg": "cancelled",
-   "value": 89725
+   "value": 89715
   },
   {
    "table": "subscriptions",
    "op": "count_eq",
    "column": "status",
    "arg": "expired",
-   "value": 846
+   "value": 847
   },
   {
    "table": "subscriptions",
@@ -1153,7 +1216,7 @@
    "op": "sum",
    "column": "months",
    "scale": 0,
-   "value": "123045"
+   "value": "123051"
   },
   {
    "table": "activations",
@@ -1167,7 +1230,7 @@
    "op": "count_eq",
    "column": "result",
    "arg": "ok",
-   "value": 25178
+   "value": 25179
   },
   {
    "table": "activation_attempts",
@@ -1201,40 +1264,40 @@
    "table": "payments",
    "op": "nulls",
    "column": "subscription_id",
-   "value": 83495
+   "value": 83489
   },
   {
    "table": "payments",
    "op": "nulls",
    "column": "purchase_id",
-   "value": 772030
+   "value": 772025
   },
   {
    "table": "payments",
    "op": "sum",
    "column": "amount_rub",
    "scale": 2,
-   "value": "427506525.00"
+   "value": "427494108.00"
   },
   {
    "table": "payments",
    "op": "nulls",
    "column": "refunded_at",
-   "value": 851582
+   "value": 851570
   },
   {
    "table": "payments",
    "op": "count_eq",
    "column": "status",
    "arg": "failed",
-   "value": 41758
+   "value": 41762
   },
   {
    "table": "payments",
    "op": "count_eq",
    "column": "status",
    "arg": "refunded",
-   "value": 3943
+   "value": 3944
   },
   {
    "table": "catalog",
@@ -1293,73 +1356,73 @@
    "op": "sum",
    "column": "price_rub",
    "scale": 2,
-   "value": "16192593.00"
+   "value": "16187229.00"
   },
   {
    "table": "purchases",
    "op": "nulls",
    "column": "expires_at",
-   "value": 10053
+   "value": 10048
   },
   {
    "table": "purchases",
    "op": "count_eq",
    "column": "kind",
    "arg": "buy",
-   "value": 10053
+   "value": 10048
   },
   {
    "table": "views",
    "op": "nulls",
    "column": "movie_id",
-   "value": 150558
+   "value": 150512
   },
   {
    "table": "views",
    "op": "nulls",
    "column": "original_id",
-   "value": 1376280
+   "value": 1376198
   },
   {
    "table": "views",
    "op": "nulls",
    "column": "episode_no",
-   "value": 1397378
+   "value": 1397281
   },
   {
    "table": "views",
    "op": "sum",
    "column": "watched_min",
    "scale": 0,
-   "value": "129177548"
+   "value": "129162368"
   },
   {
    "table": "views",
    "op": "count_eq",
    "column": "completed",
    "arg": "t",
-   "value": 1161138
+   "value": 1161057
   },
   {
    "table": "views",
    "op": "count_eq",
    "column": "source",
    "arg": "subscription",
-   "value": 1263409
+   "value": 1263275
   },
   {
    "table": "views",
    "op": "count_eq",
    "column": "source",
    "arg": "free",
-   "value": 176745
+   "value": 176761
   },
   {
    "table": "views",
    "op": "count_eq",
    "column": "quality",
    "arg": "UHD",
-   "value": 75486
+   "value": 75450
   },
   {
    "table": "views",
@@ -1372,110 +1435,110 @@
    "table": "ratings",
    "op": "nulls",
    "column": "movie_id",
-   "value": 27035
+   "value": 27029
   },
   {
    "table": "ratings",
    "op": "nulls",
    "column": "original_id",
-   "value": 540999
+   "value": 541051
   },
   {
    "table": "ratings",
    "op": "sum",
    "column": "rating",
    "scale": 0,
-   "value": "4845036"
+   "value": "4845478"
   },
   {
    "table": "ratings",
    "op": "sum",
    "column": "changes",
    "scale": 0,
-   "value": "1949"
+   "value": "1953"
   },
   {
    "table": "reviews",
    "op": "nulls",
    "column": "movie_id",
-   "value": 1692
+   "value": 1688
   },
   {
    "table": "reviews",
    "op": "nulls",
    "column": "original_id",
-   "value": 33826
+   "value": 33861
   },
   {
    "table": "reviews",
    "op": "nulls",
    "column": "edited_at",
-   "value": 31385
+   "value": 31408
   },
   {
    "table": "reviews",
    "op": "count_eq",
    "column": "status",
    "arg": "hidden",
-   "value": 831
+   "value": 832
   },
   {
    "table": "review_votes",
    "op": "count_eq",
    "column": "useful",
    "arg": "t",
-   "value": 413411
+   "value": 413084
   },
   {
    "table": "watchlist",
    "op": "nulls",
    "column": "movie_id",
-   "value": 45854
+   "value": 45846
   },
   {
    "table": "watchlist",
    "op": "nulls",
    "column": "original_id",
-   "value": 487024
+   "value": 487092
   },
   {
    "table": "watchlist",
    "op": "nulls",
    "column": "removed_at",
-   "value": 137135
+   "value": 137199
   },
   {
    "table": "watchlist",
    "op": "nulls",
    "column": "removed_reason",
-   "value": 137135
+   "value": 137199
   },
   {
    "table": "watchlist",
    "op": "count_eq",
    "column": "removed_reason",
    "arg": "watched",
-   "value": 144848
+   "value": 144828
   },
   {
    "table": "watchlist",
    "op": "count_eq",
    "column": "removed_reason",
    "arg": "dropped",
-   "value": 250895
+   "value": 250911
   },
   {
    "table": "follows",
    "op": "nulls",
    "column": "unfollowed_at",
-   "value": 224625
+   "value": 224568
   },
   {
    "table": "collections",
    "op": "count_eq",
    "column": "is_public",
    "arg": "t",
-   "value": 12359
+   "value": 12373
   },
   {
    "table": "collection_items",
@@ -1483,6 +1546,206 @@
    "column": "position",
    "scale": 0,
    "value": "40"
+  },
+  {
+   "table": "app_versions",
+   "op": "nulls",
+   "column": "withdrawn_at",
+   "value": 221
+  },
+  {
+   "table": "app_versions",
+   "op": "count_eq",
+   "column": "platform",
+   "arg": "web",
+   "value": 44
+  },
+  {
+   "table": "cdn_edges",
+   "op": "nulls",
+   "column": "closed_at",
+   "value": 29
+  },
+  {
+   "table": "cdn_edges",
+   "op": "sum",
+   "column": "capacity_gbps",
+   "scale": 0,
+   "value": "3960"
+  },
+  {
+   "table": "device_apps",
+   "op": "max",
+   "column": "installed_at",
+   "scale": 0,
+   "value": "1819756213"
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "view_id",
+   "value": 144287
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "movie_id",
+   "value": 163789
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "original_id",
+   "value": 1507208
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "episode_no",
+   "value": 1530345
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "startup_ms",
+   "value": 144287
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "ended_at",
+   "value": 43
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "end_reason",
+   "value": 43
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "end_position_s",
+   "value": 43
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "avg_kbps",
+   "value": 144287
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "top_quality",
+   "value": 144287
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "mb",
+   "value": 144287
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "error_code",
+   "value": 1632482
+  },
+  {
+   "table": "player_sessions",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "failed",
+   "value": 27931
+  },
+  {
+   "table": "player_sessions",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "abandoned",
+   "value": 116356
+  },
+  {
+   "table": "player_sessions",
+   "op": "count_eq",
+   "column": "end_reason",
+   "arg": "error",
+   "value": 38515
+  },
+  {
+   "table": "player_sessions",
+   "op": "count_eq",
+   "column": "end_reason",
+   "arg": "still_watching",
+   "value": 11
+  },
+  {
+   "table": "player_sessions",
+   "op": "count_eq",
+   "column": "network",
+   "arg": "cellular",
+   "value": 159960
+  },
+  {
+   "table": "player_sessions",
+   "op": "sum",
+   "column": "play_s",
+   "scale": 0,
+   "value": "7749745088"
+  },
+  {
+   "table": "player_sessions",
+   "op": "sum",
+   "column": "stall_ms",
+   "scale": 0,
+   "value": "32436734262"
+  },
+  {
+   "table": "player_sessions",
+   "op": "sum",
+   "column": "mb",
+   "scale": 0,
+   "value": "4504589440"
+  },
+  {
+   "table": "player_events",
+   "op": "nulls",
+   "column": "rendition_id",
+   "value": 1843215
+  },
+  {
+   "table": "player_events",
+   "op": "nulls",
+   "column": "value",
+   "value": 12760539
+  },
+  {
+   "table": "player_events",
+   "op": "nulls",
+   "column": "error_code",
+   "value": 34969888
+  },
+  {
+   "table": "player_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "skip_intro",
+   "value": 54579
+  },
+  {
+   "table": "player_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "seek",
+   "value": 2501485
+  },
+  {
+   "table": "player_heartbeats",
+   "op": "sum",
+   "column": "stall_ms",
+   "scale": 0,
+   "value": "32462866036"
   }
  ]
 }

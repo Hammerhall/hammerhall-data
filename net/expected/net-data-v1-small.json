@@ -1,0 +1,994 @@
+{
+ "version": "net-data-v1",
+ "profile": "small",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "net-data-v1",
+  "generator": "net-gen 0.1.0",
+  "seed": 20261205,
+  "profile": "small",
+  "scale": "0.01",
+  "period": {
+   "from": "2025-10-01",
+   "to": "2027-10-30",
+   "now": "2027-09-01T00:00:00Z",
+   "business_timezone": "Europe/Moscow"
+  },
+  "modules": [
+   "world",
+   "change",
+   "traffic",
+   "video",
+   "telemetry",
+   "logs",
+   "response"
+  ],
+  "inputs": [
+   {
+    "name": "cities.tsv.gz",
+    "input": "cities",
+    "release": "wld-data-v1",
+    "rows": 138355,
+    "sha256_tsv": "1536ea827a88fca5692e974d3314bbe296b55a03d6ae692528e22e012e9e792f"
+   },
+   {
+    "name": "airports.tsv.gz",
+    "input": "airports",
+    "release": "air-data-v1",
+    "rows": 5453,
+    "sha256_tsv": "97cc510bc0c24e7eb14abf0c44b9f0cae875e4bcec66cf8cf46e2d0eca89aa10"
+   },
+   {
+    "name": "cities.tsv.gz",
+    "input": "store_cities",
+    "release": "sto-data-v1",
+    "rows": 149,
+    "sha256_tsv": "d8bbfdf8b08a6df360922c55698e2789835b71f2d1da81c967c9ccd3a8931cee"
+   },
+   {
+    "name": "customers.tsv.gz",
+    "input": "store_customers",
+    "release": "sto-data-v1",
+    "rows": 2101561,
+    "sha256_tsv": "680921a43b98a29438a28654af497342fd557b8321df709656409c970c64eaa5"
+   },
+   {
+    "name": "products.tsv.gz",
+    "input": "store_products",
+    "release": "sto-data-v1",
+    "rows": 50337,
+    "sha256_tsv": "f690392add429cb2ac341cc924d3009108f274dae1e8627900fca9517bd5f6bf"
+   },
+   {
+    "name": "sessions.tsv.gz",
+    "input": "store_sessions",
+    "release": "sto-data-v1",
+    "rows": 6097540,
+    "sha256_tsv": "05be9c171c8a484db347d3fd2c59c1cdb9a06245268e95172792dd4d5e9b4177"
+   },
+   {
+    "name": "orders.tsv.gz",
+    "input": "store_orders",
+    "release": "sto-data-v1",
+    "rows": 5115613,
+    "sha256_tsv": "7d24b2e3cdcc2737a0016b833c515e25bc042be9f154ba3e5bb8997b5c6a5b3f"
+   },
+   {
+    "name": "payments.tsv.gz",
+    "input": "store_payments",
+    "release": "sto-data-v1",
+    "rows": 6248374,
+    "sha256_tsv": "c272e59a5ae80836cbd6611bd030b0d3e765804b772366cb628ae0b0f7e739b0"
+   },
+   {
+    "name": "users.tsv.gz",
+    "input": "movie_users",
+    "release": "mov-data-v1",
+    "rows": 173454,
+    "sha256_tsv": "db960fbae57790607294fc8cef64ad104acdee4147ac375d7181066b7fe69517"
+   },
+   {
+    "name": "devices.tsv.gz",
+    "input": "movie_devices",
+    "release": "mov-data-v1",
+    "rows": 276830,
+    "sha256_tsv": "f1f811e549803cd199211fc859cf6beb0d4967de17dee5cf2bdcbcb7a85e934d"
+   },
+   {
+    "name": "views.tsv.gz",
+    "input": "movie_views",
+    "release": "mov-data-v1",
+    "rows": 1526710,
+    "sha256_tsv": "45610fc8315f0270f90af016c66e2b00dfc96423b7743cc5e4cc90031fc55a69"
+   },
+   {
+    "name": "original_episodes.tsv.gz",
+    "input": "movie_episodes",
+    "release": "mov-data-v1",
+    "rows": 65,
+    "sha256_tsv": "a8601dd9c03ec82c4b5534b5e03a6442c3b4643b1cfb771574ae26723de238bc"
+   },
+   {
+    "name": "banks.tsv.gz",
+    "input": "banks",
+    "release": "bnk-data-v1",
+    "rows": 14,
+    "sha256_tsv": "6b36700ce99f45ef8f0435303e5ce8dab71ea2d4bc719229ad999cdd53055f4c"
+   },
+   {
+    "name": "clients.tsv.gz",
+    "input": "bank_clients",
+    "release": "bnk-data-v1",
+    "rows": 446637,
+    "sha256_tsv": "184c977339998f7c15dc08ca5189ab8d40575bf41c7852e2b0697d715bcc900e"
+   },
+   {
+    "name": "devices.tsv.gz",
+    "input": "bank_devices",
+    "release": "bnk-data-v1",
+    "rows": 701333,
+    "sha256_tsv": "db872621555b7ab87e60f23795ed0e924e7cc67e51a4b0ada1c5fa5eb1546ddf"
+   },
+   {
+    "name": "logins.tsv.gz",
+    "input": "bank_logins",
+    "release": "bnk-data-v1",
+    "rows": 15929946,
+    "sha256_tsv": "004e9b86f5ee44db2c6026cce087d4c019db1ead14f7dd475b2ba484320087e8"
+   }
+  ],
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0"
+  }
+ },
+ "files": [
+  {
+   "name": "tenants.tsv.gz",
+   "table": "tenants",
+   "rows": 4,
+   "sha256_tsv": "4f1bfa66bf4f352171befd250ce8ebf651338d80f45a319ecaeef9b6c7d46abb",
+   "sha256_gz_reference": "9e01d581236bf39f675e0759df736ae8921cc8ccf2ea3aaab1379a93be1d0347"
+  },
+  {
+   "name": "teams.tsv.gz",
+   "table": "teams",
+   "rows": 14,
+   "sha256_tsv": "0d339f71d07a0f93abd6b85cc295a8a44003857e5a2d14ed1ce5e559a6307037",
+   "sha256_gz_reference": "d5368472683a301d34a933d7f1f60463984a72bb80c4fa5071b14629c673bae9"
+  },
+  {
+   "name": "engineers.tsv.gz",
+   "table": "engineers",
+   "rows": 155,
+   "sha256_tsv": "38316fbafbe00697d7fcc72909695bc96b1ae7ee35a2a376f3807a334d6516f7",
+   "sha256_gz_reference": "f95f499db636df30743b69e3cd3e22e28abe2f2278459446c2085e4e1b7d0411"
+  },
+  {
+   "name": "sites.tsv.gz",
+   "table": "sites",
+   "rows": 36,
+   "sha256_tsv": "d3f8d8139f54b95341366e6d6afdd9bc49dfd1875069e278cd52745285316653",
+   "sha256_gz_reference": "4240237de1a1f93a3f408bd5031b5c93d771870ca5aa72073d4c49577fc51166"
+  },
+  {
+   "name": "isps.tsv.gz",
+   "table": "isps",
+   "rows": 32,
+   "sha256_tsv": "0778c4b780c9dc4c6be29eb2bad62d5832dd53fedb7611cda5a81e3528879f17",
+   "sha256_gz_reference": "13094a9753983b723f7646e14d3a1449c48e3c19fb1b452d3690f78cb7aa1198"
+  },
+  {
+   "name": "subnets.tsv.gz",
+   "table": "subnets",
+   "rows": 2556,
+   "sha256_tsv": "1dbe94286aca9682df4e68760482ade641c72124a7ba1fa396a51d61f8c41287",
+   "sha256_gz_reference": "1b2014a23b2c0aca74fabea22bc79f15fa45d76f3269c3abaffb89b80f0ae4c6"
+  },
+  {
+   "name": "hosts.tsv.gz",
+   "table": "hosts",
+   "rows": 576,
+   "sha256_tsv": "08be56e285a9923f4416ed9796304cd911672e9b545918db1e52c697f8c73bd5",
+   "sha256_gz_reference": "b0c5fc6e5c8094900d97ca4957577af06771bddf7b5fc27c26051802fbf4da32"
+  },
+  {
+   "name": "services.tsv.gz",
+   "table": "services",
+   "rows": 55,
+   "sha256_tsv": "541298b36bda66ca6a381058220d9a6b50035bd20432fbb40b5400ff19f627ec",
+   "sha256_gz_reference": "9e908a8f51802480fb9aa8530a725aff740c67dea8ab6a4ff17af3ce1d4edd08"
+  },
+  {
+   "name": "service_deps.tsv.gz",
+   "table": "service_deps",
+   "rows": 133,
+   "sha256_tsv": "13f47dd71ed52fb5ec418a4995b8109b2b55f698922f1ef994962bd36bd01f45",
+   "sha256_gz_reference": "0e17aa42986ea97ee14481f1f72da86ec89d744d80f4f5416ceb013f18202cc1"
+  },
+  {
+   "name": "routes.tsv.gz",
+   "table": "routes",
+   "rows": 238,
+   "sha256_tsv": "4c22c8c30fdd6ad944d0e889c0a6bf08bf87cf32d4d38bd060af3edd2cb93f46",
+   "sha256_gz_reference": "c6fe5b0d8f8cb84ff8303a2e00e2268562342482ce0b6908278f955a655329ac"
+  },
+  {
+   "name": "slos.tsv.gz",
+   "table": "slos",
+   "rows": 40,
+   "sha256_tsv": "c9e8e1da20046dca69c6a0fa4ef266fd2d89e1a575d671a85b3c06d15ce1ac93",
+   "sha256_gz_reference": "733c4a7c90555875e57094a9f458e402a1542836300178892e9aa93a7bdafc37"
+  },
+  {
+   "name": "alert_rules.tsv.gz",
+   "table": "alert_rules",
+   "rows": 215,
+   "sha256_tsv": "0d7d18a98adb3f131a83053b15cd91946a666f1392e1b350091cef7b94a751b2",
+   "sha256_gz_reference": "a81dd77e94ae5b1696f94937e5b6e3964e47b5d9f44e94a876366bcd0cc842ab"
+  },
+  {
+   "name": "certificates.tsv.gz",
+   "table": "certificates",
+   "rows": 118,
+   "sha256_tsv": "bce6bc7f7956dea44a3ac91caad664cdfa0f7de92001f7bc8228a5dce98ef33e",
+   "sha256_gz_reference": "cfc45bb44caa9c282cf586836a4abdb6649bc9c8746d31b49547582d22205f56"
+  },
+  {
+   "name": "oncall_shifts.tsv.gz",
+   "table": "oncall_shifts",
+   "rows": 3052,
+   "sha256_tsv": "d2f8c2eb479b654c6d97609964c8c89302809d7a00eda0b0b81c2ec4de5abea7",
+   "sha256_gz_reference": "4cc6c8c36c1f853e5cf60a126bb0ef7d9b8483a7fdf2d1ca7807f7edb53a9384"
+  },
+  {
+   "name": "deploys.tsv.gz",
+   "table": "deploys",
+   "rows": 18762,
+   "sha256_tsv": "ff754077014c6863ad7aab5fdcae41c73e9b404d55277e196b670bd9a4a4e409",
+   "sha256_gz_reference": "3691d2fb29adb5480f6abdcd937adbc9a542474d14e1f25a283491b511260051"
+  },
+  {
+   "name": "changes.tsv.gz",
+   "table": "changes",
+   "rows": 7328,
+   "sha256_tsv": "f9f0263ca7ac4fb6db13bced1ecbe508f51d82d1ed97cf9656b60dd329b3774f",
+   "sha256_gz_reference": "f359e943d45492571bdda9ee35596e4133c7ee9ac178a8139d2cb8c283a85d3d"
+  },
+  {
+   "name": "pods.tsv.gz",
+   "table": "pods",
+   "rows": 254182,
+   "sha256_tsv": "ad1e88dca519e8fd359808dc78957e70fe02e2ae44d377b5ba19353ce66017fe",
+   "sha256_gz_reference": "e31c83c430ec19129ab0c99d2068c3756c1926f255907b283522094694622152"
+  },
+  {
+   "name": "host_metrics.tsv.gz",
+   "table": "host_metrics",
+   "rows": 934914,
+   "sha256_tsv": "256714a14200f505af2f9f6a0bbed5d7c15b4a1e9139afb3093b2130a21bc1fd",
+   "sha256_gz_reference": "4c174447636e13e27e6473bd58f8309169013a9640df81684cf0b54d3d12a26e"
+  },
+  {
+   "name": "host_metrics_1m.tsv.gz",
+   "table": "host_metrics_1m",
+   "rows": 164122,
+   "sha256_tsv": "9e9b9687dd28a73bef984fe2a6629006dc94a0447ce7065ed031bc55a99787a5",
+   "sha256_gz_reference": "3e16fb8a1370070be715724ea56c569eb8b64d8d41b9c2d30565a74c16b7ffd8"
+  },
+  {
+   "name": "service_metrics.tsv.gz",
+   "table": "service_metrics",
+   "rows": 924000,
+   "sha256_tsv": "8417650632460bf21ca8f57059d1b8395d0748d51d0e7623625e27910cf1b671",
+   "sha256_gz_reference": "f0582d4b23c004df5ed3b8ca1a94f37ae6cbfc1935f09540c14c13232a45f6d2"
+  },
+  {
+   "name": "service_metrics_1m.tsv.gz",
+   "table": "service_metrics_1m",
+   "rows": 158400,
+   "sha256_tsv": "0919672325e639d75ccec2dd133eb191c848e91586bc18d5d1b623b9bcdd3505",
+   "sha256_gz_reference": "12e63fe7aff760d8dd3916b8d5887db0de3fd685700f22d59f8cbb19cf67cc2b"
+  },
+  {
+   "name": "pop_metrics.tsv.gz",
+   "table": "pop_metrics",
+   "rows": 481128,
+   "sha256_tsv": "c5157abb5505b9c3c43db8653886d20f2d9cd7bc6d0b496ca5d4a9a85b6bc2ec",
+   "sha256_gz_reference": "3ac1c3f5ae699d54ebc9b1a52e15cad0f77135360559fdf7c6a8513958f4e88a"
+  },
+  {
+   "name": "probes.tsv.gz",
+   "table": "probes",
+   "rows": 86400,
+   "sha256_tsv": "3752b6599134649a48a19698931bd1ec73f6757749f57ea5101aeaa8eb079307",
+   "sha256_gz_reference": "b1052c4c8117ae1d62b2d24380b19104ea399637e6ed843b6a20cf14a830688a"
+  },
+  {
+   "name": "probe_hourly.tsv.gz",
+   "table": "probe_hourly",
+   "rows": 504000,
+   "sha256_tsv": "ffda89e885cf9f48728b7ea6e6726c3fcd63d633429cd223b46c9ace76c27608",
+   "sha256_gz_reference": "59fda416d957f9ae9e227a70a2112bc3fd8d0d238b0ecbca69a15be19447297a"
+  },
+  {
+   "name": "probe_attempts.tsv.gz",
+   "table": "probe_attempts",
+   "rows": 8210,
+   "sha256_tsv": "bd996f80a8f7c64ff1661514951c78ddd991e612401afbe2fb887d4c149eadd5",
+   "sha256_gz_reference": "25413fd30dbfefd1d798f1abe8d0df462a48619474d007740a40a0d397c7cc2c"
+  },
+  {
+   "name": "http_requests.tsv.gz",
+   "table": "http_requests",
+   "rows": 581307,
+   "sha256_tsv": "ac894d9f696d148b07533b96414f812a80f4f57c56794b5c246fffe7f3b64cf8",
+   "sha256_gz_reference": "3fe014c3a3f8febbfca274d3b39e6c48412728c2991fb1f6f55dd79dba9db3a1"
+  },
+  {
+   "name": "playback_sessions.tsv.gz",
+   "table": "playback_sessions",
+   "rows": 24150,
+   "sha256_tsv": "9be1bf4f054b55f47610c9567c78caf13f9a25aa745340c1af9f7b7944f0fb89",
+   "sha256_gz_reference": "7115d0a044ade2a8f75b5c7822349b0c4ca7d0e8a31f1e8b427393103523ef43"
+  },
+  {
+   "name": "cdn_trace.tsv.gz",
+   "table": "cdn_trace",
+   "rows": 23998,
+   "sha256_tsv": "2a914fcb7ce729841caa949d37bb49a587fdfcac1db050f748a13a907a63927a",
+   "sha256_gz_reference": "15c5059c624f4caf2043116daf1308fc5c734274891969b72f5f5ab1d5589b3a"
+  },
+  {
+   "name": "log_lines.tsv.gz",
+   "table": "log_lines",
+   "rows": 615762,
+   "sha256_tsv": "9da8037269e1dac6dbe7df79b6f48d92a4f6ea75819bebc6bc4d43747b4cdc7b",
+   "sha256_gz_reference": "298716d398aac00d5724a308c50f087b7585eccb5ed51182c607fe8ab3501f45"
+  },
+  {
+   "name": "alerts.tsv.gz",
+   "table": "alerts",
+   "rows": 45176,
+   "sha256_tsv": "66172b35f73daf6062a43878d98d65de6a14e1cded479ce323650aedea3201a3",
+   "sha256_gz_reference": "93c583ea29b0ca3b30a390f46d64ad7d9423eee0d3447c7c22c9ed57c30de5e3"
+  },
+  {
+   "name": "notifications.tsv.gz",
+   "table": "notifications",
+   "rows": 10088,
+   "sha256_tsv": "f917a56fe0707343c8c331c3ac381f498cefa556a2429798fc226634720f5129",
+   "sha256_gz_reference": "6550f2a68aae2b13ef1aae8910d48c9ce36d0415b849afcab815a95c0af05c28"
+  },
+  {
+   "name": "incidents.tsv.gz",
+   "table": "incidents",
+   "rows": 1162,
+   "sha256_tsv": "e6e18d297dd2ee71f078f6419ad5a3a53cf9c5cd7cbe67d685e1a1b79ea2070f",
+   "sha256_gz_reference": "eea24211350e9142b1c61d545ae7980b0fa02bbc1bb6d0a560ef9ff37dbc291e"
+  },
+  {
+   "name": "incident_services.tsv.gz",
+   "table": "incident_services",
+   "rows": 2326,
+   "sha256_tsv": "9ea3f559f98b1c2e2919a53adac8e055bc5e7abd744d13bee6143223246695b0",
+   "sha256_gz_reference": "06e078100ba835b8838ec6f999207c609a6231ea530c9b29ce50f5356514287d"
+  },
+  {
+   "name": "incident_events.tsv.gz",
+   "table": "incident_events",
+   "rows": 8907,
+   "sha256_tsv": "53da4f015a7b05c0beff9451ffef9256074fe099b332c8b8b4af924cef771a33",
+   "sha256_gz_reference": "0576885ab2f7659bb8db827acdbd5dd3cca163d42f17c953349e397b28f86a32"
+  },
+  {
+   "name": "action_items.tsv.gz",
+   "table": "action_items",
+   "rows": 471,
+   "sha256_tsv": "baf239bdbf2f8f6626146ee1dc23a8b6cbd8c77f4e6a3fec5e81c0db3e0e7798",
+   "sha256_gz_reference": "10a0d83227dfe00dd6f8f6ed5b16314c337a9c436248e19ca322d2357ed2dd95"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "39f1504d65dd2f039e84776b98f779d7c2e4e935e350d1b1f7f64a84d9be0726"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "4053d46576b66fc5f143944888c08cdc3de111f4998e6c99d388e110a6010db3"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "47f8c344afbab21da50ab604d64574e72f1d5004e5824e8644e762f42b61ab4e"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "46ec8063b81ffd1f27bf9e4dbc60d8470c727e336080818497bf379e79021663"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "b1b96abdae368232c37818009e48fd19ca4a2ab4079fb51be1efc3e2b98fa9ca"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "07cddf4cf310cd2fe6d5ba8533b451efb3d8303a716741149e1feb7ba5ddab58"
+  },
+  {
+   "name": "schema-world.svg",
+   "sha256": "923c015f1569e61374ad5fb9881de43e699ebdf4fbd6434cf44b668b4c9bc750"
+  },
+  {
+   "name": "schema-rules.svg",
+   "sha256": "9420fde5417f56d9e6affc585fea9e43cf1d8e5e86c4fcf35cdebcf35658bff8"
+  },
+  {
+   "name": "schema-change.svg",
+   "sha256": "c29d4acae12db95e59dc3ca6e4bccba0da2e34f6447c4e9f53baea3c929ad2b8"
+  },
+  {
+   "name": "schema-metrics.svg",
+   "sha256": "921d00cdcc23334ef46d67f097d003a79d7c92760f4a794ea4d080983bce4a87"
+  },
+  {
+   "name": "schema-traffic.svg",
+   "sha256": "60b30d535b213e52d5d15e79ed31fbb4b6e8edabdb491e902fb2f6a6a6f30451"
+  },
+  {
+   "name": "schema-response.svg",
+   "sha256": "53274495de3da7e98a78419db5a2473281d01da709ec94beffe951cb808664e6"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "tenants",
+   "op": "nulls",
+   "column": "dataset",
+   "value": 1
+  },
+  {
+   "table": "engineers",
+   "op": "nulls",
+   "column": "left_on",
+   "value": 134
+  },
+  {
+   "table": "sites",
+   "op": "nulls",
+   "column": "closed_on",
+   "value": 36
+  },
+  {
+   "table": "sites",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "pop",
+   "value": 30
+  },
+  {
+   "table": "subnets",
+   "op": "nulls",
+   "column": "start_num",
+   "value": 1193
+  },
+  {
+   "table": "subnets",
+   "op": "nulls",
+   "column": "end_num",
+   "value": 1193
+  },
+  {
+   "table": "subnets",
+   "op": "nulls",
+   "column": "parent_id",
+   "value": 65
+  },
+  {
+   "table": "subnets",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 65
+  },
+  {
+   "table": "subnets",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 2491
+  },
+  {
+   "table": "subnets",
+   "op": "count_eq",
+   "column": "family",
+   "arg": "6",
+   "value": 1193
+  },
+  {
+   "table": "hosts",
+   "op": "nulls",
+   "column": "decommissioned_at",
+   "value": 559
+  },
+  {
+   "table": "hosts",
+   "op": "count_eq",
+   "column": "role",
+   "arg": "k8s",
+   "value": 227
+  },
+  {
+   "table": "services",
+   "op": "nulls",
+   "column": "public_host",
+   "value": 43
+  },
+  {
+   "table": "routes",
+   "op": "nulls",
+   "column": "ref_kind",
+   "value": 215
+  },
+  {
+   "table": "slos",
+   "op": "nulls",
+   "column": "threshold_ms",
+   "value": 20
+  },
+  {
+   "table": "alert_rules",
+   "op": "nulls",
+   "column": "service_id",
+   "value": 34
+  },
+  {
+   "table": "alert_rules",
+   "op": "nulls",
+   "column": "slo_id",
+   "value": 95
+  },
+  {
+   "table": "alert_rules",
+   "op": "nulls",
+   "column": "host_role",
+   "value": 183
+  },
+  {
+   "table": "alert_rules",
+   "op": "nulls",
+   "column": "route_id",
+   "value": 205
+  },
+  {
+   "table": "alert_rules",
+   "op": "nulls",
+   "column": "long_window_min",
+   "value": 95
+  },
+  {
+   "table": "alert_rules",
+   "op": "nulls",
+   "column": "short_window_min",
+   "value": 95
+  },
+  {
+   "table": "alert_rules",
+   "op": "nulls",
+   "column": "runbook",
+   "value": 3
+  },
+  {
+   "table": "alert_rules",
+   "op": "count_eq",
+   "column": "severity",
+   "arg": "page",
+   "value": 122
+  },
+  {
+   "table": "certificates",
+   "op": "nulls",
+   "column": "replaced_by",
+   "value": 14
+  },
+  {
+   "table": "deploys",
+   "op": "nulls",
+   "column": "rollback_of",
+   "value": 18177
+  },
+  {
+   "table": "deploys",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "rolled_back",
+   "value": 585
+  },
+  {
+   "table": "deploys",
+   "op": "count_eq",
+   "column": "hotfix",
+   "arg": "t",
+   "value": 62
+  },
+  {
+   "table": "changes",
+   "op": "nulls",
+   "column": "service_id",
+   "value": 700
+  },
+  {
+   "table": "changes",
+   "op": "nulls",
+   "column": "site_id",
+   "value": 6922
+  },
+  {
+   "table": "changes",
+   "op": "nulls",
+   "column": "planned_at",
+   "value": 6917
+  },
+  {
+   "table": "changes",
+   "op": "nulls",
+   "column": "started_at",
+   "value": 77
+  },
+  {
+   "table": "changes",
+   "op": "nulls",
+   "column": "finished_at",
+   "value": 77
+  },
+  {
+   "table": "changes",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "planned",
+   "value": 44
+  },
+  {
+   "table": "pods",
+   "op": "nulls",
+   "column": "deploy_id",
+   "value": 578
+  },
+  {
+   "table": "pods",
+   "op": "nulls",
+   "column": "ended_at",
+   "value": 535
+  },
+  {
+   "table": "pods",
+   "op": "nulls",
+   "column": "end_reason",
+   "value": 535
+  },
+  {
+   "table": "pods",
+   "op": "nulls",
+   "column": "last_restart_reason",
+   "value": 252210
+  },
+  {
+   "table": "pods",
+   "op": "count_eq",
+   "column": "end_reason",
+   "arg": "crash_loop",
+   "value": 670
+  },
+  {
+   "table": "pods",
+   "op": "sum",
+   "column": "restarts",
+   "scale": 0,
+   "value": "5696"
+  },
+  {
+   "table": "host_metrics",
+   "op": "sum",
+   "column": "samples",
+   "scale": 0,
+   "value": "56081559"
+  },
+  {
+   "table": "host_metrics",
+   "op": "max",
+   "column": "disk_max",
+   "scale": 1,
+   "value": "92.0"
+  },
+  {
+   "table": "service_metrics",
+   "op": "sum",
+   "column": "requests",
+   "scale": 0,
+   "value": "12077815578"
+  },
+  {
+   "table": "service_metrics",
+   "op": "sum",
+   "column": "errors_5xx",
+   "scale": 0,
+   "value": "3796530"
+  },
+  {
+   "table": "service_metrics_1m",
+   "op": "sum",
+   "column": "requests",
+   "scale": 0,
+   "value": "38278371"
+  },
+  {
+   "table": "pop_metrics",
+   "op": "sum",
+   "column": "fill_gb",
+   "scale": 1,
+   "value": "17321.7"
+  },
+  {
+   "table": "probes",
+   "op": "nulls",
+   "column": "status",
+   "value": 65
+  },
+  {
+   "table": "probes",
+   "op": "nulls",
+   "column": "latency_ms",
+   "value": 72
+  },
+  {
+   "table": "probes",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "timeout",
+   "value": 65
+  },
+  {
+   "table": "probe_hourly",
+   "op": "nulls",
+   "column": "latency_p50_ms",
+   "value": 3
+  },
+  {
+   "table": "probe_hourly",
+   "op": "nulls",
+   "column": "latency_max_ms",
+   "value": 3
+  },
+  {
+   "table": "probe_hourly",
+   "op": "sum",
+   "column": "errors",
+   "scale": 0,
+   "value": "2630"
+  },
+  {
+   "table": "probe_attempts",
+   "op": "nulls",
+   "column": "status",
+   "value": 2128
+  },
+  {
+   "table": "http_requests",
+   "op": "nulls",
+   "column": "ref",
+   "value": 112438
+  },
+  {
+   "table": "http_requests",
+   "op": "nulls",
+   "column": "cache",
+   "value": 326708
+  },
+  {
+   "table": "http_requests",
+   "op": "sum",
+   "column": "sample_rate",
+   "scale": 0,
+   "value": "1732695900"
+  },
+  {
+   "table": "http_requests",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "503",
+   "value": 3061
+  },
+  {
+   "table": "http_requests",
+   "op": "count_eq",
+   "column": "waf",
+   "arg": "block",
+   "value": 5626
+  },
+  {
+   "table": "http_requests",
+   "op": "count_eq",
+   "column": "attempt",
+   "arg": "2",
+   "value": 291
+  },
+  {
+   "table": "playback_sessions",
+   "op": "nulls",
+   "column": "view_id",
+   "value": 9014
+  },
+  {
+   "table": "playback_sessions",
+   "op": "nulls",
+   "column": "startup_ms",
+   "value": 13
+  },
+  {
+   "table": "playback_sessions",
+   "op": "nulls",
+   "column": "top_quality",
+   "value": 13
+  },
+  {
+   "table": "playback_sessions",
+   "op": "nulls",
+   "column": "avg_kbps",
+   "value": 13
+  },
+  {
+   "table": "playback_sessions",
+   "op": "nulls",
+   "column": "cache_hit",
+   "value": 13
+  },
+  {
+   "table": "playback_sessions",
+   "op": "nulls",
+   "column": "error",
+   "value": 24137
+  },
+  {
+   "table": "playback_sessions",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "failed",
+   "value": 13
+  },
+  {
+   "table": "playback_sessions",
+   "op": "sum",
+   "column": "stalls",
+   "scale": 0,
+   "value": "11142"
+  },
+  {
+   "table": "cdn_trace",
+   "op": "count_eq",
+   "column": "cache",
+   "arg": "hit",
+   "value": 5608
+  },
+  {
+   "table": "log_lines",
+   "op": "nulls",
+   "column": "request_id",
+   "value": 615558
+  },
+  {
+   "table": "log_lines",
+   "op": "count_eq",
+   "column": "source",
+   "arg": "access",
+   "value": 81
+  },
+  {
+   "table": "log_lines",
+   "op": "count_eq",
+   "column": "source",
+   "arg": "syslog",
+   "value": 592489
+  },
+  {
+   "table": "alerts",
+   "op": "nulls",
+   "column": "service_id",
+   "value": 10302
+  },
+  {
+   "table": "alerts",
+   "op": "nulls",
+   "column": "host_id",
+   "value": 34874
+  },
+  {
+   "table": "alerts",
+   "op": "nulls",
+   "column": "site_id",
+   "value": 45153
+  },
+  {
+   "table": "alerts",
+   "op": "nulls",
+   "column": "certificate_id",
+   "value": 45171
+  },
+  {
+   "table": "alerts",
+   "op": "nulls",
+   "column": "ended_at",
+   "value": 9
+  },
+  {
+   "table": "notifications",
+   "op": "nulls",
+   "column": "acked_at",
+   "value": 366
+  },
+  {
+   "table": "notifications",
+   "op": "count_eq",
+   "column": "escalated",
+   "arg": "t",
+   "value": 92
+  },
+  {
+   "table": "incidents",
+   "op": "nulls",
+   "column": "alert_id",
+   "value": 695
+  },
+  {
+   "table": "incidents",
+   "op": "nulls",
+   "column": "deploy_id",
+   "value": 701
+  },
+  {
+   "table": "incidents",
+   "op": "nulls",
+   "column": "change_id",
+   "value": 1054
+  },
+  {
+   "table": "incidents",
+   "op": "nulls",
+   "column": "postmortem_at",
+   "value": 916
+  },
+  {
+   "table": "incidents",
+   "op": "count_eq",
+   "column": "severity",
+   "arg": "1",
+   "value": 3
+  },
+  {
+   "table": "incidents",
+   "op": "count_eq",
+   "column": "detected_by",
+   "arg": "customer",
+   "value": 75
+  },
+  {
+   "table": "incident_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "reopened",
+   "value": 1
+  },
+  {
+   "table": "action_items",
+   "op": "nulls",
+   "column": "done_on",
+   "value": 152
+  }
+ ]
+}

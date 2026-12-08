@@ -53,6 +53,13 @@ ALTER TABLE collections ADD CONSTRAINT collections_pkey PRIMARY KEY (id);
 ALTER TABLE collection_items ADD CONSTRAINT collection_items_pkey PRIMARY KEY (collection_id, movie_id);
 ALTER TABLE tags ADD CONSTRAINT tags_pkey PRIMARY KEY (id);
 ALTER TABLE movie_tags ADD CONSTRAINT movie_tags_pkey PRIMARY KEY (user_id, movie_id, tag_id);
+ALTER TABLE app_versions ADD CONSTRAINT app_versions_pkey PRIMARY KEY (id);
+ALTER TABLE renditions ADD CONSTRAINT renditions_pkey PRIMARY KEY (id);
+ALTER TABLE cdn_edges ADD CONSTRAINT cdn_edges_pkey PRIMARY KEY (id);
+ALTER TABLE device_apps ADD CONSTRAINT device_apps_pkey PRIMARY KEY (device_id, seq);
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_pkey PRIMARY KEY (id);
+ALTER TABLE player_events ADD CONSTRAINT player_events_pkey PRIMARY KEY (session_id, seq);
+ALTER TABLE player_heartbeats ADD CONSTRAINT player_heartbeats_pkey PRIMARY KEY (session_id, seq, received_at);
 
 -- уникальность
 ALTER TABLE genres ADD CONSTRAINT genres_name_key UNIQUE (name);
@@ -70,6 +77,9 @@ ALTER TABLE reviews ADD CONSTRAINT reviews_user_id_original_id_key UNIQUE (user_
 ALTER TABLE watchlist ADD CONSTRAINT watchlist_user_id_movie_id_added_at_key UNIQUE (user_id, movie_id, added_at);
 ALTER TABLE watchlist ADD CONSTRAINT watchlist_user_id_original_id_added_at_key UNIQUE (user_id, original_id, added_at);
 ALTER TABLE tags ADD CONSTRAINT tags_name_key UNIQUE (name);
+ALTER TABLE app_versions ADD CONSTRAINT app_versions_platform_version_key UNIQUE (platform, version);
+ALTER TABLE cdn_edges ADD CONSTRAINT cdn_edges_code_key UNIQUE (code);
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_view_id_key UNIQUE (view_id);
 
 -- допустимые значения и проверки
 ALTER TABLE movies ADD CONSTRAINT movies_year_check CHECK (year >= 1874);
@@ -142,6 +152,25 @@ ALTER TABLE watchlist ADD CONSTRAINT watchlist_removed_check CHECK ((removed_at 
 ALTER TABLE watchlist ADD CONSTRAINT watchlist_what_check CHECK ((movie_id IS NULL) <> (original_id IS NULL));
 ALTER TABLE follows ADD CONSTRAINT follows_not_self_check CHECK (follower_id <> followee_id);
 ALTER TABLE follows ADD CONSTRAINT follows_unfollow_check CHECK (unfollowed_at IS NULL OR unfollowed_at > followed_at);
+ALTER TABLE app_versions ADD CONSTRAINT app_versions_platform_check CHECK (platform IN ('android', 'ios', 'android_tv', 'box', 'tvos', 'tizen', 'webos', 'web'));
+ALTER TABLE app_versions ADD CONSTRAINT app_versions_rollout_check CHECK (rollout_until >= released_at);
+ALTER TABLE app_versions ADD CONSTRAINT app_versions_withdrawn_check CHECK (withdrawn_at IS NULL OR withdrawn_at > released_at);
+ALTER TABLE renditions ADD CONSTRAINT renditions_quality_check CHECK (quality IN ('SD', 'HD', 'FHD', 'UHD'));
+ALTER TABLE renditions ADD CONSTRAINT renditions_codec_check CHECK (codec IN ('avc', 'hevc'));
+ALTER TABLE renditions ADD CONSTRAINT renditions_kbps_check CHECK (kbps > 0);
+ALTER TABLE cdn_edges ADD CONSTRAINT cdn_edges_closed_check CHECK (closed_at IS NULL OR closed_at > opened_at);
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_outcome_check CHECK (outcome IN ('played', 'failed', 'abandoned'));
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_end_reason_check CHECK (end_reason IN ('completed', 'credits', 'next_episode', 'still_watching', 'user_exit', 'error'));
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_top_quality_check CHECK (top_quality IN ('SD', 'HD', 'FHD', 'UHD'));
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_network_check CHECK (network IN ('wifi', 'cellular', 'ethernet'));
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_error_code_check CHECK (error_code IN ('vsf_edge_timeout', 'vsf_http_5xx', 'vsf_drm_license', 'vsf_decoder_init', 'mid_decoder_error', 'mid_network_lost'));
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_what_check CHECK ((movie_id IS NULL) <> (original_id IS NULL));
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_played_check CHECK ((outcome = 'played') = (view_id IS NOT NULL) AND (outcome = 'played') = (startup_ms IS NOT NULL));
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_ended_check CHECK ((ended_at IS NULL) = (end_reason IS NULL) AND (ended_at IS NULL) = (end_position_s IS NULL) AND (ended_at IS NULL OR ended_at >= started_at));
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_error_check CHECK ((error_code IS NOT NULL) = (end_reason IS NOT DISTINCT FROM 'error'));
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_play_check CHECK (play_s >= 0 AND pause_s >= 0 AND ad_s >= 0 AND stalls >= 0 AND stall_ms >= 0);
+ALTER TABLE player_events ADD CONSTRAINT player_events_kind_check CHECK (kind IN ('request', 'first_frame', 'pause', 'resume', 'seek', 'skip_intro', 'stall_start', 'stall_end', 'quality_change', 'ad_start', 'ad_end', 'error', 'still_watching', 'next_episode', 'end'));
+ALTER TABLE player_events ADD CONSTRAINT player_events_error_code_check CHECK (error_code IN ('vsf_edge_timeout', 'vsf_http_5xx', 'vsf_drm_license', 'vsf_decoder_init', 'mid_decoder_error', 'mid_network_lost'));
 
 -- внешние ключи
 ALTER TABLE actors ADD CONSTRAINT actors_id_fkey FOREIGN KEY (id) REFERENCES people (id);
@@ -221,6 +250,19 @@ ALTER TABLE collection_items ADD CONSTRAINT collection_items_movie_id_fkey FOREI
 ALTER TABLE movie_tags ADD CONSTRAINT movie_tags_user_id_fkey FOREIGN KEY (user_id) REFERENCES users (id);
 ALTER TABLE movie_tags ADD CONSTRAINT movie_tags_movie_id_fkey FOREIGN KEY (movie_id) REFERENCES movies (id);
 ALTER TABLE movie_tags ADD CONSTRAINT movie_tags_tag_id_fkey FOREIGN KEY (tag_id) REFERENCES tags (id);
+ALTER TABLE device_apps ADD CONSTRAINT device_apps_device_id_fkey FOREIGN KEY (device_id) REFERENCES devices (id);
+ALTER TABLE device_apps ADD CONSTRAINT device_apps_version_id_fkey FOREIGN KEY (version_id) REFERENCES app_versions (id);
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_view_id_fkey FOREIGN KEY (view_id) REFERENCES views (id);
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_user_id_fkey FOREIGN KEY (user_id) REFERENCES users (id);
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_device_id_fkey FOREIGN KEY (device_id) REFERENCES devices (id);
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_version_id_fkey FOREIGN KEY (version_id) REFERENCES app_versions (id);
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_edge_id_fkey FOREIGN KEY (edge_id) REFERENCES cdn_edges (id);
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_movie_id_fkey FOREIGN KEY (movie_id) REFERENCES movies (id);
+ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_original_id_fkey FOREIGN KEY (original_id) REFERENCES originals (id);
+ALTER TABLE player_events ADD CONSTRAINT player_events_session_id_fkey FOREIGN KEY (session_id) REFERENCES player_sessions (id);
+ALTER TABLE player_events ADD CONSTRAINT player_events_rendition_id_fkey FOREIGN KEY (rendition_id) REFERENCES renditions (id);
+ALTER TABLE player_heartbeats ADD CONSTRAINT player_heartbeats_session_id_fkey FOREIGN KEY (session_id) REFERENCES player_sessions (id);
+ALTER TABLE player_heartbeats ADD CONSTRAINT player_heartbeats_rendition_id_fkey FOREIGN KEY (rendition_id) REFERENCES renditions (id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX roles_movie_id_idx ON roles (movie_id);
@@ -272,3 +314,12 @@ CREATE INDEX collections_user_id_idx ON collections (user_id);
 CREATE INDEX collection_items_movie_id_idx ON collection_items (movie_id);
 CREATE INDEX movie_tags_movie_id_idx ON movie_tags (movie_id);
 CREATE INDEX movie_tags_tag_id_idx ON movie_tags (tag_id);
+CREATE INDEX device_apps_version_id_idx ON device_apps (version_id);
+CREATE INDEX player_sessions_user_id_idx ON player_sessions (user_id);
+CREATE INDEX player_sessions_device_id_idx ON player_sessions (device_id);
+CREATE INDEX player_sessions_version_id_idx ON player_sessions (version_id);
+CREATE INDEX player_sessions_edge_id_idx ON player_sessions (edge_id);
+CREATE INDEX player_sessions_movie_id_idx ON player_sessions (movie_id);
+CREATE INDEX player_sessions_original_id_idx ON player_sessions (original_id);
+CREATE INDEX player_events_rendition_id_idx ON player_events (rendition_id);
+CREATE INDEX player_heartbeats_rendition_id_idx ON player_heartbeats (rendition_id);

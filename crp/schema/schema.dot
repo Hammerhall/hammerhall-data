@@ -1,0 +1,85 @@
+// crp-data-v1 — карта схемы: таблицы по группам без полей, связи между таблицами (одна на пару; в справочные группы — не рисуются).
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh crp.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_world" {
+    label=<<B>Биржа и мир</B><BR/><FONT POINT-SIZE="10">справочник: связи с ним — на картинках групп</FONT>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "chains" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>chains</B><BR/>Сети</TD></TR></TABLE>>];
+    "assets" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>assets</B><BR/>Активы</TD></TR></TABLE>>];
+    "markets" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>markets</B><BR/>Пары</TD></TR></TABLE>>];
+    "fee_schedule" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fee_schedule</B><BR/>Комиссии</TD></TR></TABLE>>];
+    "limits" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>limits</B><BR/>Лимиты и правила</TD></TR></TABLE>>];
+    "withdraw_fees" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>withdraw_fees</B><BR/>Комиссии вывода</TD></TR></TABLE>>];
+    "index_prices" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>index_prices</B><BR/>Индекс</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_users" {
+    label=<<B>Пользователи</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "users" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>users</B><BR/>Пользователи</TD></TR></TABLE>>];
+    "kyc_checks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>kyc_checks</B><BR/>Проверки личности</TD></TR></TABLE>>];
+    "bank_details" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>bank_details</B><BR/>Реквизиты</TD></TR></TABLE>>];
+    "fee_tier_history" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fee_tier_history</B><BR/>История уровня комиссии</TD></TR></TABLE>>];
+    "aml_alerts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>aml_alerts</B><BR/>Срабатывания AML</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_trading" {
+    label=<<B>Торги</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "orders" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>orders</B><BR/>Заявки</TD></TR></TABLE>>];
+    "trades" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>trades</B><BR/>Сделки</TD></TR></TABLE>>];
+    "book_snapshots" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>book_snapshots</B><BR/>Снимки стакана</TD></TR></TABLE>>];
+    "candles" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>candles</B><BR/>Свечи</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_p2p" {
+    label=<<B>P2P и рубли</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "p2p_ads" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>p2p_ads</B><BR/>Объявления P2P</TD></TR></TABLE>>];
+    "p2p_orders" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>p2p_orders</B><BR/>Сделки P2P</TD></TR></TABLE>>];
+    "fiat_transfers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fiat_transfers</B><BR/>Рубли напрямую</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_chain" {
+    label=<<B>Сеть и кошельки</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "blocks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>blocks</B><BR/>Блоки</TD></TR></TABLE>>];
+    "block_seen" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>block_seen</B><BR/>Наблюдения блоков</TD></TR></TABLE>>];
+    "addresses" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>addresses</B><BR/>Адреса</TD></TR></TABLE>>];
+    "deposits" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>deposits</B><BR/>Депозиты</TD></TR></TABLE>>];
+    "withdrawals" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>withdrawals</B><BR/>Выводы</TD></TR></TABLE>>];
+    "custody_moves" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>custody_moves</B><BR/>Движения хранения</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_ledger" {
+    label=<<B>Учёт</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "ledger_entries" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>ledger_entries</B><BR/>Проводки</TD></TR></TABLE>>];
+    "reserves_daily" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>reserves_daily</B><BR/>Резервы</TD></TR></TABLE>>];
+  }
+  "users" -> "kyc_checks";
+  "users" -> "bank_details";
+  "users" -> "fee_tier_history";
+  "users" -> "aml_alerts";
+  "users" -> "orders";
+  "orders" -> "trades";
+  "users" -> "p2p_ads";
+  "bank_details" -> "p2p_ads";
+  "p2p_ads" -> "p2p_orders";
+  "users" -> "p2p_orders";
+  "bank_details" -> "p2p_orders";
+  "users" -> "fiat_transfers";
+  "bank_details" -> "fiat_transfers";
+  "blocks" -> "block_seen";
+  "users" -> "addresses" [style=dashed];
+  "users" -> "deposits";
+  "addresses" -> "deposits";
+  "blocks" -> "deposits" [style=dashed];
+  "users" -> "withdrawals";
+  "addresses" -> "withdrawals";
+  "blocks" -> "withdrawals" [style=dashed];
+  "addresses" -> "custody_moves";
+  "users" -> "ledger_entries";
+  "deposits" -> "ledger_entries" [style=dashed];
+  "withdrawals" -> "ledger_entries" [style=dashed];
+  "p2p_orders" -> "ledger_entries" [style=dashed];
+  "fiat_transfers" -> "ledger_entries" [style=dashed];
+}

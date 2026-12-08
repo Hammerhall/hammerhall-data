@@ -2,6 +2,7 @@ package io.hammerhall.data.mov.site;
 
 import io.hammerhall.data.core.random.RandomStreams;
 import io.hammerhall.data.core.random.Rng;
+import io.hammerhall.data.core.world.MovieCodes;
 
 import java.time.LocalDate;
 import java.time.MonthDay;
@@ -17,8 +18,9 @@ import java.util.Set;
  * приставку активируют почти все и сразу (≈ 90 % за 14 дней), подарочную карту — чаще получатель подарка и после
  * праздника (≈ 80 % за 60 дней), код акции «Телевизор + 3 месяца» — немногие (≈ 30 % за 30 дней); прочие коды не
  * активируют. Активирует новый пользователь (канал {@code partner}) — регистрируется на приставке или на сайте за
- * минуты до ввода кода. Если это сам покупатель — у пользователя его пол, год рождения и город (покупатель активирует
- * не больше одного кода — следующий он дарит); иначе — получатель подарка, чаще в городе покупателя.
+ * минуты до ввода кода. Если это сам покупатель (общее правило мира {@link MovieCodes}) — у пользователя его пол, год
+ * рождения и город (покупатель активирует не больше одного кода — следующий он дарит); иначе — получатель подарка, чаще
+ * в городе покупателя.
  *
  * <p>Попытки ({@code activation_attempts}): удачная — та же, что активация; опечатка перед удачной; повтор своего кода и
  * чужой повтор (код с фотографии карты) — «уже использован»; код, погашенный возвратом товара, — «погашен»; ввод после
@@ -39,8 +41,6 @@ final class Activations {
     static final int[] WITHIN = {14, 60, 30};
     /** Средняя задержка активации, дней: покупатель и получатель подарка. */
     static final double[] DELAY_BUYER = {1.2, 4.0, 5.0}, DELAY_GIFT = {3.0, 10.0, 6.0};
-    /** Активирует сам покупатель. */
-    static final double[] P_BUYER = {0.85, 0.25, 0.95};
     /** Не активировал в срок — пробует после {@code valid_to}. */
     static final double[] P_LATE = {0.01, 0.06, 0.03};
     /** Код погашен возвратом до активации: всё же пробует; кинотеатр принимает погашенный код (шов). */
@@ -89,7 +89,7 @@ final class Activations {
      * @param sampled сюда — коды профиля (и те, что никто не вводил)
      */
     static List<Plan> plan(StoreCodes codes, Cities cities, RandomStreams st, double share, Set<String> sampled) {
-        RandomStreams.Stream pick = st.stream("site.codes.sample"), s = st.stream("site.activations");
+        RandomStreams.Stream pick = st.stream("site.codes.sample");
         Map<Integer, Integer> cityIdx = new HashMap<>();
         for (int i = 0; i < cities.size(); i++) cityIdx.put(cities.id[i], i);
         List<Plan> out = new ArrayList<>();
@@ -97,11 +97,11 @@ final class Activations {
             long key = RandomStreams.fnv64(c.code());
             if (!pick.at(key).chance(share)) continue;
             sampled.add(c.code());
-            Rng r = s.at(key);
+            Rng r = MovieCodes.rng(c.code());
             int k = c.kind();
             double buyerDraw = r.nextDouble(), actDraw = r.nextDouble(), lateDraw = r.nextDouble(), tryDraw = r.nextDouble(),
                     seamDraw = r.nextDouble(), movedDraw = r.nextDouble(), giftCityDraw = r.nextDouble();
-            boolean buyer = buyerDraw < P_BUYER[k];
+            boolean buyer = MovieCodes.buyerDraw(k, buyerDraw);
             Plan p = new Plan();
             p.code = c;
             if (actDraw < P_ACT[k]) {
@@ -159,7 +159,7 @@ final class Activations {
         Set<Integer> used = new HashSet<>();
         for (Plan p : out) {
             int age = SiteRules.mskDate(p.regAt).getYear() - p.birthYear;
-            if (p.buyer && (p.code.b2b() || age < 16 || age > 75 || !used.add(p.code.customer()))) p.buyer = false;
+            if (p.buyer && (!MovieCodes.buyerMay(p.code.b2b(), age) || !used.add(p.code.customer()))) p.buyer = false;
             if (!p.buyer) {
                 p.gender = -1;
                 p.moved = false;

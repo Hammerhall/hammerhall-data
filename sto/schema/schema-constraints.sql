@@ -34,6 +34,14 @@ ALTER TABLE activation_codes ADD CONSTRAINT activation_codes_pkey PRIMARY KEY (i
 ALTER TABLE reviews ADD CONSTRAINT reviews_pkey PRIMARY KEY (id);
 ALTER TABLE sessions ADD CONSTRAINT sessions_pkey PRIMARY KEY (id);
 ALTER TABLE session_events ADD CONSTRAINT session_events_pkey PRIMARY KEY (session_id, seq);
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_pkey PRIMARY KEY (id);
+ALTER TABLE search_impressions ADD CONSTRAINT search_impressions_pkey PRIMARY KEY (query_id, position);
+ALTER TABLE search_clicks ADD CONSTRAINT search_clicks_pkey PRIMARY KEY (query_id, position);
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_pkey PRIMARY KEY (id);
+ALTER TABLE review_answers ADD CONSTRAINT review_answers_pkey PRIMARY KEY (review_id);
+ALTER TABLE review_votes ADD CONSTRAINT review_votes_pkey PRIMARY KEY (review_id, customer_id);
+ALTER TABLE product_questions ADD CONSTRAINT product_questions_pkey PRIMARY KEY (id);
+ALTER TABLE product_answers ADD CONSTRAINT product_answers_pkey PRIMARY KEY (question_id, seq);
 
 -- уникальность
 ALTER TABLE brands ADD CONSTRAINT brands_name_key UNIQUE (name);
@@ -46,6 +54,7 @@ ALTER TABLE storage_cells ADD CONSTRAINT storage_cells_warehouse_id_code_key UNI
 ALTER TABLE suppliers ADD CONSTRAINT suppliers_name_ru_key UNIQUE (name_ru);
 ALTER TABLE payments ADD CONSTRAINT payments_order_id_seq_key UNIQUE (order_id, seq);
 ALTER TABLE activation_codes ADD CONSTRAINT activation_codes_code_key UNIQUE (code);
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_review_id_key UNIQUE (review_id);
 
 -- допустимые значения и проверки
 ALTER TABLE categories ADD CONSTRAINT categories_level_check CHECK (level BETWEEN 1 AND 6);
@@ -101,6 +110,30 @@ ALTER TABLE reviews ADD CONSTRAINT reviews_score_check CHECK (score BETWEEN 1 AN
 ALTER TABLE sessions ADD CONSTRAINT sessions_device_check CHECK (device IN ('desktop', 'mobile_web', 'tablet', 'app'));
 ALTER TABLE sessions ADD CONSTRAINT sessions_source_check CHECK (source IN ('direct', 'search', 'ads', 'social', 'email', 'push', 'referral'));
 ALTER TABLE session_events ADD CONSTRAINT session_events_kind_check CHECK (kind IN ('view', 'search', 'add_to_cart', 'remove_from_cart', 'checkout', 'payment'));
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_platform_check CHECK (platform IN ('desktop', 'mobile_web', 'tablet', 'app'));
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_client_check CHECK (client IN ('browser_desktop', 'browser_mobile', 'app_android', 'app_ios', 'script'));
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_correction_check CHECK (correction IN ('none', 'typo', 'layout', 'translit'));
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_sort_check CHECK (sort IN ('relevance', 'price_asc', 'price_desc', 'new'));
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_ab_bucket_check CHECK (ab_bucket IN ('a', 'b'));
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_refines_check CHECK (refines_id IS NULL OR refines_id < id);
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_event_check CHECK (event_seq IS NULL OR session_id IS NOT NULL);
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_shown_check CHECK (shown >= 0 AND shown <= found AND page >= 1);
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_channel_check CHECK (channel IN ('web', 'app', 'email'));
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_status_check CHECK (status IN ('published', 'rejected', 'pending', 'withdrawn'));
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_reason_check CHECK (reason IN ('no_purchase', 'spam_links', 'profanity', 'personal_data', 'off_topic', 'duplicate', 'suspicious_device'));
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_moderated_by_check CHECK (moderated_by IN ('auto', 'human'));
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_score_check CHECK (score BETWEEN 1 AND 5);
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_published_check CHECK ((status = 'published') = (review_id IS NOT NULL));
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_rejected_reason_check CHECK ((status = 'rejected') = (reason IS NOT NULL));
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_moderated_check CHECK ((moderated_at IS NULL) = (moderated_by IS NULL) AND (moderated_at IS NULL) = (status IN ('pending', 'withdrawn')) AND (moderated_at IS NULL OR moderated_at >= submitted_at));
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_buyers_only_check CHECK (status <> 'published' OR order_id IS NOT NULL);
+ALTER TABLE review_answers ADD CONSTRAINT review_answers_author_check CHECK (author IN ('shop', 'seller'));
+ALTER TABLE review_answers ADD CONSTRAINT review_answers_seller_check CHECK ((author = 'seller') = (seller_id IS NOT NULL));
+ALTER TABLE product_questions ADD CONSTRAINT product_questions_topic_check CHECK (topic IN ('spec', 'warranty', 'compatibility', 'usage', 'delivery'));
+ALTER TABLE product_questions ADD CONSTRAINT product_questions_status_check CHECK (status IN ('published', 'rejected', 'pending'));
+ALTER TABLE product_questions ADD CONSTRAINT product_questions_spec_check CHECK ((topic = 'spec') = (spec_key IS NOT NULL));
+ALTER TABLE product_answers ADD CONSTRAINT product_answers_author_check CHECK (author IN ('shop', 'seller', 'buyer'));
+ALTER TABLE product_answers ADD CONSTRAINT product_answers_author_ref_check CHECK ((author = 'seller') = (seller_id IS NOT NULL) AND (author = 'buyer') = (customer_id IS NOT NULL));
 
 -- внешние ключи
 ALTER TABLE categories ADD CONSTRAINT categories_parent_id_fkey FOREIGN KEY (parent_id) REFERENCES categories (id);
@@ -163,6 +196,29 @@ ALTER TABLE sessions ADD CONSTRAINT sessions_customer_id_fkey FOREIGN KEY (custo
 ALTER TABLE sessions ADD CONSTRAINT sessions_city_id_fkey FOREIGN KEY (city_id) REFERENCES cities (id);
 ALTER TABLE session_events ADD CONSTRAINT session_events_session_id_fkey FOREIGN KEY (session_id) REFERENCES sessions (id);
 ALTER TABLE session_events ADD CONSTRAINT session_events_product_id_fkey FOREIGN KEY (product_id) REFERENCES products (id);
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES customers (id);
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_session_id_fkey FOREIGN KEY (session_id) REFERENCES sessions (id);
+ALTER TABLE search_queries ADD CONSTRAINT search_queries_refines_id_fkey FOREIGN KEY (refines_id) REFERENCES search_queries (id);
+ALTER TABLE search_impressions ADD CONSTRAINT search_impressions_query_id_fkey FOREIGN KEY (query_id) REFERENCES search_queries (id);
+ALTER TABLE search_impressions ADD CONSTRAINT search_impressions_product_id_fkey FOREIGN KEY (product_id) REFERENCES products (id);
+ALTER TABLE search_impressions ADD CONSTRAINT search_impressions_offer_id_fkey FOREIGN KEY (offer_id) REFERENCES offers (id);
+ALTER TABLE search_clicks ADD CONSTRAINT search_clicks_product_id_fkey FOREIGN KEY (product_id) REFERENCES products (id);
+ALTER TABLE search_clicks ADD CONSTRAINT search_clicks_order_id_fkey FOREIGN KEY (order_id) REFERENCES orders (id);
+ALTER TABLE search_clicks ADD CONSTRAINT search_clicks_query_id_position_fkey FOREIGN KEY (query_id, position) REFERENCES search_impressions (query_id, position);
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES customers (id);
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_product_id_fkey FOREIGN KEY (product_id) REFERENCES products (id);
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_order_id_fkey FOREIGN KEY (order_id) REFERENCES orders (id);
+ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_review_id_fkey FOREIGN KEY (review_id) REFERENCES reviews (id);
+ALTER TABLE review_answers ADD CONSTRAINT review_answers_review_id_fkey FOREIGN KEY (review_id) REFERENCES reviews (id);
+ALTER TABLE review_answers ADD CONSTRAINT review_answers_seller_id_fkey FOREIGN KEY (seller_id) REFERENCES sellers (id);
+ALTER TABLE review_votes ADD CONSTRAINT review_votes_review_id_fkey FOREIGN KEY (review_id) REFERENCES reviews (id);
+ALTER TABLE review_votes ADD CONSTRAINT review_votes_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES customers (id);
+ALTER TABLE product_questions ADD CONSTRAINT product_questions_product_id_fkey FOREIGN KEY (product_id) REFERENCES products (id);
+ALTER TABLE product_questions ADD CONSTRAINT product_questions_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES customers (id);
+ALTER TABLE product_questions ADD CONSTRAINT product_questions_spec_key_fkey FOREIGN KEY (spec_key) REFERENCES spec_keys (key);
+ALTER TABLE product_answers ADD CONSTRAINT product_answers_question_id_fkey FOREIGN KEY (question_id) REFERENCES product_questions (id);
+ALTER TABLE product_answers ADD CONSTRAINT product_answers_seller_id_fkey FOREIGN KEY (seller_id) REFERENCES sellers (id);
+ALTER TABLE product_answers ADD CONSTRAINT product_answers_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES customers (id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX categories_parent_id_idx ON categories (parent_id);
@@ -229,3 +285,23 @@ CREATE INDEX sessions_customer_id_idx ON sessions (customer_id);
 CREATE INDEX sessions_city_id_idx ON sessions (city_id);
 CREATE INDEX sessions_started_at_idx ON sessions (started_at);
 CREATE INDEX session_events_product_id_idx ON session_events (product_id);
+CREATE INDEX search_queries_customer_id_idx ON search_queries (customer_id);
+CREATE INDEX search_queries_session_id_idx ON search_queries (session_id);
+CREATE INDEX search_queries_refines_id_idx ON search_queries (refines_id);
+CREATE INDEX search_queries_at_idx ON search_queries (at);
+CREATE INDEX search_queries_session_id_event_seq_idx ON search_queries (session_id, event_seq);
+CREATE INDEX search_impressions_product_id_idx ON search_impressions (product_id);
+CREATE INDEX search_impressions_offer_id_idx ON search_impressions (offer_id);
+CREATE INDEX search_clicks_product_id_idx ON search_clicks (product_id);
+CREATE INDEX search_clicks_order_id_idx ON search_clicks (order_id);
+CREATE INDEX review_submissions_customer_id_idx ON review_submissions (customer_id);
+CREATE INDEX review_submissions_product_id_idx ON review_submissions (product_id);
+CREATE INDEX review_submissions_order_id_idx ON review_submissions (order_id);
+CREATE INDEX review_submissions_submitted_at_idx ON review_submissions (submitted_at);
+CREATE INDEX review_answers_seller_id_idx ON review_answers (seller_id);
+CREATE INDEX review_votes_customer_id_idx ON review_votes (customer_id);
+CREATE INDEX product_questions_product_id_idx ON product_questions (product_id);
+CREATE INDEX product_questions_customer_id_idx ON product_questions (customer_id);
+CREATE INDEX product_questions_spec_key_idx ON product_questions (spec_key);
+CREATE INDEX product_answers_seller_id_idx ON product_answers (seller_id);
+CREATE INDEX product_answers_customer_id_idx ON product_answers (customer_id);

@@ -70,6 +70,21 @@ public final class ClientLife {
         return Period.localDate(epochSecond, zone);
     }
 
+    /**
+     * Момент не раньше начала окна (полночь UTC первого дня): раньше — сдвинут вперёд на целые часы, минуты и секунды
+     * те же. Восточнее UTC+10 утро первого дня окна — ещё до его начала (Камчатка, UTC+12: 11:22 01.10.2025 — это
+     * 23:22 UTC 30.09), а события до начала окна движок не исполняет ({@link Exec}). Для событий, от которых зависят
+     * следующие (выдача кредита: id кредита и деньги на текущий счёт). Местный день сдвиг не меняет: начало окна у
+     * поясов восточнее UTC — уже первый день окна.
+     */
+    public long notBeforeStart(long at) {
+        return notBefore(at, ctx.period().startEpoch());
+    }
+
+    static long notBefore(long at, long start) {
+        return at >= start ? at : at + Math.ceilDiv(start - at, 3_600L) * 3_600L;
+    }
+
     /** Другой клиент профиля для перевода: того же банка или любого из {@code bankIds}; −1 — некому. */
     public int peer(Rng r, int... bankIds) {
         return directory.pick(r, client, bankIds);

@@ -1,0 +1,26 @@
+// crp-data-v1 — группа «Учёт»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh crp.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_ledger" {
+    label=<<B>Учёт</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "ledger_entries" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>ledger_entries</B><BR/>Проводки</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="user_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>user_id</TD></TR><TR><TD ALIGN="LEFT" PORT="asset"><FONT FACE="DejaVu Sans Mono">∗ </FONT>asset</TD></TR><TR><TD ALIGN="LEFT" PORT="at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>at</TD></TR><TR><TD ALIGN="LEFT" PORT="amount"><FONT FACE="DejaVu Sans Mono">∗ </FONT>amount</TD></TR><TR><TD ALIGN="LEFT" PORT="balance_after"><FONT FACE="DejaVu Sans Mono">∗ </FONT>balance_after</TD></TR><TR><TD ALIGN="LEFT" PORT="kind"><FONT FACE="DejaVu Sans Mono">∗ </FONT>kind</TD></TR><TR><TD ALIGN="LEFT" PORT="trades"><FONT FACE="DejaVu Sans Mono">○ </FONT>trades</TD></TR><TR><TD ALIGN="LEFT" PORT="deposit_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>deposit_id</TD></TR><TR><TD ALIGN="LEFT" PORT="withdrawal_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>withdrawal_id</TD></TR><TR><TD ALIGN="LEFT" PORT="p2p_order_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>p2p_order_id</TD></TR><TR><TD ALIGN="LEFT" PORT="fiat_transfer_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>fiat_transfer_id</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "reserves_daily" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>reserves_daily</B><BR/>Резервы</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="day"><FONT FACE="DejaVu Sans Mono"># </FONT>day</TD></TR><TR><TD ALIGN="LEFT" PORT="asset"><FONT FACE="DejaVu Sans Mono"># </FONT>asset</TD></TR><TR><TD ALIGN="LEFT" PORT="liabilities"><FONT FACE="DejaVu Sans Mono">∗ </FONT>liabilities</TD></TR><TR><TD ALIGN="LEFT" PORT="deposit_wallets"><FONT FACE="DejaVu Sans Mono">∗ </FONT>deposit_wallets</TD></TR><TR><TD ALIGN="LEFT" PORT="hot"><FONT FACE="DejaVu Sans Mono">∗ </FONT>hot</TD></TR><TR><TD ALIGN="LEFT" PORT="cold"><FONT FACE="DejaVu Sans Mono">∗ </FONT>cold</TD></TR><TR><TD ALIGN="LEFT" PORT="in_transit"><FONT FACE="DejaVu Sans Mono">∗ </FONT>in_transit</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "assets" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">assets<BR/>Активы</FONT></TD></TR></TABLE>>];
+  "users" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">users<BR/>Пользователи</FONT></TD></TR></TABLE>>];
+  "p2p_orders" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">p2p_orders<BR/>Сделки P2P</FONT></TD></TR></TABLE>>];
+  "fiat_transfers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">fiat_transfers<BR/>Рубли напрямую</FONT></TD></TR></TABLE>>];
+  "deposits" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">deposits<BR/>Депозиты</FONT></TD></TR></TABLE>>];
+  "withdrawals" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">withdrawals<BR/>Выводы</FONT></TD></TR></TABLE>>];
+  "users" -> "ledger_entries":"user_id";
+  "assets" -> "ledger_entries":"asset";
+  "deposits" -> "ledger_entries":"deposit_id" [style=dashed];
+  "withdrawals" -> "ledger_entries":"withdrawal_id" [style=dashed];
+  "p2p_orders" -> "ledger_entries":"p2p_order_id" [style=dashed];
+  "fiat_transfers" -> "ledger_entries":"fiat_transfer_id" [style=dashed];
+  "assets" -> "reserves_daily":"asset";
+}

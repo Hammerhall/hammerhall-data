@@ -683,3 +683,181 @@ COMMENT ON COLUMN session_events.at IS 'Момент (в TSV — секунды 
 COMMENT ON COLUMN session_events.kind IS 'Событие: view, search, add_to_cart, remove_from_cart, checkout, payment';
 COMMENT ON COLUMN session_events.product_id IS 'Товар';
 COMMENT ON COLUMN session_events.query IS 'Поисковый запрос';
+
+-- ======================================================================
+-- Поиск по сайту
+
+CREATE TABLE search_queries (
+    id          integer NOT NULL,
+    at          timestamptz NOT NULL,
+    visitor_id  bigint NOT NULL,
+    customer_id integer,
+    session_id  integer,
+    event_seq   integer,
+    platform    text NOT NULL,
+    client      text NOT NULL,
+    query_raw   text NOT NULL,
+    query_norm  text NOT NULL,
+    correction  text NOT NULL,
+    refines_id  integer,
+    page        smallint NOT NULL,
+    sort        text NOT NULL,
+    filters     smallint NOT NULL,
+    found       integer NOT NULL,
+    shown       smallint NOT NULL,
+    took_ms     integer NOT NULL,
+    engine      text NOT NULL,
+    ab_bucket   text NOT NULL
+);
+COMMENT ON TABLE search_queries IS 'Журнал сервера поиска: все запросы — и посетителей без согласия на аналитику, и ботов';
+COMMENT ON COLUMN search_queries.id IS 'Запрос (по моменту)';
+COMMENT ON COLUMN search_queries.at IS 'Момент (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN search_queries.visitor_id IS 'Посетитель: cookie браузера или установка приложения (стабилен на устройстве)';
+COMMENT ON COLUMN search_queries.customer_id IS 'Клиент; NULL — не вошёл';
+COMMENT ON COLUMN search_queries.session_id IS 'Сессия журнала аналитики; NULL — посетитель без согласия на аналитику или бот';
+COMMENT ON COLUMN search_queries.event_seq IS 'Событие search этой сессии; NULL — уточнение на странице выдачи (счётчик аналитики его не видит) или запрос без сессии';
+COMMENT ON COLUMN search_queries.platform IS 'Площадка: desktop, mobile_web, tablet, app';
+COMMENT ON COLUMN search_queries.client IS 'Класс клиента по User-Agent: browser_desktop, browser_mobile, app_android, app_ios, script';
+COMMENT ON COLUMN search_queries.query_raw IS 'Запрос как набран';
+COMMENT ON COLUMN search_queries.query_norm IS 'Запрос после нормализации (нижний регистр, «ё» → «е») и исправления';
+COMMENT ON COLUMN search_queries.correction IS 'Что исправил движок: none, typo, layout, translit';
+COMMENT ON COLUMN search_queries.refines_id IS 'Какой запрос уточняет (тот же посетитель, раньше)';
+COMMENT ON COLUMN search_queries.page IS 'Страница выдачи: 1, 2, …';
+COMMENT ON COLUMN search_queries.sort IS 'Сортировка: relevance, price_asc, price_desc, new';
+COMMENT ON COLUMN search_queries.filters IS 'Фильтров выдачи выбрано';
+COMMENT ON COLUMN search_queries.found IS 'Найдено товаров';
+COMMENT ON COLUMN search_queries.shown IS 'Показано на первом экране страницы (строк в search_impressions)';
+COMMENT ON COLUMN search_queries.took_ms IS 'Время ответа сервера, мс';
+COMMENT ON COLUMN search_queries.engine IS 'Версия движка поиска';
+COMMENT ON COLUMN search_queries.ab_bucket IS 'Корзина эксперимента: b — верхние три позиции перемешаны: a, b';
+
+CREATE TABLE search_impressions (
+    query_id   integer NOT NULL,
+    position   smallint NOT NULL,
+    product_id integer NOT NULL,
+    offer_id   integer,
+    is_ad      boolean NOT NULL
+);
+COMMENT ON TABLE search_impressions IS 'Первый экран выдачи: до 6 позиций у телефона и приложения, до 8 у планшета, до 12 у компьютера';
+COMMENT ON COLUMN search_impressions.query_id IS 'Запрос';
+COMMENT ON COLUMN search_impressions.position IS 'Позиция на экране: 1, 2, …';
+COMMENT ON COLUMN search_impressions.product_id IS 'Товар';
+COMMENT ON COLUMN search_impressions.offer_id IS 'Предложение продавца в карточке; NULL — товар магазина или продавцов сейчас нет';
+COMMENT ON COLUMN search_impressions.is_ad IS 'Реклама продавца (оплаченное место)';
+
+CREATE TABLE search_clicks (
+    query_id      integer NOT NULL,
+    position      smallint NOT NULL,
+    product_id    integer NOT NULL,
+    clicked_at    timestamptz NOT NULL,
+    view_seq      integer,
+    added_to_cart boolean NOT NULL,
+    order_id      integer
+);
+COMMENT ON TABLE search_clicks IS 'Клики по выдаче: товар с первого экрана, переход в карточку';
+COMMENT ON COLUMN search_clicks.query_id IS 'Запрос';
+COMMENT ON COLUMN search_clicks.position IS 'Позиция на экране';
+COMMENT ON COLUMN search_clicks.product_id IS 'Товар';
+COMMENT ON COLUMN search_clicks.clicked_at IS 'Момент клика (у согласившихся — момент события view) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN search_clicks.view_seq IS 'Событие view той же сессии (у запросов из журнала аналитики)';
+COMMENT ON COLUMN search_clicks.added_to_cart IS 'Товар положили в корзину после клика';
+COMMENT ON COLUMN search_clicks.order_id IS 'Заказ с этим товаром, пришедший из поиска';
+
+-- ======================================================================
+-- Отзывы и вопросы
+
+CREATE TABLE review_submissions (
+    id           integer NOT NULL,
+    customer_id  integer NOT NULL,
+    product_id   integer NOT NULL,
+    order_id     integer,
+    review_id    integer,
+    submitted_at timestamptz NOT NULL,
+    score        smallint NOT NULL,
+    text         text,
+    device_fp    bigint NOT NULL,
+    channel      text NOT NULL,
+    status       text NOT NULL,
+    reason       text,
+    moderated_at timestamptz,
+    moderated_by text
+);
+COMMENT ON TABLE review_submissions IS 'Всё поданное в отзывы: опубликованное (reviews) и отклонённое модерацией, в очереди, отозванное';
+COMMENT ON COLUMN review_submissions.id IS 'Подача (по моменту)';
+COMMENT ON COLUMN review_submissions.customer_id IS 'Автор';
+COMMENT ON COLUMN review_submissions.product_id IS 'Товар';
+COMMENT ON COLUMN review_submissions.order_id IS 'Заказ с этим товаром; NULL — автор товар не покупал';
+COMMENT ON COLUMN review_submissions.review_id IS 'Опубликованный отзыв';
+COMMENT ON COLUMN review_submissions.submitted_at IS 'Подан (у опубликованных — reviews.created_at) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN review_submissions.score IS 'Оценка 1–5';
+COMMENT ON COLUMN review_submissions.text IS 'Текст — только у неопубликованных (у опубликованных — в reviews); ссылки и телефоны скрыты модерацией: [ссылка], [телефон]';
+COMMENT ON COLUMN review_submissions.device_fp IS 'Отпечаток устройства';
+COMMENT ON COLUMN review_submissions.channel IS 'Откуда подан: сайт, приложение, ссылка из письма после получения: web, app, email';
+COMMENT ON COLUMN review_submissions.status IS 'Статус на «сейчас»: published, rejected, pending, withdrawn';
+COMMENT ON COLUMN review_submissions.reason IS 'Причина отклонения: no_purchase, spam_links, profanity, personal_data, off_topic, duplicate, suspicious_device';
+COMMENT ON COLUMN review_submissions.moderated_at IS 'Промодерирован; NULL — ещё в очереди или отозван (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN review_submissions.moderated_by IS 'Кем: правила (секунды) или модератор (часы): auto, human';
+
+CREATE TABLE review_answers (
+    review_id   integer NOT NULL,
+    answered_at timestamptz NOT NULL,
+    author      text NOT NULL,
+    seller_id   integer,
+    text        text NOT NULL
+);
+COMMENT ON TABLE review_answers IS 'Ответы на отзывы: магазин (свой товар) или продавец строки заказа';
+COMMENT ON COLUMN review_answers.review_id IS 'Отзыв';
+COMMENT ON COLUMN review_answers.answered_at IS 'Момент — reviews.answered_at (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN review_answers.author IS 'Кто ответил: shop, seller';
+COMMENT ON COLUMN review_answers.seller_id IS 'Продавец (у author = seller)';
+COMMENT ON COLUMN review_answers.text IS 'Текст ответа';
+
+CREATE TABLE review_votes (
+    review_id   integer NOT NULL,
+    customer_id integer NOT NULL,
+    voted_at    timestamptz NOT NULL,
+    helpful     boolean NOT NULL
+);
+COMMENT ON TABLE review_votes IS 'Голоса «полезно / бесполезно» за отзывы: не автора, после публикации';
+COMMENT ON COLUMN review_votes.review_id IS 'Отзыв';
+COMMENT ON COLUMN review_votes.customer_id IS 'Голосующий';
+COMMENT ON COLUMN review_votes.voted_at IS 'Момент (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN review_votes.helpful IS 'Полезно (t) или нет (f)';
+
+CREATE TABLE product_questions (
+    id          integer NOT NULL,
+    product_id  integer NOT NULL,
+    customer_id integer NOT NULL,
+    asked_at    timestamptz NOT NULL,
+    topic       text NOT NULL,
+    spec_key    text,
+    text        text NOT NULL,
+    status      text NOT NULL
+);
+COMMENT ON TABLE product_questions IS 'Вопросы о товаре в карточке';
+COMMENT ON COLUMN product_questions.id IS 'Вопрос (по моменту)';
+COMMENT ON COLUMN product_questions.product_id IS 'Товар';
+COMMENT ON COLUMN product_questions.customer_id IS 'Кто спросил';
+COMMENT ON COLUMN product_questions.asked_at IS 'Момент (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN product_questions.topic IS 'О чём: spec, warranty, compatibility, usage, delivery';
+COMMENT ON COLUMN product_questions.spec_key IS 'Характеристика, о которой вопрос (topic = spec)';
+COMMENT ON COLUMN product_questions.text IS 'Текст вопроса';
+COMMENT ON COLUMN product_questions.status IS 'Статус на «сейчас»: published, rejected, pending';
+
+CREATE TABLE product_answers (
+    question_id integer NOT NULL,
+    seq         smallint NOT NULL,
+    answered_at timestamptz NOT NULL,
+    author      text NOT NULL,
+    seller_id   integer,
+    customer_id integer,
+    text        text NOT NULL
+);
+COMMENT ON TABLE product_answers IS 'Ответы на вопросы: магазин (свой товар), продавец предложения или покупатель, получивший товар';
+COMMENT ON COLUMN product_answers.question_id IS 'Вопрос';
+COMMENT ON COLUMN product_answers.seq IS 'Номер ответа по времени: 1, 2, …';
+COMMENT ON COLUMN product_answers.answered_at IS 'Момент (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN product_answers.author IS 'Кто ответил: shop, seller, buyer';
+COMMENT ON COLUMN product_answers.seller_id IS 'Продавец (у author = seller)';
+COMMENT ON COLUMN product_answers.customer_id IS 'Покупатель (у author = buyer)';
+COMMENT ON COLUMN product_answers.text IS 'Текст ответа';

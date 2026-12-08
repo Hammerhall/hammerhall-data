@@ -1,0 +1,80 @@
+// net-data-v1 — карта схемы: таблицы по группам без полей, связи между таблицами (одна на пару; в справочные группы — не рисуются).
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh net.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_world" {
+    label=<<B>Мир</B><BR/><FONT POINT-SIZE="10">справочник: связи с ним — на картинках групп</FONT>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "tenants" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>tenants</B><BR/>Клиенты провайдера</TD></TR></TABLE>>];
+    "teams" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>teams</B><BR/>Команды</TD></TR></TABLE>>];
+    "engineers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>engineers</B><BR/>Инженеры</TD></TR></TABLE>>];
+    "sites" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>sites</B><BR/>Площадки</TD></TR></TABLE>>];
+    "isps" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>isps</B><BR/>Операторы</TD></TR></TABLE>>];
+    "subnets" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>subnets</B><BR/>Префиксы</TD></TR></TABLE>>];
+    "hosts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>hosts</B><BR/>Узлы</TD></TR></TABLE>>];
+    "services" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>services</B><BR/>Сервисы</TD></TR></TABLE>>];
+    "service_deps" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>service_deps</B><BR/>Зависимости сервисов</TD></TR></TABLE>>];
+    "routes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>routes</B><BR/>Маршруты</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_rules" {
+    label=<<B>Правила и дежурства</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "slos" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>slos</B><BR/>Цели SLO</TD></TR></TABLE>>];
+    "alert_rules" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>alert_rules</B><BR/>Правила тревог</TD></TR></TABLE>>];
+    "certificates" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>certificates</B><BR/>Сертификаты</TD></TR></TABLE>>];
+    "oncall_shifts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>oncall_shifts</B><BR/>Дежурства</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_change" {
+    label=<<B>Изменения</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "deploys" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>deploys</B><BR/>Выкатки</TD></TR></TABLE>>];
+    "changes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>changes</B><BR/>Изменения</TD></TR></TABLE>>];
+    "pods" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>pods</B><BR/>Поды</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_metrics" {
+    label=<<B>Метрики и опросы</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "host_metrics" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>host_metrics</B><BR/>Узлы по часам</TD></TR></TABLE>>];
+    "host_metrics_1m" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>host_metrics_1m</B><BR/>Узлы по минутам</TD></TR></TABLE>>];
+    "service_metrics" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>service_metrics</B><BR/>Сервисы по часам</TD></TR></TABLE>>];
+    "service_metrics_1m" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>service_metrics_1m</B><BR/>Сервисы по минутам</TD></TR></TABLE>>];
+    "pop_metrics" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>pop_metrics</B><BR/>Точки CDN по часам</TD></TR></TABLE>>];
+    "probes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>probes</B><BR/>Опросы</TD></TR></TABLE>>];
+    "probe_hourly" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>probe_hourly</B><BR/>Опросы по часам</TD></TR></TABLE>>];
+    "probe_attempts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>probe_attempts</B><BR/>Попытки опросов</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_traffic" {
+    label=<<B>Трафик и журналы</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "http_requests" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>http_requests</B><BR/>Запросы на краю</TD></TR></TABLE>>];
+    "playback_sessions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>playback_sessions</B><BR/>Сессии видео</TD></TR></TABLE>>];
+    "cdn_trace" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cdn_trace</B><BR/>Трасса точки</TD></TR></TABLE>>];
+    "log_lines" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>log_lines</B><BR/>Строки журналов</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_response" {
+    label=<<B>Тревоги и инциденты</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "alerts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>alerts</B><BR/>Тревоги</TD></TR></TABLE>>];
+    "notifications" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>notifications</B><BR/>Вызовы</TD></TR></TABLE>>];
+    "incidents" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>incidents</B><BR/>Инциденты</TD></TR></TABLE>>];
+    "incident_services" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>incident_services</B><BR/>Задетые сервисы</TD></TR></TABLE>>];
+    "incident_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>incident_events</B><BR/>Хронология</TD></TR></TABLE>>];
+    "action_items" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>action_items</B><BR/>Пункты разбора</TD></TR></TABLE>>];
+  }
+  "slos" -> "alert_rules" [style=dashed];
+  "deploys" -> "pods" [style=dashed];
+  "probes" -> "probe_attempts";
+  "playback_sessions" -> "cdn_trace";
+  "http_requests" -> "log_lines" [style=dashed];
+  "alert_rules" -> "alerts";
+  "certificates" -> "alerts" [style=dashed];
+  "alerts" -> "notifications";
+  "alerts" -> "incidents" [style=dashed];
+  "deploys" -> "incidents" [style=dashed];
+  "changes" -> "incidents" [style=dashed];
+  "incidents" -> "incident_services";
+  "incidents" -> "incident_events";
+  "incidents" -> "action_items";
+}

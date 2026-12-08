@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "mov-data-v1",
-  "generator": "mov-gen 0.1.0",
+  "generator": "mov-gen 0.2.0",
   "seed": 20261123,
   "profile": "medium",
   "scale": "0.1",
@@ -16,7 +16,8 @@
   },
   "modules": [
    "cinema",
-   "site"
+   "site",
+   "player"
   ],
   "inputs": [
    {
@@ -39,7 +40,7 @@
     "release": "sto-data-v1",
     "license": "MIT, via sto-data-v1",
     "rows": 44184,
-    "sha256_tsv": "1cf20144df1e7dd11598ad5e336822f64b04258b789571692d7103ef689dd6e5"
+    "sha256_tsv": "9496844e265692d63bfdadd8491c50a0c6d3581c131364020448f528dee94a6a"
    },
    {
     "name": "customers.tsv.gz",
@@ -150,6 +151,11 @@
    "texts": "SiteTextsRu",
    "store_codes_of_profile": 2563,
    "activations": 2486
+  },
+  "player": {
+   "kind": "synthetic player telemetry of every view: sessions, events, heartbeats; app versions, CDN edges",
+   "heartbeat_every_s": 60,
+   "cdn_edges": 30
   },
   "format": {
    "encoding": "UTF-8",
@@ -365,8 +371,8 @@
    "name": "originals.tsv.gz",
    "table": "originals",
    "rows": 14,
-   "sha256_tsv": "30d3eaa72af6cffcdbae78ade9528165815bd4322c67fb97d8cec35b265c1cd8",
-   "sha256_gz_reference": "3acea3ec89f99fb2143fb5e67971dc8b74a6bba9e7fab3f8919f6baf30892e44"
+   "sha256_tsv": "d6edb9e0242a9fcd98b530c852591d6aa18c8dfc87bfeb88b394667433f5e742",
+   "sha256_gz_reference": "90e62acd5b6024275bc0f1bda2ee4ce72fa760cae30fadd49a78a834dedc356b"
   },
   {
    "name": "original_episodes.tsv.gz",
@@ -386,8 +392,8 @@
    "name": "shoot_blocks.tsv.gz",
    "table": "shoot_blocks",
    "rows": 51,
-   "sha256_tsv": "e0fd58e9bad0428f660b4c7a9aeb2e8ed3fe48ad66092ad2c399a179e8ddbc84",
-   "sha256_gz_reference": "969d6c220e0cc0600ae5e08b75865112aea3d05489e8914d58d59434a7c0cbd7"
+   "sha256_tsv": "de483154cc0e74295d8511e87e2655cf4631a82a9574cd45ac2136937188fa28",
+   "sha256_gz_reference": "c10244d7a6728247ba9439fd5cbb2f321d4efe9a6c9dfe9dc2aada7a5f63186e"
   },
   {
    "name": "production_trips.tsv.gz",
@@ -521,6 +527,55 @@
    "rows": 21755,
    "sha256_tsv": "61e64619035f8f1d0fcf2f981c4d7930690324bf3073d87aa174c15a05e3d365",
    "sha256_gz_reference": "07c02a1dbaf9a757c3985197c08593e0d10f10a84e3598cb29a05329e38e399c"
+  },
+  {
+   "name": "app_versions.tsv.gz",
+   "table": "app_versions",
+   "rows": 223,
+   "sha256_tsv": "84399833325744c0e54ec54623e28da320db47d1686fffa5ef1f277c7e5c3683",
+   "sha256_gz_reference": "22e4e263fec72bdd3a2003b3152328782ae6fd389ede2147a6cd7df2d4c44abe"
+  },
+  {
+   "name": "renditions.tsv.gz",
+   "table": "renditions",
+   "rows": 13,
+   "sha256_tsv": "346e0fdb571833800824552d5e4f77e0d7bec7ceb8b183565d8474f64347a97d",
+   "sha256_gz_reference": "a7cf4015fe9ad5b820b8c64102eb122712ab09ea3209a420cc274d5459472bab"
+  },
+  {
+   "name": "cdn_edges.tsv.gz",
+   "table": "cdn_edges",
+   "rows": 30,
+   "sha256_tsv": "8a8e6caa0249deb3fe45aa33d84020c18ba0a9c98d22563f4ca25bea9020b737",
+   "sha256_gz_reference": "36f138d59b7f83a8393b8d406e9b41ff40a47177270b89e629294b5f8ef8df0d"
+  },
+  {
+   "name": "device_apps.tsv.gz",
+   "table": "device_apps",
+   "rows": 171025,
+   "sha256_tsv": "7f1a72140196c29cc7a57cfd543330041d9440ba9003cbd68f1e8b933f590c32",
+   "sha256_gz_reference": "6b2269b5d6d6b3d4272a671b5e15902912b7778a13eeabaf3db074708464bd20"
+  },
+  {
+   "name": "player_sessions.tsv.gz",
+   "table": "player_sessions",
+   "rows": 167287,
+   "sha256_tsv": "e9241194302e0b32de8946a71077ecf665bb3b4536cc5c12bda39298a04f80dc",
+   "sha256_gz_reference": "425fe42d25ea32bd9d8a020baa2388d0b7313a131a0b430ae6bd16195fcc49cf"
+  },
+  {
+   "name": "player_events.tsv.gz",
+   "table": "player_events",
+   "rows": 3821816,
+   "sha256_tsv": "a580a4f4d8c17a139162dcad4964076427c9f60972e5fa38f430517fd1155906",
+   "sha256_gz_reference": "a685b98f599e214966f4bae2d2e685f5bfc17710c2c36fa8a33f828e1346c54e"
+  },
+  {
+   "name": "player_heartbeats.tsv.gz",
+   "table": "player_heartbeats",
+   "rows": 14545565,
+   "sha256_tsv": "c643b934c286f113939751039fa1898e7160520c479818fad9db018464121e8b",
+   "sha256_gz_reference": "43c9e04a5b8bad010d8c5524e750853b55e15d9337f390b806c2eafedf752c18"
   }
  ],
  "texts": [
@@ -530,23 +585,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "c6527dae2cee460087922577e4b97afcbc1953ccb9665a709a6bd69ea15a7f90"
+   "sha256": "2c336548491b306aeb5db467e959f54b4877f3f6d0c2c7e7565adc6feb380161"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "0ac5cc0666028922159da3ac7ffdbaa397a14c835f5053a19e0b5ac386e72c10"
+   "sha256": "87efebe4dffbd410777fd5a2c9fff93610c75f1acaeb6c0cfa511c905173baf3"
   },
   {
    "name": "schema.mmd",
-   "sha256": "526237e29f902636f187dc5f76ef6eb1ff8dd5f5b9403993aa03886500eadf60"
+   "sha256": "f2684205a553d16daf7917c6230f262b0a1c9f99e6cb2cbd9452d1ee8b29e290"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "fa6ab5dd0ff64de12930771b0bfdc178c7a33581a7b7ee73b6db362b9bc4e711"
+   "sha256": "bd2584af2ef8872b913619cb2efd87f612b385e2589c5a93fb675a09710c950d"
   },
   {
    "name": "schema.svg",
-   "sha256": "32a003aa75569ed5c046d8eff7effc74fc795be5bda39fcb4f17e9cd5ea126b4"
+   "sha256": "9e0a8ecdf8a63efdacc884cdd38ee6ab81a7454e07d6d8c48ddd731eb2fef640"
   },
   {
    "name": "schema-cinema.svg",
@@ -583,6 +638,14 @@
   {
    "name": "schema-community.svg",
    "sha256": "1eeefb11ad2eebd8a32ddf7cfc9e79f307abf58a7419cf4b29b6f0e0414840b7"
+  },
+  {
+   "name": "schema-delivery.svg",
+   "sha256": "8c728e03e637fe5d5d78062f71fc82f418fc4dffd025a01626f4f5f00623a7f8"
+  },
+  {
+   "name": "schema-player.svg",
+   "sha256": "267460bd6d30f232e55c2173da4c085b35dbf56192c2e7e79b39114543d6cc76"
   }
  ],
  "reference_only": [
@@ -1483,6 +1546,206 @@
    "column": "position",
    "scale": 0,
    "value": "40"
+  },
+  {
+   "table": "app_versions",
+   "op": "nulls",
+   "column": "withdrawn_at",
+   "value": 221
+  },
+  {
+   "table": "app_versions",
+   "op": "count_eq",
+   "column": "platform",
+   "arg": "web",
+   "value": 44
+  },
+  {
+   "table": "cdn_edges",
+   "op": "nulls",
+   "column": "closed_at",
+   "value": 29
+  },
+  {
+   "table": "cdn_edges",
+   "op": "sum",
+   "column": "capacity_gbps",
+   "scale": 0,
+   "value": "3960"
+  },
+  {
+   "table": "device_apps",
+   "op": "max",
+   "column": "installed_at",
+   "scale": 0,
+   "value": "1819755874"
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "view_id",
+   "value": 14584
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "movie_id",
+   "value": 16995
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "original_id",
+   "value": 150292
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "episode_no",
+   "value": 152697
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "startup_ms",
+   "value": 14584
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "ended_at",
+   "value": 5
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "end_reason",
+   "value": 5
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "end_position_s",
+   "value": 5
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "avg_kbps",
+   "value": 14584
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "top_quality",
+   "value": 14584
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "mb",
+   "value": 14584
+  },
+  {
+   "table": "player_sessions",
+   "op": "nulls",
+   "column": "error_code",
+   "value": 163487
+  },
+  {
+   "table": "player_sessions",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "failed",
+   "value": 2856
+  },
+  {
+   "table": "player_sessions",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "abandoned",
+   "value": 11728
+  },
+  {
+   "table": "player_sessions",
+   "op": "count_eq",
+   "column": "end_reason",
+   "arg": "error",
+   "value": 3800
+  },
+  {
+   "table": "player_sessions",
+   "op": "count_eq",
+   "column": "end_reason",
+   "arg": "still_watching",
+   "value": 1
+  },
+  {
+   "table": "player_sessions",
+   "op": "count_eq",
+   "column": "network",
+   "arg": "cellular",
+   "value": 16409
+  },
+  {
+   "table": "player_sessions",
+   "op": "sum",
+   "column": "play_s",
+   "scale": 0,
+   "value": "863534671"
+  },
+  {
+   "table": "player_sessions",
+   "op": "sum",
+   "column": "stall_ms",
+   "scale": 0,
+   "value": "3612963953"
+  },
+  {
+   "table": "player_sessions",
+   "op": "sum",
+   "column": "mb",
+   "scale": 0,
+   "value": "495981993"
+  },
+  {
+   "table": "player_events",
+   "op": "nulls",
+   "column": "rendition_id",
+   "value": 184727
+  },
+  {
+   "table": "player_events",
+   "op": "nulls",
+   "column": "value",
+   "value": 1389088
+  },
+  {
+   "table": "player_events",
+   "op": "nulls",
+   "column": "error_code",
+   "value": 3818002
+  },
+  {
+   "table": "player_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "skip_intro",
+   "value": 5597
+  },
+  {
+   "table": "player_events",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "seek",
+   "value": 278096
+  },
+  {
+   "table": "player_heartbeats",
+   "op": "sum",
+   "column": "stall_ms",
+   "scale": 0,
+   "value": "3616371558"
   }
  ]
 }

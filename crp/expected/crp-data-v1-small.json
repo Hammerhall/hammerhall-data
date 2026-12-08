@@ -1,0 +1,980 @@
+{
+ "version": "crp-data-v1",
+ "profile": "small",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "crp-data-v1",
+  "generator": "crp-gen 0.1.0",
+  "seed": 20261206,
+  "profile": "small",
+  "scale": "0.01",
+  "period": {
+   "from": "2025-10-01",
+   "to": "2027-10-30",
+   "now": "2027-09-01T00:00:00Z",
+   "business_timezone": "Europe/Moscow"
+  },
+  "modules": [
+   "world",
+   "people",
+   "exchange"
+  ],
+  "inputs": [
+   {
+    "name": "cities.tsv.gz",
+    "input": "cities",
+    "release": "wld-data-v1",
+    "rows": 138355,
+    "sha256_tsv": "1536ea827a88fca5692e974d3314bbe296b55a03d6ae692528e22e012e9e792f"
+   },
+   {
+    "name": "banks.tsv.gz",
+    "input": "bank_banks",
+    "release": "bnk-data-v1",
+    "rows": 14,
+    "sha256_tsv": "6b36700ce99f45ef8f0435303e5ce8dab71ea2d4bc719229ad999cdd53055f4c"
+   },
+   {
+    "name": "clients.tsv.gz",
+    "input": "bank_clients",
+    "release": "bnk-data-v1",
+    "rows": 446637,
+    "sha256_tsv": "184c977339998f7c15dc08ca5189ab8d40575bf41c7852e2b0697d715bcc900e"
+   },
+   {
+    "name": "accounts.tsv.gz",
+    "input": "bank_accounts",
+    "release": "bnk-data-v1",
+    "rows": 798043,
+    "sha256_tsv": "9aeeac649d6192f0595913862d06d4e9e0043d062f551a260134f948db77bb8e"
+   },
+   {
+    "name": "transfers.tsv.gz",
+    "input": "bank_transfers",
+    "release": "bnk-data-v1",
+    "rows": 38822104,
+    "sha256_tsv": "4849fd93e0deaa18a9bc72b3241a8184882dce6074b59712de89934c3c8acdc8"
+   },
+   {
+    "name": "fraud_checks.tsv.gz",
+    "input": "bank_fraud_checks",
+    "release": "bnk-data-v1",
+    "rows": 7297,
+    "sha256_tsv": "7e7e4b3c8d2de32145cccafbab012f8d99edc99acf6af445565af2d10b9adc92"
+   },
+   {
+    "name": "fx_rates.tsv.gz",
+    "input": "bank_fx_rates",
+    "release": "bnk-data-v1",
+    "rows": 7600,
+    "sha256_tsv": "ff04412cab2a4faed2d616726aa8e6713a51c8d985c69c553f43c2459db6fd85"
+   }
+  ],
+  "model": "synthetic exchange: index, chain and rules identical in all profiles; users and partner intensity scaled",
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0",
+   "decimal": "plain, no trailing zeros; amounts of coins — 8 digits, rubles — 2",
+   "money": "rubles, 2 digits",
+   "addresses_and_hashes": "deliberately not real: contain the word hammerhall, fail BTC and ETH validation"
+  }
+ },
+ "files": [
+  {
+   "name": "chains.tsv.gz",
+   "table": "chains",
+   "rows": 2,
+   "sha256_tsv": "4b556f586c2e5dbdf489677af6a3c410b4125345791bd0d68153cd513860c7a1",
+   "sha256_gz_reference": "0844eebfe11dbf121612a78d1952aba0041bd718b8af9114cfd964fa9227f3c4"
+  },
+  {
+   "name": "assets.tsv.gz",
+   "table": "assets",
+   "rows": 9,
+   "sha256_tsv": "9f80c1078eada3c1f2f6133769af9d920b8d0026e00388cb6d6e3d65b1a49e8d",
+   "sha256_gz_reference": "d0de763a481c34ace50b7b003f1c3a9111c7bf26f32b97c6d2d3bf4dbb0453b0"
+  },
+  {
+   "name": "markets.tsv.gz",
+   "table": "markets",
+   "rows": 12,
+   "sha256_tsv": "39af583ac549e091b3a3179a5075dc9869a720772b81ac7e4bd0d9e732c6dde2",
+   "sha256_gz_reference": "0672a3c218196f886bbec99de98af3f583bae1710f399934ddfb37dc8d5d7599"
+  },
+  {
+   "name": "fee_schedule.tsv.gz",
+   "table": "fee_schedule",
+   "rows": 14,
+   "sha256_tsv": "92b67303755c27b3577f241adf5da9ba3a25549d4072be349de1306c28386823",
+   "sha256_gz_reference": "74fe70af98c3e846b5142a7fcb4b5386989a5dc3750034d90e1700ed0ff632e3"
+  },
+  {
+   "name": "limits.tsv.gz",
+   "table": "limits",
+   "rows": 19,
+   "sha256_tsv": "4e19a032bce41b6da6c830e761cf06a1fb6ae6783957ffcfd57c90d14927e7c9",
+   "sha256_gz_reference": "f665f3fa5f924c2d2ab2d9ff3a23bd15a2d6fb7c698e340e1e714dac3dd9dcda"
+  },
+  {
+   "name": "withdraw_fees.tsv.gz",
+   "table": "withdraw_fees",
+   "rows": 817,
+   "sha256_tsv": "d6a3b49bc08a76ac9113def5656ace71bfc084b29ace9ecead3156915cf9fb1f",
+   "sha256_gz_reference": "700466b699c2d0fe219b486dca905a807dcd3d1122c8c3864b883bf76d6fc2b9"
+  },
+  {
+   "name": "index_prices.tsv.gz",
+   "table": "index_prices",
+   "rows": 1354464,
+   "sha256_tsv": "f08b8197371677ae91d7156147278ece69af49e3c9647abee9857ab46868c06c",
+   "sha256_gz_reference": "0e0119bd652e3e2cec843acd0462459c8b39900dcb519f49b792e96a7cb09582"
+  },
+  {
+   "name": "users.tsv.gz",
+   "table": "users",
+   "rows": 2773,
+   "sha256_tsv": "d370087949b3b0d044b98fbe531266ac40951ef1071b1294b5bfb08398a309e0",
+   "sha256_gz_reference": "97c07bbed672a5aed0db7ad71c13e32e42b4e7a222ae94be1eca22f4fe1f131c"
+  },
+  {
+   "name": "kyc_checks.tsv.gz",
+   "table": "kyc_checks",
+   "rows": 3572,
+   "sha256_tsv": "8c22b78152339518a8fcf59e6e37bb7bfec7fa46abe29f0f6e3be36d20552b92",
+   "sha256_gz_reference": "74b8d4444cd1563a5a6fa04c24b310e50705e1ff72729c3f4a90b27877fe7e5f"
+  },
+  {
+   "name": "bank_details.tsv.gz",
+   "table": "bank_details",
+   "rows": 6130,
+   "sha256_tsv": "b558a0a3c43991eef89aa179a77cc18bab5962b1dacde137dc5de634afc9f624",
+   "sha256_gz_reference": "1dfe228d9f06b581805ba6d2b08182e8ab86d1bf8a13e15078df51629c5cba07"
+  },
+  {
+   "name": "fee_tier_history.tsv.gz",
+   "table": "fee_tier_history",
+   "rows": 4960,
+   "sha256_tsv": "f0902ca759f31efcf01223aee03b2beda371b2aa29795c5ea8877cf695b6d2bd",
+   "sha256_gz_reference": "2a35d314219de3ee350c8a35a8b362b7ddfd7f8c680becf10adb95784496891c"
+  },
+  {
+   "name": "aml_alerts.tsv.gz",
+   "table": "aml_alerts",
+   "rows": 669,
+   "sha256_tsv": "f5d76510f18a273507d7afe65d71704c3934f01927d82d4764e7ec24921c599c",
+   "sha256_gz_reference": "04424b1b2300210f5e83f242659aed5e738da3e2b523835f723b374e3934680b"
+  },
+  {
+   "name": "orders.tsv.gz",
+   "table": "orders",
+   "rows": 2221214,
+   "sha256_tsv": "efa3a8eceeefa6f5a4aac3b4be395a3a27705f119b78d3d13af62fa8c769f907",
+   "sha256_gz_reference": "9a787b5954a1071c6bffac1cd1805798157ed0e1d8566c09e390786149427e42"
+  },
+  {
+   "name": "trades.tsv.gz",
+   "table": "trades",
+   "rows": 491510,
+   "sha256_tsv": "491c2e13dab1dec339673d11a935d36c50eeb3058dbdf814b8634138eda24333",
+   "sha256_gz_reference": "b5ad45f8d990917296c869295e644cb6bcfcea139fd3a5f8576d07df7d0d17b1"
+  },
+  {
+   "name": "book_snapshots.tsv.gz",
+   "table": "book_snapshots",
+   "rows": 2829949,
+   "sha256_tsv": "e7fc80dbbe65f52ef847ba90e6cd80ba6284af324945425e4ffe594f56008234",
+   "sha256_gz_reference": "46bc4940f02d20fcf9c14034a6a247c0f557fcd8bee8ef4836c3066fe68e0e19"
+  },
+  {
+   "name": "candles.tsv.gz",
+   "table": "candles",
+   "rows": 111670,
+   "sha256_tsv": "cdeb81b6a041d898f327d4bb50eec3c3a03df1fdef9d4678ce7fb32c59df82a1",
+   "sha256_gz_reference": "16cf8a50a5c0681b4a980abdc507dcb181f608e4ef60555f00a8f6e03895852c"
+  },
+  {
+   "name": "p2p_ads.tsv.gz",
+   "table": "p2p_ads",
+   "rows": 14417,
+   "sha256_tsv": "901c5f45e7c17a2262ba64115998046f0b8f1667903e3306e5ce2463d9cc1eb6",
+   "sha256_gz_reference": "e35d6dc5d046970165dcfa9bdff5c69bcd36b56d8319f45ff12cb9a264e1e60a"
+  },
+  {
+   "name": "p2p_orders.tsv.gz",
+   "table": "p2p_orders",
+   "rows": 20769,
+   "sha256_tsv": "1c85dbae565f865065d506d3f29c7e4c0c0db9cd1200ad58919e8f8f023caf7f",
+   "sha256_gz_reference": "36593497bb1efdbaad5cbab009cb1120f5f999689872563fd5ad79cdad51d27f"
+  },
+  {
+   "name": "fiat_transfers.tsv.gz",
+   "table": "fiat_transfers",
+   "rows": 7201,
+   "sha256_tsv": "f5a4d5cdfe04edbb3db6688dc51300a56bb708b45acb9c8b1b00d100502c6dcd",
+   "sha256_gz_reference": "92410f6ea6c92dae64940d5492565b6479ff26924a2e074884e9b90f8a79ea5a"
+  },
+  {
+   "name": "blocks.tsv.gz",
+   "table": "blocks",
+   "rows": 101481,
+   "sha256_tsv": "1cb803369cb08237bce4d91f87973af6b16dd68f4afda3608e615cfca712dbf7",
+   "sha256_gz_reference": "18578e09e39d9f305a8b5e9244f5c2e2fa19dfdb751fe4c08eb0f93c6af779c5"
+  },
+  {
+   "name": "block_seen.tsv.gz",
+   "table": "block_seen",
+   "rows": 405924,
+   "sha256_tsv": "ceb05f5039ea4adec15e56826d7662ab9bd176ed639fb765ebc038c506a6b636",
+   "sha256_gz_reference": "fa40dd78279f53518729d39ae0005bd88b4f1a4d2c0a211e4a1bc58db3209841"
+  },
+  {
+   "name": "addresses.tsv.gz",
+   "table": "addresses",
+   "rows": 5460,
+   "sha256_tsv": "37c5e82bebbf6b3bcd5614ae871b1eb55fdc62cb2cbac7f1a1fa918e58087327",
+   "sha256_gz_reference": "99e59ba6e11feeeb7f989d0ef698df68f1add5f567481c49c8ae3e45fa03c471"
+  },
+  {
+   "name": "deposits.tsv.gz",
+   "table": "deposits",
+   "rows": 13531,
+   "sha256_tsv": "602da37896be58e7c7c03e990ef2b228a5e813964f29e01b48dd4f5a2d7ae6d5",
+   "sha256_gz_reference": "da922f1aaeff1e9e894704a221a480dfed23bde8e5f5e70faaf48400dcc025c8"
+  },
+  {
+   "name": "withdrawals.tsv.gz",
+   "table": "withdrawals",
+   "rows": 10543,
+   "sha256_tsv": "2bfcc7a480989789d5d7d635b059f4b88cdeec9486c69c709a873ff3031bcd1a",
+   "sha256_gz_reference": "eba75d044701c0429fb5e06afb2e1f284389f39c189c1b75d2d27e222aa844cb"
+  },
+  {
+   "name": "custody_moves.tsv.gz",
+   "table": "custody_moves",
+   "rows": 9117,
+   "sha256_tsv": "a2df662df0e65fc2675eb023f207d5dba5e3153582795d0387b8698598552221",
+   "sha256_gz_reference": "6bb5f7b84d9cd98b310309c663f231248297536c8705350327df9202b58eac87"
+  },
+  {
+   "name": "ledger_entries.tsv.gz",
+   "table": "ledger_entries",
+   "rows": 368555,
+   "sha256_tsv": "e020c39cd992c55a80c46a689b2fe9ee6e5e952a961037b5a18ac6e77d25322c",
+   "sha256_gz_reference": "1e03c9f04f730a06ef02710de787766b8346eb457e01b840decd3a4335d97150"
+  },
+  {
+   "name": "reserves_daily.tsv.gz",
+   "table": "reserves_daily",
+   "rows": 5778,
+   "sha256_tsv": "883415225803b1f9c7bded3cd64713f62d02cb24bef2433e9d241fee99b5eb0d",
+   "sha256_gz_reference": "b4db5ea17976f2b03f54dd878d4a412e4e60edc030941db389b0f6ce0d0265a1"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "4446b9acf785916d1da843eee6a82c8177be8f302b5d9651622577fd6ecbbec9"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "61395354044f0e4b3266cece694bd75b77955451f169d93a2406f8a8de9d2f44"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "2cb0346c7c4a3fc25a7cb7cd7f6559de229e7dec4cb4f065f9e6cbac45ee4902"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "184f58c6cf7fb29faae7a5258ece234e09f834ab5b7dc8d162a09c049496778a"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "729463bf045c1540d110ff24580e453161dca13dc3d82e376474a9233effe9b8"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "4419906b7d07df2caef3099216a47638ae5ab97739bd5db3b34074498e6ddfb6"
+  },
+  {
+   "name": "schema-world.svg",
+   "sha256": "03b2005e75f29ab4703426bed57c53aed949ec07eaf4cc7d121c2edcd16fc9d7"
+  },
+  {
+   "name": "schema-users.svg",
+   "sha256": "d9af54449ad18145b3f87350bab26fe1fbc165a3c589429f982ae86db34d6057"
+  },
+  {
+   "name": "schema-trading.svg",
+   "sha256": "499337193f042c631bb93421be3ac72f6163aaa34c5e0248b54776ddf19cb560"
+  },
+  {
+   "name": "schema-p2p.svg",
+   "sha256": "07e55c777bc9cb19031fcc8a8a23de6f87d3f68612f096170851a51253b992ab"
+  },
+  {
+   "name": "schema-chain.svg",
+   "sha256": "e720b8d9f1786b2627f509f7ea2c134c1f7a6c9272a340a64d7235144202f559"
+  },
+  {
+   "name": "schema-ledger.svg",
+   "sha256": "0444a5d0728147c8ab50c9909b0688badd5cba5f17709330eb0063c89877e425"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "assets",
+   "op": "nulls",
+   "column": "chain",
+   "value": 1
+  },
+  {
+   "table": "assets",
+   "op": "nulls",
+   "column": "delist_announced_at",
+   "value": 8
+  },
+  {
+   "table": "assets",
+   "op": "nulls",
+   "column": "delisted_at",
+   "value": 8
+  },
+  {
+   "table": "assets",
+   "op": "nulls",
+   "column": "liquid_from",
+   "value": 6
+  },
+  {
+   "table": "markets",
+   "op": "nulls",
+   "column": "closed_at",
+   "value": 11
+  },
+  {
+   "table": "fee_schedule",
+   "op": "sum",
+   "column": "min_volume_30d_rub",
+   "scale": 2,
+   "value": "1565000000.00"
+  },
+  {
+   "table": "withdraw_fees",
+   "op": "count_eq",
+   "column": "congested",
+   "arg": "t",
+   "value": 30
+  },
+  {
+   "table": "index_prices",
+   "op": "min",
+   "column": "usd",
+   "scale": 8,
+   "value": "0.00000452"
+  },
+  {
+   "table": "index_prices",
+   "op": "max",
+   "column": "rub",
+   "scale": 8,
+   "value": "15623798.59195932"
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "last_name",
+   "value": 30
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "first_name",
+   "value": 30
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "middle_name",
+   "value": 211
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "org_name",
+   "value": 2743
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "sex",
+   "value": 30
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "birth_date",
+   "value": 30
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 30
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "test_passed_at",
+   "value": 971
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "qualified_from",
+   "value": 2087
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "blocked_at",
+   "value": 2767
+  },
+  {
+   "table": "users",
+   "op": "nulls",
+   "column": "block_reason",
+   "value": 2767
+  },
+  {
+   "table": "users",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "person",
+   "value": 2292
+  },
+  {
+   "table": "users",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "merchant",
+   "value": 451
+  },
+  {
+   "table": "users",
+   "op": "count_eq",
+   "column": "kyc_level",
+   "arg": "none",
+   "value": 354
+  },
+  {
+   "table": "kyc_checks",
+   "op": "nulls",
+   "column": "decided_at",
+   "value": 0
+  },
+  {
+   "table": "kyc_checks",
+   "op": "nulls",
+   "column": "reason",
+   "value": 3235
+  },
+  {
+   "table": "kyc_checks",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "rejected",
+   "value": 337
+  },
+  {
+   "table": "bank_details",
+   "op": "nulls",
+   "column": "removed_at",
+   "value": 6069
+  },
+  {
+   "table": "bank_details",
+   "op": "distinct",
+   "column": "bank_name",
+   "value": 14
+  },
+  {
+   "table": "fee_tier_history",
+   "op": "sum",
+   "column": "volume_30d_rub",
+   "scale": 2,
+   "value": "75810570606.76"
+  },
+  {
+   "table": "fee_tier_history",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 2773
+  },
+  {
+   "table": "fee_tier_history",
+   "op": "count_eq",
+   "column": "is_current",
+   "arg": "t",
+   "value": 2773
+  },
+  {
+   "table": "fee_tier_history",
+   "op": "count_eq",
+   "column": "tier",
+   "arg": "vip1",
+   "value": 661
+  },
+  {
+   "table": "aml_alerts",
+   "op": "nulls",
+   "column": "decided_at",
+   "value": 3
+  },
+  {
+   "table": "aml_alerts",
+   "op": "count_eq",
+   "column": "decision",
+   "arg": "blocked",
+   "value": 3
+  },
+  {
+   "table": "orders",
+   "op": "nulls",
+   "column": "tif",
+   "value": 209106
+  },
+  {
+   "table": "orders",
+   "op": "nulls",
+   "column": "price",
+   "value": 209106
+  },
+  {
+   "table": "orders",
+   "op": "nulls",
+   "column": "qty",
+   "value": 24081
+  },
+  {
+   "table": "orders",
+   "op": "nulls",
+   "column": "quote_amount",
+   "value": 2197133
+  },
+  {
+   "table": "orders",
+   "op": "nulls",
+   "column": "closed_at",
+   "value": 279
+  },
+  {
+   "table": "orders",
+   "op": "nulls",
+   "column": "closed_ms",
+   "value": 279
+  },
+  {
+   "table": "orders",
+   "op": "nulls",
+   "column": "closed_seq",
+   "value": 279
+  },
+  {
+   "table": "orders",
+   "op": "nulls",
+   "column": "reason",
+   "value": 517766
+  },
+  {
+   "table": "orders",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "filled",
+   "value": 517487
+  },
+  {
+   "table": "orders",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "rejected",
+   "value": 28064
+  },
+  {
+   "table": "orders",
+   "op": "count_eq",
+   "column": "reason",
+   "arg": "limit_year",
+   "value": 751
+  },
+  {
+   "table": "orders",
+   "op": "count_eq",
+   "column": "reason",
+   "arg": "self_trade",
+   "value": 234
+  },
+  {
+   "table": "trades",
+   "op": "max",
+   "column": "seq",
+   "scale": 0,
+   "value": "143758"
+  },
+  {
+   "table": "trades",
+   "op": "count_eq",
+   "column": "taker_side",
+   "arg": "buy",
+   "value": 250847
+  },
+  {
+   "table": "book_snapshots",
+   "op": "max",
+   "column": "level",
+   "scale": 0,
+   "value": "10"
+  },
+  {
+   "table": "p2p_ads",
+   "op": "sum",
+   "column": "price",
+   "scale": 2,
+   "value": "3849234123.69"
+  },
+  {
+   "table": "p2p_ads",
+   "op": "nulls",
+   "column": "price",
+   "value": 12221
+  },
+  {
+   "table": "p2p_ads",
+   "op": "nulls",
+   "column": "premium_pct",
+   "value": 2196
+  },
+  {
+   "table": "p2p_ads",
+   "op": "sum",
+   "column": "min_amount",
+   "scale": 2,
+   "value": "2956240.00"
+  },
+  {
+   "table": "p2p_ads",
+   "op": "sum",
+   "column": "max_amount",
+   "scale": 2,
+   "value": "3594969400.00"
+  },
+  {
+   "table": "p2p_ads",
+   "op": "nulls",
+   "column": "active_to",
+   "value": 1828
+  },
+  {
+   "table": "p2p_orders",
+   "op": "sum",
+   "column": "price",
+   "scale": 2,
+   "value": "13941906285.31"
+  },
+  {
+   "table": "p2p_orders",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "418642756.75"
+  },
+  {
+   "table": "p2p_orders",
+   "op": "sum",
+   "column": "amount_rub",
+   "scale": 2,
+   "value": "449419772.53"
+  },
+  {
+   "table": "p2p_orders",
+   "op": "nulls",
+   "column": "paid_at",
+   "value": 981
+  },
+  {
+   "table": "p2p_orders",
+   "op": "nulls",
+   "column": "released_at",
+   "value": 1032
+  },
+  {
+   "table": "p2p_orders",
+   "op": "nulls",
+   "column": "cancelled_at",
+   "value": 19740
+  },
+  {
+   "table": "p2p_orders",
+   "op": "nulls",
+   "column": "cancel_reason",
+   "value": 19740
+  },
+  {
+   "table": "p2p_orders",
+   "op": "nulls",
+   "column": "dispute_opened_at",
+   "value": 20565
+  },
+  {
+   "table": "p2p_orders",
+   "op": "nulls",
+   "column": "dispute_result",
+   "value": 20566
+  },
+  {
+   "table": "p2p_orders",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "released",
+   "value": 19737
+  },
+  {
+   "table": "p2p_orders",
+   "op": "count_eq",
+   "column": "dispute_result",
+   "arg": "refunded",
+   "value": 48
+  },
+  {
+   "table": "p2p_orders",
+   "op": "count_eq",
+   "column": "asset",
+   "arg": "BTC",
+   "value": 1493
+  },
+  {
+   "table": "p2p_orders",
+   "op": "count_eq",
+   "column": "asset",
+   "arg": "ETH",
+   "value": 1063
+  },
+  {
+   "table": "p2p_orders",
+   "op": "count_eq",
+   "column": "fiat",
+   "arg": "USD",
+   "value": 779
+  },
+  {
+   "table": "p2p_orders",
+   "op": "count_eq",
+   "column": "fiat",
+   "arg": "EUR",
+   "value": 750
+  },
+  {
+   "table": "fiat_transfers",
+   "op": "sum",
+   "column": "amount",
+   "scale": 2,
+   "value": "15709474731.00"
+  },
+  {
+   "table": "fiat_transfers",
+   "op": "sum",
+   "column": "fee",
+   "scale": 2,
+   "value": "30599508.26"
+  },
+  {
+   "table": "fiat_transfers",
+   "op": "nulls",
+   "column": "completed_at",
+   "value": 22
+  },
+  {
+   "table": "fiat_transfers",
+   "op": "nulls",
+   "column": "reason",
+   "value": 7180
+  },
+  {
+   "table": "blocks",
+   "op": "nulls",
+   "column": "parent_id",
+   "value": 1
+  },
+  {
+   "table": "blocks",
+   "op": "count_eq",
+   "column": "is_main",
+   "arg": "f",
+   "value": 704
+  },
+  {
+   "table": "blocks",
+   "op": "max",
+   "column": "height",
+   "scale": 0,
+   "value": "1017776"
+  },
+  {
+   "table": "addresses",
+   "op": "nulls",
+   "column": "user_id",
+   "value": 3022
+  },
+  {
+   "table": "addresses",
+   "op": "nulls",
+   "column": "risk_label",
+   "value": 5222
+  },
+  {
+   "table": "addresses",
+   "op": "count_eq",
+   "column": "owner",
+   "arg": "user_deposit",
+   "value": 2438
+  },
+  {
+   "table": "deposits",
+   "op": "nulls",
+   "column": "height",
+   "value": 0
+  },
+  {
+   "table": "deposits",
+   "op": "nulls",
+   "column": "block_id",
+   "value": 10131
+  },
+  {
+   "table": "deposits",
+   "op": "nulls",
+   "column": "orphaned_block_id",
+   "value": 13516
+  },
+  {
+   "table": "deposits",
+   "op": "nulls",
+   "column": "confirmed_at",
+   "value": 1
+  },
+  {
+   "table": "deposits",
+   "op": "nulls",
+   "column": "credited_at",
+   "value": 1
+  },
+  {
+   "table": "deposits",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "credited",
+   "value": 13530
+  },
+  {
+   "table": "withdrawals",
+   "op": "nulls",
+   "column": "network_fee",
+   "value": 2536
+  },
+  {
+   "table": "withdrawals",
+   "op": "nulls",
+   "column": "decided_at",
+   "value": 19
+  },
+  {
+   "table": "withdrawals",
+   "op": "nulls",
+   "column": "sent_at",
+   "value": 2536
+  },
+  {
+   "table": "withdrawals",
+   "op": "nulls",
+   "column": "txid",
+   "value": 2536
+  },
+  {
+   "table": "withdrawals",
+   "op": "nulls",
+   "column": "height",
+   "value": 2536
+  },
+  {
+   "table": "withdrawals",
+   "op": "nulls",
+   "column": "block_id",
+   "value": 8446
+  },
+  {
+   "table": "withdrawals",
+   "op": "nulls",
+   "column": "confirmed_at",
+   "value": 2536
+  },
+  {
+   "table": "withdrawals",
+   "op": "nulls",
+   "column": "reason",
+   "value": 8034
+  },
+  {
+   "table": "withdrawals",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "completed",
+   "value": 8007
+  },
+  {
+   "table": "ledger_entries",
+   "op": "nulls",
+   "column": "trades",
+   "value": 77615
+  },
+  {
+   "table": "ledger_entries",
+   "op": "nulls",
+   "column": "deposit_id",
+   "value": 355024
+  },
+  {
+   "table": "ledger_entries",
+   "op": "nulls",
+   "column": "withdrawal_id",
+   "value": 352541
+  },
+  {
+   "table": "ledger_entries",
+   "op": "nulls",
+   "column": "p2p_order_id",
+   "value": 329081
+  },
+  {
+   "table": "ledger_entries",
+   "op": "nulls",
+   "column": "fiat_transfer_id",
+   "value": 359959
+  },
+  {
+   "table": "ledger_entries",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "trade",
+   "value": 290940
+  }
+ ]
+}

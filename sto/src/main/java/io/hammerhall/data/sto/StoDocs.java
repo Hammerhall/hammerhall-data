@@ -93,8 +93,8 @@ public final class StoDocs implements Release.Docs {
                 .append("  городские склады → пункты выдачи; сеть растёт — пункты открываются и закрываются. Зоны доставки —\n")
                 .append("  многоугольники вокруг складов по перевозчику: ближе — быстрее.\n");
         sb.append(io.hammerhall.data.sto.customers.PopulationDocs.world());
-        sb.append("* **Календарь** — праздники и переносы РФ (2025–2026 — по постановлениям, 2027 — прогноз по правилу\n")
-                .append("  переноса), сезоны спроса (кондиционеры летом, обогреватели зимой, школа в августе, подарки к праздникам).\n\n");
+        sb.append("* **Календарь** — праздники и переносы РФ (2025–2027 — по постановлениям правительства, с рабочими\n")
+                .append("  субботами), сезоны спроса (кондиционеры летом, обогреватели зимой, школа в августе, подарки к праздникам).\n\n");
 
         sb.append("## Узоры и особенности\n\n");
         sb.append("Заложены нарочно — для задач на окна во времени, аномалии, сегментацию; доли не публикуются:\n\n");
@@ -105,6 +105,8 @@ public final class StoDocs implements Release.Docs {
         sb.append("* поколения моделей вытесняют друг друга; комплекты бывают дороже суммы частей.\n\n");
         sb.append(io.hammerhall.data.sto.stock.StockDocs.section(files));
         sb.append(io.hammerhall.data.sto.orders.OrderDocs.section(files));
+        sb.append(io.hammerhall.data.sto.search.SearchDocs.section(files));
+        sb.append(io.hammerhall.data.sto.feedback.FeedbackDocs.section(files));
 
         sb.append("## Поля\n").append(SchemaExport.fieldsMarkdown(schema));
         sb.append("\n## Происхождение полей\n\n");

@@ -13,6 +13,7 @@ import io.hammerhall.data.mov.build.Names;
 import io.hammerhall.data.mov.build.Places;
 import io.hammerhall.data.mov.build.Rank;
 import io.hammerhall.data.mov.build.Rules;
+import io.hammerhall.data.mov.player.PlayerModule;
 import io.hammerhall.data.mov.site.SiteModule;
 import io.hammerhall.data.mov.site.StoreCodes;
 import io.hammerhall.data.mov.source.CitiesSource;
@@ -39,7 +40,7 @@ import java.util.Map;
  */
 public final class MovDataset implements Dataset {
     public static final String CODE = "mov";
-    public static final String GENERATOR_VERSION = "mov-gen 0.1.0";
+    public static final String GENERATOR_VERSION = "mov-gen 0.2.0";
     /** seed набора: рейтинг и пол там, где источник молчит, — от него и id. */
     public static final long DEFAULT_SEED = 20261123L;
     /** Снимок источников: выпуск этого репозитория; файл и sha256 — те же, что в паспорте. */
@@ -75,7 +76,7 @@ public final class MovDataset implements Dataset {
      */
     public static final String STO_RELEASE = "sto-data-v1", AIR_RELEASE = "air-data-v1";
     public static final Input CODES = new Input("codes", "activation_codes.tsv.gz",
-            "1cf20144df1e7dd11598ad5e336822f64b04258b789571692d7103ef689dd6e5", null);
+            "9496844e265692d63bfdadd8491c50a0c6d3581c131364020448f528dee94a6a", null);
     public static final Input CUSTOMERS = new Input("customers", "customers.tsv.gz",
             "680921a43b98a29438a28654af497342fd557b8321df709656409c970c64eaa5", null);
     public static final Input STORE_CITIES = new Input("store_cities", "cities.tsv.gz",
@@ -158,7 +159,8 @@ public final class MovDataset implements Dataset {
 
     @Override
     public List<Module> modules() {
-        return List.of(new CinemaModule(source, cities, exclusions), SiteModule.ofCinema(source, ctx -> storeCodes(), ctx -> flights()));
+        return List.of(new CinemaModule(source, cities, exclusions), SiteModule.ofCinema(source, ctx -> storeCodes(), ctx -> flights()),
+                new PlayerModule(ctx -> cities.loaded(), ctx -> ctx.config().input(AIRPORTS.name())));
     }
 
     @Override
@@ -340,6 +342,8 @@ public final class MovDataset implements Dataset {
         m.put("documentaries", dm);
         Map<String, Object> site = SiteModule.manifest(ctx);
         if (site != null) m.put("synthetic", site);
+        Map<String, Object> player = PlayerModule.manifest(ctx);
+        if (player != null) m.put("player", player);
         return m;
     }
 

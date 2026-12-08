@@ -168,8 +168,8 @@
    "name": "registrations.tsv.gz",
    "table": "registrations",
    "rows": 500414,
-   "sha256_tsv": "b7d6ff0ca1ff5ab801476131b566a8d14d25063f932ed513a22340923d3e0dca",
-   "sha256_gz_reference": "c0ecdbc25a3e5d68384ca7a63f8b562c20c4c4a4346f193d906c8af095eee9f5"
+   "sha256_tsv": "09704ff10d37772e8d08063011a853b32ad60fac0d6508c0c4446ca9528728be",
+   "sha256_gz_reference": "93e67a5bf9f9ebf794d0da10ae5eeaa0b829f7cd9382c20bced05dd7f83a00f1"
   },
   {
    "name": "bid_orders.tsv.gz",
@@ -216,9 +216,9 @@
   {
    "name": "payments.tsv.gz",
    "table": "payments",
-   "rows": 164114,
-   "sha256_tsv": "a48e7909275b22be52ca8e40395cb7e566071febc6523a6687eb44c0af761cbc",
-   "sha256_gz_reference": "d4e3dffa55338aa6339d8891e699d04458fbfdc4bbfd7f5150ca4e0419f5130d"
+   "rows": 164112,
+   "sha256_tsv": "094a90bd300b497b1c93bf966c51cc597e68ba420a2f1d4bab93f6a52cf1833d",
+   "sha256_gz_reference": "9f38280870d73cabe1e4773cb77bd0bc145737a42d588e96604cd0cc957a95c6"
   },
   {
    "name": "settlements.tsv.gz",
@@ -231,8 +231,8 @@
    "name": "settlement_lines.tsv.gz",
    "table": "settlement_lines",
    "rows": 138011,
-   "sha256_tsv": "10214a3399ba6ca84110f090b1fbbebffc91a5984e3093e587bdbe0769269bfd",
-   "sha256_gz_reference": "d2417ac7574b655a7ab63d2d98e5175a909872322199dcd057bae7ea8006e7e0"
+   "sha256_tsv": "08fc32f7055a16feaa437a8ab427fe3e8759c64a2d76d8076a964f60e100e07e",
+   "sha256_gz_reference": "313a2fecd6df78b69497767a07a87acd49219b1cfe896f303536f9fe1698bcd8"
   },
   {
    "name": "watchlist.tsv.gz",
@@ -258,9 +258,9 @@
   {
    "name": "notifications.tsv.gz",
    "table": "notifications",
-   "rows": 1985368,
-   "sha256_tsv": "0a116b47e1ecab444b53db11c7a3e6ce07a3d54078cfac05bf2596ba42f8054d",
-   "sha256_gz_reference": "d7b05c7aed68a56c1da8c6619d729878af1d6e67d12e1220a637ae3d88b1e00e"
+   "rows": 1985370,
+   "sha256_tsv": "8eb10a42d1615251e9cce8dcc26b1c5b45879146cb763b7c179834a0ed9a98cf",
+   "sha256_gz_reference": "d0ebd1b8fdcbb22d2cc03eec8feee51306dac22021a6850a949bee940c7ab74c"
   }
  ],
  "texts": [
@@ -1762,13 +1762,13 @@
    "table": "payments",
    "op": "nulls",
    "column": "invoice_id",
-   "value": 79258
+   "value": 79256
   },
   {
    "table": "payments",
    "op": "nulls",
    "column": "registration_id",
-   "value": 163630
+   "value": 163628
   },
   {
    "table": "payments",
@@ -1787,13 +1787,13 @@
    "table": "payments",
    "op": "nulls",
    "column": "failure_reason",
-   "value": 152430
+   "value": 152428
   },
   {
    "table": "payments",
    "op": "nulls",
    "column": "provider_ref",
-   "value": 96064
+   "value": 96062
   },
   {
    "table": "payments",
@@ -1842,7 +1842,7 @@
    "op": "count_eq",
    "column": "kind",
    "arg": "payout",
-   "value": 78835
+   "value": 78833
   },
   {
    "table": "payments",
@@ -1863,7 +1863,7 @@
    "op": "count_eq",
    "column": "method",
    "arg": "bank_transfer",
-   "value": 91869
+   "value": 91867
   },
   {
    "table": "payments",
@@ -2331,13 +2331,13 @@
    "table": "notifications",
    "op": "nulls",
    "column": "lot_id",
-   "value": 1126121
+   "value": 1126123
   },
   {
    "table": "notifications",
    "op": "nulls",
    "column": "invoice_id",
-   "value": 1780420
+   "value": 1780412
   },
   {
    "table": "notifications",
@@ -2412,7 +2412,7 @@
    "op": "sum",
    "column": "attempts",
    "scale": 0,
-   "value": "1916527"
+   "value": "1916556"
   }
  ]
 }

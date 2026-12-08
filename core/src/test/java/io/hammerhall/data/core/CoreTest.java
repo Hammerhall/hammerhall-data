@@ -13,8 +13,11 @@ import io.hammerhall.data.core.time.RuCalendar;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -94,6 +97,8 @@ class CoreTest {
         assertTrue(c.isNonWorking(LocalDate.of(2025, 11, 3)));
         assertFalse(c.isNonWorking(LocalDate.of(2025, 11, 1)), "рабочая суббота");
         assertFalse(c.isNonWorking(LocalDate.of(2026, 1, 12)));
+        assertFalse(c.isNonWorking(LocalDate.of(2027, 2, 20)), "рабочая суббота 2027 (постановление № 1187)");
+        assertTrue(c.isNonWorking(LocalDate.of(2027, 2, 22)), "перенос с 20 февраля 2027");
         assertEquals(LocalDate.of(2025, 11, 28), RuCalendar.blackFriday(2025));
         assertEquals(LocalDate.of(2026, 11, 27), RuCalendar.blackFriday(2026));
         assertEquals(LocalDate.of(2027, 11, 26), RuCalendar.blackFriday(2027));
@@ -102,6 +107,55 @@ class CoreTest {
                 > 3 * c.demand(LocalDate.of(2026, 1, 20), RuCalendar.Season.COOLING));
         List<RuCalendar.EventWindow> w = c.eventWindows(LocalDate.of(2025, 10, 1), LocalDate.of(2027, 10, 30));
         assertTrue(w.size() >= 17 && w.size() <= 20, "событий в окне: " + w.size());
+    }
+
+    /**
+     * Официальные годы — день в день по постановлениям (2024 — № 1314 от 10.08.2023, 2025 — № 1335 от 04.10.2024,
+     * 2026 — № 1466 от 24.09.2025, 2027 — № 1187 от 17.09.2026) и ТК РФ, ст. 112: нерабочие будни, рабочие субботы,
+     * рабочие дни по месяцам (производственный календарь пятидневки) и за год — 248, 247, 247, 247.
+     */
+    @Test
+    void productionCalendarOfficialYears() {
+        RuCalendar c = new RuCalendar();
+        Map<Integer, List<String>> offWeekdays = Map.of(
+                2024, List.of("01-01", "01-02", "01-03", "01-04", "01-05", "01-08", "02-23", "03-08", "04-29", "04-30",
+                        "05-01", "05-09", "05-10", "06-12", "11-04", "12-30", "12-31"),
+                2025, List.of("01-01", "01-02", "01-03", "01-06", "01-07", "01-08", "05-01", "05-02", "05-08", "05-09",
+                        "06-12", "06-13", "11-03", "11-04", "12-31"),
+                2026, List.of("01-01", "01-02", "01-05", "01-06", "01-07", "01-08", "01-09", "02-23", "03-09", "05-01",
+                        "05-11", "06-12", "11-04", "12-31"),
+                2027, List.of("01-01", "01-04", "01-05", "01-06", "01-07", "01-08", "02-22", "02-23", "03-08", "05-03",
+                        "05-10", "06-14", "11-04", "11-05", "12-31"));
+        Map<Integer, List<String>> workingWeekends = Map.of(2024, List.of("04-27", "11-02", "12-28"),
+                2025, List.of("11-01"), 2026, List.of(), 2027, List.of("02-20"));
+        Map<Integer, List<Integer>> perMonth = Map.of(
+                2024, List.of(17, 20, 20, 21, 20, 19, 23, 22, 21, 23, 21, 21),
+                2025, List.of(17, 20, 21, 22, 18, 19, 23, 21, 22, 23, 19, 22),
+                2026, List.of(15, 19, 21, 22, 19, 21, 23, 21, 22, 22, 20, 22),
+                2027, List.of(15, 19, 22, 22, 19, 21, 22, 22, 22, 21, 20, 22));
+        for (int y = 2024; y <= 2027; y++) {
+            assertTrue(RuCalendar.official(y), "официальный год " + y);
+            List<String> off = new ArrayList<>(), sat = new ArrayList<>();
+            int working = 0;
+            Integer[] month = new Integer[12];
+            Arrays.fill(month, 0);
+            for (LocalDate d = LocalDate.of(y, 1, 1); d.getYear() == y; d = d.plusDays(1)) {
+                boolean weekend = d.getDayOfWeek().getValue() >= 6;
+                String md = String.format(Locale.ROOT, "%02d-%02d", d.getMonthValue(), d.getDayOfMonth());
+                if (!weekend && c.isNonWorking(d)) off.add(md);
+                if (weekend && c.isWorking(d)) sat.add(md);
+                if (c.isWorking(d)) {
+                    working++;
+                    month[d.getMonthValue() - 1]++;
+                }
+                if (c.isHoliday(d)) assertTrue(c.isNonWorking(d), "праздник ст. 112 — нерабочий: " + d);
+            }
+            assertEquals(offWeekdays.get(y), off, "нерабочие будни " + y);
+            assertEquals(workingWeekends.get(y), sat, "рабочие выходные " + y);
+            assertEquals(perMonth.get(y), List.of(month), "рабочих дней по месяцам " + y);
+            assertEquals(y == 2024 ? 248 : 247, working, "рабочих дней в " + y);
+        }
+        assertFalse(RuCalendar.official(2023) || RuCalendar.official(2028), "прочие годы — прогноз");
     }
 
     @Test

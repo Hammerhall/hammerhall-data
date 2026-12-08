@@ -64,6 +64,22 @@ digraph schema {
     "sessions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>sessions</B><BR/>Сессии</TD></TR></TABLE>>];
     "session_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>session_events</B><BR/>События сессий</TD></TR></TABLE>>];
   }
+  subgraph "cluster_search" {
+    label=<<B>Поиск по сайту</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "search_queries" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>search_queries</B><BR/>Поисковые запросы</TD></TR></TABLE>>];
+    "search_impressions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>search_impressions</B><BR/>Показы в выдаче</TD></TR></TABLE>>];
+    "search_clicks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>search_clicks</B><BR/>Клики в выдаче</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_feedback" {
+    label=<<B>Отзывы и вопросы</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "review_submissions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>review_submissions</B><BR/>Поданные отзывы</TD></TR></TABLE>>];
+    "review_answers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>review_answers</B><BR/>Ответы на отзывы</TD></TR></TABLE>>];
+    "review_votes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>review_votes</B><BR/>Голоса за отзывы</TD></TR></TABLE>>];
+    "product_questions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>product_questions</B><BR/>Вопросы о товарах</TD></TR></TABLE>>];
+    "product_answers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>product_answers</B><BR/>Ответы на вопросы</TD></TR></TABLE>>];
+  }
   "brands" -> "products";
   "categories" -> "products";
   "products" -> "product_specs";
@@ -104,4 +120,27 @@ digraph schema {
   "customers" -> "sessions" [style=dashed];
   "sessions" -> "session_events";
   "products" -> "session_events" [style=dashed];
+  "customers" -> "search_queries" [style=dashed];
+  "sessions" -> "search_queries" [style=dashed];
+  "session_events" -> "search_queries" [style=dashed];
+  "search_queries" -> "search_impressions";
+  "products" -> "search_impressions";
+  "offers" -> "search_impressions" [style=dashed];
+  "products" -> "search_clicks";
+  "orders" -> "search_clicks" [style=dashed];
+  "search_impressions" -> "search_clicks";
+  "customers" -> "review_submissions";
+  "products" -> "review_submissions";
+  "orders" -> "review_submissions" [style=dashed];
+  "reviews" -> "review_submissions" [style=dashed];
+  "reviews" -> "review_answers";
+  "sellers" -> "review_answers" [style=dashed];
+  "reviews" -> "review_votes";
+  "customers" -> "review_votes";
+  "products" -> "product_questions";
+  "customers" -> "product_questions";
+  "spec_keys" -> "product_questions" [style=dashed];
+  "product_questions" -> "product_answers";
+  "sellers" -> "product_answers" [style=dashed];
+  "customers" -> "product_answers" [style=dashed];
 }

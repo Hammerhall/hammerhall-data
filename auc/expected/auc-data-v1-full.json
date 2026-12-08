@@ -161,15 +161,15 @@
    "name": "lots.tsv.gz",
    "table": "lots",
    "rows": 1416775,
-   "sha256_tsv": "275c4be892a5cb22d4c98ae893fb50e49312d01125173cd5ca1a2217863cc23c",
-   "sha256_gz_reference": "2c0983ad97ac1c9240ffabeb937da89af91adb988b67dda1f763f9fc346a4244"
+   "sha256_tsv": "db8bca4e2759a62f275f8eb4a5259b153e77730cd50c8bfeafdbba3f794aea66",
+   "sha256_gz_reference": "cdde9ab8dbfb695f5f7c8357bf59c478c8b9fc4c69979ae4a2a882df2e44efa7"
   },
   {
    "name": "registrations.tsv.gz",
    "table": "registrations",
    "rows": 4899616,
-   "sha256_tsv": "4c597c3ff90454389b9a574c3988ed06801eaad267a27b8237040ee948316b0c",
-   "sha256_gz_reference": "22f80ec3d533ffb00f8f061fc4a2eaaa4e451447b0c0a8ad0a7bfcae974a4f45"
+   "sha256_tsv": "68a4265cdbd3015594bfb2de9c6ce49d5d615715f2d6fbf08d807b122ed696d3",
+   "sha256_gz_reference": "fd211d21618387e675b2eba881f7b76becf45340871fe62fb8ee38fe1919eed4"
   },
   {
    "name": "bid_orders.tsv.gz",
@@ -181,16 +181,16 @@
   {
    "name": "bids.tsv.gz",
    "table": "bids",
-   "rows": 8605527,
-   "sha256_tsv": "b4c3c997ad897c14b18fb8820eccb2ebd821b0a71a64034272180216e9f9e9bd",
-   "sha256_gz_reference": "3776f409d58f21e01682e74ebbe6e6134a21edb7381a114d3555636f347d7d49"
+   "rows": 8605526,
+   "sha256_tsv": "e65c29014ba46c34c85dacffa969435e6bf944526ff92d1002546d041e944ee4",
+   "sha256_gz_reference": "0b5eb131f56d563b2dac8660d38ee34d20fed556beb127a59b69ab2f45ff8043"
   },
   {
    "name": "lot_events.tsv.gz",
    "table": "lot_events",
    "rows": 5847501,
-   "sha256_tsv": "d55f258f6146c0e7f60a2ca9392ac4101c07aa9ccbdc730d9ba7750be1ba3982",
-   "sha256_gz_reference": "55698574972c7d9337aaaf00a3abbbae4033fc3632efb460410a7c59f0e63cee"
+   "sha256_tsv": "dfd5043d3cd5d3c8da790965c0bc5f1c85d9fec29419e5823bf344fe28d7eb0a",
+   "sha256_gz_reference": "210330b394057cec86459b870bca98c3b04d9b00e22032e8537306815fb30ff8"
   },
   {
    "name": "item_status_log.tsv.gz",
@@ -216,30 +216,30 @@
   {
    "name": "payments.tsv.gz",
    "table": "payments",
-   "rows": 1625863,
-   "sha256_tsv": "9b0f7e722fe4538c9e1ccc10ca1bddfc415890634fda13dbe2707c1698a979d1",
-   "sha256_gz_reference": "f696a4cd15f9162e758447637dcd24620709b959cdba74dc87ae9d60e861a0ee"
+   "rows": 1625843,
+   "sha256_tsv": "d532652c78cd743136dbfeb7364e8675c9182e921cca575068a248c8d2baf835",
+   "sha256_gz_reference": "38877026b02f436f038aea03c18e72fceeb23213f2b5309b0345e5d678ffa4c5"
   },
   {
    "name": "settlements.tsv.gz",
    "table": "settlements",
    "rows": 1100803,
-   "sha256_tsv": "f10a6cfc71be59784764b2d311f00d951bd744d9c04a50b70a01e1bb96ec7b3b",
-   "sha256_gz_reference": "7d0039d3e1daca17390648b335358afea187c139e04c60cb93b220f28196eaf2"
+   "sha256_tsv": "1bd9a13c169c718a5f0527b180722aff2bde67248621776ed5f2f7197e103d8c",
+   "sha256_gz_reference": "223a57df4af2e2a2d90ed7a4b249016f3026b899e171b1112059b92ae7e088d7"
   },
   {
    "name": "settlement_lines.tsv.gz",
    "table": "settlement_lines",
    "rows": 1385314,
-   "sha256_tsv": "1ca639c180117d2fdf7570a0ba2514bcd4039aba075f1368a78ca3b1b88cc005",
-   "sha256_gz_reference": "c97ee8a406455c7c15c99f43b88f1ae21bb92481173c080b600d8f8ed24d22e4"
+   "sha256_tsv": "a5b06a477bb502881737d4f9b5109271840fe172a84282332d036f669bf464a9",
+   "sha256_gz_reference": "f5b8dd0e67f528e64715295482a1c767f8e1820104cca8f0878c372e2a974b2a"
   },
   {
    "name": "watchlist.tsv.gz",
    "table": "watchlist",
-   "rows": 3431152,
-   "sha256_tsv": "f95f2248fc7023f047a39707cc8f6c63c9b5ff5d458daead1bca1562704bd955",
-   "sha256_gz_reference": "e807283d49f454daec1676dd5009732dc13fd56d6ed88acbf922ebaf480d665e"
+   "rows": 3431151,
+   "sha256_tsv": "48666c2bc587876fa4a4e48e3538c84face59a2811ed032583892515c7184260",
+   "sha256_gz_reference": "1646d59b91c583dd9d4a4d1238e063d7179fd66ca0bc0009b841f4aae40bc946"
   },
   {
    "name": "sessions.tsv.gz",
@@ -252,15 +252,15 @@
    "name": "session_events.tsv.gz",
    "table": "session_events",
    "rows": 61451520,
-   "sha256_tsv": "d3941e466836561c27f1c01d46f4ad08c026064307b4f6af77dce611c6c4b91d",
-   "sha256_gz_reference": "f911d715b0a80107fa7d79a9071268ff236f64db31fd3bf0fbb66a02ec8f1eb9"
+   "sha256_tsv": "0baa69bd85132f1807c66a8dde205809bfa82265d4f12c4357013908bb6398ab",
+   "sha256_gz_reference": "ed695267ab5937b5f3dce978396141970499e17dabfa3329cdf2bfeaa4707c6a"
   },
   {
    "name": "notifications.tsv.gz",
    "table": "notifications",
-   "rows": 19790666,
-   "sha256_tsv": "43fa59e573935d4571f85c17ae542e84de886ab07a777b5e1e941b5468baf571",
-   "sha256_gz_reference": "b622527543cb0c16107201aafae223a25160da25a5f16c544673743fd1c5223d"
+   "rows": 19790702,
+   "sha256_tsv": "45df34f270551a3b6dbc02e6003798885d74a57cad29461d80d0b3463b3cff52",
+   "sha256_gz_reference": "1f29d81d42bb38cb12143310a5e661eebab9cba70c351114346ceb7b362d24fb"
   }
  ],
  "texts": [
@@ -1246,14 +1246,14 @@
    "table": "bids",
    "op": "nulls",
    "column": "bid_order_id",
-   "value": 3428121
+   "value": 3428120
   },
   {
    "table": "bids",
    "op": "sum",
    "column": "amount",
    "scale": 2,
-   "value": "341164231844.00"
+   "value": "341162131844.00"
   },
   {
    "table": "bids",
@@ -1271,7 +1271,7 @@
    "table": "bids",
    "op": "nulls",
    "column": "clerk_id",
-   "value": 8516022
+   "value": 8516021
   },
   {
    "table": "bids",
@@ -1285,7 +1285,7 @@
    "op": "count_eq",
    "column": "kind",
    "arg": "manual",
-   "value": 3436747
+   "value": 3436746
   },
   {
    "table": "bids",
@@ -1320,7 +1320,7 @@
    "op": "count_eq",
    "column": "channel",
    "arg": "online",
-   "value": 8502090
+   "value": 8502089
   },
   {
    "table": "bids",
@@ -1762,13 +1762,13 @@
    "table": "payments",
    "op": "nulls",
    "column": "invoice_id",
-   "value": 791302
+   "value": 791282
   },
   {
    "table": "payments",
    "op": "nulls",
    "column": "registration_id",
-   "value": 1620874
+   "value": 1620854
   },
   {
    "table": "payments",
@@ -1787,13 +1787,13 @@
    "table": "payments",
    "op": "nulls",
    "column": "failure_reason",
-   "value": 1511919
+   "value": 1511899
   },
   {
    "table": "payments",
    "op": "nulls",
    "column": "provider_ref",
-   "value": 956931
+   "value": 956911
   },
   {
    "table": "payments",
@@ -1842,7 +1842,7 @@
    "op": "count_eq",
    "column": "kind",
    "arg": "payout",
-   "value": 787159
+   "value": 787139
   },
   {
    "table": "payments",
@@ -1863,7 +1863,7 @@
    "op": "count_eq",
    "column": "method",
    "arg": "bank_transfer",
-   "value": 914780
+   "value": 914760
   },
   {
    "table": "payments",
@@ -2125,7 +2125,7 @@
    "table": "watchlist",
    "op": "nulls",
    "column": "removed_at",
-   "value": 3102948
+   "value": 3102947
   },
   {
    "table": "watchlist",
@@ -2331,39 +2331,39 @@
    "table": "notifications",
    "op": "nulls",
    "column": "lot_id",
-   "value": 11095960
+   "value": 11095976
   },
   {
    "table": "notifications",
    "op": "nulls",
    "column": "invoice_id",
-   "value": 17768380
+   "value": 17768407
   },
   {
    "table": "notifications",
    "op": "nulls",
    "column": "sent_at",
-   "value": 1441501
+   "value": 1441496
   },
   {
    "table": "notifications",
    "op": "nulls",
    "column": "delivered_at",
-   "value": 1506430
+   "value": 1506417
   },
   {
    "table": "notifications",
    "op": "count_eq",
    "column": "kind",
    "arg": "outbid",
-   "value": 4298734
+   "value": 4298755
   },
   {
    "table": "notifications",
    "op": "count_eq",
    "column": "kind",
    "arg": "closing_soon",
-   "value": 3102816
+   "value": 3102815
   },
   {
    "table": "notifications",
@@ -2384,21 +2384,21 @@
    "op": "count_eq",
    "column": "channel",
    "arg": "push",
-   "value": 2599030
+   "value": 2599020
   },
   {
    "table": "notifications",
    "op": "count_eq",
    "column": "status",
    "arg": "suppressed",
-   "value": 1448203
+   "value": 1448191
   },
   {
    "table": "notifications",
    "op": "count_eq",
    "column": "status",
    "arg": "failed",
-   "value": 58199
+   "value": 58198
   },
   {
    "table": "notifications",
@@ -2412,7 +2412,7 @@
    "op": "sum",
    "column": "attempts",
    "scale": 0,
-   "value": "18908138"
+   "value": "18908261"
   }
  ]
 }

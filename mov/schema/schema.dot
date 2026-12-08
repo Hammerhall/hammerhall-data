@@ -91,6 +91,21 @@ digraph schema {
     "tags" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>tags</B><BR/>Теги</TD></TR></TABLE>>];
     "movie_tags" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>movie_tags</B><BR/>Теги фильмов</TD></TR></TABLE>>];
   }
+  subgraph "cluster_delivery" {
+    label=<<B>Приложения и доставка</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "app_versions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>app_versions</B><BR/>Версии приложения</TD></TR></TABLE>>];
+    "renditions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>renditions</B><BR/>Лестница качеств</TD></TR></TABLE>>];
+    "cdn_edges" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cdn_edges</B><BR/>Точки CDN</TD></TR></TABLE>>];
+    "device_apps" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>device_apps</B><BR/>Версии на устройствах</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_player" {
+    label=<<B>Плеер</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "player_sessions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>player_sessions</B><BR/>Сессии плеера</TD></TR></TABLE>>];
+    "player_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>player_events</B><BR/>События плеера</TD></TR></TABLE>>];
+    "player_heartbeats" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>player_heartbeats</B><BR/>Отсчёты плеера</TD></TR></TABLE>>];
+  }
   "people" -> "actors";
   "people" -> "directors";
   "actors" -> "roles";
@@ -164,4 +179,17 @@ digraph schema {
   "users" -> "movie_tags";
   "movies" -> "movie_tags";
   "tags" -> "movie_tags";
+  "devices" -> "device_apps";
+  "app_versions" -> "device_apps";
+  "views" -> "player_sessions" [style=dashed];
+  "users" -> "player_sessions";
+  "devices" -> "player_sessions";
+  "app_versions" -> "player_sessions";
+  "cdn_edges" -> "player_sessions";
+  "movies" -> "player_sessions" [style=dashed];
+  "originals" -> "player_sessions" [style=dashed];
+  "player_sessions" -> "player_events";
+  "renditions" -> "player_events" [style=dashed];
+  "player_sessions" -> "player_heartbeats";
+  "renditions" -> "player_heartbeats";
 }
