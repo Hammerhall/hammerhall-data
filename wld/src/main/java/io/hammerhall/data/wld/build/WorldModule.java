@@ -27,10 +27,29 @@ public final class WorldModule implements Module {
 
     private final SnapshotSource source;
     private final Exclusions exclusions;
+    private final String v1Sha256;
 
-    public WorldModule(SnapshotSource source, Exclusions exclusions) {
+    /**
+     * @param v1Sha256 sha256 снимка, из которого выпущены пять таблиц v1 ({@link V1}): из него — те же строки и суммы,
+     *                 иначе ошибка; из другого снимка (тесты) суммы не сверяются
+     */
+    public WorldModule(SnapshotSource source, Exclusions exclusions, String v1Sha256) {
         this.source = source;
         this.exclusions = exclusions;
+        this.v1Sha256 = v1Sha256;
+    }
+
+    /** Таблица v1 закрыта: из снимка v1 — строк и sha256_tsv как в выпуске {@code wld-gen 0.1.0}, иначе ошибка. */
+    private void v1(GenContext ctx, String table) throws IOException {
+        io.hammerhall.data.core.io.GzipTsvFile.Info info = ctx.close(table);
+        if (!source.sha256().equals(v1Sha256) || exclusions != Exclusions.DEFAULT) return;
+        V1.Sum want = V1.SUMS.get(ctx.profile()).get(table);
+        if (info.rows() != want.rows() || !info.sha256Tsv().equals(want.sha256Tsv())) {
+            throw new IllegalStateException(table + ": строк " + info.rows() + ", sha256_tsv " + info.sha256Tsv() + " — а в выпуске "
+                    + "wld-gen 0.1.0 (" + ctx.profile().name().toLowerCase(java.util.Locale.ROOT) + ") " + want.rows() + ", "
+                    + want.sha256Tsv() + ": таблицу v1 читают другие наборы, она не должна меняться");
+        }
+        ctx.log(table + ": строк " + info.rows() + ", sha256_tsv — как в выпуске wld-gen 0.1.0");
     }
 
     @Override
@@ -55,30 +74,30 @@ public final class WorldModule implements Module {
                     c.surfaceArea(), c.population(), c.lifeExpectancy(), c.gnp(), c.gnpOld(),
                     c.capital() == null ? null : Math.toIntExact(c.capital()));
         }
-        ctx.close("countries");
+        v1(ctx, "countries");
 
         s = ctx.sink("cities");
         for (World.City c : w.cities()) {
             s.add(Math.toIntExact(c.id()), c.name(), c.nameRu(), c.countryCode(), c.district(), c.population(),
                     c.latitude(), c.longitude(), c.timezone());
         }
-        ctx.close("cities");
+        v1(ctx, "cities");
 
         s = ctx.sink("country_languages");
         for (World.Language l : w.languages()) {
             s.add(l.countryCode(), l.languageCode(), l.language(), l.languageRu(), l.official(), l.percentage());
         }
-        ctx.close("country_languages");
+        v1(ctx, "country_languages");
 
         s = ctx.sink("country_borders");
         for (World.Border b : w.borders()) s.add(b.countryCode(), b.neighbourCode());
-        ctx.close("country_borders");
+        v1(ctx, "country_borders");
 
         s = ctx.sink("country_years");
         for (World.Year y : w.years()) {
             s.add(y.countryCode(), y.year(), y.population(), y.gnp(), y.gdp(), y.lifeExpectancy());
         }
-        ctx.close("country_years");
+        v1(ctx, "country_years");
     }
 
     /** Свои инварианты: порог профиля, столицы среди городов, соседство в обе стороны, годы рядов. */

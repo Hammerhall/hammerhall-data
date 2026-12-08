@@ -1,15 +1,25 @@
-"""Снимок источников набора World (wld-data-v1): GeoNames, World Bank Open Data, Unicode CLDR 49 и Wikidata — одним
-архивом wld-source-YYYYMMDD.zip (выпуск wld-source-YYYYMMDD этого репозитория; вход source сборки набора).
+"""Снимок источников набора World (wld-data-v1) — одним архивом wld-source-YYYYMMDD.zip (выпуск wld-source-YYYYMMDD
+этого репозитория). Части снимка (--part):
+  reference  (по умолчанию) справочник (НСИ) — только закреплённые версии пакетов: Unicode CLDR 49 (валюты, коды,
+             неделя, меры, пояса Windows), IANA tz (колесо PyPI tzdata), ISO 3166-3 и ISO 639-3 (колесо pycountry —
+             данные iso-codes), праздники стран (выгрузка колеса holidays). Тот же fetch.py — тот же архив побайтно
+             (время снимка не пишется, записи без сжатия): снимок, собранный в CI, сверяется с собранным на своей
+             машине. Вход nsi сборки набора
+  base       пять таблиц v1 — GeoNames, World Bank Open Data, Unicode CLDR 49 (названия), Wikidata: живые источники,
+             архив — тот же только при тех же ответах. Вход source сборки (снимок wld-source-20261123)
+  all        обе части одним архивом (один снимок на всё)
 
-Запуск:  python3 -X utf8 -I wld/source/fetch.py --snapshot wld-source-YYYYMMDD --out ПАПКА [--work ПАПКА]
+Запуск:  python3 -X utf8 -I wld/source/fetch.py --snapshot wld-source-YYYYMMDD --out ПАПКА [--work ПАПКА] [--part …]
 
 В ПАПКЕ — wld-source-YYYYMMDD.zip, SOURCE.md и SHA256SUMS (копии тех же файлов из архива). Дерево архива собирается
 в --work (в ней — папка с именем снимка, прежняя стирается); без --work — во временной папке, после сборки её нет.
 Год снимка — конец рядов World Bank (date=1960:<год>).
 
-Раскладка архива — без общей верхней папки: SOURCE.md, SHA256SUMS, fetch.json, geonames/…, worldbank/…, cldr/…,
-wikidata/…. Архив детерминированный: записи по имени (побайтно), время 1980-01-01 00:00:00, права 0644, .zip и .tgz —
-без сжатия, остальное — deflate 9. Те же ответы источников и то же время снимка — тот же архив побайтно.
+Раскладка архива — без общей верхней папки: SOURCE.md, SHA256SUMS, fetch.json; base — geonames/…, worldbank/…,
+cldr/…, wikidata/…; reference — cldr/…, tzdata/…, iso-codes/…, holidays/…. Архив детерминированный: записи по имени
+(побайтно), время 1980-01-01 00:00:00, права 0644; в reference — все записи без сжатия (deflate разных сборок zlib
+даёт разные байты), в base и all — .zip и .tgz без сжатия, остальное — deflate 9. Те же ответы источников и то же
+время снимка — тот же архив побайтно.
 
 Скачивание — с повторами: 6 попыток, паузы 5, 15, 30, 60, 120 с, тайм-аут сокета 120 с. Повторяются сбои сети, 5xx,
 408, 429 (пауза — из Retry-After), оборванные ответы (меньше Content-Length), не-JSON, ответы-ошибки World Bank
@@ -20,13 +30,15 @@ wikidata/…. Архив детерминированный: записи по �
   WLD_GEONAMES_BASE     https://download.geonames.org/export/dump/
   WLD_WORLDBANK_BASE    https://api.worldbank.org/v2/
   WLD_NPM_BASE          https://registry.npmjs.org/
+  WLD_PYPI_BASE         https://files.pythonhosted.org/packages/ (колёса — по путям и sha256 из WHEELS)
   WLD_WIKIDATA_SPARQL   https://query.wikidata.org/sparql
   WLD_FETCH_BACKOFF     множитель пауз между попытками и запросами Wikidata (1; 0 — без пауз и без Retry-After)
   WLD_FETCH_MIN         0 — не проверять нижние границы числа строк (для тестов на маленьких ответах)
   WLD_FETCHED_AT        время снимка YYYY-MM-DDTHH:MM:SSZ вместо нынешнего (два прогона — один архив побайтно)
 Прокси — как у urllib: HTTPS_PROXY, HTTP_PROXY, NO_PROXY.
 
-Только стандартная библиотека; Python 3.12 (CI) и новее.
+Только стандартная библиотека; Python 3.12 (CI) и новее. Выгрузку праздников делает отдельный процесс того же Python
+с пакетом holidays из закреплённых колёс (sys.executable -S -I).
 """
 import argparse
 import base64
@@ -43,6 +55,7 @@ import pathlib
 import re
 import shutil
 import stat
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -59,6 +72,9 @@ DEFAULT_GEONAMES = 'https://download.geonames.org/export/dump/'
 DEFAULT_WORLDBANK = 'https://api.worldbank.org/v2/'
 DEFAULT_NPM = 'https://registry.npmjs.org/'
 DEFAULT_SPARQL = 'https://query.wikidata.org/sparql'
+DEFAULT_PYPI = 'https://files.pythonhosted.org/packages/'
+
+PARTS = ('reference', 'base', 'all')
 
 SNAPSHOT_RE = re.compile(r'wld-source-([0-9]{4})([0-9]{2})([0-9]{2})')
 FETCHED_AT_RE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z')
@@ -97,6 +113,39 @@ CLDR_NAMES_FILES = ('LICENSE', 'package.json')
 CLDR_NAMES_REQUIRED = ('main/en/territories.json', 'main/ru/territories.json')
 CLDR_LOCALE_FILE = re.compile(r'main/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)/(territories|languages|scripts)\.json')
 
+# Справочник (часть reference): файлы пакетов npm CLDR (пути без package/) — все обязательны
+CLDR_REF_FILES = {
+    'cldr-core': ('LICENSE', 'package.json', 'supplemental/currencyData.json', 'supplemental/codeMappings.json',
+                  'supplemental/weekData.json', 'supplemental/measurementData.json', 'supplemental/windowsZones.json',
+                  'supplemental/subdivisionContainment.json'),
+    'cldr-numbers-full': ('LICENSE', 'package.json', 'main/en/currencies.json', 'main/ru/currencies.json'),
+}
+# Колёса PyPI: имя → (версия, путь от WLD_PYPI_BASE, sha256 — из https://pypi.org/pypi/<имя>/<версия>/json)
+WHEELS = {
+    'holidays': ('0.110', 'b8/14/5e5b204e3533d891cf753bcfa220323e336454cad5d2bf8cfe511ea776ec/holidays-0.110-py3-none-any.whl',
+                 '9ba73c050a080ba9987b493973f6c1e8cd549963734638078ba47623db4d52fc'),
+    'python-dateutil': ('4.0.0', '2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/'
+                                 'python_dateutil-4.0.0-py3-none-any.whl',
+                        'a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c'),
+    'tzdata': ('2026.6', '0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl',
+               '0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec'),
+    'pycountry': ('26.2.16', '9c/42/7703bd45b62fecd44cd7d3495423097e2f7d28bc2e99e7c1af68892ab157/'
+                             'pycountry-26.2.16-py3-none-any.whl',
+                  '115c4baf7cceaa30f59a4694d79483c9167dbce7a9de4d3d571c5f3ea77c305a'),
+}
+TZ_TABLES = ('zone.tab', 'zone1970.tab', 'iso3166.tab', 'tzdata.zi')
+# iso-codes в колесе pycountry: путь в колесе → путь в снимке
+ISO_FILES = (
+    ('pycountry/databases/iso3166-3.json', 'iso-codes/iso3166-3.json'),
+    ('pycountry/databases/iso639-3.json', 'iso-codes/iso639-3.json'),
+    ('pycountry/locales/ru/LC_MESSAGES/iso3166-3.mo', 'iso-codes/ru/iso3166-3.mo'),
+    ('pycountry/locales/ru/LC_MESSAGES/iso639-3.mo', 'iso-codes/ru/iso639-3.mo'),
+    ('pycountry/COPYRIGHT.txt', 'iso-codes/COPYRIGHT.txt'),
+    ('pycountry-26.2.16.dist-info/licenses/LICENSE.txt', 'iso-codes/LICENSE.txt'),
+)
+HOLIDAYS_YEARS = (2025, 2030)
+HOLIDAYS_TIMEOUT = 900
+
 # Wikidata: geonameid в одном запросе, пауза между запросами (с), строка хода — через столько частей
 WIKIDATA_CHUNK = 500
 WIKIDATA_PAUSE = 0.5
@@ -118,6 +167,10 @@ MIN_WB_INDICATOR = 200
 MIN_CITIES_RU = 20000
 MIN_INCEPTION_ITEMS = 200
 MIN_LANGUAGES = 5000
+MIN_TZ_ZONES = 300
+MIN_ISO_LANGUAGES = 7000
+MIN_HOLIDAY_COUNTRIES = 200
+MIN_HOLIDAY_ROWS = 15000
 
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 ZIP_STORED_SUFFIXES = ('.zip', '.tgz')
@@ -550,9 +603,10 @@ def cldr_wanted(package, rel):
     return rel in CLDR_NAMES_FILES or CLDR_LOCALE_FILE.fullmatch(rel) is not None
 
 
-def extract_cldr(tgz, package):
+def extract_cldr(tgz, package, files=None):
     """Нужные файлы tarball npm: {путь без package/: байты}. Путь с «..», абсолютный или с «\\» — FetchError;
-    нужный файл — не обычный (ссылка, папка, устройство) или дважды — FetchError."""
+    нужный файл — не обычный (ссылка, папка, устройство) или дважды — FetchError. files — список нужных путей (все
+    обязательны; справочник), без него — файлы снимка base (cldr_wanted)."""
     out = {}
     name = tgz.name
     try:
@@ -564,7 +618,7 @@ def extract_cldr(tgz, package):
                 if not m.name.startswith('package/'):
                     continue
                 rel = m.name[len('package/'):]
-                if not cldr_wanted(package, rel):
+                if not (cldr_wanted(package, rel) if files is None else rel in files):
                     continue
                 if not m.isreg():
                     raise FetchError(f'{name}: {m.name} — не обычный файл')
@@ -576,7 +630,10 @@ def extract_cldr(tgz, package):
                 out[rel] = f.read()
     except (tarfile.TarError, EOFError, zlib.error, OSError) as e:
         raise FetchError(f'{name}: tarball не читается ({type(e).__name__}: {e})') from None
-    required = CLDR_CORE_FILES if package == 'cldr-core' else CLDR_NAMES_FILES + CLDR_NAMES_REQUIRED
+    if files is not None:
+        required = tuple(files)
+    else:
+        required = CLDR_CORE_FILES if package == 'cldr-core' else CLDR_NAMES_FILES + CLDR_NAMES_REQUIRED
     missing = [r for r in required if r not in out]
     if missing:
         raise FetchError(f'{name}: в архиве нет {", ".join("package/" + r for r in missing)}')
@@ -602,6 +659,7 @@ class Config:
         self.geonames = base('WLD_GEONAMES_BASE', DEFAULT_GEONAMES)
         self.worldbank = base('WLD_WORLDBANK_BASE', DEFAULT_WORLDBANK)
         self.npm = base('WLD_NPM_BASE', DEFAULT_NPM)
+        self.pypi = base('WLD_PYPI_BASE', DEFAULT_PYPI)
         self.sparql = env.get('WLD_WIKIDATA_SPARQL') or DEFAULT_SPARQL
         raw = (env.get('WLD_FETCH_BACKOFF') or '1').strip()
         try:
@@ -627,13 +685,17 @@ class Config:
 class Snapshot:
     """Дерево архива и учёт его файлов: путь → url, bytes, sha256, rows (для fetch.json и SOURCE.md)."""
 
-    def __init__(self, name, year, cfg, tree, http_client):
+    def __init__(self, name, year, cfg, tree, http_client, part='base', downloads_dir=None):
         self.name = name
         self.year = year
         self.cfg = cfg
         self.tree = tree
         self.http = http_client
-        self.fetched_at = cfg.fetched_at
+        self.part = part
+        # справочник — без времени снимка: содержимое от него не зависит, архив — тот же побайтно
+        self.fetched_at = None if part == 'reference' else cfg.fetched_at
+        self.downloads_dir = downloads_dir
+        self.downloads = []
         self.files = {}
         self.skipped = []
         self.info = {}
@@ -856,25 +918,32 @@ def fetch_worldbank(snap):
     snap.info['worldbank'] = info
 
 
+def npm_tarball(snap, package, dest):
+    """Tarball пакета npm CLDR_VERSION в dest: адрес и dist.integrity — из registry, sha512 сверяется. Итог —
+    (адрес tarball, integrity)."""
+    url = f'{snap.cfg.npm}{package}/{CLDR_VERSION}'
+    meta = snap.http.fetch(url, headers={'Accept': 'application/json'}, check=parse_json).value
+    if not isinstance(meta, dict) or meta.get('name') != package or meta.get('version') != CLDR_VERSION:
+        raise FetchError(f'{url}: ответ registry — не {package}@{CLDR_VERSION}')
+    dist = meta.get('dist') if isinstance(meta.get('dist'), dict) else {}
+    tarball, integrity = dist.get('tarball'), dist.get('integrity')
+    if not isinstance(tarball, str) or urllib.parse.urlsplit(tarball).scheme not in ('http', 'https'):
+        raise FetchError(f'{url}: в dist нет адреса tarball')
+    digests = sri_sha512(integrity if isinstance(integrity, str) else '')
+
+    def check_tgz(p, digests=digests):
+        if file_digest(p, 'sha512').digest() not in digests:
+            raise Retry('sha512 tarball не совпал с dist.integrity из registry')
+
+    snap.http.fetch(tarball, dest=dest, check=check_tgz)
+    return tarball, integrity
+
+
 def fetch_cldr(snap):
     info = []
     for package in CLDR_PACKAGES:
-        url = f'{snap.cfg.npm}{package}/{CLDR_VERSION}'
-        meta = snap.http.fetch(url, headers={'Accept': 'application/json'}, check=parse_json).value
-        if not isinstance(meta, dict) or meta.get('name') != package or meta.get('version') != CLDR_VERSION:
-            raise FetchError(f'{url}: ответ registry — не {package}@{CLDR_VERSION}')
-        dist = meta.get('dist') if isinstance(meta.get('dist'), dict) else {}
-        tarball, integrity = dist.get('tarball'), dist.get('integrity')
-        if not isinstance(tarball, str) or urllib.parse.urlsplit(tarball).scheme not in ('http', 'https'):
-            raise FetchError(f'{url}: в dist нет адреса tarball')
-        digests = sri_sha512(integrity if isinstance(integrity, str) else '')
-
-        def check_tgz(p, digests=digests):
-            if file_digest(p, 'sha512').digest() not in digests:
-                raise Retry('sha512 tarball не совпал с dist.integrity из registry')
-
         rel = f'cldr/npm/{package}-{CLDR_VERSION}.tgz'
-        snap.http.fetch(tarball, dest=snap.path(rel), check=check_tgz)
+        tarball, integrity = npm_tarball(snap, package, snap.path(rel))
         snap.record(rel, tarball)
         snap.logged('CLDR', rel, ', sha512 сошёлся с dist.integrity')
         files = extract_cldr(snap.path(rel), package)
@@ -988,6 +1057,254 @@ def fetch_wikidata(snap, gids):
     snap.info['wikidata'] = {'gids': len(ordered), 'chunks': len(chunks), 'inception_items': inception_items}
 
 
+# ---- справочник (НСИ): только закреплённые версии — снимок повторяется побайтно ----
+
+def check_sha256(want):
+    """Проверка скачанного файла: sha256 — закреплённая сумма; иначе — Retry."""
+    def check(p):
+        have = file_digest(p, 'sha256').hexdigest()
+        if have != want:
+            raise Retry(f'sha256 {have}, закреплена {want}')
+    return check
+
+
+def fetch_wheel(snap, name):
+    """Колесо PyPI закреплённой версии (WHEELS) в папку загрузок; sha256 сверяется. Итог — (путь, адрес)."""
+    version, rel, want = WHEELS[name]
+    url = snap.cfg.pypi + rel
+    dest = snap.downloads_dir / rel.rsplit('/', 1)[-1]
+    snap.http.fetch(url, dest=dest, check=check_sha256(want))
+    snap.downloads.append({'url': url, 'package': f'{name} {version}', 'bytes': dest.stat().st_size, 'sha256': want})
+    log(f'PyPI: {name} {version} — {num(dest.stat().st_size)} байт, sha256 сошёлся')
+    return dest, url
+
+
+def wheel_members(path):
+    """Файлы колеса: {путь: байты}. Путь абсолютный, с «..» или «\\\\» — FetchError."""
+    out = {}
+    try:
+        with zipfile.ZipFile(path) as zf:
+            for info in zf.infolist():
+                parts = info.filename.split('/')
+                if info.filename.startswith('/') or '\\\\' in info.filename or '..' in parts or ':' in parts[0]:
+                    raise FetchError(f'{path.name}: небезопасный путь в архиве: «{info.filename}»')
+                if info.is_dir():
+                    continue
+                out[info.filename] = zf.read(info)
+    except (zipfile.BadZipFile, zlib.error, EOFError, OSError) as e:
+        raise FetchError(f'{path.name}: колесо не читается ({type(e).__name__}: {e})') from None
+    return out
+
+
+def need(members, name, where):
+    if name not in members:
+        raise FetchError(f'{where}: в колесе нет {name}')
+    return members[name]
+
+
+def fetch_reference_cldr(snap):
+    info = []
+    for package, files in CLDR_REF_FILES.items():
+        tgz = snap.downloads_dir / f'{package}-{CLDR_VERSION}.tgz'
+        tarball, integrity = npm_tarball(snap, package, tgz)
+        sha = file_digest(tgz, 'sha256').hexdigest()
+        snap.downloads.append({'url': tarball, 'package': f'{package} {CLDR_VERSION}', 'bytes': tgz.stat().st_size,
+                               'sha256': sha})
+        got = extract_cldr(tgz, package, files)
+        for name in files:
+            snap.put(f'cldr/{package}/{name}', got[name], f'{tarball}#package/{name}')
+        log(f'CLDR: {package} {CLDR_VERSION} — sha512 сошёлся с dist.integrity, извлечено файлов {len(files)}')
+        info.append({'package': package, 'tarball': tarball, 'sha256': sha})
+    snap.info['cldr_reference'] = info
+
+
+def fetch_tzdata(snap, members, url):
+    """IANA tz из колеса tzdata: zoneinfo/ (TZif и таблицы zone.tab, zone1970.tab, iso3166.tab, tzdata.zi) — как есть."""
+    prefix = 'tzdata/zoneinfo/'
+    zones = 0
+    for name in sorted(members, key=lambda s: s.encode('utf-8')):
+        if not name.startswith(prefix) or name.endswith('__init__.py') or '/__pycache__/' in name:
+            continue
+        data = members[name]
+        rel = name[len(prefix):]
+        if rel[0].isupper():
+            if not data.startswith(b'TZif'):
+                raise FetchError(f'{url}#{name}: не TZif')
+            zones += 1
+        snap.put(f'tzdata/zoneinfo/{rel}', data, f'{url}#{name}')
+    for table in TZ_TABLES:
+        if f'tzdata/zoneinfo/{table}' not in snap.files:
+            raise FetchError(f'{url}: в колесе нет tzdata/zoneinfo/{table}')
+    first = snap.path('tzdata/zoneinfo/tzdata.zi').read_text(encoding='utf-8').split('\n', 1)[0]
+    m = re.fullmatch(r'# version ([0-9]{4}[a-z])', first)
+    if not m:
+        raise FetchError(f'{url}#tzdata/zoneinfo/tzdata.zi: первая строка «{first}» — не «# version NNNNx»')
+    snap.at_least('tzdata: поясов (файлов TZif)', zones, MIN_TZ_ZONES)
+    dist = f'tzdata-{WHEELS["tzdata"][0]}.dist-info/licenses/'
+    snap.put('tzdata/LICENSE', need(members, dist + 'LICENSE', url), f'{url}#{dist}LICENSE')
+    snap.put('tzdata/LICENSE_APACHE', need(members, dist + 'licenses/LICENSE_APACHE', url),
+             f'{url}#{dist}licenses/LICENSE_APACHE')
+    log(f'tzdata: версия базы {m.group(1)}, файлов TZif {num(zones)}')
+    snap.info['tzdata'] = {'version': m.group(1), 'zones': zones}
+
+
+def fetch_iso_codes(snap, members, url):
+    """Таблицы ISO 3166-3 и ISO 639-3 из колеса pycountry (данные проекта iso-codes) и их русские переводы (.mo)."""
+    for src, rel in ISO_FILES:
+        data = need(members, src, url)
+        if rel.endswith('.json'):
+            try:
+                obj = json.loads(data.decode('utf-8'))
+            except (UnicodeDecodeError, ValueError) as e:
+                raise FetchError(f'{url}#{src}: не JSON ({e})') from None
+            key = rel.rsplit('/', 1)[-1][len('iso'):-len('.json')]
+            rows = obj.get(key) if isinstance(obj, dict) else None
+            if not isinstance(rows, list) or not all(isinstance(r, dict) and 'alpha_3' in r for r in rows):
+                raise FetchError(f'{url}#{src}: нет списка «{key}» с alpha_3')
+            snap.put(rel, data, f'{url}#{src}', rows=len(rows))
+        else:
+            if rel.endswith('.mo') and data[:4] not in (b'\xde\x12\x04\x95', b'\x95\x04\x12\xde'):
+                raise FetchError(f'{url}#{src}: не файл .mo gettext')
+            snap.put(rel, data, f'{url}#{src}')
+    snap.at_least('ISO 639-3: языков', snap.files['iso-codes/iso639-3.json']['rows'], MIN_ISO_LANGUAGES)
+
+
+HOLIDAYS_EXPORT = r"""
+import csv, re, sys
+site, rows_path, countries_path, first, last = sys.argv[1:6]
+sys.path.insert(0, site)
+import holidays
+from holidays.registry import COUNTRIES
+
+years = list(range(int(first), int(last) + 1))
+
+
+def patterns(h):
+    out = []
+    for attr in ('estimated_label', 'observed_estimated_label', 'observed_estimated_label_before'):
+        src = getattr(h, attr, None)
+        if not src:
+            continue
+        label = h.tr(src)
+        if '%s' not in label or label == '%s':
+            continue
+        out.append(re.compile(re.escape(label).replace('%s', '.+'), re.S))
+    return out
+
+
+codes = sorted({v[1] for v in COUNTRIES.values()})
+rows, countries = [], []
+for cc in codes:
+    local = holidays.country_holidays(cc, years=years)
+    default, langs = local.default_language, tuple(local.supported_languages)
+    plain = holidays.country_holidays(cc, years=years, observed=False)
+    en = holidays.country_holidays(cc, years=years, language='en_US') if 'en_US' in langs else local
+    ru = holidays.country_holidays(cc, years=years, language='ru') if 'ru' in langs else None
+    est = patterns(en)
+    n = 0
+    for d in sorted(local):
+        if not int(first) <= d.year <= int(last):
+            continue
+        names, names_en = local.get_list(d), en.get_list(d)
+        names_ru = ru.get_list(d) if ru is not None else [''] * len(names)
+        if not len(names) == len(names_en) == len(names_ru):
+            raise SystemExit(f'{cc} {d}: names in languages differ: {names} / {names_en} / {names_ru}')
+        base = plain.get_list(d) if d in plain else []
+        for i, name in enumerate(names):
+            observed = name not in base
+            estimated = any(p.fullmatch(names_en[i]) for p in est)
+            rows.append((cc, d.isoformat(), names_en[i], name, names_ru[i], 't' if observed else 'f',
+                         't' if estimated else 'f'))
+            n += 1
+    countries.append((cc, default or '', ' '.join(langs), n))
+
+alpha3 = {v[1]: v[2] for v in COUNTRIES.values()}
+with open(rows_path, 'w', encoding='utf-8', newline='') as f:
+    w = csv.writer(f, lineterminator='\n')
+    w.writerow(('country', 'date', 'name_en', 'name_local', 'name_ru', 'observed', 'estimated'))
+    w.writerows(rows)
+with open(countries_path, 'w', encoding='utf-8', newline='') as f:
+    w = csv.writer(f, lineterminator='\n')
+    w.writerow(('country', 'alpha3', 'default_language', 'supported_languages', 'rows'))
+    for cc, default, langs, n in countries:
+        w.writerow((cc, alpha3[cc], default, langs, n))
+print(holidays.__version__)
+"""
+
+
+def fetch_holidays(snap, wheels):
+    """Выгрузка пакета holidays (закреплённые колёса holidays, python-dateutil, tzdata): праздники всех его стран,
+    общенациональные (категория public, без регионов), годы HOLIDAYS_YEARS — в CSV. Выгрузку делает отдельный
+    процесс Python без site-packages (-S -I): пакет — только из колёс, сам fetch.py пакет не загружает."""
+    site = snap.downloads_dir / 'site'
+    if site.exists():
+        shutil.rmtree(site)
+    site.mkdir(parents=True)
+    for name in ('holidays', 'python-dateutil', 'tzdata'):
+        for member, data in wheel_members(wheels[name][0]).items():
+            p = site.joinpath(*member.split('/'))
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
+    rows_path, countries_path = snap.downloads_dir / 'holidays.csv', snap.downloads_dir / 'countries.csv'
+    first, last = HOLIDAYS_YEARS
+    cmd = [sys.executable, '-S', '-I', '-X', 'utf8', '-c', HOLIDAYS_EXPORT, str(site), str(rows_path),
+           str(countries_path), str(first), str(last)]
+    try:
+        done = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', timeout=HOLIDAYS_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        raise FetchError(f'выгрузка holidays: дольше {HOLIDAYS_TIMEOUT} с') from None
+    if done.returncode != 0:
+        tail = (done.stderr or done.stdout).strip().splitlines()[-5:]
+        raise FetchError('выгрузка holidays не удалась: ' + ' | '.join(tail))
+    version = done.stdout.strip().splitlines()[-1] if done.stdout.strip() else ''
+    if version != WHEELS['holidays'][0]:
+        raise FetchError(f'выгрузка holidays: пакет версии «{version}», закреплена {WHEELS["holidays"][0]}')
+    url = wheels['holidays'][1]
+    rows = check_holidays_csv(rows_path.read_bytes(), first, last)
+    with open(countries_path, encoding='utf-8', newline='') as f:
+        countries = list(csv.reader(f))
+    if not countries or countries[0] != ['country', 'alpha3', 'default_language', 'supported_languages', 'rows']:
+        raise FetchError('выгрузка holidays: countries.csv — не та шапка')
+    snap.put('holidays/holidays.csv', rows_path.read_bytes(),
+             f'{url} (выгрузка: годы {first}–{last}, категория public, без регионов)', rows=rows)
+    snap.put('holidays/countries.csv', countries_path.read_bytes(), f'{url} (страны пакета)', rows=len(countries) - 1)
+    members = wheel_members(wheels['holidays'][0])
+    dist = f'holidays-{WHEELS["holidays"][0]}.dist-info/licenses/LICENSE'
+    snap.put('holidays/LICENSE', need(members, dist, url), f'{url}#{dist}')
+    snap.at_least('holidays: стран', len(countries) - 1, MIN_HOLIDAY_COUNTRIES)
+    snap.at_least('holidays: строк', rows, MIN_HOLIDAY_ROWS)
+    log(f'holidays {version}: стран {num(len(countries) - 1)}, строк {num(rows)} ({first}–{last})')
+    snap.info['holidays'] = {'version': version, 'countries': len(countries) - 1, 'rows': rows}
+
+
+def check_holidays_csv(data, first, last):
+    """Выгрузка holidays: шапка, семь полей, даты — в годах выгрузки, флаги t/f. Итог — число строк."""
+    text = data.decode('utf-8')
+    r = list(csv.reader(io.StringIO(text, newline='')))
+    if not r or r[0] != ['country', 'date', 'name_en', 'name_local', 'name_ru', 'observed', 'estimated']:
+        raise FetchError('выгрузка holidays: holidays.csv — не та шапка')
+    for i, row in enumerate(r[1:], 2):
+        if len(row) != 7 or not re.fullmatch(r'[A-Z]{2}', row[0]) or row[5] not in ('t', 'f') \
+                or row[6] not in ('t', 'f') or not row[3]:
+            raise FetchError(f'выгрузка holidays: holidays.csv:{i} — не та строка: {row}')
+        try:
+            d = datetime.date.fromisoformat(row[1])
+        except ValueError:
+            raise FetchError(f'выгрузка holidays: holidays.csv:{i} — дата «{row[1]}»') from None
+        if not first <= d.year <= last:
+            raise FetchError(f'выгрузка holidays: holidays.csv:{i} — дата {row[1]} вне {first}–{last}')
+    return len(r) - 1
+
+
+def fetch_reference(snap):
+    """Справочник: CLDR (валюты, коды, неделя, меры, пояса Windows), IANA tz, ISO 3166-3 и 639-3, holidays."""
+    fetch_reference_cldr(snap)
+    wheels = {name: fetch_wheel(snap, name) for name in WHEELS}
+    fetch_tzdata(snap, wheel_members(wheels['tzdata'][0]), wheels['tzdata'][1])
+    fetch_iso_codes(snap, wheel_members(wheels['pycountry'][0]), wheels['pycountry'][1])
+    fetch_holidays(snap, wheels)
+
+
 # ---- SOURCE.md, fetch.json, SHA256SUMS, архив ----
 
 def cell(v):
@@ -1006,7 +1323,7 @@ def rows_cell(snap, rel):
     return '—' if rows is None else num(rows)
 
 
-def source_md(snap):
+def base_md(snap):
     f = snap.files
     g = snap.info['geonames']
     wb = snap.info['worldbank']
@@ -1135,12 +1452,95 @@ def source_md(snap):
     return '\n'.join(out)
 
 
+def source_md(snap):
+    """SOURCE.md снимка: часть base — как у wld-source-20261123; reference — шапка и справочник; all — обе."""
+    if snap.part == 'base':
+        return base_md(snap)
+    ref = reference_md(snap)
+    if snap.part == 'all':
+        return base_md(snap).rstrip('\n') + '\n\n' + ref
+    head = [
+        f'# {snap.name} — снимок источников набора World: справочник (НСИ)',
+        '',
+        f'Снимок закреплённых версий открытых источников, из которых собираются справочные таблицы набора `wld-data-v1`',
+        '(вход `nsi`). Пять таблиц v1 собираются из снимка `wld-source-20261123` (вход `source`). Архив',
+        f'`{snap.name}.zip` — без общей папки, записи без сжатия; `SHA256SUMS` — суммы всех прочих файлов архива;',
+        '`fetch.json` — у каждого файла адрес, байты, sha256 и число строк, у пакетов — адрес и sha256. Собран',
+        '`wld/source/fetch.py --part reference` (workflow `source` по тегу снимка); тот же `fetch.py` собирает тот же',
+        'архив побайтно — сумму архива из CI можно сверить с собранным на своей машине.',
+        '',
+    ]
+    return '\n'.join(head) + ref
+
+
+def reference_md(snap):
+    """SOURCE.md справочной части: закреплённые версии, файлы, лицензии."""
+    f = snap.files
+    tz = snap.info['tzdata']
+    hol = snap.info['holidays']
+    first, last = HOLIDAYS_YEARS
+    out = [
+        f'## Справочник (НСИ): закреплённые версии',
+        '',
+        'Всё в этой части — закреплённые версии пакетов (npm registry — sha512 из `dist.integrity`, PyPI — sha256 в',
+        '`wld/source/fetch.py`): время скачивания на содержимое не влияет, тот же `fetch.py` собирает те же файлы',
+        'побайтно (в архиве справочника записи — без сжатия). Пакеты (в архив не входят, только извлечённое):',
+        '',
+        '| пакет | адрес | байт | sha256 |',
+        '|---|---|---:|---|',
+    ]
+    for d in snap.downloads:
+        out.append(f'| {d["package"]} | {d["url"]} | {num(d["bytes"])} | `{d["sha256"]}` |')
+    out += [
+        '',
+        '### Unicode CLDR ' + CLDR_VERSION,
+        '',
+        'Из `cldr-core` — валюты стран с периодами хождения и знаки после запятой (`currencyData.json`), числовые коды',
+        'ISO 3166-1 и ISO 4217 (`codeMappings.json`), первый день недели и выходные (`weekData.json`), система мер и формат',
+        'бумаги (`measurementData.json`), пояса Windows (`windowsZones.json`), коды регионов ISO 3166-2',
+        '(`subdivisionContainment.json`); из `cldr-numbers-full` — названия и символы валют (`main/en`, `main/ru`). Лицензия —',
+        'Unicode License v3 (`cldr/cldr-core/LICENSE`).',
+        '',
+        f'### IANA Time Zone Database {tz["version"]}',
+        '',
+        f'`tzdata/zoneinfo/` — файлы пакета PyPI `tzdata` {WHEELS["tzdata"][0]} как есть: TZif поясов ({num(tz["zones"])}),',
+        '`zone.tab`, `zone1970.tab`, `iso3166.tab` (страны поясов), `tzdata.zi` (строки `L` — старые имена поясов).',
+        'База — общественное достояние (public domain); пакет — Apache-2.0 (`tzdata/LICENSE`, `tzdata/LICENSE_APACHE`).',
+        '',
+        f'### Праздники: пакет `holidays` {hol["version"]}',
+        '',
+        f'`holidays/holidays.csv` — выгрузка пакета: все его страны ({num(hol["countries"])}), годы {first}–{last},',
+        'категория public (общенациональные), без регионов; строк — ' + num(hol['rows']) + '. Поля: `country` (ISO 3166-1',
+        'alpha-2), `date`, `name_en` (en_US), `name_local` (язык страны в пакете), `name_ru` (если пакет его знает),',
+        '`observed` (`t` — дня нет без переноса: перенесённый), `estimated` (`t` — название с меткой пакета «оценочная',
+        'дата», лунные календари). Несколько праздников в один день — по строке. `holidays/countries.csv` — страны пакета,',
+        'язык по умолчанию, языки. Выгрузку делает `wld/source/fetch.py` (текст — `HOLIDAYS_EXPORT`) отдельным процессом',
+        f'Python из колёс holidays, python-dateutil {WHEELS["python-dateutil"][0]}, tzdata. Лицензия пакета — MIT',
+        '(`holidays/LICENSE`).',
+        '',
+        f'### ISO 3166-3 и ISO 639-3: проект iso-codes (пакет PyPI `pycountry` {WHEELS["pycountry"][0]})',
+        '',
+        f'`iso-codes/iso3166-3.json` — бывшие страны ({rows_cell(snap, "iso-codes/iso3166-3.json")}),',
+        f'`iso-codes/iso639-3.json` — языки ISO 639-3 ({rows_cell(snap, "iso-codes/iso639-3.json")}), `iso-codes/ru/*.mo` —',
+        'их русские названия (gettext). Лицензия данных — GNU LGPL 2.1 или новее (`iso-codes/COPYRIGHT.txt`,',
+        '`iso-codes/LICENSE.txt`).',
+        '',
+    ]
+    return '\n'.join(out)
+
+
 def fetch_json(snap):
     """fetch.json: снимок, время, файлы (по пути) и пропущенное; одна строка на файл — читать глазами."""
-    lines = ['{',
-             f'  "snapshot": {json.dumps(snap.name)},',
-             f'  "fetched_at": {json.dumps(snap.fetched_at)},',
-             '  "files": {']
+    lines = ['{', f'  "snapshot": {json.dumps(snap.name)},']
+    if snap.part != 'base':
+        lines.append(f'  "part": {json.dumps(snap.part)},')
+    lines.append(f'  "fetched_at": {json.dumps(snap.fetched_at)},')
+    if snap.part != 'base':
+        lines.append('  "downloads": [')
+        for i, d in enumerate(snap.downloads):
+            lines.append(f'    {json.dumps(d, ensure_ascii=False)}' + (',' if i < len(snap.downloads) - 1 else ''))
+        lines.append('  ],')
+    lines.append('  "files": {')
     names = sorted(snap.files, key=lambda s: s.encode('utf-8'))
     for i, rel in enumerate(names):
         e = snap.files[rel]
@@ -1167,8 +1567,8 @@ def tree_files(tree):
     return sorted(out, key=lambda s: s.encode('utf-8'))
 
 
-def write_zip(tree, names, dest):
-    """Детерминированный zip: записи в порядке names, время 1980-01-01, права 0644; .zip/.tgz — STORED."""
+def write_zip(tree, names, dest, stored=False):
+    """Детерминированный zip: записи в порядке names, время 1980-01-01, права 0644; .zip/.tgz (stored — все) — STORED."""
     part = dest.with_name(dest.name + '.part')
     with zipfile.ZipFile(part, 'w', allowZip64=True) as zf:
         for name in names:
@@ -1176,7 +1576,7 @@ def write_zip(tree, names, dest):
             zi = zipfile.ZipInfo(name, date_time=ZIP_TIME)
             zi.create_system = 3
             zi.external_attr = (stat.S_IFREG | 0o644) << 16
-            if name.endswith(ZIP_STORED_SUFFIXES):
+            if stored or name.endswith(ZIP_STORED_SUFFIXES):
                 zi.compress_type = zipfile.ZIP_STORED
                 zf.writestr(zi, data)
             else:
@@ -1198,7 +1598,7 @@ def finish(snap, out):
     names = tree_files(snap.tree)
     out.mkdir(parents=True, exist_ok=True)
     dest = out / f'{snap.name}.zip'
-    write_zip(snap.tree, names, dest)
+    write_zip(snap.tree, names, dest, stored=snap.part == 'reference')
     for name in ('SOURCE.md', 'SHA256SUMS'):
         (out / name).write_bytes((snap.tree / name).read_bytes())
     log(f'архив: {dest} — {num(dest.stat().st_size)} байт, файлов {num(len(names))}, '
@@ -1222,18 +1622,28 @@ def run(args, cfg):
         tmp = tempfile.mkdtemp(prefix='wld-source-')
         work = pathlib.Path(tmp)
     tree = work / args.snapshot
+    downloads = work / f'{args.snapshot}-downloads'
     try:
-        if tree.exists():
-            shutil.rmtree(tree)
-        tree.mkdir(parents=True)
-        snap = Snapshot(args.snapshot, year, cfg, tree, Http(cfg.backoff))
-        log(f'снимок {snap.name}: время {snap.fetched_at}, ряды World Bank {WB_FIRST_YEAR}–{year}, дерево {tree}')
-        gids = fetch_geonames(snap)
-        fetch_worldbank(snap)
-        fetch_cldr(snap)
-        fetch_wikidata(snap, gids)
+        for d in (tree, downloads):
+            if d.exists():
+                shutil.rmtree(d)
+            d.mkdir(parents=True)
+        snap = Snapshot(args.snapshot, year, cfg, tree, Http(cfg.backoff), part=args.part, downloads_dir=downloads)
+        if args.part == 'reference':
+            log(f'снимок {snap.name}: часть reference (закреплённые версии, без времени снимка), дерево {tree}')
+        else:
+            log(f'снимок {snap.name}: часть {args.part}, время {snap.fetched_at}, ряды World Bank {WB_FIRST_YEAR}–{year}, '
+                f'дерево {tree}')
+        if args.part in ('base', 'all'):
+            gids = fetch_geonames(snap)
+            fetch_worldbank(snap)
+            fetch_cldr(snap)
+            fetch_wikidata(snap, gids)
+        if args.part in ('reference', 'all'):
+            fetch_reference(snap)
         finish(snap, out)
     finally:
+        shutil.rmtree(downloads, ignore_errors=True)
         if tmp is not None:
             shutil.rmtree(tmp, ignore_errors=True)
     return 0
@@ -1244,6 +1654,9 @@ def parse_args(argv):
     p.add_argument('--snapshot', required=True, help='имя снимка — тег выпуска: wld-source-YYYYMMDD')
     p.add_argument('--out', required=True, help='куда положить архив, SOURCE.md и SHA256SUMS')
     p.add_argument('--work', help='где собирать дерево архива (по умолчанию — временная папка)')
+    p.add_argument('--part', choices=PARTS, default='reference',
+                   help='часть снимка: reference — справочник, закреплённые версии (по умолчанию); base — пять таблиц '
+                        'v1, живые источники; all — обе')
     return p.parse_args(argv)
 
 

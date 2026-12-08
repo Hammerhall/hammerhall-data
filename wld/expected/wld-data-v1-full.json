@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "wld-data-v1",
-  "generator": "wld-gen 0.1.0",
+  "generator": "wld-gen 0.2.0",
   "seed": 20261123,
   "profile": "full",
   "scale": "1.0",
@@ -15,7 +15,8 @@
    "business_timezone": "UTC"
   },
   "modules": [
-   "world"
+   "world",
+   "reference"
   ],
   "inputs": [
    {
@@ -24,14 +25,38 @@
     "fetched_at": "2026-11-23T15:10:25Z",
     "license": "GeoNames (CC BY 4.0), World Bank Open Data (CC BY 4.0), Unicode CLDR 49 (Unicode License v3), Wikidata (CC0)",
     "sha256": "c1dbea75bb4d06b11724ddb7e27135d3cf4667867a74e78fc99e635342babac9"
+   },
+   {
+    "name": "wld-source-20261207.zip",
+    "release": "wld-source-20261207",
+    "part": "reference",
+    "versions": {
+     "cldr-core": "49.0.0",
+     "cldr-numbers-full": "49.0.0",
+     "holidays": "0.110",
+     "python-dateutil": "4.0.0",
+     "tzdata": "2026.6",
+     "pycountry": "26.2.16",
+     "tz": "2026f",
+     "cldr": "49.0.0"
+    },
+    "license": "Unicode CLDR 49 (Unicode License v3), IANA Time Zone Database (public domain), holidays (MIT), iso-codes (LGPL-2.1-or-later)",
+    "sha256": "f5920344d0bf6392fab4266686eae6e5f1dc7b549ccb0e090f78831f955aeb66"
    }
   ],
-  "source": "GeoNames (CC BY 4.0), World Bank Open Data (CC BY 4.0), Unicode CLDR 49 (Unicode License v3), Wikidata (CC0)",
+  "source": "GeoNames (CC BY 4.0), World Bank Open Data (CC BY 4.0), Unicode CLDR 49 (Unicode License v3), Wikidata (CC0), IANA Time Zone Database (public domain), holidays (MIT), iso-codes (LGPL-2.1-or-later); Russian Federation official documents: Labour Code, government decrees, Constitution (not subject to copyright)",
   "cities": {
    "min_population": 1000,
    "capitals": "all capitals, whatever their population"
   },
   "world_bank_years": "1960-2025",
+  "reference": {
+   "profiles": "reference tables are the same in every profile",
+   "calendar": "Russia, 2025-2030; official (government decrees) 2025-2027, later years forecast by the Labour Code",
+   "holidays": "2025-2030, national (public), no subdivisions",
+   "timezone_offsets": "January 1 and July 1, 2026, 12:00 UTC",
+   "timezone_transitions": "2025-01-01T00:00:00Z/2031-01-01T00:00:00Z"
+  },
   "format": {
    "encoding": "UTF-8",
    "delimiter": "TAB",
@@ -39,6 +64,9 @@
    "null": "empty field",
    "decimal": "point, no trailing zeros",
    "money": "millions of current US dollars, 2 digits, half-even",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "time": "Unix seconds, UTC",
+   "offset": "minutes east of UTC",
    "boolean": "t / f",
    "compression": "gzip, mtime=0"
   }
@@ -78,32 +106,121 @@
    "rows": 14058,
    "sha256_tsv": "ef2fd80450815ae7599ac7cf75848ef2f2446bfe23ad1e438291afcf67875b5e",
    "sha256_gz_reference": "c78c671260632fe3522540f8ab22c424cf206e673f8285b94e2a00c01448b7a2"
+  },
+  {
+   "name": "languages.tsv.gz",
+   "table": "languages",
+   "rows": 8295,
+   "sha256_tsv": "a06b91c86c8864e46e89902cbd1bfe73b5a12f835027d6092dd514dc0d1f944e",
+   "sha256_gz_reference": "287841c95688c77c63f04006af5126d9b1ce74253169da9e05320081e23afd27"
+  },
+  {
+   "name": "country_details.tsv.gz",
+   "table": "country_details",
+   "rows": 244,
+   "sha256_tsv": "07de50d805a38ecf239362df7acf38d37a8e1d976a29045c373dd5ce904c8629",
+   "sha256_gz_reference": "e303928dea9182722e8123b8ea6ca9e82189f4a0f4da670e387926f2d0d14d64"
+  },
+  {
+   "name": "country_codes.tsv.gz",
+   "table": "country_codes",
+   "rows": 274,
+   "sha256_tsv": "74a55b6c7bb362226c1f0c6de5683a13b3efa137b96ca13bfba774f262f01e63",
+   "sha256_gz_reference": "ab06781a9a46227d94b5babbe1945f2bd82ee7c90b38c362d9e48d0faea80ae1"
+  },
+  {
+   "name": "currencies.tsv.gz",
+   "table": "currencies",
+   "rows": 285,
+   "sha256_tsv": "f0114bc4000257cd157bbb2cc880a8b409018bba210638df1cc9d972fd65daf2",
+   "sha256_gz_reference": "c8a9bfb9dc51b23d8a48b801e3fe0f35851a91f5cc42ef08c5477a8e16f955c7"
+  },
+  {
+   "name": "country_currencies.tsv.gz",
+   "table": "country_currencies",
+   "rows": 456,
+   "sha256_tsv": "883ca7b64475f4590ad1ea48e67fa294b8129e49566963ce92c9e46598ac2848",
+   "sha256_gz_reference": "369321fc60a015eff230721c3ee0c0d8cce4f7895bdaa7b088d7bf848b57265a"
+  },
+  {
+   "name": "subdivisions.tsv.gz",
+   "table": "subdivisions",
+   "rows": 3836,
+   "sha256_tsv": "b05b290bc932ffa4dae80f0525a37b01f7f90c9a9624d68a924c18994b337d8f",
+   "sha256_gz_reference": "67c48951b75cb1e17283a5df161887bc35306a2132a47c2975a7866e33c90549"
+  },
+  {
+   "name": "federal_districts.tsv.gz",
+   "table": "federal_districts",
+   "rows": 8,
+   "sha256_tsv": "47c0bb899355d62057e9867699181b51683b42c83cde30257377b08a3eec0745",
+   "sha256_gz_reference": "b7afb1175e98d687aa8f48f1b85f91a5d0230a55447fe700efe922cf9cd53367"
+  },
+  {
+   "name": "timezones.tsv.gz",
+   "table": "timezones",
+   "rows": 541,
+   "sha256_tsv": "8109980d8ba296ce0ccc206d1c3870072ffbd438a4fc7a799d0a79d763ae3e23",
+   "sha256_gz_reference": "1804425742cb064943a69da5feb7e6b050479a460a391dc0492ebc33323849d4"
+  },
+  {
+   "name": "timezone_transitions.tsv.gz",
+   "table": "timezone_transitions",
+   "rows": 1196,
+   "sha256_tsv": "184938d306f8510efab4ac89a2f4024dfe142c17d03f34fab5d25f25a7189d5a",
+   "sha256_gz_reference": "789989c13cd1439ec6977c0ce1a83fa7e750260de4120add8453b77f553d73de"
+  },
+  {
+   "name": "holidays.tsv.gz",
+   "table": "holidays",
+   "rows": 20189,
+   "sha256_tsv": "80ba008b1f473febe4c1723cd813f32194c0afea04573a27aec71bf160579f5d",
+   "sha256_gz_reference": "b4925b1f67bb0067a5e0f5a18a54da2a3f9c08e426a4d1c8732f79760d36e3ab"
+  },
+  {
+   "name": "work_calendar.tsv.gz",
+   "table": "work_calendar",
+   "rows": 2191,
+   "sha256_tsv": "405323f5d64d9084a86a7b707ec2df451c100608e706efde6433da557fbba2a6",
+   "sha256_gz_reference": "643e08e6e16907e1eab45867a90794f3abe20a908e5f45fec74fb22376a96713"
   }
  ],
  "texts": [
   {
    "name": "LICENSE",
-   "sha256": "d7e64057f9506d601ee787e1c854dfb8661d1e59bdcbf0d496e0f00404cfa0ab"
+   "sha256": "638ccd9c013862dbbc6ccb1e63109c628b2c21c94643f3d340521638ac85b8a3"
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "55089ee6597cd423153f268b35e9eca252a38914ddeaef8334427f7bc68caea5"
+   "sha256": "109e45d0972ccfdaa41298a5972fe9dc0a40b8f9580acb75a7cb2a7bd0e0018b"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "7b23a1af160a7c6ba8cafa81434117d097d6f8434c97959a7edc17ac13c71f3e"
+   "sha256": "d006d2d1bb6f6599b1020e0b26a7f194da3cc08d79a2d3495a2f41457c1c68eb"
   },
   {
    "name": "schema.mmd",
-   "sha256": "b74c5ca889fe4c4204d7d965b06cdb079fe911e3c4d2d08951df0a6763569409"
+   "sha256": "cac1b497a4abddfc5c1128f882c633d84ba16e210e93e7df4e7dd1d7b9d1a932"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "de9ece4cb8e1cb3681704d883a44ccd290bce551d4270e28ecb149eaf98349d5"
+   "sha256": "4ced3149e787f5ed5971b5f5ded374d1e93d80b825eef50bf74a28c2a5247217"
   },
   {
    "name": "schema.svg",
-   "sha256": "d7e4fb083120e26843098eef6349431eea3f5624ddc18e76b49e28a03c8e461d"
+   "sha256": "128cf360c4dad2a2c25db4ac5baa8fec7bb365e054d1080ea10548c74542b574"
+  },
+  {
+   "name": "schema-world.svg",
+   "sha256": "5f54b9b0e8806decfe7a5c4669df223aed7e9d9a28832babb38ec4e5485b0116"
+  },
+  {
+   "name": "schema-countries.svg",
+   "sha256": "e83262f2b84f080dd4265d016ae49dc00c353d363d91a53828dbdce2967f4ebe"
+  },
+  {
+   "name": "schema-time.svg",
+   "sha256": "cf79dcd55d9e4b3a8baba93f3532a84710957b07052a133d2e2c0228793e2b9b"
   }
  ],
  "reference_only": [
@@ -285,6 +402,292 @@
    "column": "gdp",
    "scale": 2,
    "value": "2362962327.17"
+  },
+  {
+   "table": "languages",
+   "op": "nulls",
+   "column": "script",
+   "value": 8253
+  },
+  {
+   "table": "languages",
+   "op": "nulls",
+   "column": "iso639_1",
+   "value": 8083
+  },
+  {
+   "table": "languages",
+   "op": "nulls",
+   "column": "iso639_2b",
+   "value": 8273
+  },
+  {
+   "table": "languages",
+   "op": "nulls",
+   "column": "iso639_3",
+   "value": 0
+  },
+  {
+   "table": "languages",
+   "op": "nulls",
+   "column": "scope",
+   "value": 330
+  },
+  {
+   "table": "languages",
+   "op": "nulls",
+   "column": "type",
+   "value": 330
+  },
+  {
+   "table": "languages",
+   "op": "nulls",
+   "column": "name_ru",
+   "value": 4881
+  },
+  {
+   "table": "languages",
+   "op": "count_eq",
+   "column": "scope",
+   "arg": "macrolanguage",
+   "value": 75
+  },
+  {
+   "table": "country_details",
+   "op": "nulls",
+   "column": "numeric_code",
+   "value": 0
+  },
+  {
+   "table": "country_details",
+   "op": "nulls",
+   "column": "currency_code",
+   "value": 1
+  },
+  {
+   "table": "country_details",
+   "op": "nulls",
+   "column": "phone_code",
+   "value": 4
+  },
+  {
+   "table": "country_details",
+   "op": "nulls",
+   "column": "tld",
+   "value": 0
+  },
+  {
+   "table": "country_details",
+   "op": "nulls",
+   "column": "postal_code_format",
+   "value": 50
+  },
+  {
+   "table": "country_details",
+   "op": "distinct",
+   "column": "currency_code",
+   "value": 149
+  },
+  {
+   "table": "country_codes",
+   "op": "nulls",
+   "column": "code2",
+   "value": 0
+  },
+  {
+   "table": "country_codes",
+   "op": "nulls",
+   "column": "code4",
+   "value": 244
+  },
+  {
+   "table": "country_codes",
+   "op": "nulls",
+   "column": "numeric_code",
+   "value": 4
+  },
+  {
+   "table": "country_codes",
+   "op": "nulls",
+   "column": "name_ru",
+   "value": 0
+  },
+  {
+   "table": "country_codes",
+   "op": "nulls",
+   "column": "withdrawn",
+   "value": 244
+  },
+  {
+   "table": "country_codes",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "former",
+   "value": 30
+  },
+  {
+   "table": "currencies",
+   "op": "nulls",
+   "column": "numeric_code",
+   "value": 117
+  },
+  {
+   "table": "currencies",
+   "op": "nulls",
+   "column": "name_ru",
+   "value": 22
+  },
+  {
+   "table": "currencies",
+   "op": "nulls",
+   "column": "symbol",
+   "value": 128
+  },
+  {
+   "table": "currencies",
+   "op": "nulls",
+   "column": "symbol_narrow",
+   "value": 186
+  },
+  {
+   "table": "currencies",
+   "op": "sum",
+   "column": "minor_units",
+   "scale": 0,
+   "value": "490"
+  },
+  {
+   "table": "country_currencies",
+   "op": "nulls",
+   "column": "valid_from",
+   "value": 12
+  },
+  {
+   "table": "country_currencies",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 261
+  },
+  {
+   "table": "country_currencies",
+   "op": "count_eq",
+   "column": "is_primary",
+   "arg": "t",
+   "value": 243
+  },
+  {
+   "table": "subdivisions",
+   "op": "nulls",
+   "column": "name_ascii",
+   "value": 0
+  },
+  {
+   "table": "subdivisions",
+   "op": "nulls",
+   "column": "name_ru",
+   "value": 3753
+  },
+  {
+   "table": "subdivisions",
+   "op": "nulls",
+   "column": "iso_code",
+   "value": 3753
+  },
+  {
+   "table": "subdivisions",
+   "op": "nulls",
+   "column": "federal_district",
+   "value": 3753
+  },
+  {
+   "table": "subdivisions",
+   "op": "distinct",
+   "column": "country_code",
+   "value": 225
+  },
+  {
+   "table": "timezones",
+   "op": "nulls",
+   "column": "country_code",
+   "value": 0
+  },
+  {
+   "table": "timezones",
+   "op": "nulls",
+   "column": "windows_zone",
+   "value": 1
+  },
+  {
+   "table": "timezones",
+   "op": "distinct",
+   "column": "canonical",
+   "value": 305
+  },
+  {
+   "table": "timezones",
+   "op": "sum",
+   "column": "offset_jan",
+   "scale": 0,
+   "value": "25005"
+  },
+  {
+   "table": "timezone_transitions",
+   "op": "nulls",
+   "column": "abbreviation",
+   "value": 126
+  },
+  {
+   "table": "timezone_transitions",
+   "op": "sum",
+   "column": "offset_after",
+   "scale": 0,
+   "value": "-75360"
+  },
+  {
+   "table": "holidays",
+   "op": "nulls",
+   "column": "name_ru",
+   "value": 19762
+  },
+  {
+   "table": "holidays",
+   "op": "distinct",
+   "column": "country_code",
+   "value": 240
+  },
+  {
+   "table": "holidays",
+   "op": "count_eq",
+   "column": "observed",
+   "arg": "t",
+   "value": 1158
+  },
+  {
+   "table": "holidays",
+   "op": "count_eq",
+   "column": "estimated",
+   "arg": "t",
+   "value": 1952
+  },
+  {
+   "table": "work_calendar",
+   "op": "nulls",
+   "column": "basis",
+   "value": 2061
+  },
+  {
+   "table": "work_calendar",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "working",
+   "value": 1486
+  },
+  {
+   "table": "work_calendar",
+   "op": "sum",
+   "column": "hours",
+   "scale": 0,
+   "value": "11876"
   }
  ]
 }

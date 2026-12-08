@@ -38,6 +38,8 @@ import java.util.Set;
  * @param cldrLicense    текст {@code cldr/cldr-core/LICENSE}
  * @param cldrLicenseNames текст {@code cldr/cldr-localenames-full/LICENSE}
  * @param stats          счётчики чтения (для журнала и манифеста)
+ * @param details        реквизиты стран из {@code countryInfo.txt} по порядку файла (справочник)
+ * @param admin1Rows     строки {@code admin1CodesASCII.txt} по порядку файла (справочник: регионы)
  */
 public record SourceData(String snapshot, String fetchedAt, List<GeoNames.Country> countries, Map<String, String> admin1,
                          List<Place> places, Map<String, WorldBank.Series> indicators, Set<String> wbAggregates,
@@ -45,7 +47,8 @@ public record SourceData(String snapshot, String fetchedAt, List<GeoNames.Countr
                          Map<String, Map<String, String>> scripts, Map<String, Map<String, String>> localeNames,
                          Map<String, List<Cldr.LanguagePopulation>> territoryInfo, List<Cldr.Container> containment,
                          Map<Long, Wikidata.Label> citiesRu, Wikidata.LanguageLabels languageLabels,
-                         String cldrVersion, String cldrLicense, String cldrLicenseNames, Map<String, Long> stats) {
+                         String cldrVersion, String cldrLicense, String cldrLicenseNames, Map<String, Long> stats,
+                         List<GeoNames.CountryDetails> details, List<GeoNames.Admin1> admin1Rows) {
 
     /**
      * Населённый пункт (класс {@code P}) — без альтернативных названий: вместо них {@code namedCapital} — совпало ли
@@ -79,6 +82,14 @@ public record SourceData(String snapshot, String fetchedAt, List<GeoNames.Countr
             Map<String, String> admin1;
             try (BufferedReader r = s.reader(ADMIN1)) {
                 admin1 = GeoNames.admin1(r, ADMIN1);
+            }
+            List<GeoNames.CountryDetails> details;
+            try (BufferedReader r = s.reader(COUNTRY_INFO)) {
+                details = GeoNames.details(r, COUNTRY_INFO);
+            }
+            List<GeoNames.Admin1> admin1Rows;
+            try (BufferedReader r = s.reader(ADMIN1)) {
+                admin1Rows = GeoNames.admin1Rows(r, ADMIN1);
             }
             Map<String, String> capitalOf = new HashMap<>();
             for (GeoNames.Country c : countries) capitalOf.put(c.iso2(), c.capital());
@@ -158,7 +169,8 @@ public record SourceData(String snapshot, String fetchedAt, List<GeoNames.Countr
             String licenseNames = s.has(Cldr.NAMES + "LICENSE") ? s.text(Cldr.NAMES + "LICENSE") : license;
             return new SourceData(snapshot, fetchedAt, List.copyOf(countries), Collections.unmodifiableMap(admin1),
                     List.copyOf(sorted), Collections.unmodifiableMap(indicators), Set.copyOf(aggregates), territories,
-                    languages, scripts, localeNames, territoryInfo, containment, citiesRu, languageLabels, version == null ? null : String.valueOf(version), license, licenseNames, stats);
+                    languages, scripts, localeNames, territoryInfo, containment, citiesRu, languageLabels, version == null ? null : String.valueOf(version), license, licenseNames, stats,
+                    List.copyOf(details), List.copyOf(admin1Rows));
         }
     }
 

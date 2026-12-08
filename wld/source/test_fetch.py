@@ -9,6 +9,7 @@
 """
 import base64
 import contextlib
+import csv
 import functools
 import hashlib
 import importlib.util
@@ -543,12 +544,13 @@ class World:
             self.server.route('GET', f'{base}&page={i}', *replies)
 
 
-def run_fetch(server, out, work=None, env=None, chunk=3):
+def run_fetch(server, out, work=None, env=None, chunk=3, part='base', snapshot=SNAPSHOT):
     """fetch.main в этом процессе: адреса — локальный сервер, без пауз и нижних границ; итог — (код, stdout, stderr)."""
     full = {
         'WLD_GEONAMES_BASE': server.base + '/geonames/',
         'WLD_WORLDBANK_BASE': server.base + '/wb/',
         'WLD_NPM_BASE': server.base + '/npm/',
+        'WLD_PYPI_BASE': server.base + '/pypi/',
         'WLD_WIKIDATA_SPARQL': server.base + '/sparql',
         'WLD_FETCH_BACKOFF': '0',
         'WLD_FETCH_MIN': '0',
@@ -557,7 +559,7 @@ def run_fetch(server, out, work=None, env=None, chunk=3):
         'no_proxy': '127.0.0.1,localhost',
     }
     full.update(env or {})
-    argv = ['--snapshot', SNAPSHOT, '--out', str(out)] + (['--work', str(work)] if work else [])
+    argv = ['--snapshot', snapshot, '--out', str(out), '--part', part] + (['--work', str(work)] if work else [])
     stdout, stderr = io.StringIO(), io.StringIO()
     with mock.patch.dict(os.environ, {k: v for k, v in full.items() if v is not None}), \
             mock.patch.object(fetch, 'WIKIDATA_CHUNK', chunk), \
@@ -1034,6 +1036,264 @@ class PartsTest(unittest.TestCase):
         self.assertEqual(n, 4)
         self.assertEqual(found, {'BB', 'CC'})
         self.assertEqual(gids, {1, 2, 3, 4})
+
+
+
+
+# ---- справочник (часть reference): поддельные пакеты npm и колёса PyPI ----
+
+REF_SNAPSHOT = 'wld-source-20261207'
+
+
+def mo_bytes(pairs):
+    """Каталог gettext .mo (младший байт первым) с заголовком."""
+    items = sorted({'': 'Content-Type: text/plain; charset=UTF-8\n', **pairs}.items())
+    keys = [k.encode('utf-8') for k, _ in items]
+    vals = [v.encode('utf-8') for _, v in items]
+    n = len(items)
+    o, t = 28, 28 + 8 * n
+    data = t + 8 * n
+    strings = b''
+    koffs, voffs = [], []
+    for k in keys:
+        koffs.append(data + len(strings))
+        strings += k + b'\0'
+    for v in vals:
+        voffs.append(data + len(strings))
+        strings += v + b'\0'
+    import struct
+    out = struct.pack('<7I', 0x950412de, 0, n, o, t, 0, 0)
+    out += b''.join(struct.pack('<2I', len(k), off) for k, off in zip(keys, koffs))
+    out += b''.join(struct.pack('<2I', len(v), off) for v, off in zip(vals, voffs))
+    return out + strings
+
+
+def tzif_bytes(footer, offset=3600, abbr=b'CET'):
+    """TZif версии 2 без переходов, с правилом в конце."""
+    import struct
+    chars = abbr + b'\0'
+    head = lambda: b'TZif2' + b'\0' * 15 + struct.pack('>6I', 0, 0, 0, 0, 1, len(chars))
+    block = struct.pack('>iBB', offset, 0, 0) + chars
+    return head() + block + head() + block + b'\n' + footer + b'\n'
+
+
+FAKE_HOLIDAYS = r'''
+__version__ = '0.110'
+import datetime
+
+DATA = {
+    'QM': [((1, 1), ('Neujahr', "New Year's Day"), False), ((5, 1), ('Tag der Arbeit; Maifeiertag', 'Labour Day; May Day'), False)],
+    'QN': [((1, 1), ("New Year's Day", 'Новый год'), False)],
+}
+LANGS = {'QM': ('de', ('de', 'en_US')), 'QN': (None, ())}
+EST = {'de': '%s (geschätzt)', 'en_US': '%s (estimated)'}
+
+
+class Holidays(dict):
+    estimated_label = '%s (estimated)'
+
+    def __init__(self, cc, years, language=None, observed=True):
+        super().__init__()
+        self.default_language, self.supported_languages = LANGS[cc]
+        self.language = language or self.default_language
+        i = 1 if self.language == 'en_US' else 0
+        for y in years:
+            for (m, d), names, _ in DATA[cc]:
+                self[datetime.date(y, m, d)] = names[i]
+            if cc == 'QM' and observed:
+                self[datetime.date(y, 1, 2)] = ('Neujahr (beobachtet)', "New Year's Day (observed)")[i]
+            if cc == 'QM' and y == 2026:
+                self[datetime.date(y, 3, 20)] = ('Eid (geschätzt)', 'Eid (estimated)')[i]
+        self[datetime.date(min(years) - 1, 12, 31)] = ('Silvester', "New Year's Eve")[i] if cc == 'QM' else 'Eve'
+
+    def tr(self, s):
+        return EST.get(self.language, s) if s == '%s (estimated)' else s
+
+    def get_list(self, d):
+        return self[d].split('; ')
+
+
+def country_holidays(cc, years=None, language=None, observed=True, **kw):
+    return Holidays(cc, list(years), language, observed)
+'''
+
+
+def make_wheel(members):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, 'w') as zf:
+        for name, data in members:
+            zf.writestr(name, data)
+    return buf.getvalue()
+
+
+@functools.lru_cache(maxsize=None)
+def reference_packages():
+    core = make_tgz([('package/LICENSE', LICENSE),
+                     ('package/package.json', jb({'name': 'cldr-core', 'version': '49.0.0'})),
+                     ('package/supplemental/territoryInfo.json', jb({'supplemental': {}}))]
+                    + [(f'package/{n}', jb({'supplemental': {n.rsplit('/', 1)[-1][:-5]: {}}}))
+                       for n in fetch.CLDR_REF_FILES['cldr-core'] if n.startswith('supplemental/')])
+    numbers = make_tgz([('package/LICENSE', LICENSE),
+                        ('package/package.json', jb({'name': 'cldr-numbers-full', 'version': '49.0.0'})),
+                        ('package/main/de/currencies.json', jb({'main': {'de': {}}}))]
+                       + [(f'package/main/{loc}/currencies.json', jb({'main': {loc: {'numbers': {'currencies': {
+                           'EUR': {'displayName': 'Euro' if loc == 'en' else 'евро'}}}}}})) for loc in ('en', 'ru')])
+    zones = [(f'tzdata/zoneinfo/{z}', tzif_bytes(f)) for z, f in (('Europe/Berlin', b'CET-1CEST,M3.5.0,M10.5.0/3'),
+                                                                  ('Asia/Tokyo', b'JST-9'))]
+    zones += [(f'tzdata/zoneinfo/{n}', b'# ' + n.encode() + b'\n') for n in ('zone.tab', 'zone1970.tab', 'iso3166.tab')]
+    zones += [('tzdata/zoneinfo/tzdata.zi', b'# version 2026f\nL Asia/Tokyo Japan\n'), ('tzdata/__init__.py', b''),
+              ('tzdata/zoneinfo/__init__.py', b''), ('tzdata/zoneinfo/Europe/__init__.py', b''),
+              ('tzdata-2026.6.dist-info/licenses/LICENSE', b'Apache Software License 2.0\n'),
+              ('tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE', b'Apache License\n')]
+    pyc = [('pycountry/databases/iso3166-3.json', jb({'3166-3': [{'alpha_3': 'SUN', 'alpha_4': 'SUHH', 'name': 'USSR'}]})),
+           ('pycountry/databases/iso639-3.json', jb({'639-3': [{'alpha_2': 'ru', 'alpha_3': 'rus', 'name': 'Russian'}]})),
+           ('pycountry/locales/ru/LC_MESSAGES/iso3166-3.mo', mo_bytes({'USSR': 'СССР'})),
+           ('pycountry/locales/ru/LC_MESSAGES/iso639-3.mo', mo_bytes({'Russian': 'русский'})),
+           ('pycountry/COPYRIGHT.txt', b'LGPL 2.1 or any later version\n'),
+           ('pycountry-26.2.16.dist-info/licenses/LICENSE.txt', b'GNU LESSER GENERAL PUBLIC LICENSE\n')]
+    wheels = {
+        'holidays': make_wheel([('holidays/__init__.py', FAKE_HOLIDAYS.encode()),
+                                ('holidays/registry.py', b"COUNTRIES = {'qumland': ('Qumland', 'QM', 'QMA'), "
+                                                         b"'nordia': ('Nordia', 'QN', 'QNA')}\n"),
+                                ('holidays-0.110.dist-info/licenses/LICENSE', b'MIT License\n')]),
+        'python-dateutil': make_wheel([('dateutil/__init__.py', b'')]),
+        'tzdata': make_wheel(zones),
+        'pycountry': make_wheel(pyc),
+    }
+    return {'cldr-core': core, 'cldr-numbers-full': numbers}, wheels
+
+
+def route_reference(server, bad_wheel=None):
+    """Маршруты части reference; итог — подменённый WHEELS (пути — локальные, суммы — поддельных колёс)."""
+    tgzs, wheels = reference_packages()
+    for package, data in tgzs.items():
+        tgz = f'/npm/{package}/-/{package}-49.0.0.tgz'
+        meta = {'name': package, 'version': '49.0.0', 'dist': {'tarball': server.base + tgz, 'integrity': sri(data)}}
+        server.route('GET', f'/npm/{package}/49.0.0', Reply(jb(meta)))
+        server.route('GET', tgz, Reply(data))
+    table = {}
+    for name, (version, path, _) in fetch.WHEELS.items():
+        data = wheels[name]
+        rel = 'xx/' + path.rsplit('/', 1)[-1]
+        table[name] = (version, rel, sha256(data))
+        server.route('GET', '/pypi/' + rel, *([Reply(data + b'!')] if name == bad_wheel else []), Reply(data))
+    return table
+
+
+class ReferenceRunTest(unittest.TestCase):
+    """Часть reference: закреплённые версии; два прогона — один архив побайтно; записи без сжатия; выгрузка holidays."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        root = pathlib.Path(cls.tmp.name)
+        cls.server = Server()
+        table = route_reference(cls.server, bad_wheel='tzdata')
+        env = {'WLD_FETCHED_AT': None}
+        with mock.patch.object(fetch, 'WHEELS', table):
+            cls.code, cls.stdout, cls.stderr = run_fetch(cls.server, root / 'out', work=root / 'work', env=env,
+                                                         part='reference', snapshot=REF_SNAPSHOT)
+            cls.code2, _, cls.stderr2 = run_fetch(cls.server, root / 'out2', env={'WLD_FETCHED_AT': '2030-01-01T00:00:00Z'},
+                                                  part='reference', snapshot=REF_SNAPSHOT)
+        if cls.code != 0:
+            raise AssertionError(f'прогон упал: {cls.stderr}\n{cls.stdout}')
+        cls.zip_bytes = (root / 'out' / f'{REF_SNAPSHOT}.zip').read_bytes()
+        cls.zip2 = (root / 'out2' / f'{REF_SNAPSHOT}.zip').read_bytes()
+        cls.zf = zipfile.ZipFile(io.BytesIO(cls.zip_bytes))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.zf.close()
+        cls.server.close()
+        cls.tmp.cleanup()
+
+    def test_same_bytes_whatever_time(self):
+        self.assertEqual(self.code2, 0, self.stderr2)
+        self.assertEqual(sha256(self.zip2), sha256(self.zip_bytes), 'время снимка на архив не влияет')
+
+    def test_layout_and_stored(self):
+        names = self.zf.namelist()
+        self.assertEqual(names, sorted(names, key=lambda s: s.encode('utf-8')))
+        expected = sorted(['SHA256SUMS', 'SOURCE.md', 'fetch.json']
+                          + [f'cldr/{p}/{n}' for p, files in fetch.CLDR_REF_FILES.items() for n in files]
+                          + ['tzdata/LICENSE', 'tzdata/LICENSE_APACHE', 'tzdata/zoneinfo/Asia/Tokyo',
+                             'tzdata/zoneinfo/Europe/Berlin', 'tzdata/zoneinfo/iso3166.tab', 'tzdata/zoneinfo/tzdata.zi',
+                             'tzdata/zoneinfo/zone.tab', 'tzdata/zoneinfo/zone1970.tab']
+                          + [rel for _, rel in fetch.ISO_FILES]
+                          + ['holidays/LICENSE', 'holidays/countries.csv', 'holidays/holidays.csv'])
+        self.assertEqual(sorted(names), expected, 'без tarball\'ов и колёс, без __init__.py')
+        for info in self.zf.infolist():
+            self.assertEqual(info.compress_type, zipfile.ZIP_STORED, info.filename)
+            self.assertEqual(info.date_time, (1980, 1, 1, 0, 0, 0))
+
+    def test_fetch_json(self):
+        doc = json.loads(self.zf.read('fetch.json'))
+        self.assertEqual(list(doc), ['snapshot', 'part', 'fetched_at', 'downloads', 'files', 'skipped'])
+        self.assertEqual(doc['part'], 'reference')
+        self.assertIsNone(doc['fetched_at'])
+        self.assertEqual([d['package'] for d in doc['downloads']],
+                         ['cldr-core 49.0.0', 'cldr-numbers-full 49.0.0', 'holidays 0.110', 'python-dateutil 4.0.0',
+                          'tzdata 2026.6', 'pycountry 26.2.16'])
+        self.assertEqual(doc['files']['holidays/holidays.csv']['rows'], 6 * 4 + 1 + 6)
+
+    def test_holidays_export(self):
+        rows = list(csv.reader(io.StringIO(self.zf.read('holidays/holidays.csv').decode('utf-8'), newline='')))
+        self.assertEqual(rows[0], ['country', 'date', 'name_en', 'name_local', 'name_ru', 'observed', 'estimated'])
+        self.assertIn(['QM', '2025-01-01', "New Year's Day", 'Neujahr', '', 'f', 'f'], rows)
+        self.assertIn(['QM', '2025-01-02', "New Year's Day (observed)", 'Neujahr (beobachtet)', '', 't', 'f'], rows,
+                      'дня нет без переноса — перенесённый')
+        self.assertIn(['QM', '2026-03-20', 'Eid (estimated)', 'Eid (geschätzt)', '', 'f', 't'], rows, 'метка оценки пакета')
+        self.assertIn(['QM', '2025-05-01', 'May Day', 'Maifeiertag', '', 'f', 'f'], rows, 'два праздника в день — по строке')
+        self.assertFalse(any(r[1].startswith('2024') for r in rows[1:]), 'только годы выгрузки')
+        countries = self.zf.read('holidays/countries.csv').decode('utf-8')
+        self.assertEqual(countries, 'country,alpha3,default_language,supported_languages,rows\n'
+                                    'QM,QMA,de,de en_US,25\nQN,QNA,,,6\n')
+
+    def test_wheel_retry_and_source_md(self):
+        self.assertIn('попытка 1/6 не удалась', self.stdout, 'sha256 колеса не сошёлся — повтор')
+        md = self.zf.read('SOURCE.md').decode('utf-8')
+        for s in ('справочник (НСИ)', 'tzdata 2026.6', 'holidays', 'LGPL', 'public domain', 'Unicode License v3'):
+            self.assertIn(s, md)
+
+    def test_iso_and_tz_as_is(self):
+        tgzs, wheels = reference_packages()
+        with zipfile.ZipFile(io.BytesIO(wheels['tzdata'])) as w:
+            self.assertEqual(self.zf.read('tzdata/zoneinfo/Europe/Berlin'), w.read('tzdata/zoneinfo/Europe/Berlin'))
+        with zipfile.ZipFile(io.BytesIO(wheels['pycountry'])) as w:
+            self.assertEqual(self.zf.read('iso-codes/ru/iso3166-3.mo'), w.read('pycountry/locales/ru/LC_MESSAGES/iso3166-3.mo'))
+
+
+class ReferenceFailureTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.tmp.name)
+        self.server = Server()
+
+    def tearDown(self):
+        self.server.close()
+        self.tmp.cleanup()
+
+    def test_wheel_sha_mismatch_fails(self):
+        table = route_reference(self.server)
+        bad = dict(table)
+        bad['pycountry'] = (table['pycountry'][0], table['pycountry'][1], '0' * 64)
+        with mock.patch.object(fetch, 'WHEELS', bad):
+            code, _, stderr = run_fetch(self.server, self.root / 'out', part='reference', snapshot=REF_SNAPSHOT)
+        self.assertEqual(code, 1)
+        self.assertIn('закреплена', stderr)
+
+    def test_unsafe_wheel_path(self):
+        p = self.root / 'bad.whl'
+        p.write_bytes(make_wheel([('../evil.py', b'x')]))
+        with self.assertRaises(fetch.FetchError):
+            fetch.wheel_members(p)
+
+    def test_holidays_csv_checks(self):
+        head = 'country,date,name_en,name_local,name_ru,observed,estimated\n'
+        self.assertEqual(fetch.check_holidays_csv((head + 'QM,2025-01-01,A,B,,f,f\n').encode(), 2025, 2030), 1)
+        for bad in ('QM,2031-01-01,A,B,,f,f\n', 'QM,2025-01-01,A,B,,x,f\n', 'QM,2025-13-01,A,B,,f,f\n', 'QM,2025-01-01,A,,,f,f\n'):
+            with self.assertRaises(fetch.FetchError, msg=bad):
+                fetch.check_holidays_csv((head + bad).encode(), 2025, 2030)
 
 
 if __name__ == '__main__':

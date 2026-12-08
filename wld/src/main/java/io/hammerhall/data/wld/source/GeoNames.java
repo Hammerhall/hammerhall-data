@@ -53,6 +53,50 @@ public final class GeoNames {
         return out;
     }
 
+    /**
+     * Реквизиты страны из {@code countryInfo.txt}: числовой код ISO 3166-1, домен, код валюты, телефонный код, формат
+     * индекса — как в файле.
+     */
+    public record CountryDetails(String iso2, String numeric, String tld, String currency, String phone, String postalFormat) {
+    }
+
+    /** {@code countryInfo.txt}: реквизиты по порядку файла (пустое поле — {@code ""}). */
+    public static List<CountryDetails> details(BufferedReader r, String file) throws IOException {
+        List<CountryDetails> out = new ArrayList<>();
+        int n = 0;
+        for (String line; (line = r.readLine()) != null; ) {
+            n++;
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            String[] f = fields(line, 18, file, n);
+            out.add(new CountryDetails(f[0], f[2], f[9], f[10], f[12], f[13]));
+        }
+        return out;
+    }
+
+    /** Строка {@code admin1CodesASCII.txt}: код {@code CC.ADM1}, название, название латиницей ASCII, geonameid. */
+    public record Admin1(String code, String name, String asciiName, long geonameid) {
+    }
+
+    /** {@code admin1CodesASCII.txt}: строки по порядку файла (код дважды — первая). */
+    public static List<Admin1> admin1Rows(BufferedReader r, String file) throws IOException {
+        List<Admin1> out = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        int n = 0;
+        for (String line; (line = r.readLine()) != null; ) {
+            n++;
+            if (line.isEmpty() || line.startsWith("#")) continue;
+            String[] f = fields(line, 4, file, n);
+            long id;
+            try {
+                id = Long.parseLong(f[3].strip());
+            } catch (NumberFormatException e) {
+                throw new IOException(file + ":" + n + ": geonameid «" + f[3] + "» — не число", e);
+            }
+            if (seen.add(f[0])) out.add(new Admin1(f[0], f[1], f[2], id));
+        }
+        return out;
+    }
+
     /** {@code admin1CodesASCII.txt}: {@code CC.ADM1} → {@code name}. */
     public static Map<String, String> admin1(BufferedReader r, String file) throws IOException {
         Map<String, String> out = new LinkedHashMap<>();
