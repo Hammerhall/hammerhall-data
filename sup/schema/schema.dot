@@ -1,0 +1,118 @@
+// sup-data-v1 — карта схемы: таблицы по группам без полей, связи между таблицами (одна на пару; в справочные группы — не рисуются).
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh sup.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_center" {
+    label=<<B>Центр (справочник)</B><BR/><FONT POINT-SIZE="10">справочник: связи с ним — на картинках групп</FONT>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "brands" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>brands</B><BR/>Бренды</TD></TR></TABLE>>];
+    "sites" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>sites</B><BR/>Площадки</TD></TR></TABLE>>];
+    "queues" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>queues</B><BR/>Очереди</TD></TR></TABLE>>];
+    "categories" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>categories</B><BR/>Темы</TD></TR></TABLE>>];
+    "sla_policies" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>sla_policies</B><BR/>Политики SLA</TD></TR></TABLE>>];
+    "calendars" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>calendars</B><BR/>Календари</TD></TR></TABLE>>];
+    "macros" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>macros</B><BR/>Макросы</TD></TR></TABLE>>];
+    "kb_articles" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>kb_articles</B><BR/>Статьи</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_staff" {
+    label=<<B>Операторы и смены</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "agents" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>agents</B><BR/>Операторы</TD></TR></TABLE>>];
+    "agent_skills" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>agent_skills</B><BR/>Навыки</TD></TR></TABLE>>];
+    "shifts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>shifts</B><BR/>Смены</TD></TR></TABLE>>];
+    "agent_states" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>agent_states</B><BR/>Состояния</TD></TR></TABLE>>];
+    "queue_intervals" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>queue_intervals</B><BR/>Интервалы</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_mdm" {
+    label=<<B>Единый клиент — наблюдение</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "mdm_records" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>mdm_records</B><BR/>Записи</TD></TR></TABLE>>];
+    "contacts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>contacts</B><BR/>Контакты</TD></TR></TABLE>>];
+    "consents" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>consents</B><BR/>Согласия</TD></TR></TABLE>>];
+    "match_candidates" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>match_candidates</B><BR/>Пары</TD></TR></TABLE>>];
+    "golden_customers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>golden_customers</B><BR/>Золотые записи</TD></TR></TABLE>>];
+    "golden_members" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>golden_members</B><BR/>Члены</TD></TR></TABLE>>];
+    "steward_tasks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>steward_tasks</B><BR/>Проверки</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_truth" {
+    label=<<B>Единый клиент — истина</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "persons" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>persons</B><BR/>Люди</TD></TR></TABLE>>];
+    "person_records" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>person_records</B><BR/>Записи людей</TD></TR></TABLE>>];
+    "person_mailboxes" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>person_mailboxes</B><BR/>Ящики</TD></TR></TABLE>>];
+    "ticket_truth" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>ticket_truth</B><BR/>Правда заявок</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_desk" {
+    label=<<B>Заявки</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "tickets" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>tickets</B><BR/>Заявки</TD></TR></TABLE>>];
+    "ticket_refs" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>ticket_refs</B><BR/>Ключи соседей</TD></TR></TABLE>>];
+    "ticket_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>ticket_events</B><BR/>Журнал</TD></TR></TABLE>>];
+    "messages" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>messages</B><BR/>Сообщения</TD></TR></TABLE>>];
+    "ticket_tags" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>ticket_tags</B><BR/>Теги</TD></TR></TABLE>>];
+    "sla_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>sla_events</B><BR/>SLA заявок</TD></TR></TABLE>>];
+    "satisfaction" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>satisfaction</B><BR/>CSAT</TD></TR></TABLE>>];
+    "nps_responses" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>nps_responses</B><BR/>NPS</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_channels" {
+    label=<<B>Каналы</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "calls" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>calls</B><BR/>Звонки</TD></TR></TABLE>>];
+    "chats" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>chats</B><BR/>Чаты</TD></TR></TABLE>>];
+    "bot_turns" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>bot_turns</B><BR/>Шаги бота</TD></TR></TABLE>>];
+    "kb_searches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>kb_searches</B><BR/>Поиск</TD></TR></TABLE>>];
+    "kb_views" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>kb_views</B><BR/>Просмотры</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_quality" {
+    label=<<B>Качество и интеграция</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "qa_reviews" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>qa_reviews</B><BR/>Контроль качества</TD></TR></TABLE>>];
+    "inbound_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>inbound_events</B><BR/>Входящие события</TD></TR></TABLE>>];
+    "outbox" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>outbox</B><BR/>Исходящие</TD></TR></TABLE>>];
+  }
+  "agents" -> "agent_skills";
+  "agents" -> "shifts";
+  "agents" -> "agent_states";
+  "mdm_records" -> "contacts";
+  "mdm_records" -> "consents";
+  "mdm_records" -> "match_candidates";
+  "mdm_records" -> "golden_customers";
+  "mdm_records" -> "golden_members";
+  "golden_customers" -> "golden_members";
+  "match_candidates" -> "steward_tasks";
+  "agents" -> "steward_tasks" [style=dashed];
+  "mdm_records" -> "person_records";
+  "persons" -> "person_records";
+  "persons" -> "person_mailboxes";
+  "tickets" -> "ticket_truth";
+  "persons" -> "ticket_truth" [style=dashed];
+  "mdm_records" -> "tickets" [style=dashed];
+  "golden_customers" -> "tickets" [style=dashed];
+  "agents" -> "tickets" [style=dashed];
+  "tickets" -> "ticket_refs";
+  "tickets" -> "ticket_events";
+  "agents" -> "ticket_events" [style=dashed];
+  "tickets" -> "messages";
+  "agents" -> "messages" [style=dashed];
+  "tickets" -> "ticket_tags";
+  "tickets" -> "sla_events";
+  "tickets" -> "satisfaction";
+  "mdm_records" -> "nps_responses";
+  "mdm_records" -> "calls" [style=dashed];
+  "tickets" -> "calls" [style=dashed];
+  "agents" -> "calls" [style=dashed];
+  "mdm_records" -> "chats" [style=dashed];
+  "tickets" -> "chats" [style=dashed];
+  "agents" -> "chats" [style=dashed];
+  "chats" -> "bot_turns";
+  "mdm_records" -> "kb_searches" [style=dashed];
+  "kb_searches" -> "kb_views" [style=dashed];
+  "mdm_records" -> "kb_views" [style=dashed];
+  "tickets" -> "kb_views" [style=dashed];
+  "tickets" -> "qa_reviews";
+  "agents" -> "qa_reviews";
+  "tickets" -> "inbound_events" [style=dashed];
+  "tickets" -> "outbox";
+}

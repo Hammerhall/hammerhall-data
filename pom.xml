@@ -24,6 +24,7 @@
         <module>gam</module>
         <module>net</module>
         <module>crp</module>
+        <module>sup</module>
     </modules>
 
     <properties>

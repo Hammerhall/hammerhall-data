@@ -1,0 +1,1671 @@
+{
+ "version": "sup-data-v1",
+ "profile": "small",
+ "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
+ "manifest": {
+  "version": "sup-data-v1",
+  "generator": "sup-gen 0.1.0",
+  "seed": 20261207,
+  "profile": "small",
+  "scale": "0.01",
+  "period": {
+   "from": "2025-10-01",
+   "to": "2027-10-30",
+   "now": "2027-09-01T00:00:00Z",
+   "business_timezone": "Europe/Moscow"
+  },
+  "modules": [
+   "center",
+   "people",
+   "wfm",
+   "mdm",
+   "contact",
+   "desk",
+   "text",
+   "integration"
+  ],
+  "inputs": [
+   {
+    "name": "cities.tsv.gz",
+    "input": "cities",
+    "release": "wld-data-v1",
+    "rows": 138355,
+    "sha256_tsv": "1536ea827a88fca5692e974d3314bbe296b55a03d6ae692528e22e012e9e792f"
+   },
+   {
+    "name": "countries.tsv.gz",
+    "input": "countries",
+    "release": "wld-data-v1",
+    "rows": 244,
+    "sha256_tsv": "d1092f7e875d2cc9146b212529e36a242ed770a8bcbf72d7481832682419c1d1"
+   },
+   {
+    "name": "airports.tsv.gz",
+    "input": "airports",
+    "release": "air-data-v1",
+    "rows": 5453,
+    "sha256_tsv": "97cc510bc0c24e7eb14abf0c44b9f0cae875e4bcec66cf8cf46e2d0eca89aa10"
+   },
+   {
+    "name": "bookings.tsv.gz",
+    "input": "bookings",
+    "release": "air-data-v1",
+    "rows": 22095484,
+    "sha256_tsv": "fb814eb92f4bdbfa250147fbcd3ea8a71dea2ffdf45a9d5eb8e1fc6ba2f62da4"
+   },
+   {
+    "name": "tickets.tsv.gz",
+    "input": "air_tickets",
+    "release": "air-data-v1",
+    "rows": 47022519,
+    "sha256_tsv": "65a9ba30a0a6f7c5357693e220007b58e064ed00c5c1d5738b0a0b16845121c5"
+   },
+   {
+    "name": "segments.tsv.gz",
+    "input": "segments",
+    "release": "air-data-v1",
+    "rows": 70833678,
+    "sha256_tsv": "0573dd4c956099d59b4c72ec9a199163b960bde23b6481bd701192d967c9bae9"
+   },
+   {
+    "name": "flights.tsv.gz",
+    "input": "flights",
+    "release": "air-data-v1",
+    "rows": 589334,
+    "sha256_tsv": "4c1bf9ffb08e5cb85e1637cbbed0f5e88bb5d96873bb3818a8b8c68b54a4ba28"
+   },
+   {
+    "name": "cities.tsv.gz",
+    "input": "store_cities",
+    "release": "sto-data-v1",
+    "rows": 149,
+    "sha256_tsv": "d8bbfdf8b08a6df360922c55698e2789835b71f2d1da81c967c9ccd3a8931cee"
+   },
+   {
+    "name": "customers.tsv.gz",
+    "input": "store_customers",
+    "release": "sto-data-v1",
+    "rows": 2101561,
+    "sha256_tsv": "680921a43b98a29438a28654af497342fd557b8321df709656409c970c64eaa5"
+   },
+   {
+    "name": "orders.tsv.gz",
+    "input": "store_orders",
+    "release": "sto-data-v1",
+    "rows": 5115613,
+    "sha256_tsv": "7d24b2e3cdcc2737a0016b833c515e25bc042be9f154ba3e5bb8997b5c6a5b3f"
+   },
+   {
+    "name": "payments.tsv.gz",
+    "input": "store_payments",
+    "release": "sto-data-v1",
+    "rows": 6248374,
+    "sha256_tsv": "c272e59a5ae80836cbd6611bd030b0d3e765804b772366cb628ae0b0f7e739b0"
+   },
+   {
+    "name": "shipments.tsv.gz",
+    "input": "store_shipments",
+    "release": "sto-data-v1",
+    "rows": 5948195,
+    "sha256_tsv": "b76e01f659c99dea76f6b9fc4c4a4d8124e3289d66ea0fd32da4b6c879ef1a3a"
+   },
+   {
+    "name": "returns.tsv.gz",
+    "input": "store_returns",
+    "release": "sto-data-v1",
+    "rows": 511750,
+    "sha256_tsv": "b4ed8501bd028ee40714a31a15c5050a331d036eeed13daff25971790885475a"
+   },
+   {
+    "name": "activation_codes.tsv.gz",
+    "input": "store_codes",
+    "release": "sto-data-v1",
+    "rows": 44184,
+    "sha256_tsv": "9496844e265692d63bfdadd8491c50a0c6d3581c131364020448f528dee94a6a"
+   },
+   {
+    "name": "clients.tsv.gz",
+    "input": "auction_clients",
+    "release": "auc-data-v1",
+    "rows": 728948,
+    "sha256_tsv": "371b4b6dcf34c222ffd9a1a3622c9fb01c611cbbec80e1d6b0326b6f42e67446"
+   },
+   {
+    "name": "registrations.tsv.gz",
+    "input": "auction_registrations",
+    "release": "auc-data-v1",
+    "rows": 4899616,
+    "sha256_tsv": "68a4265cdbd3015594bfb2de9c6ce49d5d615715f2d6fbf08d807b122ed696d3"
+   },
+   {
+    "name": "invoices.tsv.gz",
+    "input": "auction_invoices",
+    "release": "auc-data-v1",
+    "rows": 750516,
+    "sha256_tsv": "462edef45083cfcb36a9527107e2dd21ef37d1a907252512bf051db729a43bee"
+   },
+   {
+    "name": "payments.tsv.gz",
+    "input": "auction_payments",
+    "release": "auc-data-v1",
+    "rows": 1625843,
+    "sha256_tsv": "d532652c78cd743136dbfeb7364e8675c9182e921cca575068a248c8d2baf835"
+   },
+   {
+    "name": "settlements.tsv.gz",
+    "input": "auction_settlements",
+    "release": "auc-data-v1",
+    "rows": 1100803,
+    "sha256_tsv": "1bd9a13c169c718a5f0527b180722aff2bde67248621776ed5f2f7197e103d8c"
+   },
+   {
+    "name": "notifications.tsv.gz",
+    "input": "auction_notifications",
+    "release": "auc-data-v1",
+    "rows": 19790702,
+    "sha256_tsv": "45df34f270551a3b6dbc02e6003798885d74a57cad29461d80d0b3463b3cff52"
+   },
+   {
+    "name": "users.tsv.gz",
+    "input": "movie_users",
+    "release": "mov-data-v1",
+    "rows": 173454,
+    "sha256_tsv": "db960fbae57790607294fc8cef64ad104acdee4147ac375d7181066b7fe69517"
+   },
+   {
+    "name": "devices.tsv.gz",
+    "input": "movie_devices",
+    "release": "mov-data-v1",
+    "rows": 276830,
+    "sha256_tsv": "f1f811e549803cd199211fc859cf6beb0d4967de17dee5cf2bdcbcb7a85e934d"
+   },
+   {
+    "name": "subscriptions.tsv.gz",
+    "input": "movie_subscriptions",
+    "release": "mov-data-v1",
+    "rows": 146115,
+    "sha256_tsv": "6756b19451603c5503dfe064683fe914fd638537097c953022b3b9d39e1dda0d"
+   },
+   {
+    "name": "payments.tsv.gz",
+    "input": "movie_payments",
+    "release": "mov-data-v1",
+    "rows": 855514,
+    "sha256_tsv": "e475104810b508b9d5cbace9e2476ca06bfd227f4e30432f91f96d8f781c4e20"
+   },
+   {
+    "name": "activations.tsv.gz",
+    "input": "movie_activations",
+    "release": "mov-data-v1",
+    "rows": 25179,
+    "sha256_tsv": "7c144c9ef916e9dab8abc63eb046affd3e04d3f7a096fc51a69c23b4fe79f6a9"
+   },
+   {
+    "name": "activation_attempts.tsv.gz",
+    "input": "movie_attempts",
+    "release": "mov-data-v1",
+    "rows": 27041,
+    "sha256_tsv": "7d587da8d35e769128396acc9ffba58366e1e018e5cab0b4f91a4d5b434d5b77"
+   },
+   {
+    "name": "views.tsv.gz",
+    "input": "movie_views",
+    "release": "mov-data-v1",
+    "rows": 1526710,
+    "sha256_tsv": "45610fc8315f0270f90af016c66e2b00dfc96423b7743cc5e4cc90031fc55a69"
+   },
+   {
+    "name": "players.tsv.gz",
+    "input": "game_players",
+    "release": "gam-data-v1",
+    "rows": 1832888,
+    "sha256_tsv": "88eacd16107a2f4476cd894cc72bbb1bd1909e334c53cdacdd2a692b045258fd"
+   },
+   {
+    "name": "account_links.tsv.gz",
+    "input": "game_links",
+    "release": "gam-data-v1",
+    "rows": 30961,
+    "sha256_tsv": "2aa9cc2c93efaa8d997a87e213c67a509dcae97cc415247aea34129af08d2dc1"
+   },
+   {
+    "name": "regions.tsv.gz",
+    "input": "game_regions",
+    "release": "gam-data-v1",
+    "rows": 10,
+    "sha256_tsv": "54a89c49b5de6cf45b2767d0cad08b11373d4afea738380c6b569b0d9fe88317"
+   },
+   {
+    "name": "incidents.tsv.gz",
+    "input": "game_incidents",
+    "release": "gam-data-v1",
+    "rows": 25,
+    "sha256_tsv": "73c5050a29a5d3aa091116ef1efe4ff3eca6635eb1e9691bcad16fdb07c14e1c"
+   },
+   {
+    "name": "purchases.tsv.gz",
+    "input": "game_purchases",
+    "release": "gam-data-v1",
+    "rows": 315694,
+    "sha256_tsv": "5c69adfa0cf060ef1183bbd03736dfe8f7157e1135281f3b4dc6fa58279a1de2"
+   },
+   {
+    "name": "sanctions.tsv.gz",
+    "input": "game_sanctions",
+    "release": "gam-data-v1",
+    "rows": 194385,
+    "sha256_tsv": "8703a222565937b14e51e891cff3fac2fde474627de12f74b92783214959dd36"
+   },
+   {
+    "name": "reports.tsv.gz",
+    "input": "game_reports",
+    "release": "gam-data-v1",
+    "rows": 1729595,
+    "sha256_tsv": "29fde4821b00ab9538086a5fcad82f9f8d8f907e6f6ecbbb7093f3cb14304c91"
+   },
+   {
+    "name": "clubs.tsv.gz",
+    "input": "sport_clubs",
+    "release": "spt-data-v1",
+    "rows": 38,
+    "sha256_tsv": "9fc6a8c0493013dc75c0cea3bbc6b3a1710f524b5ef29e1f6be97e72f0666cdd"
+   },
+   {
+    "name": "fans.tsv.gz",
+    "input": "sport_fans",
+    "release": "spt-data-v1",
+    "rows": 1499997,
+    "sha256_tsv": "a155d7600682e56c91a283aaa1e99e7affb6aa0cf3149f1488fe25dcf83543de"
+   },
+   {
+    "name": "matches.tsv.gz",
+    "input": "sport_matches",
+    "release": "spt-data-v1",
+    "rows": 1434,
+    "sha256_tsv": "13d7ed98979b581f50e0157602c7f89861a5c3278529cac687af0a7e9a25366f"
+   },
+   {
+    "name": "schedule_changes.tsv.gz",
+    "input": "sport_changes",
+    "release": "spt-data-v1",
+    "rows": 2286,
+    "sha256_tsv": "d0d966208c42122007d3c6302ccb6c85ffe6a1f62928ed662c7c1343fe8131a2"
+   },
+   {
+    "name": "ticket_orders.tsv.gz",
+    "input": "sport_orders",
+    "release": "spt-data-v1",
+    "rows": 5965301,
+    "sha256_tsv": "1e33d5a0c94a9d8646777593d130f06c1d1c0fe955b25152c1a70208f2d2d76d"
+   },
+   {
+    "name": "entries.tsv.gz",
+    "input": "sport_entries",
+    "release": "spt-data-v1",
+    "rows": 10242412,
+    "sha256_tsv": "ee3b9d1a8148dc4c1228540dd5eee83d8183d2b4a6b4d146fe3f3fe9f2556e5a"
+   },
+   {
+    "name": "broadcasts.tsv.gz",
+    "input": "sport_broadcasts",
+    "release": "spt-data-v1",
+    "rows": 561,
+    "sha256_tsv": "c6989aa15e7652193ec08a3d60c0f9397818eb13df7b4573c5a873ec57a9b8a5"
+   },
+   {
+    "name": "broadcast_views.tsv.gz",
+    "input": "sport_views",
+    "release": "spt-data-v1",
+    "rows": 1299612,
+    "sha256_tsv": "692ba7e7da11165399b5cfde68c3ee1f5a53cbb299cedea58a2b5f3379ec0994"
+   },
+   {
+    "name": "banks.tsv.gz",
+    "input": "bank_banks",
+    "release": "bnk-data-v1",
+    "rows": 14,
+    "sha256_tsv": "6b36700ce99f45ef8f0435303e5ce8dab71ea2d4bc719229ad999cdd53055f4c"
+   },
+   {
+    "name": "clients.tsv.gz",
+    "input": "bank_clients",
+    "release": "bnk-data-v1",
+    "rows": 446637,
+    "sha256_tsv": "184c977339998f7c15dc08ca5189ab8d40575bf41c7852e2b0697d715bcc900e"
+   },
+   {
+    "name": "accounts.tsv.gz",
+    "input": "bank_accounts",
+    "release": "bnk-data-v1",
+    "rows": 798043,
+    "sha256_tsv": "9aeeac649d6192f0595913862d06d4e9e0043d062f551a260134f948db77bb8e"
+   },
+   {
+    "name": "cards.tsv.gz",
+    "input": "bank_cards",
+    "release": "bnk-data-v1",
+    "rows": 846298,
+    "sha256_tsv": "3ddf18e2948224dc84b737d516b6cf173bf82b8bf774c31514f90a23c1d9fc27"
+   },
+   {
+    "name": "card_operations.tsv.gz",
+    "input": "bank_operations",
+    "release": "bnk-data-v1",
+    "rows": 96916627,
+    "sha256_tsv": "e45c81d7005e15f18c8fbb349ba5595199b9b1de39182191f29ea79b5dadefdf"
+   },
+   {
+    "name": "fraud_checks.tsv.gz",
+    "input": "bank_fraud_checks",
+    "release": "bnk-data-v1",
+    "rows": 7297,
+    "sha256_tsv": "7e7e4b3c8d2de32145cccafbab012f8d99edc99acf6af445565af2d10b9adc92"
+   },
+   {
+    "name": "devices.tsv.gz",
+    "input": "bank_devices",
+    "release": "bnk-data-v1",
+    "rows": 701333,
+    "sha256_tsv": "db872621555b7ab87e60f23795ed0e924e7cc67e51a4b0ada1c5fa5eb1546ddf"
+   },
+   {
+    "name": "logins.tsv.gz",
+    "input": "bank_logins",
+    "release": "bnk-data-v1",
+    "rows": 15929946,
+    "sha256_tsv": "004e9b86f5ee44db2c6026cce087d4c019db1ead14f7dd475b2ba484320087e8"
+   },
+   {
+    "name": "tenants.tsv.gz",
+    "input": "net_tenants",
+    "release": "net-data-v1",
+    "rows": 4,
+    "sha256_tsv": "4f1bfa66bf4f352171befd250ce8ebf651338d80f45a319ecaeef9b6c7d46abb"
+   },
+   {
+    "name": "services.tsv.gz",
+    "input": "net_services",
+    "release": "net-data-v1",
+    "rows": 55,
+    "sha256_tsv": "541298b36bda66ca6a381058220d9a6b50035bd20432fbb40b5400ff19f627ec"
+   },
+   {
+    "name": "routes.tsv.gz",
+    "input": "net_routes",
+    "release": "net-data-v1",
+    "rows": 238,
+    "sha256_tsv": "4c22c8c30fdd6ad944d0e889c0a6bf08bf87cf32d4d38bd060af3edd2cb93f46"
+   },
+   {
+    "name": "incidents.tsv.gz",
+    "input": "net_incidents",
+    "release": "net-data-v1",
+    "rows": 1162,
+    "sha256_tsv": "e6e18d297dd2ee71f078f6419ad5a3a53cf9c5cd7cbe67d685e1a1b79ea2070f"
+   },
+   {
+    "name": "incident_services.tsv.gz",
+    "input": "net_incident_services",
+    "release": "net-data-v1",
+    "rows": 2326,
+    "sha256_tsv": "9ea3f559f98b1c2e2919a53adac8e055bc5e7abd744d13bee6143223246695b0"
+   },
+   {
+    "name": "http_requests.tsv.gz",
+    "input": "net_requests",
+    "release": "net-data-v1",
+    "rows": 58040523,
+    "sha256_tsv": "93f38cb2256afc83584bbf7061c4b82ab45080924ab46d159ff6bb8411fedc33"
+   },
+   {
+    "name": "users.tsv.gz",
+    "input": "crypto_users",
+    "release": "crp-data-v1",
+    "rows": 224278,
+    "sha256_tsv": "47bb8e3b04843257575f8d5cdb4efecbc5fce6e9126ecc47e2203de5e6307788"
+   },
+   {
+    "name": "kyc_checks.tsv.gz",
+    "input": "crypto_kyc",
+    "release": "crp-data-v1",
+    "rows": 252659,
+    "sha256_tsv": "12bf484c37bd5373ec4d4534b17797bca138f5c8588d5908d574bb204050a2a0"
+   },
+   {
+    "name": "bank_details.tsv.gz",
+    "input": "crypto_details",
+    "release": "crp-data-v1",
+    "rows": 261196,
+    "sha256_tsv": "728a7dded0342690f788f1416fc777bae5720a2a3aaafcf812a6004c8e63d607"
+   },
+   {
+    "name": "p2p_orders.tsv.gz",
+    "input": "crypto_p2p",
+    "release": "crp-data-v1",
+    "rows": 2115777,
+    "sha256_tsv": "62b404e086008bc3b82f38c3c35504b3a60ff89238f3eaa61e3ce8c02898a059"
+   },
+   {
+    "name": "withdrawals.tsv.gz",
+    "input": "crypto_withdrawals",
+    "release": "crp-data-v1",
+    "rows": 715491,
+    "sha256_tsv": "979d335ab0bfe7c92c0e8b5669cbaa927369e0ca4aa6457853e8ff939efd8099"
+   },
+   {
+    "name": "deposits.tsv.gz",
+    "input": "crypto_deposits",
+    "release": "crp-data-v1",
+    "rows": 1115820,
+    "sha256_tsv": "d6e3c59eae00540120309f23e80b09f91094d3bd49ed20f827beabed0ac28a0e"
+   },
+   {
+    "name": "fiat_transfers.tsv.gz",
+    "input": "crypto_fiat",
+    "release": "crp-data-v1",
+    "rows": 619728,
+    "sha256_tsv": "20ed5146357015349018dc4212a425afb29d6ae01e6b76e30e962e8f6e2d3cd5"
+   },
+   {
+    "name": "aml_alerts.tsv.gz",
+    "input": "crypto_aml",
+    "release": "crp-data-v1",
+    "rows": 40383,
+    "sha256_tsv": "08db048f1b340a65ddf376f9db187ce7c0378d2cbd6143614031cb27d51967c9"
+   }
+  ],
+  "truth_links": {
+   "bank_air": 13995,
+   "bank_air_missing": 5,
+   "bank_attr_ambiguous": 14123,
+   "bank_evidence_conflicts": 2,
+   "bank_movie_attr": 6752,
+   "bank_movie_missing": 915,
+   "bank_movie_ref": 5160,
+   "bank_store_attr": 53759,
+   "bank_store_missing": 0,
+   "bank_store_ref": 78892,
+   "crypto_ambiguous": 30,
+   "crypto_rule": 25387,
+   "crypto_rule_clients": 25387,
+   "movie_code": 13471,
+   "movie_code_attr_mismatch": 0,
+   "sport_ambiguous": 25631,
+   "sport_rule": 158361,
+   "sport_rule_customers": 158361
+  },
+  "world_persons": 6400995,
+  "world_records": 6787733,
+  "world_support_profiles": 525787,
+  "world_tickets": 5000441,
+  "mdm_pairs": {
+   "precision": "0.9975",
+   "recall": "0.2527",
+   "recall_allowed": "0.9164",
+   "profiles_linked": "0.2463",
+   "allowed_pairs": 2487,
+   "true_pairs": 11040,
+   "predicted_pairs": 2797
+  },
+  "format": {
+   "encoding": "UTF-8",
+   "delimiter": "TAB",
+   "header": true,
+   "null": "empty field",
+   "time": "Unix seconds, UTC",
+   "date": "ISO 8601, YYYY-MM-DD",
+   "boolean": "t / f",
+   "compression": "gzip, mtime=0"
+  }
+ },
+ "files": [
+  {
+   "name": "brands.tsv.gz",
+   "table": "brands",
+   "rows": 8,
+   "sha256_tsv": "6ad95ac915f4a83693c464b99c8029a330361171957974f3638119954f748a03",
+   "sha256_gz_reference": "a9aa1c1fd3a6d46b9a97bbed4bbda69dc1cd777d4bef13ea4113ae92098800f7"
+  },
+  {
+   "name": "sites.tsv.gz",
+   "table": "sites",
+   "rows": 4,
+   "sha256_tsv": "8f8a4d84992456b521be6d0b27399097e00d98148e722dcfa78107e3dbbebdf5",
+   "sha256_gz_reference": "73a46658e4576325afb23944027b347361e53d567438516d05b28d96f42f2b07"
+  },
+  {
+   "name": "queues.tsv.gz",
+   "table": "queues",
+   "rows": 62,
+   "sha256_tsv": "ddda5c56fd070512f999e9028409358d19c4f2bcdfb40f4e2f5d471ba0d4435f",
+   "sha256_gz_reference": "619e99c9cdbdb0df15282f0221e8a5e1113a5926b859384ae1b024cf4683cabc"
+  },
+  {
+   "name": "categories.tsv.gz",
+   "table": "categories",
+   "rows": 277,
+   "sha256_tsv": "aa91102d048a7955d19c91b75ad2dc2d8b858567780620e0386cf072cadf4c0b",
+   "sha256_gz_reference": "8bc83f06d871741742bc9742f8fe2d28e4d8ca3e9e0e169eb54cc4110ecc4323"
+  },
+  {
+   "name": "sla_policies.tsv.gz",
+   "table": "sla_policies",
+   "rows": 186,
+   "sha256_tsv": "c8ab79a04ea0ab0f413b239e67e5ff4d3d734016f9a92c52af6ab271ccc17a08",
+   "sha256_gz_reference": "a8518be26ad80133372bd2a37969b499f8da4a1de08ea909a67d737aaa9a9ee6"
+  },
+  {
+   "name": "calendars.tsv.gz",
+   "table": "calendars",
+   "rows": 2280,
+   "sha256_tsv": "437c0cd6477cabd61ce1024e00f4a41e1a0a92ca35465a15d2dcb8a9be7d0cc7",
+   "sha256_gz_reference": "d37c7c126ce6380976da5e53a4a54464a3a26bcd8252772d559020283ced6ce5"
+  },
+  {
+   "name": "macros.tsv.gz",
+   "table": "macros",
+   "rows": 717,
+   "sha256_tsv": "925e3a7ffa0df9d56bdb94f20223b26f9b7738363d6152ffe932fd10bd2f1915",
+   "sha256_gz_reference": "df518e4c956b6a5025d65e2d83ac4aa9c88b6e69c825d5d13f0be624d5649d1a"
+  },
+  {
+   "name": "kb_articles.tsv.gz",
+   "table": "kb_articles",
+   "rows": 2191,
+   "sha256_tsv": "a7c04c25f01adee141fdb93096433f89d9904ef9fa770b764c67b62ea664bb94",
+   "sha256_gz_reference": "8abfda486d5c00454cec87c50b9725c169b0e1bf764a32a73be050a8edf1e6de"
+  },
+  {
+   "name": "agents.tsv.gz",
+   "table": "agents",
+   "rows": 2166,
+   "sha256_tsv": "c9f94e3f47cb38ba9b9c9bea949fc7d9d7d33801174b657a74d901416d54f0ce",
+   "sha256_gz_reference": "fa34a5f17376ba2d56671770d10aa497680571506373e5c3635e8b3b493ae0ac"
+  },
+  {
+   "name": "agent_skills.tsv.gz",
+   "table": "agent_skills",
+   "rows": 11866,
+   "sha256_tsv": "20df5e1d175b6d19e1cdd04bdd2dd90d424a13349810d25dcc05f288992ca10a",
+   "sha256_gz_reference": "da2ebd1cbe0d4ec6ce72295672788f65bcb654ff4158cd156f4226c0fab6188a"
+  },
+  {
+   "name": "shifts.tsv.gz",
+   "table": "shifts",
+   "rows": 258505,
+   "sha256_tsv": "08f624a0e737029ed73d899f433cf79190b2b618534060718fedc0145f570b1a",
+   "sha256_gz_reference": "f5b0d9909a1876ee49fdc09dafa5758baffebd3256c25dd43ebd6b9880326eb0"
+  },
+  {
+   "name": "agent_states.tsv.gz",
+   "table": "agent_states",
+   "rows": 320536,
+   "sha256_tsv": "c6e64fedbd36061b4c51308a4aac16b24220e68b96ed0389b3434bb72fc2b6cf",
+   "sha256_gz_reference": "32267293c9c1f39e1487cf126be61eef3cf67cdad03316c11589b865723a7517"
+  },
+  {
+   "name": "queue_intervals.tsv.gz",
+   "table": "queue_intervals",
+   "rows": 1142604,
+   "sha256_tsv": "c8e9e1d02c4f9cdde2f50af805a1897176acf1aa255e0074ecd982b3b942117e",
+   "sha256_gz_reference": "4277e47864901fae1962c3c3cbfadc0f4c6092818aa2600ccca49adccae38d5c"
+  },
+  {
+   "name": "mdm_records.tsv.gz",
+   "table": "mdm_records",
+   "rows": 71321,
+   "sha256_tsv": "621ad62940d9397eebf710541fe26754ae8a12a7efc5eed91baa8460df89f141",
+   "sha256_gz_reference": "01fd3b5c5d8af7a3e68462b3a4b74ee724c5d562e099fdb2f3b7729666d0c845"
+  },
+  {
+   "name": "contacts.tsv.gz",
+   "table": "contacts",
+   "rows": 89215,
+   "sha256_tsv": "7d1426700e986da9231b260bd03b8e7052b21d9277a16125adcf4d724d4200df",
+   "sha256_gz_reference": "fdb6997bf6f67143cd91e9e503f018954280952c4b40b0cf5fa5cf5ea67e792e"
+  },
+  {
+   "name": "consents.tsv.gz",
+   "table": "consents",
+   "rows": 75457,
+   "sha256_tsv": "f717a231b54931b590d43c50bdd282c95fed2cc694eaf438de23063cf9e0050e",
+   "sha256_gz_reference": "780b64ad22375b98cd509d7bb9ce37b5bb21183b19ee482ce3d74458f3245e46"
+  },
+  {
+   "name": "match_candidates.tsv.gz",
+   "table": "match_candidates",
+   "rows": 12468,
+   "sha256_tsv": "9df37fa8c98e3b69cb9557463d61207ed81a87f097dec0f59c44d0e11d92048d",
+   "sha256_gz_reference": "ff6ef7abfd46eebe2669afd14bee359eebd08719a219ba55a39e24e7e4ccb163"
+  },
+  {
+   "name": "golden_customers.tsv.gz",
+   "table": "golden_customers",
+   "rows": 71322,
+   "sha256_tsv": "02f2419f34862a97b05acdbc186f5abf1dc224b733d9a1bf1768463f3ee4b513",
+   "sha256_gz_reference": "dcf8dfda1332d6ba35c73e6af0be576579f8acff89086eeb51d3bf4f03a584b2"
+  },
+  {
+   "name": "golden_members.tsv.gz",
+   "table": "golden_members",
+   "rows": 73938,
+   "sha256_tsv": "e11e4192c7b5525c3dade62d1fa30605a274402d9bb0b852723bccefe09697ef",
+   "sha256_gz_reference": "9eb9ba340534fdf130b54058097f6758e9c75052199aff379c79d671f4a4185e"
+  },
+  {
+   "name": "steward_tasks.tsv.gz",
+   "table": "steward_tasks",
+   "rows": 1402,
+   "sha256_tsv": "04ae2ade3674e24dc0ad9572109d6412e90b6f3f3432290e919f536a9f9e1b55",
+   "sha256_gz_reference": "f2d026f927117d551e8c399ab4735640857401edf5f87a532f11f49d23f0e4ce"
+  },
+  {
+   "name": "persons.tsv.gz",
+   "table": "persons",
+   "rows": 63782,
+   "sha256_tsv": "75a2bda5413a70b6ff6e025b5cbb26d4e554c7873e87fd4cb6c56814e431dbaa",
+   "sha256_gz_reference": "259b77c94f55cfaafd70450dcc3dd134bf506bb0cdc63eded6d292d6e3fcfd35"
+  },
+  {
+   "name": "person_records.tsv.gz",
+   "table": "person_records",
+   "rows": 71321,
+   "sha256_tsv": "4ecf3397e72925fcc215a6a6ceaaeb1598b55befe653a67aad61617c311b2755",
+   "sha256_gz_reference": "c217f05b938e4e4c436437fe2eed27abef1dc283e5393c5fae84f32f561d6746"
+  },
+  {
+   "name": "person_mailboxes.tsv.gz",
+   "table": "person_mailboxes",
+   "rows": 83944,
+   "sha256_tsv": "115b4c3ccb76480a58096e70bf2e9e752dbcb8237fe8c8fd296960e07696a2b4",
+   "sha256_gz_reference": "b6c538b33c66aab91ae019b6765d91f8bc665661ffc3531ae533c9b3545fd6ff"
+  },
+  {
+   "name": "ticket_truth.tsv.gz",
+   "table": "ticket_truth",
+   "rows": 49002,
+   "sha256_tsv": "db31dea388cdc8ea54215ed7a47970e15dfd4cfa79b7abc9c92f9ad307bee93d",
+   "sha256_gz_reference": "33c24168ca243a33332b9532a676508c088653671c4197c782cc749ea2a4fc1f"
+  },
+  {
+   "name": "tickets.tsv.gz",
+   "table": "tickets",
+   "rows": 49002,
+   "sha256_tsv": "4288c104d5cfaa0a7c771f30da470f304d1bf4a0ed9436d10fc33bfc38e6220e",
+   "sha256_gz_reference": "3b83b26b03f82fcf4ffc3e5ac61347673497b0b8b55dfc334b74f8af8401d426"
+  },
+  {
+   "name": "ticket_refs.tsv.gz",
+   "table": "ticket_refs",
+   "rows": 11760,
+   "sha256_tsv": "0b69e82ca3572e5727300b99995867dd29f7ebcdf91cd1d598e0448369d2f605",
+   "sha256_gz_reference": "6628568d614243e951292b993e25e175a47b1b77ccb1f8491e15690d5ec64baa"
+  },
+  {
+   "name": "ticket_events.tsv.gz",
+   "table": "ticket_events",
+   "rows": 513455,
+   "sha256_tsv": "f4548edad441ebb4b267009c295055d4376067748b2710608f8c6394576135d8",
+   "sha256_gz_reference": "a7f85019b8e9c988b7554a96854a0c577aca8f8d3fbbe34719a219f1971d731f"
+  },
+  {
+   "name": "messages.tsv.gz",
+   "table": "messages",
+   "rows": 292873,
+   "sha256_tsv": "3dd7e4ce11e26e2ccd5b8ee27aa2f1761c13af973e195124852aa94ab6408961",
+   "sha256_gz_reference": "20effd2727ae85e7d3af762124a10ddc552cf09e0a9a8e174389894892d16608"
+  },
+  {
+   "name": "ticket_tags.tsv.gz",
+   "table": "ticket_tags",
+   "rows": 122693,
+   "sha256_tsv": "348e18dda4633f169ed407560b0c53a24f8190185ffabbc7e0c5d9f09c63bd85",
+   "sha256_gz_reference": "025f9d21c805cb49c5a9b5f14d200e61a86778cd3e9242ff19414b3bf7bdb2a1"
+  },
+  {
+   "name": "sla_events.tsv.gz",
+   "table": "sla_events",
+   "rows": 198794,
+   "sha256_tsv": "73892cf4027d46b897acac854c82695ff641bdcea7633a70e8d883ad1748bb25",
+   "sha256_gz_reference": "3e4f3904036788187dd44e0cd799b960f81667c14d82d455abae9eabdaac5672"
+  },
+  {
+   "name": "satisfaction.tsv.gz",
+   "table": "satisfaction",
+   "rows": 12191,
+   "sha256_tsv": "39c72644706fb3ff2e5efcfddb027eb6b8ad598685da994a2539879e05882eee",
+   "sha256_gz_reference": "6c880f47c0df0b1836cefb742e5dc5dccfab8cfeb29599326880310c45f8de1e"
+  },
+  {
+   "name": "nps_responses.tsv.gz",
+   "table": "nps_responses",
+   "rows": 4948,
+   "sha256_tsv": "90158ec23c9c64dcd615f4f82cc5540486c81396269bb3931fcfe6f15c1a384e",
+   "sha256_gz_reference": "d42c403045630df8b825ac4b6e3bf67fe22f74299b1aebc4c539cd435f43888c"
+  },
+  {
+   "name": "calls.tsv.gz",
+   "table": "calls",
+   "rows": 15365,
+   "sha256_tsv": "571921f8b485c1627b486963afee56e581f6309b1b81088c8040899aa2ac4a99",
+   "sha256_gz_reference": "d5a92c71bb5dc010b939510804a7d1bed95dbe42fb84caae4133dae1f9f65c98"
+  },
+  {
+   "name": "chats.tsv.gz",
+   "table": "chats",
+   "rows": 13926,
+   "sha256_tsv": "545a4e94c001677836e2689acf421468684ad8bead8ffff881f97ea2dfdb6478",
+   "sha256_gz_reference": "f3ab703219dfa8749ff29f4afefb267377d1c20aa7140611c79caf93f1b5a7e4"
+  },
+  {
+   "name": "bot_turns.tsv.gz",
+   "table": "bot_turns",
+   "rows": 48715,
+   "sha256_tsv": "c77fef6b126cdb12eba027ffc2b79d6ffe4d2baf287d42357248db3411017e24",
+   "sha256_gz_reference": "3b08d59d8914599374ba4b55af6f53c0c1b4d27683f4e79cca83ee58129e8c61"
+  },
+  {
+   "name": "kb_searches.tsv.gz",
+   "table": "kb_searches",
+   "rows": 200257,
+   "sha256_tsv": "546a1b246c671af63082338b7f0af6ecc720c67a7c78b055208dc29abd744db3",
+   "sha256_gz_reference": "e2876b61733a2242aad2b3a35d3448e8a3506380bf89441b6f9719261dd65476"
+  },
+  {
+   "name": "kb_views.tsv.gz",
+   "table": "kb_views",
+   "rows": 227423,
+   "sha256_tsv": "13b2116b50b2ac8f8b713c834b3a09aff4fd847ff3a06dabfb5a0bc09947ca1f",
+   "sha256_gz_reference": "4dcae34a07096310619be866c1d8a7c92e3434c850f77054953f31f098190719"
+  },
+  {
+   "name": "qa_reviews.tsv.gz",
+   "table": "qa_reviews",
+   "rows": 964,
+   "sha256_tsv": "449a92a019e878b619f85f7f73228fe79bd9453d4c5c154f3d0347dc8215d9b0",
+   "sha256_gz_reference": "e9aefbf40a846e9c91e265aae40baf42d1704149397612ac9622daea36f8a20b"
+  },
+  {
+   "name": "inbound_events.tsv.gz",
+   "table": "inbound_events",
+   "rows": 12337,
+   "sha256_tsv": "1f1c05281372ba4b215aff1eedbb8582901588e7b3e2ef6e9062c89f83863d59",
+   "sha256_gz_reference": "401ac23874521c95f0b46656e61e05eb1badd4937abfde0c269fc14ca221a5d4"
+  },
+  {
+   "name": "outbox.tsv.gz",
+   "table": "outbox",
+   "rows": 178464,
+   "sha256_tsv": "f78cfc46787f82465aa84be965ffbb1f8c845a393486a990ce513999c74ec9ce",
+   "sha256_gz_reference": "e415e3f4a55322ba5b436d2f50629224ea4b5ed4426c522c55aa4118d120fae5"
+  }
+ ],
+ "texts": [
+  {
+   "name": "LICENSE",
+   "sha256": "88d28f203fbc3b3f5b135248d61b4c637757d10d24015b840f069f2322b93883"
+  },
+  {
+   "name": "schema-tables.sql",
+   "sha256": "2edc97f0ee44996765c2699e12bd95fe813059f3fe8ace2dd2d1757e5b86c33e"
+  },
+  {
+   "name": "schema-constraints.sql",
+   "sha256": "d053067cf669860b49a72f5bd0ee7e965a6576e07b4c506fd07979dd29b0819e"
+  },
+  {
+   "name": "schema.mmd",
+   "sha256": "bac788c4398a4cca29e48ae7f24218120b928a46bd1446fa1d160e88eb3566ba"
+  },
+  {
+   "name": "load-postgres.psql",
+   "sha256": "1469d296b13725a1338c4001d9964834dc2db4ee57afd7bfc62c8fc0d27a3a76"
+  },
+  {
+   "name": "schema.svg",
+   "sha256": "2a391d45f0485f90975d8e6f42a44acc467853d93909d7e066443a4b1b4029d3"
+  },
+  {
+   "name": "schema-center.svg",
+   "sha256": "1f237cb12f1efba1a5360a6cd9a4c6f352e5534402ce57422b9456e0184ea536"
+  },
+  {
+   "name": "schema-staff.svg",
+   "sha256": "2026cc0bcee300fd23fd206191849ad194f543d47a6acd380b294d2af4db28b6"
+  },
+  {
+   "name": "schema-mdm.svg",
+   "sha256": "9dccf36874c1a9b35230f6319c0e3be651bfbec083e032f6f71e64471045b4d5"
+  },
+  {
+   "name": "schema-truth.svg",
+   "sha256": "103e610031ba3394a75594933b0b0a163ea316c4fe7a09526dbecebf68febd00"
+  },
+  {
+   "name": "schema-desk.svg",
+   "sha256": "6a5911967e80cf60286b6d9579d18e876809a7d66d2440ba5d4da58ae24ece3b"
+  },
+  {
+   "name": "schema-channels.svg",
+   "sha256": "5cc4eb9071363f549df97baa97dbffee41967beab618c3a8b42ed3b8ca8f3f7f"
+  },
+  {
+   "name": "schema-quality.svg",
+   "sha256": "4815c2a8fb6fbb5fcc2206bed91e07aa85bb7151a50097e69280826209fd2366"
+  }
+ ],
+ "reference_only": [
+  "manifest.json",
+  "SOURCE.md"
+ ],
+ "aggregates": [
+  {
+   "table": "brands",
+   "op": "nulls",
+   "column": "dataset",
+   "value": 0
+  },
+  {
+   "table": "brands",
+   "op": "nulls",
+   "column": "second_line",
+   "value": 3
+  },
+  {
+   "table": "sites",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 1
+  },
+  {
+   "table": "categories",
+   "op": "nulls",
+   "column": "parent_id",
+   "value": 57
+  },
+  {
+   "table": "categories",
+   "op": "nulls",
+   "column": "queue_id",
+   "value": 57
+  },
+  {
+   "table": "sla_policies",
+   "op": "nulls",
+   "column": "calendar",
+   "value": 101
+  },
+  {
+   "table": "sla_policies",
+   "op": "nulls",
+   "column": "pauses",
+   "value": 119
+  },
+  {
+   "table": "sla_policies",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 172
+  },
+  {
+   "table": "calendars",
+   "op": "nulls",
+   "column": "opens_min",
+   "value": 732
+  },
+  {
+   "table": "calendars",
+   "op": "nulls",
+   "column": "closes_min",
+   "value": 732
+  },
+  {
+   "table": "calendars",
+   "op": "nulls",
+   "column": "holiday",
+   "value": 2196
+  },
+  {
+   "table": "calendars",
+   "op": "count_eq",
+   "column": "working",
+   "arg": "t",
+   "value": 1548
+  },
+  {
+   "table": "macros",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 681
+  },
+  {
+   "table": "kb_articles",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 1738
+  },
+  {
+   "table": "kb_articles",
+   "op": "distinct",
+   "column": "article_id",
+   "value": 1738
+  },
+  {
+   "table": "agents",
+   "op": "nulls",
+   "column": "left_on",
+   "value": 1319
+  },
+  {
+   "table": "agents",
+   "op": "count_eq",
+   "column": "role",
+   "arg": "steward",
+   "value": 12
+  },
+  {
+   "table": "agent_skills",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 4405
+  },
+  {
+   "table": "shifts",
+   "op": "nulls",
+   "column": "actual_start",
+   "value": 10883
+  },
+  {
+   "table": "shifts",
+   "op": "nulls",
+   "column": "actual_end",
+   "value": 10883
+  },
+  {
+   "table": "shifts",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "no_show",
+   "value": 7571
+  },
+  {
+   "table": "agent_states",
+   "op": "nulls",
+   "column": "queue_id",
+   "value": 131616
+  },
+  {
+   "table": "agent_states",
+   "op": "count_eq",
+   "column": "state",
+   "arg": "talk",
+   "value": 47179
+  },
+  {
+   "table": "queue_intervals",
+   "op": "nulls",
+   "column": "asa_sec",
+   "value": 414864
+  },
+  {
+   "table": "queue_intervals",
+   "op": "nulls",
+   "column": "sl20",
+   "value": 412180
+  },
+  {
+   "table": "queue_intervals",
+   "op": "nulls",
+   "column": "aht_sec",
+   "value": 414864
+  },
+  {
+   "table": "queue_intervals",
+   "op": "sum",
+   "column": "offered",
+   "scale": 0,
+   "value": "2715581"
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "dataset",
+   "value": 5139
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "source_table",
+   "value": 5139
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "last_name",
+   "value": 23674
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "first_name",
+   "value": 20595
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "middle_name",
+   "value": 61674
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "display_name",
+   "value": 48994
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "sex",
+   "value": 23964
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "birth_year",
+   "value": 5725
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "birth_date",
+   "value": 67043
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 5848
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "country_code",
+   "value": 53082
+  },
+  {
+   "table": "mdm_records",
+   "op": "nulls",
+   "column": "anonymized_at",
+   "value": 71255
+  },
+  {
+   "table": "mdm_records",
+   "op": "count_eq",
+   "column": "source",
+   "arg": "support",
+   "value": 5139
+  },
+  {
+   "table": "contacts",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 87546
+  },
+  {
+   "table": "consents",
+   "op": "nulls",
+   "column": "withdrawn_at",
+   "value": 72286
+  },
+  {
+   "table": "consents",
+   "op": "count_eq",
+   "column": "purpose",
+   "arg": "cross_brand",
+   "value": 45464
+  },
+  {
+   "table": "match_candidates",
+   "op": "nulls",
+   "column": "f_name",
+   "value": 609
+  },
+  {
+   "table": "match_candidates",
+   "op": "nulls",
+   "column": "f_city",
+   "value": 1805
+  },
+  {
+   "table": "match_candidates",
+   "op": "nulls",
+   "column": "f_email",
+   "value": 558
+  },
+  {
+   "table": "match_candidates",
+   "op": "nulls",
+   "column": "f_login",
+   "value": 12120
+  },
+  {
+   "table": "match_candidates",
+   "op": "nulls",
+   "column": "f_sex",
+   "value": 2188
+  },
+  {
+   "table": "match_candidates",
+   "op": "count_eq",
+   "column": "decision",
+   "arg": "auto_merge",
+   "value": 2451
+  },
+  {
+   "table": "match_candidates",
+   "op": "count_eq",
+   "column": "decision",
+   "arg": "review",
+   "value": 1402
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "last_name",
+   "value": 23608
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "first_name",
+   "value": 0
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "middle_name",
+   "value": 60818
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "birth_date",
+   "value": 66187
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "birth_year",
+   "value": 5725
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "city_id",
+   "value": 5848
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "email",
+   "value": 3662
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "birth_record_id",
+   "value": 5725
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "city_record_id",
+   "value": 5848
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "email_record_id",
+   "value": 3662
+  },
+  {
+   "table": "golden_customers",
+   "op": "nulls",
+   "column": "retired_at",
+   "value": 68770
+  },
+  {
+   "table": "golden_members",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 71321
+  },
+  {
+   "table": "golden_members",
+   "op": "count_eq",
+   "column": "how",
+   "arg": "split",
+   "value": 1
+  },
+  {
+   "table": "steward_tasks",
+   "op": "nulls",
+   "column": "decided_at",
+   "value": 5
+  },
+  {
+   "table": "steward_tasks",
+   "op": "nulls",
+   "column": "steward_id",
+   "value": 5
+  },
+  {
+   "table": "steward_tasks",
+   "op": "nulls",
+   "column": "decision",
+   "value": 5
+  },
+  {
+   "table": "persons",
+   "op": "nulls",
+   "column": "middle_name",
+   "value": 6238
+  },
+  {
+   "table": "persons",
+   "op": "nulls",
+   "column": "family_id",
+   "value": 53438
+  },
+  {
+   "table": "persons",
+   "op": "distinct",
+   "column": "family_id",
+   "value": 10267
+  },
+  {
+   "table": "person_records",
+   "op": "nulls",
+   "column": "evidence_key",
+   "value": 69932
+  },
+  {
+   "table": "person_records",
+   "op": "count_eq",
+   "column": "evidence",
+   "arg": "own",
+   "value": 62435
+  },
+  {
+   "table": "person_mailboxes",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 74126
+  },
+  {
+   "table": "ticket_truth",
+   "op": "nulls",
+   "column": "person_id",
+   "value": 336
+  },
+  {
+   "table": "ticket_truth",
+   "op": "nulls",
+   "column": "dataset",
+   "value": 37508
+  },
+  {
+   "table": "ticket_truth",
+   "op": "nulls",
+   "column": "source_table",
+   "value": 37508
+  },
+  {
+   "table": "ticket_truth",
+   "op": "nulls",
+   "column": "source_key",
+   "value": 37508
+  },
+  {
+   "table": "ticket_truth",
+   "op": "nulls",
+   "column": "event_at",
+   "value": 37508
+  },
+  {
+   "table": "ticket_truth",
+   "op": "count_eq",
+   "column": "cause",
+   "arg": "event",
+   "value": 11494
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "requester_id",
+   "value": 336
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "customer_id",
+   "value": 336
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "agent_id",
+   "value": 364
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "first_reply_at",
+   "value": 378
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "solved_at",
+   "value": 233
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "closed_at",
+   "value": 534
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "problem_id",
+   "value": 49002
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "follow_up_of",
+   "value": 47818
+  },
+  {
+   "table": "tickets",
+   "op": "nulls",
+   "column": "merged_into",
+   "value": 48985
+  },
+  {
+   "table": "tickets",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "closed",
+   "value": 48468
+  },
+  {
+   "table": "tickets",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "pending",
+   "value": 43
+  },
+  {
+   "table": "ticket_events",
+   "op": "nulls",
+   "column": "agent_id",
+   "value": 267870
+  },
+  {
+   "table": "ticket_events",
+   "op": "nulls",
+   "column": "old_value",
+   "value": 186274
+  },
+  {
+   "table": "ticket_events",
+   "op": "nulls",
+   "column": "new_value",
+   "value": 39308
+  },
+  {
+   "table": "messages",
+   "op": "nulls",
+   "column": "agent_id",
+   "value": 120031
+  },
+  {
+   "table": "messages",
+   "op": "nulls",
+   "column": "macro_id",
+   "value": 147259
+  },
+  {
+   "table": "messages",
+   "op": "count_eq",
+   "column": "author",
+   "arg": "bot",
+   "value": 11056
+  },
+  {
+   "table": "messages",
+   "op": "count_eq",
+   "column": "public",
+   "arg": "f",
+   "value": 39323
+  },
+  {
+   "table": "sla_events",
+   "op": "nulls",
+   "column": "achieved_at",
+   "value": 934
+  },
+  {
+   "table": "sla_events",
+   "op": "nulls",
+   "column": "breached",
+   "value": 338
+  },
+  {
+   "table": "sla_events",
+   "op": "count_eq",
+   "column": "breached",
+   "arg": "t",
+   "value": 5471
+  },
+  {
+   "table": "satisfaction",
+   "op": "nulls",
+   "column": "answered_at",
+   "value": 9665
+  },
+  {
+   "table": "satisfaction",
+   "op": "nulls",
+   "column": "rating",
+   "value": 9665
+  },
+  {
+   "table": "satisfaction",
+   "op": "nulls",
+   "column": "comment",
+   "value": 11421
+  },
+  {
+   "table": "satisfaction",
+   "op": "count_eq",
+   "column": "rating",
+   "arg": "good",
+   "value": 1688
+  },
+  {
+   "table": "nps_responses",
+   "op": "nulls",
+   "column": "comment",
+   "value": 3702
+  },
+  {
+   "table": "calls",
+   "op": "nulls",
+   "column": "record_id",
+   "value": 0
+  },
+  {
+   "table": "calls",
+   "op": "nulls",
+   "column": "ticket_id",
+   "value": 202
+  },
+  {
+   "table": "calls",
+   "op": "nulls",
+   "column": "answered_at",
+   "value": 272
+  },
+  {
+   "table": "calls",
+   "op": "nulls",
+   "column": "agent_id",
+   "value": 272
+  },
+  {
+   "table": "calls",
+   "op": "nulls",
+   "column": "talk_sec",
+   "value": 272
+  },
+  {
+   "table": "calls",
+   "op": "nulls",
+   "column": "hold_sec",
+   "value": 272
+  },
+  {
+   "table": "calls",
+   "op": "nulls",
+   "column": "wrap_sec",
+   "value": 272
+  },
+  {
+   "table": "calls",
+   "op": "nulls",
+   "column": "callback_at",
+   "value": 15295
+  },
+  {
+   "table": "calls",
+   "op": "count_eq",
+   "column": "abandoned",
+   "arg": "t",
+   "value": 272
+  },
+  {
+   "table": "chats",
+   "op": "nulls",
+   "column": "record_id",
+   "value": 0
+  },
+  {
+   "table": "chats",
+   "op": "nulls",
+   "column": "ticket_id",
+   "value": 2870
+  },
+  {
+   "table": "chats",
+   "op": "nulls",
+   "column": "handed_at",
+   "value": 2844
+  },
+  {
+   "table": "chats",
+   "op": "nulls",
+   "column": "answered_at",
+   "value": 2870
+  },
+  {
+   "table": "chats",
+   "op": "nulls",
+   "column": "agent_id",
+   "value": 2870
+  },
+  {
+   "table": "chats",
+   "op": "nulls",
+   "column": "concurrent",
+   "value": 2870
+  },
+  {
+   "table": "chats",
+   "op": "count_eq",
+   "column": "bot_resolved",
+   "arg": "t",
+   "value": 2844
+  },
+  {
+   "table": "kb_searches",
+   "op": "nulls",
+   "column": "record_id",
+   "value": 2124
+  },
+  {
+   "table": "kb_searches",
+   "op": "nulls",
+   "column": "clicked_article_id",
+   "value": 59878
+  },
+  {
+   "table": "kb_views",
+   "op": "nulls",
+   "column": "search_id",
+   "value": 16955
+  },
+  {
+   "table": "kb_views",
+   "op": "nulls",
+   "column": "record_id",
+   "value": 2259
+  },
+  {
+   "table": "kb_views",
+   "op": "nulls",
+   "column": "helpful",
+   "value": 119433
+  },
+  {
+   "table": "kb_views",
+   "op": "nulls",
+   "column": "ticket_id",
+   "value": 173701
+  },
+  {
+   "table": "inbound_events",
+   "op": "nulls",
+   "column": "processed_at",
+   "value": 0
+  },
+  {
+   "table": "inbound_events",
+   "op": "nulls",
+   "column": "ticket_id",
+   "value": 635
+  },
+  {
+   "table": "inbound_events",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "duplicate",
+   "value": 109
+  },
+  {
+   "table": "outbox",
+   "op": "nulls",
+   "column": "sent_at",
+   "value": 1091
+  },
+  {
+   "table": "outbox",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "failed",
+   "value": 1091
+  }
+ ]
+}
