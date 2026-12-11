@@ -27,15 +27,46 @@ NAMES="$(passport "$CODE" inputs)"
 FILES=""
 for NAME in $NAMES; do FILES="$FILES $(passport "$CODE" "input.$NAME.file")"; done
 
+# Имена файлов выпусков (gh): список читается целиком в переменную — один запрос на выпуск, — и имя ищется в ней, не в
+# трубе. Было `gh release view … | grep -qxF ФАЙЛ`: grep -q выходит на первом совпадении, gh падает на записи в закрытую
+# трубу (SIGPIPE; на Windows — «write /dev/stdout: The pipe is being closed»), с pipefail условие ложно — и шаг шёл за
+# частями ФАЙЛ.001…, которых нет («no assets match the file pattern»). Чем больше файлов в выпуске, тем чаще.
+ASSETS=""   # строки «выпуск/файл» прочитанных выпусков (в именах выпусков и файлов «/» нет)
+LISTED=" "  # прочитанные выпуски, через пробел
+
+# release_assets ВЫПУСК — имена файлов выпуска в ASSETS (один раз на выпуск); gh не ответил — повтор через 5, 10, 20 с,
+# потом стоп
+release_assets() {
+  local rel="$1" out="" d n
+  case "$LISTED" in *" $rel "*) return 0 ;; esac
+  for d in 5 10 20 -; do
+    if out="$(gh release view "$rel" --repo "$REPO" --json assets --jq '.assets[].name')"; then break; fi
+    [ "$d" != - ] || fail "выпуск $rel: список файлов не прочитан — gh release view не ответил 4 раза"
+    echo "выпуск $rel: список файлов не прочитан (gh release view) — повтор через $d с"
+    sleep "$d"
+  done
+  while IFS= read -r n; do
+    n="${n%$'\r'}"
+    [ -z "$n" ] || ASSETS="$ASSETS$rel/$n"$'\n'
+  done <<< "$out"
+  LISTED="$LISTED$rel "
+}
+
+# has_asset ВЫПУСК ФАЙЛ — ФАЙЛ есть среди файлов выпуска (после release_assets)
+has_asset() { grep -qxF -- "$1/$2" <<< "$ASSETS"; }
+
 # release_get ВЫПУСК ФАЙЛ ПАПКА — файл выпуска (или его части, склеенные по порядку) в ПАПКА/ФАЙЛ
 release_get() {
   local rel="$1" file="$2" dir="$3" base i part
   rm -f "$dir/$file" "$dir/$file".[0-9][0-9][0-9]
   if [ "$GH" = 1 ]; then
-    if gh release view "$rel" --repo "$REPO" --json assets --jq '.assets[].name' | grep -qxF "$file"; then
+    release_assets "$rel"
+    if has_asset "$rel" "$file"; then
       gh release download "$rel" --repo "$REPO" --pattern "$file" --dir "$dir"
-    else
+    elif has_asset "$rel" "$file.001"; then
       gh release download "$rel" --repo "$REPO" --pattern "$file.[0-9][0-9][0-9]" --dir "$dir"
+    else
+      fail "выпуск $rel: нет ни $file, ни его частей $file.001… (файлов в выпуске — $(awk -v p="$rel/" 'index($0, p) == 1 {n++} END {print n + 0}' <<< "$ASSETS"))"
     fi
   else
     base="https://github.com/$REPO/releases/download/$rel"
