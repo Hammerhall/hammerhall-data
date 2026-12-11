@@ -29,6 +29,9 @@ public final class SchemaExport {
         sb.append("-- Порядок развёртывания: schema-tables.sql → загрузка TSV (COPY) → schema-constraints.sql.\n");
         sb.append("-- Моменты — timestamptz; в TSV они — секунды Unix (UTC): загрузчик переводит to_timestamp(...).\n");
         sb.append("-- Деньги — numeric(14,2), рубли; пустое поле TSV — NULL.\n");
+        if (hasJson(s)) {
+            sb.append("-- Сырые нагрузки — jsonb; в TSV они — компактный JSON одной строкой (без пробелов и обратной косой).\n");
+        }
         String group = null;
         for (Table t : s.tables()) {
             if (!t.group().equals(group)) {
@@ -54,6 +57,12 @@ public final class SchemaExport {
             }
         }
         return sb.toString();
+    }
+
+    /** Есть ли в схеме поля JSON (строки о них в выгрузках — только тогда: у прежних наборов тексты не меняются). */
+    static boolean hasJson(Schema s) {
+        for (Table t : s.tables()) for (Column c : t.columns()) if (c.type() == ColType.JSON) return true;
+        return false;
     }
 
     private static String fieldNote(Column c) {

@@ -23,10 +23,15 @@ ALTER TABLE cashback ADD CONSTRAINT cashback_pkey PRIMARY KEY (id);
 ALTER TABLE devices ADD CONSTRAINT devices_pkey PRIMARY KEY (id);
 ALTER TABLE logins ADD CONSTRAINT logins_pkey PRIMARY KEY (id);
 ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_pkey PRIMARY KEY (id);
+ALTER TABLE client_segments ADD CONSTRAINT client_segments_pkey PRIMARY KEY (segment_sk);
+ALTER TABLE fraud_payloads ADD CONSTRAINT fraud_payloads_pkey PRIMARY KEY (fraud_check_id);
 
 -- уникальность
 ALTER TABLE banks ADD CONSTRAINT banks_code_key UNIQUE (code);
 ALTER TABLE loan_payments ADD CONSTRAINT loan_payments_loan_id_n_key UNIQUE (loan_id, n);
+ALTER TABLE client_segments ADD CONSTRAINT client_segments_client_id_version_key UNIQUE (client_id, version);
+ALTER TABLE client_segments ADD CONSTRAINT client_segments_client_id_valid_from_key UNIQUE (client_id, valid_from);
+ALTER TABLE fraud_payloads ADD CONSTRAINT fraud_payloads_request_id_key UNIQUE (request_id);
 
 -- допустимые значения и проверки
 ALTER TABLE organizations ADD CONSTRAINT organizations_industry_check CHECK (industry IN ('construction', 'logistics', 'technology', 'manufacturing', 'trade', 'healthcare', 'food', 'energy', 'transport', 'media', 'software', 'engineering', 'consulting', 'agriculture', 'services'));
@@ -51,6 +56,13 @@ ALTER TABLE logins ADD CONSTRAINT logins_result_check CHECK (result IN ('success
 ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_rule_check CHECK (rule IN ('cb_base', 'new_recipient_after_self', 'dropper_pattern', 'unusual_amount', 'social_engineering'));
 ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_decision_check CHECK (decision IN ('suspend', 'refuse'));
 ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_outcome_check CHECK (outcome IN ('released', 'cancelled', 'refused'));
+ALTER TABLE client_segments ADD CONSTRAINT client_segments_segment_check CHECK (segment IN ('mass', 'affluent', 'premium', 'private'));
+ALTER TABLE client_segments ADD CONSTRAINT client_segments_interval_check CHECK (valid_to IS NULL OR valid_to > valid_from);
+ALTER TABLE client_segments ADD CONSTRAINT client_segments_current_check CHECK (is_current = (valid_to IS NULL));
+ALTER TABLE client_segments ADD CONSTRAINT client_segments_balance_check CHECK (avg_balance IS NULL OR avg_balance >= 0);
+ALTER TABLE client_segments ADD CONSTRAINT client_segments_first_check CHECK (version = 1 OR avg_balance IS NOT NULL);
+ALTER TABLE fraud_payloads ADD CONSTRAINT fraud_payloads_ms_check CHECK (requested_ms >= 0 AND requested_ms <= 999 AND latency_ms > 0);
+ALTER TABLE fraud_payloads ADD CONSTRAINT fraud_payloads_score_check CHECK (score >= 0 AND score <= 1000);
 
 -- внешние ключи
 ALTER TABLE merchants ADD CONSTRAINT merchants_mcc_fkey FOREIGN KEY (mcc) REFERENCES mcc (code);
@@ -90,6 +102,9 @@ ALTER TABLE logins ADD CONSTRAINT logins_client_id_fkey FOREIGN KEY (client_id) 
 ALTER TABLE logins ADD CONSTRAINT logins_device_id_fkey FOREIGN KEY (device_id) REFERENCES devices (id);
 ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_transfer_id_fkey FOREIGN KEY (transfer_id) REFERENCES transfers (id);
 ALTER TABLE fraud_checks ADD CONSTRAINT fraud_checks_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE client_segments ADD CONSTRAINT client_segments_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE fraud_payloads ADD CONSTRAINT fraud_payloads_fraud_check_id_fkey FOREIGN KEY (fraud_check_id) REFERENCES fraud_checks (id);
+ALTER TABLE fraud_payloads ADD CONSTRAINT fraud_payloads_transfer_id_fkey FOREIGN KEY (transfer_id) REFERENCES transfers (id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX merchants_mcc_idx ON merchants (mcc);
@@ -128,3 +143,4 @@ CREATE INDEX logins_client_id_idx ON logins (client_id);
 CREATE INDEX logins_device_id_idx ON logins (device_id);
 CREATE INDEX fraud_checks_transfer_id_idx ON fraud_checks (transfer_id);
 CREATE INDEX fraud_checks_client_id_idx ON fraud_checks (client_id);
+CREATE INDEX fraud_payloads_transfer_id_idx ON fraud_payloads (transfer_id);

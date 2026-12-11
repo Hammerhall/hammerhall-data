@@ -134,6 +134,34 @@ public final class Schema {
                 errors.add(t.name() + ": " + e.getMessage());
             }
             errors.addAll(linkErrors(t, seen));
+            errors.addAll(jsonErrors(t, seen));
+        }
+        return errors;
+    }
+
+    /**
+     * Поле JSON — только сырая полезная нагрузка: не ключ, не порядок строк, не уникальность, не индекс, не ссылка и не
+     * перечисление (ключевые поля нагрузки дублируются обычными полями).
+     */
+    private static List<String> jsonErrors(Table t, java.util.Set<String> seen) {
+        List<String> errors = new ArrayList<>();
+        java.util.Set<String> json = new java.util.LinkedHashSet<>();
+        for (Column c : t.columns()) {
+            if (c.type() != ColType.JSON) continue;
+            json.add(c.name());
+            if (c.refTable() != null) errors.add(t.name() + "." + c.name() + ": поле JSON не бывает ссылкой");
+            if (c.isEnum()) errors.add(t.name() + "." + c.name() + ": поле JSON не бывает перечислением");
+        }
+        if (json.isEmpty()) return errors;
+        java.util.Map<String, List<String>> uses = new java.util.LinkedHashMap<>();
+        uses.put("ключ", t.primaryKey());
+        uses.put("порядок строк", t.orderBy());
+        for (List<String> u : t.uniques()) uses.put("уникальность " + u, u);
+        for (List<String> i : t.indexes()) uses.put("индекс " + i, i);
+        for (java.util.Map.Entry<String, List<String>> u : uses.entrySet()) {
+            for (String c : u.getValue()) {
+                if (seen.contains(c) && json.contains(c)) errors.add(t.name() + "." + c + ": поле JSON — в " + u.getKey());
+            }
         }
         return errors;
     }

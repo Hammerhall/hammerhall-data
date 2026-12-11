@@ -33,6 +33,10 @@ ALTER TABLE watchlist ADD CONSTRAINT watchlist_pkey PRIMARY KEY (client_id, lot_
 ALTER TABLE sessions ADD CONSTRAINT sessions_pkey PRIMARY KEY (id);
 ALTER TABLE session_events ADD CONSTRAINT session_events_pkey PRIMARY KEY (session_id, seq);
 ALTER TABLE notifications ADD CONSTRAINT notifications_pkey PRIMARY KEY (id);
+ALTER TABLE revinfo ADD CONSTRAINT revinfo_pkey PRIMARY KEY (rev);
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_pkey PRIMARY KEY (id, rev);
+ALTER TABLE client_history_dwh ADD CONSTRAINT client_history_dwh_pkey PRIMARY KEY (client_sk);
+ALTER TABLE outbox_events ADD CONSTRAINT outbox_events_pkey PRIMARY KEY (topic, kafka_partition, kafka_offset);
 
 -- уникальность
 ALTER TABLE departments ADD CONSTRAINT departments_code_key UNIQUE (code);
@@ -133,6 +137,25 @@ ALTER TABLE session_events ADD CONSTRAINT session_events_kind_check CHECK (kind 
 ALTER TABLE notifications ADD CONSTRAINT notifications_kind_check CHECK (kind IN ('registration_decided', 'outbid', 'closing_soon', 'lot_won', 'sale_summary', 'invoice_issued', 'payment_reminder', 'payment_received', 'invoice_cancelled', 'deposit_refunded', 'settlement_ready', 'settlement_paid'));
 ALTER TABLE notifications ADD CONSTRAINT notifications_channel_check CHECK (channel IN ('email', 'push'));
 ALTER TABLE notifications ADD CONSTRAINT notifications_status_check CHECK (status IN ('delivered', 'failed', 'suppressed', 'pending'));
+ALTER TABLE revinfo ADD CONSTRAINT revinfo_source_check CHECK (source IN ('web', 'crm', 'batch'));
+ALTER TABLE revinfo ADD CONSTRAINT revinfo_staff_check CHECK ((source = 'crm') = (staff_id IS NOT NULL));
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_kind_check CHECK (kind IN ('person', 'company'));
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_gender_check CHECK (gender IN ('m', 'f'));
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_language_check CHECK (language IN ('ru', 'en'));
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_block_reason_check CHECK (block_reason IN ('non_payment', 'shill_suspected', 'own_request'));
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_revtype_check CHECK (revtype IN (0, 1, 2));
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_revend_check CHECK (revend IS NULL OR revend > rev);
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_blocked_check CHECK ((blocked_at IS NULL) = (block_reason IS NULL));
+ALTER TABLE client_history_dwh ADD CONSTRAINT client_history_dwh_language_check CHECK (language IN ('ru', 'en'));
+ALTER TABLE client_history_dwh ADD CONSTRAINT client_history_dwh_verification_check CHECK (verification IN ('none', 'basic', 'enhanced'));
+ALTER TABLE client_history_dwh ADD CONSTRAINT client_history_dwh_block_reason_check CHECK (block_reason IN ('non_payment', 'shill_suspected', 'own_request'));
+ALTER TABLE client_history_dwh ADD CONSTRAINT client_history_dwh_interval_check CHECK (valid_to IS NULL OR valid_to >= valid_from);
+ALTER TABLE client_history_dwh ADD CONSTRAINT client_history_dwh_current_check CHECK (is_current = (valid_to IS NULL));
+ALTER TABLE client_history_dwh ADD CONSTRAINT client_history_dwh_blocked_check CHECK (is_blocked = (block_reason IS NOT NULL));
+ALTER TABLE outbox_events ADD CONSTRAINT outbox_events_aggregatetype_check CHECK (aggregatetype IN ('lot', 'bid', 'invoice', 'payment'));
+ALTER TABLE outbox_events ADD CONSTRAINT outbox_events_type_check CHECK (type IN ('LotPublished', 'LotOpened', 'LotReserveMet', 'LotExtended', 'LotExtensionCapped', 'LotFairWarning', 'LotSold', 'LotBoughtIn', 'LotWithdrawn', 'LotSoldAfterSale', 'BidPlaced', 'BidRejected', 'InvoiceIssued', 'InvoicePaid', 'InvoiceCancelled', 'PaymentReceived', 'PaymentFailed', 'DepositReceived', 'DepositApplied', 'DepositRefunded', 'DepositForfeited', 'RefundIssued', 'PayoutSent'));
+ALTER TABLE outbox_events ADD CONSTRAINT outbox_events_ms_check CHECK (created_ms >= 0 AND created_ms <= 999 AND delivered_ms >= 0 AND delivered_ms <= 999);
+ALTER TABLE outbox_events ADD CONSTRAINT outbox_events_delivered_check CHECK (delivered_at >= created_at);
 
 -- внешние ключи
 ALTER TABLE categories ADD CONSTRAINT categories_department_id_fkey FOREIGN KEY (department_id) REFERENCES departments (id);
@@ -214,6 +237,13 @@ ALTER TABLE notifications ADD CONSTRAINT notifications_client_id_fkey FOREIGN KE
 ALTER TABLE notifications ADD CONSTRAINT notifications_sale_id_fkey FOREIGN KEY (sale_id) REFERENCES sales (id);
 ALTER TABLE notifications ADD CONSTRAINT notifications_lot_id_fkey FOREIGN KEY (lot_id) REFERENCES lots (id);
 ALTER TABLE notifications ADD CONSTRAINT notifications_invoice_id_fkey FOREIGN KEY (invoice_id) REFERENCES invoices (id);
+ALTER TABLE revinfo ADD CONSTRAINT revinfo_staff_id_fkey FOREIGN KEY (staff_id) REFERENCES staff (id);
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_id_fkey FOREIGN KEY (id) REFERENCES clients (id);
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_rev_fkey FOREIGN KEY (rev) REFERENCES revinfo (rev);
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_revend_fkey FOREIGN KEY (revend) REFERENCES revinfo (rev);
+ALTER TABLE clients_aud ADD CONSTRAINT clients_aud_city_id_fkey FOREIGN KEY (city_id) REFERENCES cities (id);
+ALTER TABLE client_history_dwh ADD CONSTRAINT client_history_dwh_client_id_fkey FOREIGN KEY (client_id) REFERENCES clients (id);
+ALTER TABLE client_history_dwh ADD CONSTRAINT client_history_dwh_city_id_fkey FOREIGN KEY (city_id) REFERENCES cities (id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX categories_department_id_idx ON categories (department_id);
@@ -286,3 +316,11 @@ CREATE INDEX notifications_sale_id_idx ON notifications (sale_id);
 CREATE INDEX notifications_lot_id_idx ON notifications (lot_id);
 CREATE INDEX notifications_invoice_id_idx ON notifications (invoice_id);
 CREATE INDEX notifications_event_key_idx ON notifications (event_key);
+CREATE INDEX revinfo_staff_id_idx ON revinfo (staff_id);
+CREATE INDEX revinfo_revtstmp_idx ON revinfo (revtstmp);
+CREATE INDEX clients_aud_rev_idx ON clients_aud (rev);
+CREATE INDEX clients_aud_revend_idx ON clients_aud (revend);
+CREATE INDEX clients_aud_city_id_idx ON clients_aud (city_id);
+CREATE INDEX client_history_dwh_client_id_idx ON client_history_dwh (client_id);
+CREATE INDEX client_history_dwh_city_id_idx ON client_history_dwh (city_id);
+CREATE INDEX outbox_events_id_idx ON outbox_events (id);

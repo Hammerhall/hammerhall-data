@@ -28,7 +28,8 @@ import java.util.Map;
  * схема — {@link AucSchema}; общий мир модулей — пакет {@code io.hammerhall.data.auc.world}.
  *
  * <p>Порядок модулей: {@code house} → {@code people} (база клиентов в мир) → {@code catalog} → {@code auction} →
- * {@code clients} (таблица клиентов с полями «на „сейчас“» — после торгов) → {@code money} → {@code site}.
+ * {@code clients} (таблица клиентов с полями «на „сейчас“» — после торгов) → {@code money} → {@code site}; расширение
+ * {@code auc-gen 0.2.0} — {@code audit} → {@code scd} → {@code outbox}.
  */
 public final class AucDataset implements Dataset {
     public static final String CODE = "auc";
@@ -36,7 +37,7 @@ public final class AucDataset implements Dataset {
     public static final String HOUSE_NAME = "Дом Одина";
     public static final String HOUSE_NAME_EN = "Odin's House";
     public static final String VERSION = AucSchema.VERSION;
-    public static final String GENERATOR_VERSION = "auc-gen 0.1.0";
+    public static final String GENERATOR_VERSION = "auc-gen 0.2.0";
     public static final long DEFAULT_SEED = 20261018L;
     /** Период — общее окно связанных наборов: 01.10.2025 – 30.10.2027, «сейчас» — 01.09.2027 00:00 UTC (среда, 03:00 по Москве). */
     public static final Period PERIOD = Period.common(Period.MOSCOW);
@@ -91,6 +92,10 @@ public final class AucDataset implements Dataset {
         m.add(new MoneyModule());
         // сайт и уведомления — последним: визиты вокруг ставок, наблюдение, уведомления из торгов и денег
         m.add(SiteModule.ofWorld(List.of("auction", "money")));
+        // расширение auc-gen 0.2.0 — в конце: читают опубликованные таблицы прогона, потоки audit.*, scd.*, outbox.*
+        m.add(new io.hammerhall.data.auc.history.AuditModule());
+        m.add(new io.hammerhall.data.auc.history.DwhModule());
+        m.add(new io.hammerhall.data.auc.history.OutboxModule());
         return m;
     }
 

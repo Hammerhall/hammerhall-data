@@ -10,6 +10,9 @@ import io.hammerhall.data.core.schema.Schema;
 import io.hammerhall.data.core.time.Period;
 import io.hammerhall.data.sto.catalog.CatalogModule;
 import io.hammerhall.data.sto.catalog.PricingModule;
+import io.hammerhall.data.sto.changes.CdcModule;
+import io.hammerhall.data.sto.changes.RawModule;
+import io.hammerhall.data.sto.changes.ScdModule;
 import io.hammerhall.data.sto.customers.CustomerModule;
 import io.hammerhall.data.sto.feedback.FeedbackModule;
 import io.hammerhall.data.sto.geo.GeoModule;
@@ -30,7 +33,7 @@ import java.util.Map;
  */
 public final class StoDataset implements Dataset {
     public static final String CODE = "sto";
-    public static final String GENERATOR_VERSION = "sto-gen 0.2.0";
+    public static final String GENERATOR_VERSION = "sto-gen 0.3.0";
     public static final long DEFAULT_SEED = 20251001L;
     /** Период — общее окно связанных наборов: 01.10.2025 – 30.10.2027, «сейчас» — 01.09.2027 00:00 UTC; магазин живёт по Москве. */
     public static final Period PERIOD = Period.common(Period.MOSCOW);
@@ -76,7 +79,7 @@ public final class StoDataset implements Dataset {
     public List<Module> modules() {
         return List.of(new GeoModule(), new CatalogModule(), new PricingModule(), new SupplierModule(),
                 new MarketModule(), new CustomerModule(), new OrderModule(), new SearchModule(),
-                new FeedbackModule());
+                new FeedbackModule(), new ScdModule(), new CdcModule(), new RawModule());
     }
 
     /** Контрольные агрегаты: объявленные модулями и агрегаты волны 1 ({@link StoAggregates}). */

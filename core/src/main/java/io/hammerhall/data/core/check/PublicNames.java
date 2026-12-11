@@ -38,6 +38,11 @@ import java.util.zip.GZIPInputStream;
  * имена из чужой выгрузки) — не наши слова, совпадения в них случайны. Проверка выпуска ({@link #scan(Path, Map)} с
  * {@link #verbatimColumns}) пропускает <i>только значения</i> таких полей в {@code .tsv.gz}; заголовок файла, тексты
  * выпуска и прочие поля проверяются как обычно, а что пропущено — в {@link Scan#skipped()} (и строкой в отчёте).
+ *
+ * <p><b>Поля JSON</b> (тип схемы {@code JSON}, {@link #jsonColumns}) проверяются по значениям: строки нагрузки — как
+ * текст поля, ключи — по частям имени ({@code txId} → {@code tx}, {@code Id}; {@code total_order} → {@code total},
+ * {@code order}), чтобы склейка двух обычных слов в ключе не давала ложной находки; числа и {@code true/false/null} —
+ * не слова. Поле не разобралось — проверяется как текст целиком.
  */
 public final class PublicNames {
     private PublicNames() {
@@ -124,6 +129,22 @@ public final class PublicNames {
         return out;
     }
 
+    /**
+     * Поля JSON по файлам выпуска схемы: {@code <таблица>.tsv.gz} → имена полей (кроме помеченных «как есть» — те
+     * пропускаются целиком). Для {@link #scan(Path, Map, Map)} по папке выпуска этой схемы.
+     */
+    public static Map<String, Set<String>> jsonColumns(io.hammerhall.data.core.schema.Schema schema) {
+        Map<String, Set<String>> out = new TreeMap<>();
+        for (io.hammerhall.data.core.schema.Table t : schema.tables()) {
+            Set<String> cols = new java.util.LinkedHashSet<>();
+            for (io.hammerhall.data.core.schema.Column c : t.columns()) {
+                if (c.type() == io.hammerhall.data.core.schema.ColType.JSON && !c.verbatim()) cols.add(c.name());
+            }
+            if (!cols.isEmpty()) out.put(t.name() + ".tsv.gz", cols);
+        }
+        return out;
+    }
+
     /** Папки, в которые {@link #scan} не заходит: сборка, рабочие прогоны, служебные папки git, IDE и Python. */
     public static final Set<String> SKIP_DIRS = Set.of("target", "work", ".git", ".idea", ".vscode", "__pycache__", ".venv");
 
@@ -144,14 +165,27 @@ public final class PublicNames {
      * проверяются — только для папки выпуска, чья схема их так пометила ({@link #verbatimColumns}).
      */
     public static Scan scan(Path root, Map<String, Set<String>> verbatim) throws IOException {
-        return scan(root, verbatim, LATIN, CYRILLIC);
+        return scan(root, verbatim, Map.of(), LATIN, CYRILLIC);
+    }
+
+    /**
+     * То же, и в файлах {@code .tsv.gz} из {@code json} (путь от папки → имена полей JSON, {@link #jsonColumns}) значения
+     * этих полей проверяются по значениям нагрузки и частям ключей, а не сырым текстом.
+     */
+    public static Scan scan(Path root, Map<String, Set<String>> verbatim, Map<String, Set<String>> json) throws IOException {
+        return scan(root, verbatim, json, LATIN, CYRILLIC);
     }
 
     static Scan scan(Path root, Set<String> latin, Set<String> cyrillic) throws IOException {
-        return scan(root, Map.of(), latin, cyrillic);
+        return scan(root, Map.of(), Map.of(), latin, cyrillic);
     }
 
     static Scan scan(Path root, Map<String, Set<String>> verbatim, Set<String> latin, Set<String> cyrillic) throws IOException {
+        return scan(root, verbatim, Map.of(), latin, cyrillic);
+    }
+
+    static Scan scan(Path root, Map<String, Set<String>> verbatim, Map<String, Set<String>> json, Set<String> latin,
+                     Set<String> cyrillic) throws IOException {
         List<Path> files = new ArrayList<>();
         if (Files.isDirectory(root)) {
             Files.walkFileTree(root, new SimpleFileVisitor<>() {
@@ -181,22 +215,28 @@ public final class PublicNames {
             Set<String> words = new HashSet<>();
             words(name, words);
             if (lower.endsWith(".tsv.gz")) {
-                Set<String> skipCols = verbatim.getOrDefault(rel, Set.of());
+                Set<String> skipCols = verbatim.getOrDefault(rel, Set.of()), jsonCols = json.getOrDefault(rel, Set.of());
                 try (BufferedReader r = new BufferedReader(new InputStreamReader(new GZIPInputStream(Files.newInputStream(f), 1 << 16),
                         StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPLACE)
                                 .onUnmappableCharacter(CodingErrorAction.REPLACE)), 1 << 16)) {
                     // заголовок — всегда целиком; значения полей «как есть» — мимо
                     String header = r.readLine();
-                    boolean[] skip = null;
+                    boolean[] skip = null, asJson = null;
                     if (header != null) {
                         words(header, words);
                         String[] h = header.split("\t", -1);
                         List<String> used = new ArrayList<>();
                         for (String c : h) if (skipCols.contains(c)) used.add(c);
-                        if (!used.isEmpty()) {
+                        if (!used.isEmpty()) skipped.put(rel, used);
+                        boolean anyJson = false;
+                        for (String c : h) anyJson |= jsonCols.contains(c) && !skipCols.contains(c);
+                        if (!used.isEmpty() || anyJson) {
                             skip = new boolean[h.length];
-                            for (int i = 0; i < h.length; i++) skip[i] = skipCols.contains(h[i]);
-                            skipped.put(rel, used);
+                            asJson = new boolean[h.length];
+                            for (int i = 0; i < h.length; i++) {
+                                skip[i] = skipCols.contains(h[i]);
+                                asJson[i] = !skip[i] && jsonCols.contains(h[i]);
+                            }
                         }
                     }
                     for (String line; (line = r.readLine()) != null; ) {
@@ -205,7 +245,11 @@ public final class PublicNames {
                             continue;
                         }
                         String[] v = line.split("\t", -1);
-                        for (int i = 0; i < v.length; i++) if (i >= skip.length || !skip[i]) words(v[i], words);
+                        for (int i = 0; i < v.length; i++) {
+                            if (i >= skip.length) words(v[i], words);
+                            else if (asJson[i]) jsonWords(v[i], words);
+                            else if (!skip[i]) words(v[i], words);
+                        }
                     }
                 }
             } else if (BINARY.stream().noneMatch(lower::endsWith)) {
@@ -216,6 +260,59 @@ public final class PublicNames {
             if (n > 0) hits.put(rel, n);
         }
         return new Scan(files.size(), verdict.size(), hits, skipped);
+    }
+
+    /**
+     * Слова значения поля JSON: строки нагрузки — как текст ({@link #words}), ключи — по частям имени
+     * ({@link #keyWords}); числа и литералы — не слова. Пустое поле — ничего; не разобралось — текст целиком.
+     */
+    static void jsonWords(String value, Set<String> out) {
+        if (value.isEmpty()) return;
+        Object v;
+        try {
+            v = io.hammerhall.data.core.io.Json.parse(value);
+        } catch (RuntimeException e) {
+            words(value, out);
+            return;
+        }
+        jsonLeaves(v, out);
+    }
+
+    private static void jsonLeaves(Object v, Set<String> out) {
+        if (v instanceof String s) {
+            words(s, out);
+        } else if (v instanceof Map<?, ?> m) {
+            for (Map.Entry<?, ?> e : m.entrySet()) {
+                keyWords(String.valueOf(e.getKey()), out);
+                jsonLeaves(e.getValue(), out);
+            }
+        } else if (v instanceof List<?> l) {
+            for (Object x : l) jsonLeaves(x, out);
+        }
+    }
+
+    /**
+     * Части имени ключа: границы — не-буквы ({@code total_order}) и переход строчной в прописную ({@code txId},
+     * {@code commonLabels}); подряд идущие прописные перед строчной — отдельной частью ({@code HTTPStatus} → {@code HTTP},
+     * {@code Status}).
+     */
+    static void keyWords(String key, Set<String> out) {
+        int n = key.length(), i = 0;
+        while (i < n) {
+            if (!Character.isLetter(key.charAt(i))) {
+                i++;
+                continue;
+            }
+            int j = i + 1;
+            while (j < n && Character.isLetter(key.charAt(j))) {
+                char p = key.charAt(j - 1), c = key.charAt(j);
+                if (Character.isLowerCase(p) && Character.isUpperCase(c)) break;
+                if (Character.isUpperCase(p) && Character.isUpperCase(c) && j + 1 < n && Character.isLowerCase(key.charAt(j + 1))) break;
+                j++;
+            }
+            out.add(key.substring(i, j));
+            i = j;
+        }
     }
 
     /** Слова текста — подряд идущие буквы. */

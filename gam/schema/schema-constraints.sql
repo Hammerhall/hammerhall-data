@@ -41,6 +41,13 @@ ALTER TABLE replay_ticks ADD CONSTRAINT replay_ticks_pkey PRIMARY KEY (match_id,
 ALTER TABLE replay_inputs ADD CONSTRAINT replay_inputs_pkey PRIMARY KEY (match_id, arrival);
 ALTER TABLE replay_snapshots ADD CONSTRAINT replay_snapshots_pkey PRIMARY KEY (match_id, tick, seat);
 ALTER TABLE replay_shots ADD CONSTRAINT replay_shots_pkey PRIMARY KEY (match_id, seat, seq);
+ALTER TABLE chat_messages ADD CONSTRAINT chat_messages_pkey PRIMARY KEY (match_id, seq);
+ALTER TABLE clan_messages ADD CONSTRAINT clan_messages_pkey PRIMARY KEY (id);
+ALTER TABLE moderators ADD CONSTRAINT moderators_pkey PRIMARY KEY (id);
+ALTER TABLE moderation_cases ADD CONSTRAINT moderation_cases_pkey PRIMARY KEY (id);
+ALTER TABLE case_reports ADD CONSTRAINT case_reports_pkey PRIMARY KEY (report_id);
+ALTER TABLE moderation_actions ADD CONSTRAINT moderation_actions_pkey PRIMARY KEY (case_id, seq);
+ALTER TABLE receipt_checks ADD CONSTRAINT receipt_checks_pkey PRIMARY KEY (id);
 
 -- уникальность
 ALTER TABLE regions ADD CONSTRAINT regions_code_key UNIQUE (code);
@@ -51,6 +58,8 @@ ALTER TABLE account_links ADD CONSTRAINT account_links_player_id_key UNIQUE (pla
 ALTER TABLE account_links ADD CONSTRAINT account_links_movie_user_id_key UNIQUE (movie_user_id);
 ALTER TABLE clans ADD CONSTRAINT clans_tag_key UNIQUE (tag);
 ALTER TABLE purchases ADD CONSTRAINT purchases_number_key UNIQUE (number);
+ALTER TABLE moderators ADD CONSTRAINT moderators_code_key UNIQUE (code);
+ALTER TABLE moderators ADD CONSTRAINT moderators_call_sign_key UNIQUE (call_sign);
 
 -- допустимые значения и проверки
 ALTER TABLE regions ADD CONSTRAINT regions_code_check CHECK (code IN ('msk', 'nsk', 'khv', 'fra', 'sth', 'ist', 'dxb', 'sin', 'sao', 'nyc'));
@@ -94,6 +103,21 @@ ALTER TABLE detections ADD CONSTRAINT detections_signal_check CHECK (signal IN (
 ALTER TABLE sanctions ADD CONSTRAINT sanctions_kind_check CHECK (kind IN ('warning', 'chat_mute', 'ranked_ban', 'temp_ban', 'perm_ban', 'payment_lock'));
 ALTER TABLE sanctions ADD CONSTRAINT sanctions_reason_check CHECK (reason IN ('cheating', 'toxicity', 'afk', 'smurf', 'botting', 'fraud', 'chargeback'));
 ALTER TABLE replay_inputs ADD CONSTRAINT replay_inputs_outcome_check CHECK (outcome IN ('applied', 'expired', 'duplicate'));
+ALTER TABLE chat_messages ADD CONSTRAINT chat_messages_channel_check CHECK (channel IN ('team', 'all', 'quick_team', 'quick_all'));
+ALTER TABLE chat_messages ADD CONSTRAINT chat_messages_filter_check CHECK (filter IN ('none', 'masked', 'blocked'));
+ALTER TABLE chat_messages ADD CONSTRAINT chat_messages_status_check CHECK (status IN ('delivered', 'filtered', 'blocked_muted'));
+ALTER TABLE clan_messages ADD CONSTRAINT clan_messages_filter_check CHECK (filter IN ('none', 'masked', 'blocked'));
+ALTER TABLE clan_messages ADD CONSTRAINT clan_messages_status_check CHECK (status IN ('delivered', 'filtered', 'blocked_muted'));
+ALTER TABLE moderators ADD CONSTRAINT moderators_language_check CHECK (language IN ('ru', 'en'));
+ALTER TABLE moderators ADD CONSTRAINT moderators_shift_check CHECK (shift IN ('morning', 'day', 'evening', 'night'));
+ALTER TABLE moderation_cases ADD CONSTRAINT moderation_cases_kind_check CHECK (kind IN ('reports', 'proactive', 'appeal', 'anticheat', 'payments'));
+ALTER TABLE moderation_cases ADD CONSTRAINT moderation_cases_reason_check CHECK (reason IN ('cheating', 'toxicity', 'afk', 'griefing', 'smurf', 'spam', 'botting', 'fraud', 'chargeback'));
+ALTER TABLE moderation_cases ADD CONSTRAINT moderation_cases_outcome_check CHECK (outcome IN ('actioned', 'expired', 'dismissed', 'content_removed', 'overturned'));
+ALTER TABLE moderation_cases ADD CONSTRAINT moderation_cases_decided_by_check CHECK (decided_by IN ('rule', 'moderator', 'anticheat', 'payments'));
+ALTER TABLE moderation_actions ADD CONSTRAINT moderation_actions_action_check CHECK (action IN ('opened', 'report', 'threshold', 'sanction', 'assigned', 'reviewed', 'content_removed', 'dismissed', 'expired', 'appeal', 'overturned', 'spot_check'));
+ALTER TABLE moderation_actions ADD CONSTRAINT moderation_actions_actor_check CHECK (actor IN ('rule', 'moderator', 'anticheat', 'payments', 'player'));
+ALTER TABLE moderation_actions ADD CONSTRAINT moderation_actions_verdict_check CHECK (verdict IN ('correct', 'false_positive', 'too_lenient'));
+ALTER TABLE receipt_checks ADD CONSTRAINT receipt_checks_result_check CHECK (result IN ('valid', 'already_consumed', 'invalid'));
 
 -- внешние ключи
 ALTER TABLE servers ADD CONSTRAINT servers_region_id_fkey FOREIGN KEY (region_id) REFERENCES regions (id);
@@ -153,6 +177,22 @@ ALTER TABLE replay_ticks ADD CONSTRAINT replay_ticks_match_id_fkey FOREIGN KEY (
 ALTER TABLE replay_inputs ADD CONSTRAINT replay_inputs_match_id_fkey FOREIGN KEY (match_id) REFERENCES matches (id);
 ALTER TABLE replay_snapshots ADD CONSTRAINT replay_snapshots_match_id_fkey FOREIGN KEY (match_id) REFERENCES matches (id);
 ALTER TABLE replay_shots ADD CONSTRAINT replay_shots_match_id_fkey FOREIGN KEY (match_id) REFERENCES matches (id);
+ALTER TABLE chat_messages ADD CONSTRAINT chat_messages_match_id_fkey FOREIGN KEY (match_id) REFERENCES matches (id);
+ALTER TABLE chat_messages ADD CONSTRAINT chat_messages_player_id_fkey FOREIGN KEY (player_id) REFERENCES players (id);
+ALTER TABLE clan_messages ADD CONSTRAINT clan_messages_clan_id_fkey FOREIGN KEY (clan_id) REFERENCES clans (id);
+ALTER TABLE clan_messages ADD CONSTRAINT clan_messages_player_id_fkey FOREIGN KEY (player_id) REFERENCES players (id);
+ALTER TABLE clan_messages ADD CONSTRAINT clan_messages_session_id_fkey FOREIGN KEY (session_id) REFERENCES sessions (id);
+ALTER TABLE moderation_cases ADD CONSTRAINT moderation_cases_player_id_fkey FOREIGN KEY (player_id) REFERENCES players (id);
+ALTER TABLE moderation_cases ADD CONSTRAINT moderation_cases_moderator_id_fkey FOREIGN KEY (moderator_id) REFERENCES moderators (id);
+ALTER TABLE moderation_cases ADD CONSTRAINT moderation_cases_sanction_id_fkey FOREIGN KEY (sanction_id) REFERENCES sanctions (id);
+ALTER TABLE moderation_cases ADD CONSTRAINT moderation_cases_appeal_of_fkey FOREIGN KEY (appeal_of) REFERENCES moderation_cases (id);
+ALTER TABLE case_reports ADD CONSTRAINT case_reports_report_id_fkey FOREIGN KEY (report_id) REFERENCES reports (id);
+ALTER TABLE case_reports ADD CONSTRAINT case_reports_case_id_fkey FOREIGN KEY (case_id) REFERENCES moderation_cases (id);
+ALTER TABLE moderation_actions ADD CONSTRAINT moderation_actions_case_id_fkey FOREIGN KEY (case_id) REFERENCES moderation_cases (id);
+ALTER TABLE moderation_actions ADD CONSTRAINT moderation_actions_moderator_id_fkey FOREIGN KEY (moderator_id) REFERENCES moderators (id);
+ALTER TABLE moderation_actions ADD CONSTRAINT moderation_actions_report_id_fkey FOREIGN KEY (report_id) REFERENCES reports (id);
+ALTER TABLE moderation_actions ADD CONSTRAINT moderation_actions_sanction_id_fkey FOREIGN KEY (sanction_id) REFERENCES sanctions (id);
+ALTER TABLE receipt_checks ADD CONSTRAINT receipt_checks_purchase_id_fkey FOREIGN KEY (purchase_id) REFERENCES purchases (id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX servers_region_id_idx ON servers (region_id);
@@ -203,3 +243,16 @@ CREATE INDEX reports_match_id_idx ON reports (match_id);
 CREATE INDEX detections_player_id_idx ON detections (player_id);
 CREATE INDEX detections_match_id_idx ON detections (match_id);
 CREATE INDEX sanctions_player_id_idx ON sanctions (player_id);
+CREATE INDEX chat_messages_player_id_idx ON chat_messages (player_id);
+CREATE INDEX clan_messages_clan_id_idx ON clan_messages (clan_id);
+CREATE INDEX clan_messages_player_id_idx ON clan_messages (player_id);
+CREATE INDEX clan_messages_session_id_idx ON clan_messages (session_id);
+CREATE INDEX moderation_cases_player_id_idx ON moderation_cases (player_id);
+CREATE INDEX moderation_cases_moderator_id_idx ON moderation_cases (moderator_id);
+CREATE INDEX moderation_cases_sanction_id_idx ON moderation_cases (sanction_id);
+CREATE INDEX moderation_cases_appeal_of_idx ON moderation_cases (appeal_of);
+CREATE INDEX case_reports_case_id_idx ON case_reports (case_id);
+CREATE INDEX moderation_actions_moderator_id_idx ON moderation_actions (moderator_id);
+CREATE INDEX moderation_actions_report_id_idx ON moderation_actions (report_id);
+CREATE INDEX moderation_actions_sanction_id_idx ON moderation_actions (sanction_id);
+CREATE INDEX receipt_checks_purchase_id_idx ON receipt_checks (purchase_id);

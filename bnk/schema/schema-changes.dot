@@ -1,0 +1,19 @@
+// bnk-data-v1 — группа «История сегментов и ответы антифрода»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh bnk.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_changes" {
+    label=<<B>История сегментов и ответы антифрода</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "client_segments" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>client_segments</B><BR/>Сегменты клиентов</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="segment_sk"><FONT FACE="DejaVu Sans Mono"># </FONT>segment_sk</TD></TR><TR><TD ALIGN="LEFT" PORT="client_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>client_id</TD></TR><TR><TD ALIGN="LEFT" PORT="version"><FONT FACE="DejaVu Sans Mono">∗ </FONT>version</TD></TR><TR><TD ALIGN="LEFT" PORT="segment"><FONT FACE="DejaVu Sans Mono">∗ </FONT>segment</TD></TR><TR><TD ALIGN="LEFT" PORT="avg_balance"><FONT FACE="DejaVu Sans Mono">○ </FONT>avg_balance</TD></TR><TR><TD ALIGN="LEFT" PORT="currency"><FONT FACE="DejaVu Sans Mono">∗ </FONT>currency</TD></TR><TR><TD ALIGN="LEFT" PORT="valid_from"><FONT FACE="DejaVu Sans Mono">∗ </FONT>valid_from</TD></TR><TR><TD ALIGN="LEFT" PORT="valid_to"><FONT FACE="DejaVu Sans Mono">○ </FONT>valid_to</TD></TR><TR><TD ALIGN="LEFT" PORT="is_current"><FONT FACE="DejaVu Sans Mono">∗ </FONT>is_current</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "fraud_payloads" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fraud_payloads</B><BR/>Ответы антифрода</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="fraud_check_id"><FONT FACE="DejaVu Sans Mono"># </FONT>fraud_check_id</TD></TR><TR><TD ALIGN="LEFT" PORT="transfer_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>transfer_id</TD></TR><TR><TD ALIGN="LEFT" PORT="request_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>request_id</TD></TR><TR><TD ALIGN="LEFT" PORT="requested_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>requested_at</TD></TR><TR><TD ALIGN="LEFT" PORT="requested_ms"><FONT FACE="DejaVu Sans Mono">∗ </FONT>requested_ms</TD></TR><TR><TD ALIGN="LEFT" PORT="latency_ms"><FONT FACE="DejaVu Sans Mono">∗ </FONT>latency_ms</TD></TR><TR><TD ALIGN="LEFT" PORT="score"><FONT FACE="DejaVu Sans Mono">∗ </FONT>score</TD></TR><TR><TD ALIGN="LEFT" PORT="request"><FONT FACE="DejaVu Sans Mono">∗ </FONT>request</TD></TR><TR><TD ALIGN="LEFT" PORT="response"><FONT FACE="DejaVu Sans Mono">∗ </FONT>response</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "clients" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">clients<BR/>Клиенты</FONT></TD></TR></TABLE>>];
+  "transfers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">transfers<BR/>Переводы</FONT></TD></TR></TABLE>>];
+  "fraud_checks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">fraud_checks<BR/>Проверки антифрода</FONT></TD></TR></TABLE>>];
+  "clients" -> "client_segments":"client_id";
+  "fraud_checks" -> "fraud_payloads":"fraud_check_id";
+  "transfers" -> "fraud_payloads":"transfer_id";
+}

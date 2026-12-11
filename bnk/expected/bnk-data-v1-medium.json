@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "bnk-data-v1",
-  "generator": "bnk-gen 0.3.0",
+  "generator": "bnk-gen 0.4.0",
   "seed": 20261205,
   "profile": "medium",
   "scale": "0.1",
@@ -17,7 +17,9 @@
   "modules": [
    "world",
    "people",
-   "life"
+   "life",
+   "scd",
+   "raw"
   ],
   "inputs": [
    {
@@ -312,6 +314,20 @@
    "rows": 759,
    "sha256_tsv": "a0e7d14ae6ab0886b97739747929f2be50375987644ae74db43014dbca8e97a5",
    "sha256_gz_reference": "02e5ec57306a7fec12315dc2cae45f577448755f246319f130b12950d92875a8"
+  },
+  {
+   "name": "client_segments.tsv.gz",
+   "table": "client_segments",
+   "rows": 61063,
+   "sha256_tsv": "621694077056e0d7ae37bec2ea3a015925cb229d6a47344c5a6e53686841a018",
+   "sha256_gz_reference": "e8992551e0858b6d403fb2dc75c98ea35461ceda0dcac9039861682432a39682"
+  },
+  {
+   "name": "fraud_payloads.tsv.gz",
+   "table": "fraud_payloads",
+   "rows": 759,
+   "sha256_tsv": "61b376a1073393f2f805e8ee242c4880c6c67c36260872dda6ec58f712437d7a",
+   "sha256_gz_reference": "bafc1c6f0b4ad6ba9c0727abddb7966549c4b7853037aaa14d65ec9faaa94d29"
   }
  ],
  "texts": [
@@ -321,23 +337,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "3e6149da49d3c0b99b5422781219e4d7564be67b3cab5683842430d12a22c486"
+   "sha256": "f82afedf20b1d4e78eb4747bab3c8be79c2cc92fc4b9b2506e744cfb649adcc1"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "f1ae68ce8cefe468fd809a51888789652f9e2228fd63984f0fde8e2320b2c86d"
+   "sha256": "40743a2701a97118f46b5619191bc6ed6a6d2cb0003713640ffc97ee4c8fd630"
   },
   {
    "name": "schema.mmd",
-   "sha256": "0e8c334fe12d618692e1b4938b6f31c5bb6b959350dde079ce351a779c35aa11"
+   "sha256": "579d8bae78aed59e8391ff130695f1ecce1d6f60b540f5ea002c887bfbd5edcd"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "880e58e28fa50825c9dc0f149d027cf640ec7f48628c46be2a916de1b0d0d8c5"
+   "sha256": "c441ffe75d84908427ec13a9938f7874ad1d912318f494ed84330fc9c9d61fcb"
   },
   {
    "name": "schema.svg",
-   "sha256": "c04b0901cb66506ef4c1dd328e70a5875e6215c5ba01580da789dd6d0046773f"
+   "sha256": "babd98dab80e493aedc5204c2e021eae3e28466763f972bb69e3a70ff58d4d2c"
   },
   {
    "name": "schema-world.svg",
@@ -362,6 +378,10 @@
   {
    "name": "schema-security.svg",
    "sha256": "eea7b6061f35ac7add3f06052fa12ef263a0f0df446df40b92c362dd363f7b9d"
+  },
+  {
+   "name": "schema-changes.svg",
+   "sha256": "34b241e0350951b6831ac7b5eda9b4180bc46894c8390d137132278ec245e5d4"
   }
  ],
  "reference_only": [
@@ -687,6 +707,114 @@
    "op": "nulls",
    "column": "transfer_id",
    "value": 0
+  },
+  {
+   "table": "client_segments",
+   "op": "sum",
+   "column": "avg_balance",
+   "scale": 2,
+   "value": "60453059337.27"
+  },
+  {
+   "table": "client_segments",
+   "op": "nulls",
+   "column": "avg_balance",
+   "value": 10138
+  },
+  {
+   "table": "client_segments",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 44713
+  },
+  {
+   "table": "client_segments",
+   "op": "count_eq",
+   "column": "is_current",
+   "arg": "t",
+   "value": 44713
+  },
+  {
+   "table": "client_segments",
+   "op": "count_eq",
+   "column": "segment",
+   "arg": "mass",
+   "value": 45741
+  },
+  {
+   "table": "client_segments",
+   "op": "count_eq",
+   "column": "segment",
+   "arg": "affluent",
+   "value": 12941
+  },
+  {
+   "table": "client_segments",
+   "op": "count_eq",
+   "column": "segment",
+   "arg": "premium",
+   "value": 2380
+  },
+  {
+   "table": "client_segments",
+   "op": "count_eq",
+   "column": "segment",
+   "arg": "private",
+   "value": 1
+  },
+  {
+   "table": "client_segments",
+   "op": "max",
+   "column": "version",
+   "scale": 0,
+   "value": "12"
+  },
+  {
+   "table": "client_segments",
+   "op": "min",
+   "column": "valid_from",
+   "value": "2012-06-15"
+  },
+  {
+   "table": "client_segments",
+   "op": "max",
+   "column": "valid_from",
+   "value": "2027-09-01"
+  },
+  {
+   "table": "fraud_payloads",
+   "op": "sum",
+   "column": "score",
+   "scale": 0,
+   "value": "612162"
+  },
+  {
+   "table": "fraud_payloads",
+   "op": "sum",
+   "column": "latency_ms",
+   "scale": 0,
+   "value": "104801"
+  },
+  {
+   "table": "fraud_payloads",
+   "op": "min",
+   "column": "requested_at",
+   "scale": 0,
+   "value": "1759477040"
+  },
+  {
+   "table": "fraud_payloads",
+   "op": "max",
+   "column": "requested_at",
+   "scale": 0,
+   "value": "1819296754"
+  },
+  {
+   "table": "fraud_payloads",
+   "op": "count_eq",
+   "column": "score",
+   "arg": "1000",
+   "value": 3
   }
  ]
 }

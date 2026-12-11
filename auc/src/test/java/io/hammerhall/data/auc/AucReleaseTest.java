@@ -68,6 +68,12 @@ class AucReleaseTest {
         MAY_CHANGE.put("sessions", Set.of("ended_at"));
     }
 
+    /**
+     * Таблицы расширения {@code auc-gen 0.2.0} — не про продление строка в строку: номер ревизии аудита — по моменту среди
+     * всех ревизий прогона, у хранилища последняя выгрузка и у outbox окно — от среза (см. ExtensionKeepsOldTablesTest).
+     */
+    static final Set<String> EXTENSION = Set.of("revinfo", "clients_aud", "client_history_dwh", "outbox_events");
+
     /** Таблицы, у которых короткий прогон — начало длинного строка в строку (порядок — по времени). */
     static final Set<String> PREFIX = Set.of("bids", "payments", "items");
 
@@ -103,7 +109,7 @@ class AucReleaseTest {
     }
 
     @Test
-    void schemaHasAll31Tables() {
+    void schemaHasAllTables() {
         Schema s = AUC.schema();
         assertEquals(AucSchema.TABLES, s.tables().size());
         assertEquals(List.of(), s.validate());
@@ -140,6 +146,7 @@ class AucReleaseTest {
         Map<String, String> problems = new LinkedHashMap<>();
         Map<String, Integer> inTransit = new TreeMap<>();
         for (Table t : schema.tables()) {
+            if (EXTENSION.contains(t.name())) continue;
             try (BufferedReader s = open(shortRun, t.name()); BufferedReader l = open(a, t.name())) {
                 if (s == null || l == null) continue;
                 String hs = s.readLine(), hl = l.readLine();

@@ -37,6 +37,7 @@ ALTER TABLE incidents ADD CONSTRAINT incidents_pkey PRIMARY KEY (id);
 ALTER TABLE incident_services ADD CONSTRAINT incident_services_pkey PRIMARY KEY (incident_id, service_id);
 ALTER TABLE incident_events ADD CONSTRAINT incident_events_pkey PRIMARY KEY (id);
 ALTER TABLE action_items ADD CONSTRAINT action_items_pkey PRIMARY KEY (id);
+ALTER TABLE alert_webhooks ADD CONSTRAINT alert_webhooks_pkey PRIMARY KEY (id);
 
 -- уникальность
 ALTER TABLE tenants ADD CONSTRAINT tenants_code_key UNIQUE (code);
@@ -94,6 +95,9 @@ ALTER TABLE incidents ADD CONSTRAINT incidents_detected_by_check CHECK (detected
 ALTER TABLE incidents ADD CONSTRAINT incidents_cause_check CHECK (cause IN ('deploy', 'config', 'dns', 'capacity', 'certificate', 'network', 'hardware', 'dependency', 'database', 'memory_leak', 'ddos', 'attack', 'unknown'));
 ALTER TABLE incident_services ADD CONSTRAINT incident_services_impact_check CHECK (impact IN ('down', 'degraded', 'slow'));
 ALTER TABLE incident_events ADD CONSTRAINT incident_events_kind_check CHECK (kind IN ('declared', 'severity_changed', 'update', 'status_page', 'mitigated', 'resolved', 'reopened', 'postmortem'));
+ALTER TABLE alert_webhooks ADD CONSTRAINT alert_webhooks_kind_check CHECK (kind IN ('firing', 'repeat', 'resolved'));
+ALTER TABLE alert_webhooks ADD CONSTRAINT alert_webhooks_replica_check CHECK (replica IN ('am-0', 'am-1'));
+ALTER TABLE alert_webhooks ADD CONSTRAINT alert_webhooks_ms_check CHECK (sent_ms >= 0 AND sent_ms <= 999);
 
 -- внешние ключи
 ALTER TABLE teams ADD CONSTRAINT teams_tenant_id_fkey FOREIGN KEY (tenant_id) REFERENCES tenants (id);
@@ -160,6 +164,7 @@ ALTER TABLE incident_events ADD CONSTRAINT incident_events_incident_id_fkey FORE
 ALTER TABLE incident_events ADD CONSTRAINT incident_events_author_id_fkey FOREIGN KEY (author_id) REFERENCES engineers (id);
 ALTER TABLE action_items ADD CONSTRAINT action_items_incident_id_fkey FOREIGN KEY (incident_id) REFERENCES incidents (id);
 ALTER TABLE action_items ADD CONSTRAINT action_items_assignee_id_fkey FOREIGN KEY (assignee_id) REFERENCES engineers (id);
+ALTER TABLE alert_webhooks ADD CONSTRAINT alert_webhooks_alert_id_fkey FOREIGN KEY (alert_id) REFERENCES alerts (id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX teams_tenant_id_idx ON teams (tenant_id);
@@ -215,3 +220,4 @@ CREATE INDEX incident_events_incident_id_idx ON incident_events (incident_id);
 CREATE INDEX incident_events_author_id_idx ON incident_events (author_id);
 CREATE INDEX action_items_incident_id_idx ON action_items (incident_id);
 CREATE INDEX action_items_assignee_id_idx ON action_items (assignee_id);
+CREATE INDEX alert_webhooks_alert_id_idx ON alert_webhooks (alert_id);

@@ -63,6 +63,11 @@ digraph schema {
     "incident_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>incident_events</B><BR/>Хронология</TD></TR></TABLE>>];
     "action_items" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>action_items</B><BR/>Пункты разбора</TD></TR></TABLE>>];
   }
+  subgraph "cluster_changes" {
+    label=<<B>Вебхуки тревог</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "alert_webhooks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>alert_webhooks</B><BR/>Вебхуки тревог</TD></TR></TABLE>>];
+  }
   "slos" -> "alert_rules" [style=dashed];
   "deploys" -> "pods" [style=dashed];
   "probes" -> "probe_attempts";
@@ -77,4 +82,5 @@ digraph schema {
   "incidents" -> "incident_services";
   "incidents" -> "incident_events";
   "incidents" -> "action_items";
+  "alerts" -> "alert_webhooks";
 }

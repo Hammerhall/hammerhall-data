@@ -92,6 +92,130 @@ public final class Json {
         sb.append('"');
     }
 
+    // ---------------------------------------------------------------- компактный JSON для поля TSV (тип JSON)
+
+    /** Наибольшее по модулю целое JSON поля: 2⁵³ − 1 — точно читается любым разборщиком (в том числе JavaScript). */
+    public static final long MAX_SAFE = (1L << 53) - 1;
+
+    /**
+     * Компактный JSON для поля TSV (тип схемы {@code JSON}, в Postgres — {@code jsonb}): одной строкой, без пробелов, ключи —
+     * в порядке объекта. Загрузчик — {@code COPY … FORMAT text}, где обратная косая — экранирование, поэтому правила строже
+     * JSON, и запись чего-то вне их — ошибка, а не тихая порча:
+     * <ul>
+     *   <li>корень — объект ({@code Map}) или массив ({@code List});</li>
+     *   <li>объект с двумя ключами и больше — с постоянным порядком ключей ({@link java.util.SequencedMap}:
+     *       {@code LinkedHashMap}, {@code TreeMap}); {@code HashMap} и {@code Map.of} — нет (их порядок не задан);</li>
+     *   <li>ключи и строки — без кавычки, обратной косой и управляющих символов (TAB, перевод строки …): экранировать
+     *       нечего, обратной косой в поле нет никогда; не-ASCII — прямо в UTF-8; ключ не пуст;</li>
+     *   <li>числа — целые ({@code Integer}, {@code Long}, {@code Short}) или {@code BigDecimal} без порядка, по модулю
+     *       не больше {@link #MAX_SAFE}; {@code double} — нет (его запись зависит от реализации). Деньги — строкой
+     *       {@code "1290.00"} или копейками целым;</li>
+     *   <li>{@code true}, {@code false}, {@code null}.</li>
+     * </ul>
+     * Разбор {@link #parse} и запись обратно дают те же байты ({@link #canonical}).
+     */
+    public static String compact(Object root) {
+        if (!(root instanceof Map<?, ?>) && !(root instanceof List<?>)) {
+            throw new IllegalArgumentException("JSON поля: корень — объект или массив, а не " + typeName(root));
+        }
+        StringBuilder sb = new StringBuilder(128);
+        compact(sb, root);
+        return sb.toString();
+    }
+
+    /**
+     * Проверить уже записанный JSON поля: разбор и компактная запись обратно ({@link #compact}) дают те же символы —
+     * ни пробелов, ни экранирования, ни повторов ключей, ни лишних нулей в числах. Возвращает {@code text}; иначе — ошибка с
+     * причиной.
+     */
+    public static String canonical(String text) {
+        Object v;
+        try {
+            v = parse(text);
+        } catch (RuntimeException e) {
+            throw new IllegalArgumentException("JSON поля не разбирается: " + e.getMessage() + " — «" + clip(text) + "»", e);
+        }
+        String again = compact(v);
+        if (!again.equals(text)) {
+            int i = 0;
+            while (i < Math.min(again.length(), text.length()) && again.charAt(i) == text.charAt(i)) i++;
+            throw new IllegalArgumentException("JSON поля не в компактной записи (пробелы, экранирование, повтор ключа, "
+                    + "запись числа): расхождение с позиции " + i + " — «" + clip(text) + "»");
+        }
+        return text;
+    }
+
+    private static String clip(String s) {
+        return s.length() <= 120 ? s : s.substring(0, 120) + "…";
+    }
+
+    private static String typeName(Object v) {
+        return v == null ? "null" : v.getClass().getSimpleName();
+    }
+
+    private static void compact(StringBuilder sb, Object v) {
+        if (v == null) {
+            sb.append("null");
+        } else if (v instanceof String s) {
+            plainString(sb, s);
+        } else if (v instanceof Integer || v instanceof Long || v instanceof Short) {
+            long x = ((Number) v).longValue();
+            if (x > MAX_SAFE || x < -MAX_SAFE) throw new IllegalArgumentException("JSON поля: число " + x + " больше 2^53 − 1 по модулю");
+            sb.append(x);
+        } else if (v instanceof BigDecimal d) {
+            if (d.abs().compareTo(BigDecimal.valueOf(MAX_SAFE)) > 0) {
+                throw new IllegalArgumentException("JSON поля: число " + d.toPlainString() + " больше 2^53 − 1 по модулю");
+            }
+            sb.append(d.toPlainString());
+        } else if (v instanceof Boolean b) {
+            sb.append(b ? "true" : "false");
+        } else if (v instanceof Map<?, ?> m) {
+            if (m.size() > 1 && !(m instanceof java.util.SequencedMap<?, ?>)) {
+                throw new IllegalArgumentException("JSON поля: порядок ключей не задан (" + typeName(m)
+                        + ") — LinkedHashMap или TreeMap");
+            }
+            sb.append('{');
+            boolean first = true;
+            for (Map.Entry<?, ?> e : m.entrySet()) {
+                if (!first) sb.append(',');
+                first = false;
+                if (!(e.getKey() instanceof String k) || k.isEmpty()) {
+                    throw new IllegalArgumentException("JSON поля: ключ — непустая строка, а не «" + e.getKey() + "»");
+                }
+                plainString(sb, k);
+                sb.append(':');
+                compact(sb, e.getValue());
+            }
+            sb.append('}');
+        } else if (v instanceof List<?> l) {
+            sb.append('[');
+            for (int i = 0; i < l.size(); i++) {
+                if (i > 0) sb.append(',');
+                compact(sb, l.get(i));
+            }
+            sb.append(']');
+        } else {
+            throw new IllegalArgumentException("JSON поля: тип " + typeName(v) + " (double — нет: дробное — BigDecimal или строкой)");
+        }
+    }
+
+    /** Строка JSON поля — как есть в кавычках: без кавычки, обратной косой, управляющих символов и одиночных суррогатов. */
+    private static void plainString(StringBuilder sb, String s) {
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '"' || c == '\\' || c < 0x20 || c == 0x7f) {
+                throw new IllegalArgumentException("JSON поля: в строке «" + clip(s) + "» недопустимый символ U+"
+                        + String.format(java.util.Locale.ROOT, "%04X", (int) c) + " (кавычка, обратная косая, управляющий)");
+            }
+            if (Character.isHighSurrogate(c) && i + 1 < s.length() && Character.isLowSurrogate(s.charAt(i + 1))) {
+                i++;
+            } else if (Character.isSurrogate(c)) {
+                throw new IllegalArgumentException("JSON поля: одиночный суррогат в строке «" + clip(s) + "»");
+            }
+        }
+        sb.append('"').append(s).append('"');
+    }
+
     // ---------------------------------------------------------------- чтение (для проверки выпуска)
 
     /** Разбор JSON того же подмножества (объекты, массивы, строки, целые, true/false/null); дробные — {@link BigDecimal}. */

@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "sto-data-v1",
-  "generator": "sto-gen 0.2.0",
+  "generator": "sto-gen 0.3.0",
   "seed": 20251001,
   "profile": "medium",
   "scale": "0.1",
@@ -23,7 +23,10 @@
    "customers",
    "orders",
    "search",
-   "feedback"
+   "feedback",
+   "scd",
+   "cdc",
+   "raw"
   ],
   "inputs": [
    {
@@ -325,6 +328,27 @@
    "rows": 48281,
    "sha256_tsv": "28da99df90cb0fb4f5f3444af59b94345372f474f65c1d9e810565caf2aa1745",
    "sha256_gz_reference": "fb0fcd7013303c341af3bd856c5cfccf5979fa7640473fa5cfe95b5ca1864b9d"
+  },
+  {
+   "name": "customer_versions.tsv.gz",
+   "table": "customer_versions",
+   "rows": 624596,
+   "sha256_tsv": "a85446a4e4e92e38ccb08cde033f829a8387bdd032c0cbb4c514fdfb756a72e2",
+   "sha256_gz_reference": "fce134b3bd93120131b864258da7b6f404b7c517361fa74aed547639fd586d0c"
+  },
+  {
+   "name": "cdc_events.tsv.gz",
+   "table": "cdc_events",
+   "rows": 339994,
+   "sha256_tsv": "47162d5bcbece0819ecac7e41c7d6d1429891583036fc28400816195efa20095",
+   "sha256_gz_reference": "8e16c836b3af2d5b4b369f26fd7f380b303e06d8e813775156467b9bf46b6c91"
+  },
+  {
+   "name": "payment_webhooks.tsv.gz",
+   "table": "payment_webhooks",
+   "rows": 126725,
+   "sha256_tsv": "b11dcc4f6c8f36886cfbd1853c9f53c63a0a1912b53511a8ee88120e79fc70aa",
+   "sha256_gz_reference": "6da2e299ecf71a1e81637484c66d2ce09f439abe49cb4b77347ab8dcaf7569ff"
   }
  ],
  "texts": [
@@ -334,23 +358,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "588b36ca7a9e88f0445e0e7e5b3134bdaef8013f4ecc53927397994ea818a051"
+   "sha256": "8a1f9f4cc7b22be5005174f0c66e2b9a057f874114de041c9573f91bfbb87c45"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "4c6f9272b5dce002befc63d352c9805f303dfd7cc6cc2f1484a6cf2dcc803b90"
+   "sha256": "9eadeaaaedb994187815f72f899235136c88ed990f6cb67bf60e2ed9dd553179"
   },
   {
    "name": "schema.mmd",
-   "sha256": "7c791a2159a370a3b8aa51fa225eaaefcd737cb7d5b9b2ed22bd76bd424243d5"
+   "sha256": "34c823428b9ae3f722f61d78623ba50f7ba73ca6b62a4bf61084c2b039dba864"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "0d6b2b32f901e9f1d82b2d8be045e109be9fa2f0032343e83bfe8caeef4a9a40"
+   "sha256": "44c22fe040b5c1b8cbeb9862ac7f5e36afe28a9ae992f965f605fa16cc30accd"
   },
   {
    "name": "schema.svg",
-   "sha256": "9a2f9746b3515cb58b09be881031679fc0b196f50f5c1682fdb16956a95b1af8"
+   "sha256": "8a6ac97ac3bd61d449923f76eae28c1f552dc7ed9458bcc785a5478c9ca74b44"
   },
   {
    "name": "schema-catalog.svg",
@@ -387,6 +411,10 @@
   {
    "name": "schema-feedback.svg",
    "sha256": "80aa4ac04c1971e33ca904a698159033f3e153e2b81a9e61c420937a04494eff"
+  },
+  {
+   "name": "schema-changes.svg",
+   "sha256": "5c671513bcff607c5c765e2d60c57cd29ed4661929797723e8c0c5fd725f1a42"
   }
  ],
  "reference_only": [
@@ -1883,6 +1911,255 @@
    "column": "seq",
    "scale": 0,
    "value": "8"
+  },
+  {
+   "table": "customer_versions",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 209847
+  },
+  {
+   "table": "customer_versions",
+   "op": "count_eq",
+   "column": "is_current",
+   "arg": "t",
+   "value": 209847
+  },
+  {
+   "table": "customer_versions",
+   "op": "count_eq",
+   "column": "reason",
+   "arg": "move",
+   "value": 4014
+  },
+  {
+   "table": "customer_versions",
+   "op": "count_eq",
+   "column": "reason",
+   "arg": "segment",
+   "value": 410735
+  },
+  {
+   "table": "customer_versions",
+   "op": "count_eq",
+   "column": "segment",
+   "arg": "loyal",
+   "value": 40875
+  },
+  {
+   "table": "customer_versions",
+   "op": "count_eq",
+   "column": "segment",
+   "arg": "lost",
+   "value": 124888
+  },
+  {
+   "table": "customer_versions",
+   "op": "max",
+   "column": "version",
+   "scale": 0,
+   "value": "11"
+  },
+  {
+   "table": "customer_versions",
+   "op": "min",
+   "column": "valid_from",
+   "scale": 0,
+   "value": "1519930662"
+  },
+  {
+   "table": "customer_versions",
+   "op": "max",
+   "column": "valid_to",
+   "scale": 0,
+   "value": "1819746000"
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "op",
+   "value": 0
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "before",
+   "value": 105033
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "after",
+   "value": 0
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "source",
+   "value": 0
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "transaction",
+   "value": 22171
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "lsn",
+   "value": 0
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "tx_id",
+   "value": 0
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "source_at",
+   "value": 0
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "source_ms",
+   "value": 0
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "op",
+   "arg": "c",
+   "value": 82862
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "op",
+   "arg": "u",
+   "value": 234961
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "op",
+   "arg": "r",
+   "value": 22171
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "topic",
+   "arg": "kremen.public.orders",
+   "value": 163930
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "topic",
+   "arg": "kremen.public.payments",
+   "value": 52653
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "topic",
+   "arg": "kremen.public.shipments",
+   "value": 123411
+  },
+  {
+   "table": "cdc_events",
+   "op": "min",
+   "column": "source_at",
+   "scale": 0,
+   "value": "1817164800"
+  },
+  {
+   "table": "cdc_events",
+   "op": "max",
+   "column": "source_at",
+   "scale": 0,
+   "value": "1819756799"
+  },
+  {
+   "table": "cdc_events",
+   "op": "max",
+   "column": "lsn",
+   "scale": 0,
+   "value": "2148310909170"
+  },
+  {
+   "table": "cdc_events",
+   "op": "max",
+   "column": "tx_id",
+   "scale": 0,
+   "value": "48905500"
+  },
+  {
+   "table": "payment_webhooks",
+   "op": "count_eq",
+   "column": "event_type",
+   "arg": "payment.succeeded",
+   "value": 66635
+  },
+  {
+   "table": "payment_webhooks",
+   "op": "count_eq",
+   "column": "event_type",
+   "arg": "payment.authorized",
+   "value": 47363
+  },
+  {
+   "table": "payment_webhooks",
+   "op": "count_eq",
+   "column": "event_type",
+   "arg": "payment.refunded",
+   "value": 8221
+  },
+  {
+   "table": "payment_webhooks",
+   "op": "count_eq",
+   "column": "response_code",
+   "arg": "200",
+   "value": 126081
+  },
+  {
+   "table": "payment_webhooks",
+   "op": "count_eq",
+   "column": "response_code",
+   "arg": "503",
+   "value": 186
+  },
+  {
+   "table": "payment_webhooks",
+   "op": "max",
+   "column": "attempt",
+   "scale": 0,
+   "value": "5"
+  },
+  {
+   "table": "payment_webhooks",
+   "op": "sum",
+   "column": "amount_kop",
+   "scale": 0,
+   "value": "418787162135"
+  },
+  {
+   "table": "payment_webhooks",
+   "op": "min",
+   "column": "received_at",
+   "scale": 0,
+   "value": "1811981189"
+  },
+  {
+   "table": "payment_webhooks",
+   "op": "max",
+   "column": "received_at",
+   "scale": 0,
+   "value": "1819756513"
   }
  ]
 }

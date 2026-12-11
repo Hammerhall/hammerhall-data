@@ -1,5 +1,6 @@
 package io.hammerhall.data.bnk;
 
+import io.hammerhall.data.bnk.changes.ChangesTables;
 import io.hammerhall.data.bnk.life.LifeTables;
 import io.hammerhall.data.bnk.people.PeopleTables;
 import io.hammerhall.data.bnk.product.ProductTables;
@@ -19,6 +20,7 @@ public final class BankSchema {
         PeopleTables.define(s);
         LifeTables.define(s);
         ProductTables.define(s);
+        ChangesTables.define(s);
         return s;
     }
 }

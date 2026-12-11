@@ -126,6 +126,8 @@ final class NetDocs implements Release.Docs {
         sb.append("* узел пропал из сбора метрик — и узел упал по-настоящему; утечка памяти в одной версии; база, у которой диск\n")
                 .append("  кончится вскоре после «сейчас».\n");
 
+        String webhooks = io.hammerhall.data.net.changes.ChangesDocs.section(files);
+        if (!webhooks.isEmpty()) sb.append('\n').append(webhooks.stripTrailing()).append('\n');
         sb.append("\n## Поля\n").append(SchemaExport.fieldsMarkdown(schema));
         sb.append("\n## Происхождение\n\n");
         sb.append("Всё — генератор; моменты, номера, города и устройства событий — из соседних выпусков (входы и их sha256 — в\n")

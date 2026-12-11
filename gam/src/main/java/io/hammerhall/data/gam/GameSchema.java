@@ -1,12 +1,14 @@
 package io.hammerhall.data.gam;
 
 import io.hammerhall.data.core.schema.Schema;
+import io.hammerhall.data.gam.chat.ChatSchema;
+import io.hammerhall.data.gam.moderation.ModerationSchema;
 import io.hammerhall.data.gam.people.PeopleTables;
 import io.hammerhall.data.gam.play.PlayTables;
 import io.hammerhall.data.gam.replay.ReplayTables;
 import io.hammerhall.data.gam.world.WorldTables;
 
-/** Схема выпуска {@code gam-data-v1}: 39 таблиц в шести группах (в каждой — не больше 12). */
+/** Схема выпуска {@code gam-data-v1}: 46 таблиц в восьми группах (в каждой — не больше 12); чат и модерация — в конце. */
 public final class GameSchema {
     public static final String VERSION = "gam-data-v1";
 
@@ -29,6 +31,9 @@ public final class GameSchema {
         PlayTables.defineEconomy(s);
         PlayTables.defineFair(s);
         ReplayTables.define(s);
+        // расширение — новые группы и таблицы в конце схемы
+        ChatSchema.addTo(s);
+        ModerationSchema.addTo(s);
         return s;
     }
 }

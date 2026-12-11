@@ -49,6 +49,12 @@ digraph schema {
     "logins" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>logins</B><BR/>Входы</TD></TR></TABLE>>];
     "fraud_checks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fraud_checks</B><BR/>Проверки антифрода</TD></TR></TABLE>>];
   }
+  subgraph "cluster_changes" {
+    label=<<B>История сегментов и ответы антифрода</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "client_segments" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>client_segments</B><BR/>Сегменты клиентов</TD></TR></TABLE>>];
+    "fraud_payloads" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fraud_payloads</B><BR/>Ответы антифрода</TD></TR></TABLE>>];
+  }
   "clients" -> "accounts";
   "accounts" -> "cards";
   "clients" -> "cards";
@@ -75,4 +81,7 @@ digraph schema {
   "devices" -> "logins";
   "transfers" -> "fraud_checks";
   "clients" -> "fraud_checks";
+  "clients" -> "client_segments";
+  "fraud_checks" -> "fraud_payloads";
+  "transfers" -> "fraud_payloads";
 }

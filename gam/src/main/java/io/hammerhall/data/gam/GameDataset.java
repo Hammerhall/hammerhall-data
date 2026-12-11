@@ -6,6 +6,8 @@ import io.hammerhall.data.core.gen.Module;
 import io.hammerhall.data.core.gen.Release;
 import io.hammerhall.data.core.schema.Schema;
 import io.hammerhall.data.core.time.Period;
+import io.hammerhall.data.gam.chat.ChatModule;
+import io.hammerhall.data.gam.moderation.ModerationModule;
 import io.hammerhall.data.gam.people.PeopleModule;
 import io.hammerhall.data.gam.play.PlayModule;
 import io.hammerhall.data.gam.replay.ReplayModule;
@@ -19,7 +21,7 @@ import java.util.Map;
 /** Набор {@code gam-data-v1}: игровой сервер «Вигрид». */
 public final class GameDataset implements Dataset {
     public static final String CODE = "gam";
-    public static final String GENERATOR_VERSION = "gam-gen 0.1.0";
+    public static final String GENERATOR_VERSION = "gam-gen 0.2.0";
     public static final long DEFAULT_SEED = 20261206L;
     /** Общее окно связанных наборов; пояс бизнеса — UTC (сутки сервера и смена витрины — 00:00 UTC). */
     static final Period PERIOD = Period.common(ZoneOffset.UTC);
@@ -61,7 +63,9 @@ public final class GameDataset implements Dataset {
 
     @Override
     public List<Module> modules() {
-        return List.of(new WorldModule(), new PeopleModule(), new PlayModule(), new ReplayModule());
+        // расширение — в конце: прежние модули и их таблицы не меняются
+        return List.of(new WorldModule(), new PeopleModule(), new PlayModule(), new ReplayModule(), new ChatModule(),
+                new ModerationModule());
     }
 
     @Override

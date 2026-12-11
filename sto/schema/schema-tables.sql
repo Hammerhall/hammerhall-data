@@ -2,6 +2,7 @@
 -- Порядок развёртывания: schema-tables.sql → загрузка TSV (COPY) → schema-constraints.sql.
 -- Моменты — timestamptz; в TSV они — секунды Unix (UTC): загрузчик переводит to_timestamp(...).
 -- Деньги — numeric(14,2), рубли; пустое поле TSV — NULL.
+-- Сырые нагрузки — jsonb; в TSV они — компактный JSON одной строкой (без пробелов и обратной косой).
 
 -- ======================================================================
 -- Каталог
@@ -861,3 +862,94 @@ COMMENT ON COLUMN product_answers.author IS 'Кто ответил: shop, seller
 COMMENT ON COLUMN product_answers.seller_id IS 'Продавец (у author = seller)';
 COMMENT ON COLUMN product_answers.customer_id IS 'Покупатель (у author = buyer)';
 COMMENT ON COLUMN product_answers.text IS 'Текст ответа';
+
+-- ======================================================================
+-- История, журнал изменений, вебхуки
+
+CREATE TABLE customer_versions (
+    customer_sk integer NOT NULL,
+    customer_id integer NOT NULL,
+    version     smallint NOT NULL,
+    city_id     integer NOT NULL,
+    segment     text NOT NULL,
+    is_b2b      boolean NOT NULL,
+    valid_from  timestamptz NOT NULL,
+    valid_to    timestamptz,
+    is_current  boolean NOT NULL,
+    reason      text NOT NULL
+);
+COMMENT ON TABLE customer_versions IS 'История клиентов (SCD2): город проживания и сегмент на 1-е число месяца; версия — интервал [valid_from, valid_to)';
+COMMENT ON COLUMN customer_versions.customer_sk IS 'Суррогатный ключ версии (по началу действия)';
+COMMENT ON COLUMN customer_versions.customer_id IS 'Клиент';
+COMMENT ON COLUMN customer_versions.version IS 'Номер версии клиента: 1, 2, …';
+COMMENT ON COLUMN customer_versions.city_id IS 'Город проживания (версия 1 — город регистрации, customers.city_id; переезд — новая версия)';
+COMMENT ON COLUMN customer_versions.segment IS 'Сегмент: new — зарегистрирован меньше 3 месяцев назад; loyal — 4+ оплаченных заказа за 12 месяцев и оплата за 6; active — оплата за 6 месяцев; sleeping — за 12; lost — оплат за 12 месяцев нет; пересчёт — 1-го числа в 00:00 по Москве: new, active, loyal, sleeping, lost';
+COMMENT ON COLUMN customer_versions.is_b2b IS 'Юрлицо или ИП (customers.is_b2b)';
+COMMENT ON COLUMN customer_versions.valid_from IS 'Действует с (включительно) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN customer_versions.valid_to IS 'Действует по (исключая); NULL — текущая версия (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN customer_versions.is_current IS 'Текущая версия (valid_to пусто)';
+COMMENT ON COLUMN customer_versions.reason IS 'Почему началась версия: регистрация, смена сегмента, переезд: registration, segment, move';
+
+CREATE TABLE cdc_events (
+    topic           text NOT NULL,
+    kafka_partition smallint NOT NULL,
+    kafka_offset    bigint NOT NULL,
+    op              text,
+    key             jsonb NOT NULL,
+    before          jsonb,
+    after           jsonb,
+    source          jsonb,
+    transaction     jsonb,
+    lsn             bigint,
+    tx_id           bigint,
+    source_at       timestamptz,
+    source_ms       smallint,
+    emitted_at      timestamptz NOT NULL,
+    emitted_ms      smallint NOT NULL
+);
+COMMENT ON TABLE cdc_events IS 'Журнал изменений (CDC) заказов, платежей и отгрузок за 30 суток до «сейчас» в конверте Debezium: снимок незакрытых заказов в начале окна, поток, инкрементальный снимок после потери слота';
+COMMENT ON COLUMN cdc_events.topic IS 'Тема Kafka: <префикс>.<схема>.<таблица>';
+COMMENT ON COLUMN cdc_events.kafka_partition IS 'Раздел темы — по хешу ключа: все события ключа — в одном разделе';
+COMMENT ON COLUMN cdc_events.kafka_offset IS 'Смещение в разделе: порядок записей раздела (тема хранится ограниченно — смещения начинаются не с нуля)';
+COMMENT ON COLUMN cdc_events.op IS 'Операция: c — вставка, u — изменение, d — удаление, r — чтение снимка; NULL — надгробие (ключ без значения) после удаления: c, u, d, r';
+COMMENT ON COLUMN cdc_events.key IS 'Ключ записи — первичный ключ строки';
+COMMENT ON COLUMN cdc_events.before IS 'Строка до изменения: при REPLICA IDENTITY FULL — вся, при DEFAULT — только ключ; у c и r — NULL';
+COMMENT ON COLUMN cdc_events.after IS 'Строка после изменения — вся (у d и надгробия — NULL)';
+COMMENT ON COLUMN cdc_events.source IS 'Блок source: версия, коннектор, имя, база, схема, таблица, ts_ms, txId, lsn, sequence, snapshot';
+COMMENT ON COLUMN cdc_events.transaction IS 'Блок transaction: id (txId:LSN фиксации), total_order, data_collection_order; у снимка — NULL';
+COMMENT ON COLUMN cdc_events.lsn IS 'LSN изменения (source.lsn); у снимка — LSN снимка';
+COMMENT ON COLUMN cdc_events.tx_id IS 'Транзакция (source.txId)';
+COMMENT ON COLUMN cdc_events.source_at IS 'Момент изменения в базе (source.ts_ms), секунды (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN cdc_events.source_ms IS 'Миллисекунды source.ts_ms (0–999)';
+COMMENT ON COLUMN cdc_events.emitted_at IS 'Запись в тему (ts_ms конверта), секунды (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN cdc_events.emitted_ms IS 'Миллисекунды записи в тему (0–999)';
+
+CREATE TABLE payment_webhooks (
+    id            integer NOT NULL,
+    event_id      text NOT NULL,
+    event_type    text NOT NULL,
+    payment_id    integer NOT NULL,
+    order_id      integer NOT NULL,
+    attempt       smallint NOT NULL,
+    sent_at       timestamptz NOT NULL,
+    received_at   timestamptz NOT NULL,
+    received_ms   smallint NOT NULL,
+    response_code smallint NOT NULL,
+    signature     text NOT NULL,
+    amount_kop    bigint NOT NULL,
+    body          jsonb NOT NULL
+);
+COMMENT ON TABLE payment_webhooks IS 'Вебхуки платёжного шлюза за 90 суток до «сейчас» — журнал приёма: каждая доставка, с повторами, дублями и подделками; тело — как пришло';
+COMMENT ON COLUMN payment_webhooks.id IS 'Доставка (по моменту получения)';
+COMMENT ON COLUMN payment_webhooks.event_id IS 'Событие шлюза (evt_…): у повтора и дубля — то же';
+COMMENT ON COLUMN payment_webhooks.event_type IS 'Тип события: payment.authorized, payment.succeeded, payment.failed, payment.refunded, payment.cancelled';
+COMMENT ON COLUMN payment_webhooks.payment_id IS 'Платёж магазина (data.object.metadata.payment_id тела)';
+COMMENT ON COLUMN payment_webhooks.order_id IS 'Заказ (data.object.metadata.order_id)';
+COMMENT ON COLUMN payment_webhooks.attempt IS 'Попытка доставки события шлюзом: 1, 2, …';
+COMMENT ON COLUMN payment_webhooks.sent_at IS 'Отправлено (t= в подписи) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN payment_webhooks.received_at IS 'Получено приёмником (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN payment_webhooks.received_ms IS 'Миллисекунды получения (0–999)';
+COMMENT ON COLUMN payment_webhooks.response_code IS 'Ответ приёмника: 200 — принято, 5xx — ошибка (шлюз повторит)';
+COMMENT ON COLUMN payment_webhooks.signature IS 'Заголовок подписи: t=<sent_at>,v1=<HMAC-SHA256 от «t.тело», hex>';
+COMMENT ON COLUMN payment_webhooks.amount_kop IS 'Сумма события в копейках (у возврата — положительная, как у шлюза)';
+COMMENT ON COLUMN payment_webhooks.body IS 'Тело запроса как пришло (JSON)';

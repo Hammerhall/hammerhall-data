@@ -60,6 +60,7 @@ ALTER TABLE device_apps ADD CONSTRAINT device_apps_pkey PRIMARY KEY (device_id, 
 ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_pkey PRIMARY KEY (id);
 ALTER TABLE player_events ADD CONSTRAINT player_events_pkey PRIMARY KEY (session_id, seq);
 ALTER TABLE player_heartbeats ADD CONSTRAINT player_heartbeats_pkey PRIMARY KEY (session_id, seq, received_at);
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_pkey PRIMARY KEY (topic, kafka_partition, kafka_offset);
 
 -- уникальность
 ALTER TABLE genres ADD CONSTRAINT genres_name_key UNIQUE (name);
@@ -171,6 +172,13 @@ ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_error_check CHECK ((e
 ALTER TABLE player_sessions ADD CONSTRAINT player_sessions_play_check CHECK (play_s >= 0 AND pause_s >= 0 AND ad_s >= 0 AND stalls >= 0 AND stall_ms >= 0);
 ALTER TABLE player_events ADD CONSTRAINT player_events_kind_check CHECK (kind IN ('request', 'first_frame', 'pause', 'resume', 'seek', 'skip_intro', 'stall_start', 'stall_end', 'quality_change', 'ad_start', 'ad_end', 'error', 'still_watching', 'next_episode', 'end'));
 ALTER TABLE player_events ADD CONSTRAINT player_events_error_code_check CHECK (error_code IN ('vsf_edge_timeout', 'vsf_http_5xx', 'vsf_drm_license', 'vsf_decoder_init', 'mid_decoder_error', 'mid_network_lost'));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_op_check CHECK (op IN ('c', 'u', 'd', 'r'));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_tombstone_check CHECK (op IS NOT NULL OR (before IS NULL AND after IS NULL AND source IS NULL AND transaction IS NULL AND lsn IS NULL AND tx_id IS NULL AND source_at IS NULL AND source_ms IS NULL));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_event_check CHECK (op IS NULL OR (source IS NOT NULL AND lsn IS NOT NULL AND tx_id IS NOT NULL AND source_at IS NOT NULL AND source_ms IS NOT NULL));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_after_image_check CHECK (op IS NULL OR (op = 'd') = (after IS NULL));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_before_image_check CHECK (op IS NULL OR (op IN ('c', 'r') AND before IS NULL) OR (op IN ('u', 'd') AND before IS NOT NULL));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_tx_block_check CHECK (op IS NULL OR (op = 'r') = (transaction IS NULL));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_ms_check CHECK (source_ms >= 0 AND source_ms <= 999 AND emitted_ms >= 0 AND emitted_ms <= 999);
 
 -- внешние ключи
 ALTER TABLE actors ADD CONSTRAINT actors_id_fkey FOREIGN KEY (id) REFERENCES people (id);
@@ -323,3 +331,4 @@ CREATE INDEX player_sessions_movie_id_idx ON player_sessions (movie_id);
 CREATE INDEX player_sessions_original_id_idx ON player_sessions (original_id);
 CREATE INDEX player_events_rendition_id_idx ON player_events (rendition_id);
 CREATE INDEX player_heartbeats_rendition_id_idx ON player_heartbeats (rendition_id);
+CREATE INDEX cdc_events_lsn_idx ON cdc_events (lsn);

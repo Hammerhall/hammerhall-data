@@ -195,6 +195,69 @@ class CoreTest {
         assertEquals(new java.math.BigDecimal("0.84"), ((List<?>) ((Map<?, ?>) Json.parse(air)).get("month")).getFirst());
     }
 
+    /** Компактный JSON поля TSV (тип JSON): одной строкой, ключи по порядку объекта, без экранирования. */
+    @Test
+    void jsonCompact() {
+        Map<String, Object> after = new LinkedHashMap<>();
+        after.put("id", 7L);
+        after.put("status", "оплачен");
+        after.put("amount", "1290.00");
+        after.put("paid_at", null);
+        after.put("items", List.of(1, 2, Map.of("qty", (short) 3)));
+        after.put("ok", true);
+        after.put("score", new java.math.BigDecimal("0.875"));
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("after", after);
+        m.put("empty", new LinkedHashMap<>());
+        m.put("none", List.of());
+        String s = Json.compact(m);
+        assertEquals("{\"after\":{\"id\":7,\"status\":\"оплачен\",\"amount\":\"1290.00\",\"paid_at\":null,"
+                + "\"items\":[1,2,{\"qty\":3}],\"ok\":true,\"score\":0.875},\"empty\":{},\"none\":[]}", s);
+        assertEquals(s, Json.canonical(s), "разбор и запись обратно — те же байты");
+        assertEquals(s, Json.compact(Json.parse(s)));
+        java.util.TreeMap<String, Object> sorted = new java.util.TreeMap<>(Map.of("b", 1, "a", 2));
+        assertEquals("{\"a\":2,\"b\":1}", Json.compact(sorted), "TreeMap — порядок задан");
+        assertEquals("[9007199254740991,-9007199254740991]", Json.compact(List.of(Json.MAX_SAFE, -Json.MAX_SAFE)));
+        assertEquals("{\"k\":\"\uD83D\uDE00 ёж\"}", Json.compact(Map.of("k", "\uD83D\uDE00 ёж")), "не-ASCII — как есть");
+    }
+
+    /** Что JSON поля не пишет: всё, что требовало бы экранирования, неопределённый порядок ключей, double, большие числа. */
+    @Test
+    void jsonCompactRejects() {
+        java.util.function.Consumer<Object> bad = v -> {
+            try {
+                Json.compact(v);
+            } catch (IllegalArgumentException e) {
+                return;
+            }
+            throw new AssertionError("записалось: " + v);
+        };
+        bad.accept(Map.of("a", "x\ty"));
+        bad.accept(Map.of("a", "x\ny"));
+        bad.accept(Map.of("a", "C:\\dir"));
+        bad.accept(Map.of("a", "say \"hi\""));
+        bad.accept(Map.of("a", "\uD83D"));
+        bad.accept(Map.of("", 1));
+        bad.accept(Map.of("a", 1.5));
+        bad.accept(Map.of("a", Json.MAX_SAFE + 1));
+        bad.accept(Map.of("a", new java.math.BigDecimal("1e20")));
+        bad.accept(new java.util.HashMap<>(Map.of("a", 1, "b", 2)));
+        bad.accept(Map.of("a", 1, "b", 2));
+        bad.accept("строка");
+        bad.accept(42L);
+        bad.accept(null);
+        for (String text : List.of("{\"a\": 1}", "{ \"a\":1}", "{\"a\":1,\"a\":2}", "{\"a\":\"\\u0041\"}", "{\"a\":01}",
+                "{\"a\":-0}", "{\"a\":1.0e5}", "\"x\"", "[1,]", "{\"a\":1", "", "{\"a\":tru}")) {
+            try {
+                Json.canonical(text);
+            } catch (IllegalArgumentException e) {
+                continue;
+            }
+            throw new AssertionError("принято как компактное: " + text);
+        }
+        assertEquals("{\"a\":1.50}", Json.canonical("{\"a\":1.50}"), "дробное — с тем же текстом");
+    }
+
     @Test
     void polygon() {
         double[] lat = new double[16], lon = new double[16];

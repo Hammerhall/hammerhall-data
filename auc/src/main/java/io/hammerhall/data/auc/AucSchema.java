@@ -15,8 +15,8 @@ import static io.hammerhall.data.core.schema.ColType.SMALLINT;
 import static io.hammerhall.data.core.schema.ColType.TEXT;
 
 /**
- * Схема {@code auc-data-v1} — единственное описание 31 таблицы «Дома Одина». Из него — TSV
- * (порядок и типы полей), DDL, ER-диаграмма и поля SOURCE.md. Это контракт домена: модуль пишет таблицу ровно по этому
+ * Схема {@code auc-data-v1} — единственное описание 35 таблиц «Дома Одина» (31 и 4 расширения {@code auc-gen 0.2.0}).
+ * Из него — TSV (порядок и типы полей), DDL, ER-диаграмма и поля SOURCE.md. Это контракт домена: модуль пишет таблицу ровно по этому
  * описанию, поле добавляется здесь (и только добавляется — после публикации ничего не переименовываем).
  *
  * <p>Перечисления — латинские коды в snake_case (значения — в описании поля и CHECK). Идентификаторы — целые с 1, по
@@ -612,9 +612,11 @@ public final class AucSchema {
                         + "местному, отписка), в очереди").values("delivered", "failed", "suppressed", "pending")
                 .pk("id").index("client_id").index("event_key"));
 
+        // расширение auc-gen 0.2.0: аудит, хранилище, outbox — в конце схемы
+        io.hammerhall.data.auc.history.HistoryTables.define(s);
         return s;
     }
 
-    /** Все 31 таблица — в порядке описания (для тестов). */
-    public static final int TABLES = 31;
+    /** Все таблицы: 31 прежняя и 4 расширения {@code auc-gen 0.2.0} (для тестов). */
+    public static final int TABLES = 35;
 }

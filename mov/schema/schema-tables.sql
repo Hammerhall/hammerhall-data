@@ -2,6 +2,7 @@
 -- Порядок развёртывания: schema-tables.sql → загрузка TSV (COPY) → schema-constraints.sql.
 -- Моменты — timestamptz; в TSV они — секунды Unix (UTC): загрузчик переводит to_timestamp(...).
 -- Деньги — numeric(14,2), рубли; пустое поле TSV — NULL.
+-- Сырые нагрузки — jsonb; в TSV они — компактный JSON одной строкой (без пробелов и обратной косой).
 
 -- ======================================================================
 -- Кино: фильмы и жанры, актёры и роли, режиссёры, страны и языки фильмов
@@ -975,3 +976,40 @@ COMMENT ON COLUMN player_heartbeats.bandwidth_kbps IS 'Оценка канала
 COMMENT ON COLUMN player_heartbeats.buffer_ms IS 'Буфер впереди позиции, мс';
 COMMENT ON COLUMN player_heartbeats.stall_ms IS 'Остановки с прошлого отсчёта, мс';
 COMMENT ON COLUMN player_heartbeats.dropped_frames IS 'Потерянных кадров с прошлого отсчёта';
+
+-- ======================================================================
+-- Журнал изменений: подписки, оценки и фильмы подборок в конверте Debezium
+
+CREATE TABLE cdc_events (
+    topic           text NOT NULL,
+    kafka_partition smallint NOT NULL,
+    kafka_offset    bigint NOT NULL,
+    op              text,
+    key             jsonb NOT NULL,
+    before          jsonb,
+    after           jsonb,
+    source          jsonb,
+    transaction     jsonb,
+    lsn             bigint,
+    tx_id           bigint,
+    source_at       timestamptz,
+    source_ms       smallint,
+    emitted_at      timestamptz NOT NULL,
+    emitted_ms      smallint NOT NULL
+);
+COMMENT ON TABLE cdc_events IS 'Журнал изменений (CDC) подписок, оценок и фильмов подборок за всё окно в конверте Debezium: снимок шедших на 01.10.2025 подписок, поток, инкрементальный снимок после потери слота, удаления с надгробиями';
+COMMENT ON COLUMN cdc_events.topic IS 'Тема Kafka: <префикс>.<схема>.<таблица>';
+COMMENT ON COLUMN cdc_events.kafka_partition IS 'Раздел темы — по хешу ключа: все события ключа — в одном разделе';
+COMMENT ON COLUMN cdc_events.kafka_offset IS 'Смещение в разделе: порядок записей раздела (тема хранится ограниченно — смещения начинаются не с нуля)';
+COMMENT ON COLUMN cdc_events.op IS 'Операция: c — вставка, u — изменение, d — удаление, r — чтение снимка; NULL — надгробие (ключ без значения) после удаления: c, u, d, r';
+COMMENT ON COLUMN cdc_events.key IS 'Ключ записи — первичный ключ строки';
+COMMENT ON COLUMN cdc_events.before IS 'Строка до изменения: при REPLICA IDENTITY FULL — вся, при DEFAULT — только ключ; у c и r — NULL';
+COMMENT ON COLUMN cdc_events.after IS 'Строка после изменения — вся (у d и надгробия — NULL)';
+COMMENT ON COLUMN cdc_events.source IS 'Блок source: версия, коннектор, имя, база, схема, таблица, ts_ms, txId, lsn, sequence, snapshot';
+COMMENT ON COLUMN cdc_events.transaction IS 'Блок transaction: id (txId:LSN фиксации), total_order, data_collection_order; у снимка — NULL';
+COMMENT ON COLUMN cdc_events.lsn IS 'LSN изменения (source.lsn); у снимка — LSN снимка';
+COMMENT ON COLUMN cdc_events.tx_id IS 'Транзакция (source.txId)';
+COMMENT ON COLUMN cdc_events.source_at IS 'Момент изменения в базе (source.ts_ms), секунды (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN cdc_events.source_ms IS 'Миллисекунды source.ts_ms (0–999)';
+COMMENT ON COLUMN cdc_events.emitted_at IS 'Запись в тему (ts_ms конверта), секунды (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN cdc_events.emitted_ms IS 'Миллисекунды записи в тему (0–999)';

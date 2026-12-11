@@ -59,6 +59,14 @@ digraph schema {
     "session_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>session_events</B><BR/>События визитов</TD></TR></TABLE>>];
     "notifications" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>notifications</B><BR/>Уведомления</TD></TR></TABLE>>];
   }
+  subgraph "cluster_history" {
+    label=<<B>История и интеграция</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "revinfo" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>revinfo</B><BR/>Ревизии аудита</TD></TR></TABLE>>];
+    "clients_aud" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>clients_aud</B><BR/>Аудит клиентов</TD></TR></TABLE>>];
+    "client_history_dwh" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>client_history_dwh</B><BR/>История клиентов (хранилище)</TD></TR></TABLE>>];
+    "outbox_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>outbox_events</B><BR/>Outbox торгов</TD></TR></TABLE>>];
+  }
   "clients" -> "items";
   "makers" -> "items" [style=dashed];
   "items" -> "provenance";
@@ -109,4 +117,7 @@ digraph schema {
   "sales" -> "notifications" [style=dashed];
   "lots" -> "notifications" [style=dashed];
   "invoices" -> "notifications" [style=dashed];
+  "clients" -> "clients_aud";
+  "revinfo" -> "clients_aud";
+  "clients" -> "client_history_dwh";
 }

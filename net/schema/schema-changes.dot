@@ -1,0 +1,14 @@
+// net-data-v1 — группа «Вебхуки тревог»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh net.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_changes" {
+    label=<<B>Вебхуки тревог</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "alert_webhooks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>alert_webhooks</B><BR/>Вебхуки тревог</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="alert_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>alert_id</TD></TR><TR><TD ALIGN="LEFT" PORT="kind"><FONT FACE="DejaVu Sans Mono">∗ </FONT>kind</TD></TR><TR><TD ALIGN="LEFT" PORT="receiver"><FONT FACE="DejaVu Sans Mono">∗ </FONT>receiver</TD></TR><TR><TD ALIGN="LEFT" PORT="group_key"><FONT FACE="DejaVu Sans Mono">∗ </FONT>group_key</TD></TR><TR><TD ALIGN="LEFT" PORT="replica"><FONT FACE="DejaVu Sans Mono">∗ </FONT>replica</TD></TR><TR><TD ALIGN="LEFT" PORT="sent_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>sent_at</TD></TR><TR><TD ALIGN="LEFT" PORT="sent_ms"><FONT FACE="DejaVu Sans Mono">∗ </FONT>sent_ms</TD></TR><TR><TD ALIGN="LEFT" PORT="body"><FONT FACE="DejaVu Sans Mono">∗ </FONT>body</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "alerts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">alerts<BR/>Тревоги</FONT></TD></TR></TABLE>>];
+  "alerts" -> "alert_webhooks":"alert_id";
+}

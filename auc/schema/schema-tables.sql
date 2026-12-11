@@ -2,6 +2,7 @@
 -- Порядок развёртывания: schema-tables.sql → загрузка TSV (COPY) → schema-constraints.sql.
 -- Моменты — timestamptz; в TSV они — секунды Unix (UTC): загрузчик переводит to_timestamp(...).
 -- Деньги — numeric(14,2), рубли; пустое поле TSV — NULL.
+-- Сырые нагрузки — jsonb; в TSV они — компактный JSON одной строкой (без пробелов и обратной косой).
 
 -- ======================================================================
 -- Дом и правила
@@ -884,3 +885,122 @@ COMMENT ON COLUMN notifications.sent_at IS 'Отправлено (в TSV — с�
 COMMENT ON COLUMN notifications.delivered_at IS 'Доставлено (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN notifications.attempts IS 'Попыток отправки';
 COMMENT ON COLUMN notifications.status IS 'На «сейчас»: доставлено, ошибка, подавлено (тихие часы push 23:00–08:00 по местному, отписка), в очереди: delivered, failed, suppressed, pending';
+
+-- ======================================================================
+-- История и интеграция: аудит клиентов, история хранилища, outbox торгов
+
+CREATE TABLE revinfo (
+    rev      integer NOT NULL,
+    revtstmp bigint NOT NULL,
+    staff_id integer,
+    source   text NOT NULL
+);
+COMMENT ON TABLE revinfo IS 'Ревизии аудита в духе Envers (REVINFO): одна транзакция — одна ревизия; номер — по моменту';
+COMMENT ON COLUMN revinfo.rev IS 'Ревизия (REV): 1, 2, … по моменту';
+COMMENT ON COLUMN revinfo.revtstmp IS 'Момент ревизии (REVTSTMP) — миллисекунды Unix, UTC (не секунды!)';
+COMMENT ON COLUMN revinfo.staff_id IS 'Сотрудник, если правка из CRM; NULL — сайт клиента или пакетная задача';
+COMMENT ON COLUMN revinfo.source IS 'Откуда правка: web — сайт и приложение клиента, crm — сотрудник, batch — пакетная задача (автоматическая проверка, блокировка за неуплату): web, crm, batch';
+
+CREATE TABLE clients_aud (
+    id                   integer NOT NULL,
+    rev                  integer NOT NULL,
+    revtype              smallint NOT NULL,
+    revend               integer,
+    kind                 text NOT NULL,
+    first_name           text,
+    patronymic           text,
+    last_name            text,
+    company_name         text,
+    gender               text,
+    birth_year           smallint,
+    city_id              integer NOT NULL,
+    language             text NOT NULL,
+    is_dealer            boolean NOT NULL,
+    registered_at        timestamptz NOT NULL,
+    verified_at          timestamptz,
+    enhanced_verified_at timestamptz,
+    marketing_consent    boolean NOT NULL,
+    blocked_at           timestamptz,
+    block_reason         text
+);
+COMMENT ON TABLE clients_aud IS 'Аудит клиентов (CLIENTS_AUD, стратегия «с концом»): состояние клиента после каждой ревизии, кроме почты (@NotAudited); последняя ревизия клиента = строка clients';
+COMMENT ON COLUMN clients_aud.id IS 'Клиент';
+COMMENT ON COLUMN clients_aud.rev IS 'Ревизия';
+COMMENT ON COLUMN clients_aud.revtype IS 'REVTYPE: 0 — вставка, 1 — изменение, 2 — удаление (удалений клиентов нет)';
+COMMENT ON COLUMN clients_aud.revend IS 'REVEND — ревизия, сменившая эту строку; NULL — действует на «сейчас»';
+COMMENT ON COLUMN clients_aud.kind IS 'Человек или организация: person, company';
+COMMENT ON COLUMN clients_aud.first_name IS 'Имя (у людей)';
+COMMENT ON COLUMN clients_aud.patronymic IS 'Отчество (у людей, не у всех)';
+COMMENT ON COLUMN clients_aud.last_name IS 'Фамилия (у людей)';
+COMMENT ON COLUMN clients_aud.company_name IS 'Название (у организаций)';
+COMMENT ON COLUMN clients_aud.gender IS 'Пол (у людей): m, f';
+COMMENT ON COLUMN clients_aud.birth_year IS 'Год рождения (у людей)';
+COMMENT ON COLUMN clients_aud.city_id IS 'Город на эту ревизию';
+COMMENT ON COLUMN clients_aud.language IS 'Язык общения на эту ревизию: ru, en';
+COMMENT ON COLUMN clients_aud.is_dealer IS 'Дилерский договор на эту ревизию';
+COMMENT ON COLUMN clients_aud.registered_at IS 'Зарегистрирован (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN clients_aud.verified_at IS 'Документ и карта проверены (на эту ревизию) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN clients_aud.enhanced_verified_at IS 'Расширенная проверка (на эту ревизию) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN clients_aud.marketing_consent IS 'Согласие на рассылки на эту ревизию';
+COMMENT ON COLUMN clients_aud.blocked_at IS 'Заблокирован (на эту ревизию) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN clients_aud.block_reason IS 'Причина блокировки: non_payment, shill_suspected, own_request';
+
+CREATE TABLE client_history_dwh (
+    client_sk         integer NOT NULL,
+    client_id         integer NOT NULL,
+    city_id           integer NOT NULL,
+    language          text NOT NULL,
+    is_dealer         boolean NOT NULL,
+    verification      text NOT NULL,
+    marketing_consent boolean NOT NULL,
+    is_blocked        boolean NOT NULL,
+    block_reason      text,
+    valid_from        date NOT NULL,
+    valid_to          date,
+    is_current        boolean NOT NULL,
+    load_batch        integer NOT NULL,
+    loaded_at         timestamptz NOT NULL
+);
+COMMENT ON TABLE client_history_dwh IS 'История клиентов в хранилище (SCD2 по ночным выгрузкам) — НАРОЧНО «грязная»: наложения, две текущих версии, версии нулевой длины, сбой выгрузки; даты — по Москве; чистая история восстанавливается по clients_aud';
+COMMENT ON COLUMN client_history_dwh.client_sk IS 'Суррогатный ключ версии (по порядку загрузки)';
+COMMENT ON COLUMN client_history_dwh.client_id IS 'Клиент';
+COMMENT ON COLUMN client_history_dwh.city_id IS 'Город';
+COMMENT ON COLUMN client_history_dwh.language IS 'Язык общения: ru, en';
+COMMENT ON COLUMN client_history_dwh.is_dealer IS 'Дилер';
+COMMENT ON COLUMN client_history_dwh.verification IS 'Уровень проверки: none — нет, basic — документ и карта, enhanced — расширенная: none, basic, enhanced';
+COMMENT ON COLUMN client_history_dwh.marketing_consent IS 'Согласие на рассылки';
+COMMENT ON COLUMN client_history_dwh.is_blocked IS 'Заблокирован';
+COMMENT ON COLUMN client_history_dwh.block_reason IS 'Причина блокировки: non_payment, shill_suspected, own_request';
+COMMENT ON COLUMN client_history_dwh.valid_from IS 'Действует с (дата по Москве, включительно)';
+COMMENT ON COLUMN client_history_dwh.valid_to IS 'Действует по (дата по Москве, исключая); NULL — текущая';
+COMMENT ON COLUMN client_history_dwh.is_current IS 'Текущая версия (valid_to пусто)';
+COMMENT ON COLUMN client_history_dwh.load_batch IS 'Ночная выгрузка, вставившая строку: 1 — первая загрузка истории, дальше — номер ночи';
+COMMENT ON COLUMN client_history_dwh.loaded_at IS 'Момент выгрузки (в TSV — секунды Unix, UTC)';
+
+CREATE TABLE outbox_events (
+    topic           text NOT NULL,
+    kafka_partition smallint NOT NULL,
+    kafka_offset    bigint NOT NULL,
+    id              text NOT NULL,
+    aggregatetype   text NOT NULL,
+    aggregateid     text NOT NULL,
+    type            text NOT NULL,
+    payload         jsonb NOT NULL,
+    created_at      timestamptz NOT NULL,
+    created_ms      smallint NOT NULL,
+    delivered_at    timestamptz NOT NULL,
+    delivered_ms    smallint NOT NULL
+);
+COMMENT ON TABLE outbox_events IS 'Outbox торгов за 30 суток до «сейчас» — записи темы Kafka после Debezium Outbox Event Router: лоты, ставки, счета, платежи; повторная доставка — тот же id';
+COMMENT ON COLUMN outbox_events.topic IS 'Тема: outbox.event.<aggregatetype>';
+COMMENT ON COLUMN outbox_events.kafka_partition IS 'Раздел — по хешу aggregateid: события агрегата — в одном разделе';
+COMMENT ON COLUMN outbox_events.kafka_offset IS 'Смещение в разделе (тема хранится ограниченно — не с нуля)';
+COMMENT ON COLUMN outbox_events.id IS 'Идентификатор события (UUID): по нему потребитель отсеивает повторы';
+COMMENT ON COLUMN outbox_events.aggregatetype IS 'Вид агрегата: lot, bid, invoice, payment';
+COMMENT ON COLUMN outbox_events.aggregateid IS 'Ключ агрегата — id лота, ставки, счёта, платежа (строкой, как в outbox)';
+COMMENT ON COLUMN outbox_events.type IS 'Событие: LotPublished, LotOpened, LotReserveMet, LotExtended, LotExtensionCapped, LotFairWarning, LotSold, LotBoughtIn, LotWithdrawn, LotSoldAfterSale, BidPlaced, BidRejected, InvoiceIssued, InvoicePaid, InvoiceCancelled, PaymentReceived, PaymentFailed, DepositReceived, DepositApplied, DepositRefunded, DepositForfeited, RefundIssued, PayoutSent';
+COMMENT ON COLUMN outbox_events.payload IS 'Тело события (JSON, camelCase): поля строки агрегата на момент события';
+COMMENT ON COLUMN outbox_events.created_at IS 'Запись в outbox — момент события, секунды (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN outbox_events.created_ms IS 'Миллисекунды (0–999)';
+COMMENT ON COLUMN outbox_events.delivered_at IS 'Запись в тему, секунды (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN outbox_events.delivered_ms IS 'Миллисекунды (0–999)';

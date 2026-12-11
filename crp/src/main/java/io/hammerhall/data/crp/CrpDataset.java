@@ -19,7 +19,7 @@ import java.util.Map;
 /** Набор {@code crp-data-v1}: криптобиржа «Гротти». */
 public final class CrpDataset implements Dataset {
     public static final String CODE = "crp";
-    public static final String GENERATOR_VERSION = "crp-gen 0.1.0";
+    public static final String GENERATOR_VERSION = "crp-gen 0.2.0";
     public static final long DEFAULT_SEED = 20261206L;
     static final Period PERIOD = Period.common(Period.MOSCOW);
 
@@ -60,7 +60,8 @@ public final class CrpDataset implements Dataset {
 
     @Override
     public List<Module> modules() {
-        return List.of(new WorldModule(), new PeopleModule(), new ExchangeModule());
+        return List.of(new WorldModule(), new PeopleModule(), new ExchangeModule(),
+                new io.hammerhall.data.crp.changes.RawModule());
     }
 
     @Override

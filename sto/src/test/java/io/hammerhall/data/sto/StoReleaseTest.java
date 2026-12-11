@@ -308,7 +308,7 @@ class StoReleaseTest {
     void schemaIsComplete() {
         Schema s = StoSchema.build();
         assertEquals(List.of(), s.validate());
-        assertEquals(40, s.tables().size());
+        assertEquals(43, s.tables().size());
         String ddl = SchemaExport.tablesSql(s), cons = SchemaExport.constraintsSql(s), er = SchemaExport.mermaid(s);
         for (Table t : s.tables()) {
             assertTrue(ddl.contains("CREATE TABLE " + t.name() + " ("), t.name());

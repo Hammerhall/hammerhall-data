@@ -253,7 +253,7 @@ public abstract class DatasetContract {
     @Test
     void releaseHasNoInternalNames() throws IOException {
         Path dir = small(dataset()).dir();
-        PublicNames.Scan scan = PublicNames.scan(dir, Cli.verbatimFor(dataset(), dir));
+        PublicNames.Scan scan = PublicNames.scan(dir, Cli.verbatimFor(dataset(), dir), Cli.jsonFor(dataset(), dir));
         if (!scan.skipped().isEmpty()) System.out.println(dataset().code() + ": " + scan.skippedSummary());
         assertEquals(Map.of(), scan.hits(), "внутренние имена в выпуске (файл → число слов)");
         // сканер читал таблицы разжатыми: слов в файле больше, чем в его имени (заголовок — уже слова)

@@ -42,6 +42,9 @@ ALTER TABLE review_answers ADD CONSTRAINT review_answers_pkey PRIMARY KEY (revie
 ALTER TABLE review_votes ADD CONSTRAINT review_votes_pkey PRIMARY KEY (review_id, customer_id);
 ALTER TABLE product_questions ADD CONSTRAINT product_questions_pkey PRIMARY KEY (id);
 ALTER TABLE product_answers ADD CONSTRAINT product_answers_pkey PRIMARY KEY (question_id, seq);
+ALTER TABLE customer_versions ADD CONSTRAINT customer_versions_pkey PRIMARY KEY (customer_sk);
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_pkey PRIMARY KEY (topic, kafka_partition, kafka_offset);
+ALTER TABLE payment_webhooks ADD CONSTRAINT payment_webhooks_pkey PRIMARY KEY (id);
 
 -- уникальность
 ALTER TABLE brands ADD CONSTRAINT brands_name_key UNIQUE (name);
@@ -55,6 +58,7 @@ ALTER TABLE suppliers ADD CONSTRAINT suppliers_name_ru_key UNIQUE (name_ru);
 ALTER TABLE payments ADD CONSTRAINT payments_order_id_seq_key UNIQUE (order_id, seq);
 ALTER TABLE activation_codes ADD CONSTRAINT activation_codes_code_key UNIQUE (code);
 ALTER TABLE review_submissions ADD CONSTRAINT review_submissions_review_id_key UNIQUE (review_id);
+ALTER TABLE customer_versions ADD CONSTRAINT customer_versions_customer_id_version_key UNIQUE (customer_id, version);
 
 -- допустимые значения и проверки
 ALTER TABLE categories ADD CONSTRAINT categories_level_check CHECK (level BETWEEN 1 AND 6);
@@ -134,6 +138,22 @@ ALTER TABLE product_questions ADD CONSTRAINT product_questions_status_check CHEC
 ALTER TABLE product_questions ADD CONSTRAINT product_questions_spec_check CHECK ((topic = 'spec') = (spec_key IS NOT NULL));
 ALTER TABLE product_answers ADD CONSTRAINT product_answers_author_check CHECK (author IN ('shop', 'seller', 'buyer'));
 ALTER TABLE product_answers ADD CONSTRAINT product_answers_author_ref_check CHECK ((author = 'seller') = (seller_id IS NOT NULL) AND (author = 'buyer') = (customer_id IS NOT NULL));
+ALTER TABLE customer_versions ADD CONSTRAINT customer_versions_segment_check CHECK (segment IN ('new', 'active', 'loyal', 'sleeping', 'lost'));
+ALTER TABLE customer_versions ADD CONSTRAINT customer_versions_reason_check CHECK (reason IN ('registration', 'segment', 'move'));
+ALTER TABLE customer_versions ADD CONSTRAINT customer_versions_interval_check CHECK (valid_to IS NULL OR valid_to > valid_from);
+ALTER TABLE customer_versions ADD CONSTRAINT customer_versions_current_check CHECK (is_current = (valid_to IS NULL));
+ALTER TABLE customer_versions ADD CONSTRAINT customer_versions_first_check CHECK ((version = 1) = (reason = 'registration'));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_op_check CHECK (op IN ('c', 'u', 'd', 'r'));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_tombstone_check CHECK (op IS NOT NULL OR (before IS NULL AND after IS NULL AND source IS NULL AND transaction IS NULL AND lsn IS NULL AND tx_id IS NULL AND source_at IS NULL AND source_ms IS NULL));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_event_check CHECK (op IS NULL OR (source IS NOT NULL AND lsn IS NOT NULL AND tx_id IS NOT NULL AND source_at IS NOT NULL AND source_ms IS NOT NULL));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_after_image_check CHECK (op IS NULL OR (op = 'd') = (after IS NULL));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_before_image_check CHECK (op IS NULL OR (op IN ('c', 'r') AND before IS NULL) OR (op IN ('u', 'd') AND before IS NOT NULL));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_tx_block_check CHECK (op IS NULL OR (op = 'r') = (transaction IS NULL));
+ALTER TABLE cdc_events ADD CONSTRAINT cdc_events_ms_check CHECK (source_ms >= 0 AND source_ms <= 999 AND emitted_ms >= 0 AND emitted_ms <= 999);
+ALTER TABLE payment_webhooks ADD CONSTRAINT payment_webhooks_event_type_check CHECK (event_type IN ('payment.authorized', 'payment.succeeded', 'payment.failed', 'payment.refunded', 'payment.cancelled'));
+ALTER TABLE payment_webhooks ADD CONSTRAINT payment_webhooks_attempt_check CHECK (attempt >= 1);
+ALTER TABLE payment_webhooks ADD CONSTRAINT payment_webhooks_received_check CHECK (received_at >= sent_at AND received_ms >= 0 AND received_ms <= 999);
+ALTER TABLE payment_webhooks ADD CONSTRAINT payment_webhooks_response_check CHECK (response_code >= 200 AND response_code <= 599);
 
 -- внешние ключи
 ALTER TABLE categories ADD CONSTRAINT categories_parent_id_fkey FOREIGN KEY (parent_id) REFERENCES categories (id);
@@ -219,6 +239,10 @@ ALTER TABLE product_questions ADD CONSTRAINT product_questions_spec_key_fkey FOR
 ALTER TABLE product_answers ADD CONSTRAINT product_answers_question_id_fkey FOREIGN KEY (question_id) REFERENCES product_questions (id);
 ALTER TABLE product_answers ADD CONSTRAINT product_answers_seller_id_fkey FOREIGN KEY (seller_id) REFERENCES sellers (id);
 ALTER TABLE product_answers ADD CONSTRAINT product_answers_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES customers (id);
+ALTER TABLE customer_versions ADD CONSTRAINT customer_versions_customer_id_fkey FOREIGN KEY (customer_id) REFERENCES customers (id);
+ALTER TABLE customer_versions ADD CONSTRAINT customer_versions_city_id_fkey FOREIGN KEY (city_id) REFERENCES cities (id);
+ALTER TABLE payment_webhooks ADD CONSTRAINT payment_webhooks_payment_id_fkey FOREIGN KEY (payment_id) REFERENCES payments (id);
+ALTER TABLE payment_webhooks ADD CONSTRAINT payment_webhooks_order_id_fkey FOREIGN KEY (order_id) REFERENCES orders (id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX categories_parent_id_idx ON categories (parent_id);
@@ -305,3 +329,9 @@ CREATE INDEX product_questions_customer_id_idx ON product_questions (customer_id
 CREATE INDEX product_questions_spec_key_idx ON product_questions (spec_key);
 CREATE INDEX product_answers_seller_id_idx ON product_answers (seller_id);
 CREATE INDEX product_answers_customer_id_idx ON product_answers (customer_id);
+CREATE INDEX customer_versions_city_id_idx ON customer_versions (city_id);
+CREATE INDEX customer_versions_valid_from_idx ON customer_versions (valid_from);
+CREATE INDEX cdc_events_lsn_idx ON cdc_events (lsn);
+CREATE INDEX payment_webhooks_payment_id_idx ON payment_webhooks (payment_id);
+CREATE INDEX payment_webhooks_order_id_idx ON payment_webhooks (order_id);
+CREATE INDEX payment_webhooks_event_id_idx ON payment_webhooks (event_id);

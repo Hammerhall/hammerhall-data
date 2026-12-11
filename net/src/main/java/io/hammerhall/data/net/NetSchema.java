@@ -15,7 +15,7 @@ import static io.hammerhall.data.core.schema.ColType.SMALLINT;
 import static io.hammerhall.data.core.schema.ColType.TEXT;
 
 /**
- * Схема выпуска {@code net-data-v1}: 35 таблиц в шести группах. Описание — единственное: из него TSV, DDL, ER-диаграмма,
+ * Схема выпуска {@code net-data-v1}: 36 таблиц в семи группах. Описание — единственное: из него TSV, DDL, ER-диаграмма,
  * картинки схемы и поля в SOURCE.md. Порядок групп и таблиц — порядок сборки модулей.
  */
 public final class NetSchema {
@@ -39,6 +39,7 @@ public final class NetSchema {
         metrics(s);
         traffic(s);
         response(s);
+        io.hammerhall.data.net.changes.ChangesTables.define(s);
         return s;
     }
 

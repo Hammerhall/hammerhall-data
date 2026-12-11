@@ -467,6 +467,23 @@ erDiagram
         int stall_ms "Остановки с прошлого отсчёта, мс"
         int dropped_frames "Потерянных кадров с прошлого отсчёта"
     }
+    cdc_events {
+        text topic PK "Тема Kafka: <префикс>.<схема>.<таблица>"
+        smallint kafka_partition PK "Раздел темы — по хешу ключа: все события ключа — в одном разделе"
+        bigint kafka_offset PK "Смещение в разделе: порядок записей раздела (тема хранится ограниченно — смещения начинаются не с нуля)"
+        text op "Операция: c — вставка, u — изменение, d — удаление, r — чтение снимка; NULL — надгробие (ключ без значения) после удаления"
+        json key "Ключ записи — первичный ключ строки"
+        json before "Строка до изменения: при REPLICA IDENTITY FULL — вся, при DEFAULT — только ключ; у c и r — NULL"
+        json after "Строка после изменения — вся (у d и надгробия — NULL)"
+        json source "Блок source: версия, коннектор, имя, база, схема, таблица, ts_ms, txId, lsn, sequence, snapshot"
+        json transaction "Блок transaction: id (txId:LSN фиксации), total_order, data_collection_order; у снимка — NULL"
+        bigint lsn "LSN изменения (source.lsn); у снимка — LSN снимка"
+        bigint tx_id "Транзакция (source.txId)"
+        moment source_at "Момент изменения в базе (source.ts_ms), секунды"
+        smallint source_ms "Миллисекунды source.ts_ms (0–999)"
+        moment emitted_at "Запись в тему (ts_ms конверта), секунды"
+        smallint emitted_ms "Миллисекунды записи в тему (0–999)"
+    }
     people ||--o{ actors : "id"
     people ||--o{ directors : "id"
     actors ||--o{ roles : "actor_id"

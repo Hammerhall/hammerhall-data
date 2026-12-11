@@ -402,6 +402,12 @@ erDiagram
         text quality "Качество: не выше тарифа подписки"
         smallint ad_breaks "Рекламных пауз показано"
     }
+    feed_payloads {
+        bigint feed_message_id PK, FK "Сообщение ленты (feed_messages.id)"
+        text provider "Поставщик (feed_messages.provider): форма тела"
+        int match_id FK "Матч (feed_messages.match_id)"
+        json body "Тело сообщения (JSON): runa — eventId, matchId, action, type, minute, addedTime, teamId, playerId, sentAt; skald — feed, msg_type, fixture_id, event {id, category, period, clock, team, player}, sent_ts"
+    }
     competitions ||--o{ seasons : "competition_id"
     stadiums ||--o{ stadium_sectors : "stadium_id"
     stadiums ||--o{ clubs : "stadium_id"
@@ -478,3 +484,5 @@ erDiagram
     fans ||--o{ entries : "fan_id"
     matches ||--o{ broadcasts : "match_id"
     broadcasts ||--o{ broadcast_views : "broadcast_id"
+    feed_messages ||--o{ feed_payloads : "feed_message_id"
+    matches ||--o{ feed_payloads : "match_id"

@@ -1,6 +1,7 @@
 package io.hammerhall.data.core.gen;
 
 import io.hammerhall.data.core.check.CheckReport;
+import io.hammerhall.data.core.check.JsonFields;
 import io.hammerhall.data.core.io.GzipTsvFile;
 import io.hammerhall.data.core.io.Json;
 import io.hammerhall.data.core.io.TableSink;
@@ -21,8 +22,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Сборка выпуска: модули по зависимостям → самопроверка → {@code manifest.json}, DDL, ER-диаграмма, картинки схемы,
- * SOURCE.md, LICENSE. Провал проверки — манифест не пишется, выпуск не годен.
+ * Сборка выпуска: модули по зависимостям → самопроверка (модулей, ключей и ссылок, полей JSON по тексту файлов —
+ * {@link JsonFields}) → {@code manifest.json}, DDL, ER-диаграмма, картинки схемы, SOURCE.md, LICENSE. Провал проверки —
+ * манифест не пишется, выпуск не годен.
  *
  * <p>Картинки схемы (SVG) рисует не генератор, а Graphviz ({@code tools/schema-svg.sh <код>}): сборка берёт их из
  * {@code <код>/schema/} репозитория как есть. До генерации проверяется, что каждая есть и нарисована из того DOT,
@@ -171,6 +173,13 @@ public final class Release {
         }
         ctx.integrity().report(report);
         ctx.log("проверки ключей и ссылок: " + ctx.integrity().stats());
+        List<String> withJson = new ArrayList<>();
+        for (String t : planned) if (!JsonFields.columns(schema.table(t)).isEmpty() && ctx.sinks().containsKey(t)) withJson.add(t);
+        if (!withJson.isEmpty()) {
+            long t0 = System.nanoTime();
+            JsonFields.check(cfg.out(), schema, withJson, report);
+            ctx.log("проверки полей JSON: " + withJson + ", " + (System.nanoTime() - t0) / 1_000_000 + " мс");
+        }
 
         List<GzipTsvFile.Info> files = new ArrayList<>();
         for (Table t : schema.tables()) {

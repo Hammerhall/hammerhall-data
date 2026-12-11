@@ -219,6 +219,7 @@ public final class MovDocs implements Release.Docs {
                 """);
         sb.append(SiteDocs.section((Map<String, Object>) m.get("synthetic"), profile));
         sb.append(io.hammerhall.data.mov.player.PlayerDocs.section((Map<String, Object>) m.get("player")));
+        sb.append(io.hammerhall.data.mov.cdc.CdcDocs.section((List<Map<String, Object>>) m.get("files")));
         sb.append("## Профиль `").append(profile).append("`\n\n");
         if (profile.equals("full")) {
             sb.append("Все фильмы снимка, прошедшие правила, — ").append(sp(sel.get("movies"))).append(".");
@@ -232,7 +233,8 @@ public final class MovDocs implements Release.Docs {
                 .append("; рейтинг\nсчитается по `full` и одинаков во всех профилях.\n\n");
 
         sb.append("## Файлы\n\nTSV, UTF-8, разделитель — табуляция, первая строка — заголовок, NULL — пустое поле, числа — ")
-                .append("с точкой, без\nхвостовых нулей, даты — `YYYY-MM-DD`, gzip.\n\n| файл | строк | МБ |\n|---|---|---|\n");
+                .append("с точкой, без\nхвостовых нулей, даты — `YYYY-MM-DD`, gzip; поля JSON журнала изменений (`cdc_events`) — ")
+                .append("компактный JSON\nодной строкой (в Postgres — `jsonb`).\n\n| файл | строк | МБ |\n|---|---|---|\n");
         for (io.hammerhall.data.core.schema.Table tb : schema.tables()) {
             Map<String, Object> f = files.get(tb.name());
             if (f == null) continue;

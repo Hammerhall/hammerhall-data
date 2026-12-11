@@ -8,6 +8,7 @@ import io.hammerhall.data.core.gen.Release;
 import io.hammerhall.data.core.schema.Schema;
 import io.hammerhall.data.core.time.Period;
 import io.hammerhall.data.net.change.ChangeModule;
+import io.hammerhall.data.net.changes.RawModule;
 import io.hammerhall.data.net.logs.LogsModule;
 import io.hammerhall.data.net.response.ResponseModule;
 import io.hammerhall.data.net.telemetry.TelemetryModule;
@@ -22,7 +23,7 @@ import java.util.Map;
 /** Набор {@code net-data-v1}: сеть «Хвергельмир» — узлы, журналы, инциденты. */
 public final class NetDataset implements Dataset {
     public static final String CODE = "net";
-    public static final String GENERATOR_VERSION = "net-gen 0.1.0";
+    public static final String GENERATOR_VERSION = "net-gen 0.2.0";
     public static final long DEFAULT_SEED = 20261205L;
     static final Period PERIOD = Period.common(Period.MOSCOW);
 
@@ -64,7 +65,7 @@ public final class NetDataset implements Dataset {
     @Override
     public List<Module> modules() {
         return List.of(new WorldModule(), new ChangeModule(), new TrafficModule(), new VideoModule(), new TelemetryModule(),
-                new LogsModule(), new ResponseModule());
+                new LogsModule(), new ResponseModule(), new RawModule());
     }
 
     @Override

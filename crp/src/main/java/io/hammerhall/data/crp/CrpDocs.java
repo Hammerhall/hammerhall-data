@@ -144,6 +144,8 @@ final class CrpDocs implements Release.Docs {
                 .append("с 01.12.2026 — рублёвые пары, прямые рубли, тест и лимит; маркетмейкеры дают бо́льшую часть стоящего\n")
                 .append("объёма; листинг и делистинг; загрузка сети (комиссия вывода ×5, подтверждения дольше); сироты в цепи.\n\n");
 
+        sb.append(io.hammerhall.data.crp.changes.ChangesDocs.section(files));
+
         sb.append("## Поля\n").append(SchemaExport.fieldsMarkdown(schema));
         sb.append("\n## Происхождение\n\n");
         sb.append("Всё — генератор `crp-gen`; имена части пользователей (клиенты «Драупнира»), маски их счетов, переводы людям\n")

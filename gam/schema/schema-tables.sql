@@ -2,6 +2,7 @@
 -- Порядок развёртывания: schema-tables.sql → загрузка TSV (COPY) → schema-constraints.sql.
 -- Моменты — timestamptz; в TSV они — секунды Unix (UTC): загрузчик переводит to_timestamp(...).
 -- Деньги — numeric(14,2), рубли; пустое поле TSV — NULL.
+-- Сырые нагрузки — jsonb; в TSV они — компактный JSON одной строкой (без пробелов и обратной косой).
 
 -- ======================================================================
 -- Мир игры: регионы, сервера, задержки, герои, карты, сезоны, патчи, баланс, события, инциденты
@@ -766,3 +767,165 @@ COMMENT ON COLUMN replay_shots.server_tick IS 'Тик применения на 
 COMMENT ON COLUMN replay_shots.rollback_ms IS 'Откат: (server_tick − client_tick) × 20, мс';
 COMMENT ON COLUMN replay_shots.hit IS 'Попал с откатом: промах прицела ≤ 50 см';
 COMMENT ON COLUMN replay_shots.hit_without_rollback IS 'Попал бы без отката: точка прицела у позиции соперника на тике server_tick − 1 ≤ 50 см';
+
+-- ======================================================================
+-- Чат: матчи и кланы — реплики, быстрый чат, фильтр и немота
+
+CREATE TABLE chat_messages (
+    match_id  bigint NOT NULL,
+    seq       smallint NOT NULL,
+    player_id integer NOT NULL,
+    team      smallint NOT NULL,
+    channel   text NOT NULL,
+    at        timestamptz NOT NULL,
+    ms        smallint NOT NULL,
+    language  text NOT NULL,
+    text      text NOT NULL,
+    filter    text NOT NULL,
+    status    text NOT NULL,
+    score     smallint
+);
+COMMENT ON TABLE chat_messages IS 'Чат матчей: реплики людей матча (боты не пишут) с начала до конца матча, у ушедшего — до ухода; набранный текст (team — своей команде, all — всем) и быстрый чат (фразы колеса и насмешки); фильтр по оценке классификатора, немота (chat_mute) глушит набранное, но не быстрый чат';
+COMMENT ON COLUMN chat_messages.match_id IS 'Матч';
+COMMENT ON COLUMN chat_messages.seq IS 'Номер строки в матче — по моменту, с 1';
+COMMENT ON COLUMN chat_messages.player_id IS 'Автор — игрок матча (не бот)';
+COMMENT ON COLUMN chat_messages.team IS 'Команда автора: 1 или 2';
+COMMENT ON COLUMN chat_messages.channel IS 'Канал: team — набранное своей команде, all — набранное всем, quick_team и quick_all — фраза колеса быстрого чата или насмешка (своей команде, всем): team, all, quick_team, quick_all';
+COMMENT ON COLUMN chat_messages.at IS 'Момент — по часам сервера матча: started_at ≤ at < ended_at, у ушедшего — раньше started_at + left_minute минут (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN chat_messages.ms IS 'Миллисекунды момента, 0–999';
+COMMENT ON COLUMN chat_messages.language IS 'Язык клиента автора — ISO 639-1 (как players.language)';
+COMMENT ON COLUMN chat_messages.text IS 'Текст. Мягкая грубость — выдуманным словарём мира как есть; тяжёлое и спам — только метками [оскорбление], [мат], [угроза], [дискриминация], [ссылка], [телефон] (настоящих слов, ссылок и номеров нет); не на русском — только gg, wp, glhf, ?, ok';
+COMMENT ON COLUMN chat_messages.filter IS 'Фильтр: none — пропущено, masked — показано со звёздочками, blocked — не доставлено (оценка от 900, ссылка или телефон); быстрый чат и не русский текст не фильтруются: none, masked, blocked';
+COMMENT ON COLUMN chat_messages.status IS 'Доставка: delivered — показано (как есть или со звёздочками), filtered — не доставлено фильтром, blocked_muted — набрано под немотой автора (видит только модерация): delivered, filtered, blocked_muted';
+COMMENT ON COLUMN chat_messages.score IS 'Оценка классификатора токсичности, 0–1000 (masked — от 600, blocked — от 900); NULL — текст не на русском (классификатор понимает только русский)';
+
+CREATE TABLE clan_messages (
+    id         bigint NOT NULL,
+    clan_id    integer NOT NULL,
+    player_id  integer NOT NULL,
+    session_id bigint NOT NULL,
+    at         timestamptz NOT NULL,
+    ms         smallint NOT NULL,
+    language   text NOT NULL,
+    text       text NOT NULL,
+    filter     text NOT NULL,
+    status     text NOT NULL,
+    score      smallint
+);
+COMMENT ON TABLE clan_messages IS 'Чат кланов: пишет член клана в момент сообщения, внутри своей сессии, клан не распущен; фильтр и немота — как в чате матчей';
+COMMENT ON COLUMN clan_messages.id IS 'Сообщение — по моменту';
+COMMENT ON COLUMN clan_messages.clan_id IS 'Клан';
+COMMENT ON COLUMN clan_messages.player_id IS 'Автор — член клана';
+COMMENT ON COLUMN clan_messages.session_id IS 'Сессия автора, внутри которой сообщение';
+COMMENT ON COLUMN clan_messages.at IS 'Момент (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN clan_messages.ms IS 'Миллисекунды момента, 0–999';
+COMMENT ON COLUMN clan_messages.language IS 'Язык текста — ISO 639-1 (обычно язык клиента автора)';
+COMMENT ON COLUMN clan_messages.text IS 'Текст — как в чате матчей (метки вместо тяжёлого и спама)';
+COMMENT ON COLUMN clan_messages.filter IS 'Фильтр: none, masked, blocked — как в чате матчей: none, masked, blocked';
+COMMENT ON COLUMN clan_messages.status IS 'Доставка: delivered, filtered, blocked_muted — как в чате матчей: delivered, filtered, blocked_muted';
+COMMENT ON COLUMN clan_messages.score IS 'Оценка классификатора, 0–1000; NULL — текст не на русском';
+
+-- ======================================================================
+-- Модерация: сотрудники, дела по жалобам, фильтру, обжалованиям, античиту и платежам, журнал действий, проверки чеков платформ
+
+CREATE TABLE moderators (
+    id        integer NOT NULL,
+    code      text NOT NULL,
+    call_sign text NOT NULL,
+    language  text NOT NULL,
+    shift     text NOT NULL,
+    hired_on  date NOT NULL,
+    left_on   date
+);
+COMMENT ON TABLE moderators IS 'Модераторы: код, выдуманный позывной, язык, смена по Москве (утро 06–14, день 10–18, вечер 14–22, ночь 22–06), приняты и ушли';
+COMMENT ON COLUMN moderators.id IS 'Сотрудник — по приёму';
+COMMENT ON COLUMN moderators.code IS 'Код сотрудника';
+COMMENT ON COLUMN moderators.call_sign IS 'Позывной в журнале (выдуманный)';
+COMMENT ON COLUMN moderators.language IS 'Язык работы: ru — русский, en — английский (дела игроков не на русском — чаще ему): ru, en';
+COMMENT ON COLUMN moderators.shift IS 'Смена по Москве: morning — 06–14, day — 10–18, evening — 14–22, night — 22–06: morning, day, evening, night';
+COMMENT ON COLUMN moderators.hired_on IS 'Принят';
+COMMENT ON COLUMN moderators.left_on IS 'Ушёл (последний день — накануне); NULL — работает';
+
+CREATE TABLE moderation_cases (
+    id           bigint NOT NULL,
+    kind         text NOT NULL,
+    player_id    integer NOT NULL,
+    reason       text NOT NULL,
+    opened_at    timestamptz NOT NULL,
+    closed_at    timestamptz,
+    outcome      text,
+    decided_by   text,
+    moderator_id integer,
+    sanction_id  bigint,
+    appeal_of    bigint,
+    priority     smallint NOT NULL,
+    reports      integer NOT NULL,
+    evidence     jsonb NOT NULL
+);
+COMMENT ON TABLE moderation_cases IS 'Дела модерации: по жалобам (игрок × причина: открыто первой жалобой, закрыто санкцией на пороге или истекло через 7 суток без жалоб — повтор правила игры по выпущенным reports и sanctions), проактивные (фильтр не доставил строку чата), обжалования, античит (волны и сигналы), платежи; новых санкций нет — каждая санкция выпуска закрывает ровно одно дело';
+COMMENT ON COLUMN moderation_cases.id IS 'Дело — по открытию';
+COMMENT ON COLUMN moderation_cases.kind IS 'Вид: reports — по жалобам, proactive — проактивно по фильтру чата, appeal — обжалование санкции, anticheat — античит, payments — платежи: reports, proactive, appeal, anticheat, payments';
+COMMENT ON COLUMN moderation_cases.player_id IS 'На кого дело';
+COMMENT ON COLUMN moderation_cases.reason IS 'Причина: у reports — причина жалоб; у proactive — toxicity или spam; у appeal — причина санкции; у anticheat — cheating или botting; у payments — chargeback или fraud: cheating, toxicity, afk, griefing, smurf, spam, botting, fraud, chargeback';
+COMMENT ON COLUMN moderation_cases.opened_at IS 'Открыто (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN moderation_cases.closed_at IS 'Закрыто; NULL — открыто на «сейчас» (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN moderation_cases.outcome IS 'Итог: actioned — санкция, expired — истекло без санкции, dismissed — отклонено, content_removed — строка скрыта (без санкции), overturned — санкция снята; NULL — открыто: actioned, expired, dismissed, content_removed, overturned';
+COMMENT ON COLUMN moderation_cases.decided_by IS 'Кем решено: rule — правило порогов, moderator — человек, anticheat — волна или сигнал, payments — платёжный контроль; NULL — открыто: rule, moderator, anticheat, payments';
+COMMENT ON COLUMN moderation_cases.moderator_id IS 'Модератор решения; NULL — решено автоматически или открыто';
+COMMENT ON COLUMN moderation_cases.sanction_id IS 'Санкция: у actioned — выданная этим делом (выдана в момент закрытия), у appeal — обжалованная; NULL — без санкции';
+COMMENT ON COLUMN moderation_cases.appeal_of IS 'У appeal — дело, чья санкция обжалована; иначе NULL';
+COMMENT ON COLUMN moderation_cases.priority IS 'Приоритет очереди: 1 — угрозы, дискриминация и ссылки, 2 — обжалования, античит, платежи и прочий фильтр, 3 — жалобы на токсичность и нечестную игру, 4 — прочие жалобы';
+COMMENT ON COLUMN moderation_cases.reports IS 'Жалоб в деле (у не reports — 0)';
+COMMENT ON COLUMN moderation_cases.evidence IS 'Улика — компактный JSON одной строкой (ключи в постоянном порядке): у reports — последние жалобы с обстановкой (счёт, серия поражений, друзья ли, из одного ли клана) и у toxicity — строка чата; у proactive — строки чата; у appeal — санкция; у anticheat — сигналы; у payments — покупки и подарки';
+
+CREATE TABLE case_reports (
+    report_id bigint NOT NULL,
+    case_id   bigint NOT NULL,
+    position  integer NOT NULL,
+    counted   boolean NOT NULL
+);
+COMMENT ON TABLE case_reports IS 'Жалобы в делах: каждая жалоба выпуска — ровно в одном деле reports';
+COMMENT ON COLUMN case_reports.report_id IS 'Жалоба';
+COMMENT ON COLUMN case_reports.case_id IS 'Дело';
+COMMENT ON COLUMN case_reports.position IS 'Номер жалобы в деле, с 1 — по id жалобы';
+COMMENT ON COLUMN case_reports.counted IS 'Учтена в пороге: среди жалоб за 7 суток, давших санкцию (у дел без санкции — f)';
+
+CREATE TABLE moderation_actions (
+    case_id      bigint NOT NULL,
+    seq          smallint NOT NULL,
+    at           timestamptz NOT NULL,
+    action       text NOT NULL,
+    actor        text NOT NULL,
+    moderator_id integer,
+    report_id    bigint,
+    sanction_id  bigint,
+    verdict      text,
+    note         text
+);
+COMMENT ON TABLE moderation_actions IS 'Журнал дел: открыто, жалоба, порог, санкция, назначено, просмотрено, строка скрыта, отклонено, истекло, обжалование и снятие, выборочная проверка автоматических решений с вердиктом; кто, когда, заметка шаблоном';
+COMMENT ON COLUMN moderation_actions.case_id IS 'Дело';
+COMMENT ON COLUMN moderation_actions.seq IS 'Номер действия в деле, с 1 — по времени';
+COMMENT ON COLUMN moderation_actions.at IS 'Когда (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN moderation_actions.action IS 'Действие: opened, report — жалоба, threshold — порог достигнут, sanction — санкция, assigned — взято модератором, reviewed — просмотрено, content_removed — строка скрыта, dismissed — отклонено, expired — истекло, appeal — санкция обжалована, overturned — снята, spot_check — выборочная проверка: opened, report, threshold, sanction, assigned, reviewed, content_removed, dismissed, expired, appeal, overturned, spot_check';
+COMMENT ON COLUMN moderation_actions.actor IS 'Кто: rule — правило, moderator, anticheat, payments — платёжный контроль, player — сам игрок (обжалование): rule, moderator, anticheat, payments, player';
+COMMENT ON COLUMN moderation_actions.moderator_id IS 'Модератор; NULL — не человек';
+COMMENT ON COLUMN moderation_actions.report_id IS 'Жалоба (у report); иначе NULL';
+COMMENT ON COLUMN moderation_actions.sanction_id IS 'Санкция (у sanction и overturned); иначе NULL';
+COMMENT ON COLUMN moderation_actions.verdict IS 'Вердикт выборочной проверки: correct — верно, false_positive — наказан зря, too_lenient — слишком мягко; NULL — не проверка: correct, false_positive, too_lenient';
+COMMENT ON COLUMN moderation_actions.note IS 'Заметка — шаблоном; NULL — без заметки';
+
+CREATE TABLE receipt_checks (
+    id          bigint NOT NULL,
+    purchase_id bigint NOT NULL,
+    receipt     text NOT NULL,
+    checked_at  timestamptz NOT NULL,
+    result      text NOT NULL,
+    response    jsonb NOT NULL
+);
+COMMENT ON TABLE receipt_checks IS 'Проверки чеков платформ при покупке: чек — как purchases.platform_receipt, итог и ответ платформы (JSON двух форм — консоль и телефон); повтор клиента — already_consumed, отказ платежа — invalid; чек, погашенный дважды, — два valid';
+COMMENT ON COLUMN receipt_checks.id IS 'Проверка — по моменту';
+COMMENT ON COLUMN receipt_checks.purchase_id IS 'Покупка';
+COMMENT ON COLUMN receipt_checks.receipt IS 'Чек платформы — как purchases.platform_receipt';
+COMMENT ON COLUMN receipt_checks.checked_at IS 'Момент проверки (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN receipt_checks.result IS 'Итог: valid — чек верен и погашен, already_consumed — уже погашен (повтор клиента), invalid — неверен (платёж не прошёл): valid, already_consumed, invalid';
+COMMENT ON COLUMN receipt_checks.response IS 'Ответ платформы — компактный JSON одной строкой: у консоли (CN-…) — snake_case, у телефона (MB-…) — camelCase и время в мс';

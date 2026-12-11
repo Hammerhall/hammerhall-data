@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "gam-data-v1",
-  "generator": "gam-gen 0.1.0",
+  "generator": "gam-gen 0.2.0",
   "seed": 20261206,
   "profile": "full",
   "scale": "1.0",
@@ -18,7 +18,9 @@
    "world",
    "people",
    "play",
-   "replay"
+   "replay",
+   "chat",
+   "moderation"
   ],
   "inputs": [
    {
@@ -342,6 +344,55 @@
    "rows": 176722,
    "sha256_tsv": "25166f797e8bf96a217ffdc10e9ed162597d05e79d988a9bd3f7ad879ed34ab4",
    "sha256_gz_reference": "a2c8de5197b139af00b182ad7c7b8cfcf7e0c1ad0017ba92da028882476c0fe6"
+  },
+  {
+   "name": "chat_messages.tsv.gz",
+   "table": "chat_messages",
+   "rows": 71048003,
+   "sha256_tsv": "615e418d2df11f3d6f7e055f0f2d6a4a15989112c5c248418895eeb4ee29ff65",
+   "sha256_gz_reference": "0611788057dca785c4f2f44f2ba9f5ab4a4c34e1f442c22b60a25dd50ae87e0a"
+  },
+  {
+   "name": "clan_messages.tsv.gz",
+   "table": "clan_messages",
+   "rows": 5576529,
+   "sha256_tsv": "c84d4399c6d14258a42d60c4653f675493304747c89aad3c932008f1d7dd9c98",
+   "sha256_gz_reference": "90d42aba1d713288838bb75bf0a5b707ebf9f9a1ef4ba5dacc61a2b88a47ef6e"
+  },
+  {
+   "name": "moderators.tsv.gz",
+   "table": "moderators",
+   "rows": 48,
+   "sha256_tsv": "bd0d31af4ec64383aeb25b5627b637b7097c32cd95af6f39e808b8b20551f040",
+   "sha256_gz_reference": "ea5825c3738d04d77f2c394c3629cd5b5d6a16791ebb700adfe57018f79188e7"
+  },
+  {
+   "name": "moderation_cases.tsv.gz",
+   "table": "moderation_cases",
+   "rows": 1233632,
+   "sha256_tsv": "fd80d74a7fca8f51a51916c7bd8e236d15858e7109f6b27e2ddafa25eca4084e",
+   "sha256_gz_reference": "78d88bd611a15d0e496004eb6a24b212b30ce990d4b675329431922ec1b5dede"
+  },
+  {
+   "name": "case_reports.tsv.gz",
+   "table": "case_reports",
+   "rows": 1729595,
+   "sha256_tsv": "e53d0e65820f0fe81e66017f55fb44c400fa0288ca89cb47cc9e009ca7686f3f",
+   "sha256_gz_reference": "7320f5f89b9eba5cbd1aa69f35b9dc6178180c8b857b38e7b1a382e01042191b"
+  },
+  {
+   "name": "moderation_actions.tsv.gz",
+   "table": "moderation_actions",
+   "rows": 4544941,
+   "sha256_tsv": "658418977a1d24fa518f1a44edba0256b53df6b338266d8f64595c52b9955fcb",
+   "sha256_gz_reference": "dd871224f6c4d6c787bbffdbd5d84b34964b26d3e3b9335a9af60126efa2a703"
+  },
+  {
+   "name": "receipt_checks.tsv.gz",
+   "table": "receipt_checks",
+   "rows": 118059,
+   "sha256_tsv": "b461fb84f575cf9d62427aa1c63eb636412e2ece50f94dd6abce621e6246ae7a",
+   "sha256_gz_reference": "f6f9c00181b5c5ac15052534d7ae31a248b3fe2f370d9addc4f15440484496f4"
   }
  ],
  "texts": [
@@ -351,23 +402,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "97c472c7dbde68353f3b639d5b3418bf121de6a600f082fd8bb4a2adde44188b"
+   "sha256": "02b71bab8d492c44755a33ce4ea9af9fe5798c9bf3fbca9c1537aae1be4a1302"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "c757f373464063da869042c1d0b073f004f99d59bd87764caaf7dded787b6187"
+   "sha256": "c4abe47f41faff7b2e460dcff6c0ad67eca72609a2a1162523472ee9bb9d2a21"
   },
   {
    "name": "schema.mmd",
-   "sha256": "6109119455cd4cf88ebe3123b8b6bdc0fd68293dd0abacd0121092f35d8560d8"
+   "sha256": "1fbf577a062e66a7d3dec780e3f4dfd7c9b9af908f9fe5560be7c9deed6c69cc"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "5ac704a58a23fea7b49f2047622d7769028ae0e5401bbc0023d304757c4eea19"
+   "sha256": "efe2f90a6a1b75700ad3ac53e72c93d7fba4a7bcd46b0455333e030eafb572b4"
   },
   {
    "name": "schema.svg",
-   "sha256": "1ad6b1d40c6357090a223679f18df05090480045d2007d41860537f1865294c9"
+   "sha256": "015984c27ea97aff626b7641f7958f83cee98fd7649e2d074f7c74d592d3701d"
   },
   {
    "name": "schema-world.svg",
@@ -392,6 +443,14 @@
   {
    "name": "schema-replay.svg",
    "sha256": "d3d8a21ae5f99ad1e85d643baf515fc540c6f67c0c74c8fadbd437c59bb0e67f"
+  },
+  {
+   "name": "schema-chat.svg",
+   "sha256": "f62ff94ccec5320b27cfdf5428b0a76d4d8b1cca1774634d4628d0ac0aaa97b6"
+  },
+  {
+   "name": "schema-moderation.svg",
+   "sha256": "404dc5611f9b62be745b5bfe4dbd2cc0f360a887a0a860e6d32ec36501fa26e2"
   }
  ],
  "reference_only": [
@@ -748,6 +807,466 @@
    "op": "nulls",
    "column": "received_ms",
    "value": 68510
+  },
+  {
+   "table": "chat_messages",
+   "op": "nulls",
+   "column": "score",
+   "value": 17383907
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "channel",
+   "arg": "team",
+   "value": 31237189
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "channel",
+   "arg": "all",
+   "value": 19558127
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "channel",
+   "arg": "quick_team",
+   "value": 15037760
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "channel",
+   "arg": "quick_all",
+   "value": 5214927
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "filter",
+   "arg": "none",
+   "value": 69909764
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "filter",
+   "arg": "masked",
+   "value": 949483
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "filter",
+   "arg": "blocked",
+   "value": 188756
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "delivered",
+   "value": 70299948
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "filtered",
+   "value": 160781
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "blocked_muted",
+   "value": 587274
+  },
+  {
+   "table": "chat_messages",
+   "op": "count_eq",
+   "column": "language",
+   "arg": "ru",
+   "value": 53664096
+  },
+  {
+   "table": "chat_messages",
+   "op": "sum",
+   "column": "score",
+   "scale": 0,
+   "value": "3696512516"
+  },
+  {
+   "table": "chat_messages",
+   "op": "min",
+   "column": "at",
+   "scale": 0,
+   "value": "1759276955"
+  },
+  {
+   "table": "chat_messages",
+   "op": "max",
+   "column": "at",
+   "scale": 0,
+   "value": "1819756794"
+  },
+  {
+   "table": "clan_messages",
+   "op": "nulls",
+   "column": "score",
+   "value": 1629725
+  },
+  {
+   "table": "clan_messages",
+   "op": "count_eq",
+   "column": "filter",
+   "arg": "none",
+   "value": 5564658
+  },
+  {
+   "table": "clan_messages",
+   "op": "count_eq",
+   "column": "filter",
+   "arg": "masked",
+   "value": 9060
+  },
+  {
+   "table": "clan_messages",
+   "op": "count_eq",
+   "column": "filter",
+   "arg": "blocked",
+   "value": 2811
+  },
+  {
+   "table": "clan_messages",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "delivered",
+   "value": 5517322
+  },
+  {
+   "table": "clan_messages",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "filtered",
+   "value": 2513
+  },
+  {
+   "table": "clan_messages",
+   "op": "count_eq",
+   "column": "status",
+   "arg": "blocked_muted",
+   "value": 56694
+  },
+  {
+   "table": "clan_messages",
+   "op": "count_eq",
+   "column": "language",
+   "arg": "ru",
+   "value": 3946804
+  },
+  {
+   "table": "clan_messages",
+   "op": "sum",
+   "column": "score",
+   "scale": 0,
+   "value": "163529428"
+  },
+  {
+   "table": "clan_messages",
+   "op": "distinct",
+   "column": "clan_id",
+   "value": 28877
+  },
+  {
+   "table": "moderators",
+   "op": "nulls",
+   "column": "left_on",
+   "value": 38
+  },
+  {
+   "table": "moderation_cases",
+   "op": "nulls",
+   "column": "closed_at",
+   "value": 11036
+  },
+  {
+   "table": "moderation_cases",
+   "op": "nulls",
+   "column": "outcome",
+   "value": 11036
+  },
+  {
+   "table": "moderation_cases",
+   "op": "nulls",
+   "column": "decided_by",
+   "value": 11036
+  },
+  {
+   "table": "moderation_cases",
+   "op": "nulls",
+   "column": "moderator_id",
+   "value": 1077330
+  },
+  {
+   "table": "moderation_cases",
+   "op": "nulls",
+   "column": "sanction_id",
+   "value": 1038374
+  },
+  {
+   "table": "moderation_cases",
+   "op": "nulls",
+   "column": "appeal_of",
+   "value": 1232759
+  },
+  {
+   "table": "moderation_cases",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "reports",
+   "value": 1073428
+  },
+  {
+   "table": "moderation_cases",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "proactive",
+   "value": 155471
+  },
+  {
+   "table": "moderation_cases",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "appeal",
+   "value": 873
+  },
+  {
+   "table": "moderation_cases",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "anticheat",
+   "value": 3453
+  },
+  {
+   "table": "moderation_cases",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "payments",
+   "value": 407
+  },
+  {
+   "table": "moderation_cases",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "actioned",
+   "value": 194385
+  },
+  {
+   "table": "moderation_cases",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "expired",
+   "value": 871909
+  },
+  {
+   "table": "moderation_cases",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "dismissed",
+   "value": 37866
+  },
+  {
+   "table": "moderation_cases",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "content_removed",
+   "value": 117563
+  },
+  {
+   "table": "moderation_cases",
+   "op": "count_eq",
+   "column": "outcome",
+   "arg": "overturned",
+   "value": 873
+  },
+  {
+   "table": "moderation_cases",
+   "op": "sum",
+   "column": "reports",
+   "scale": 0,
+   "value": "1729595"
+  },
+  {
+   "table": "case_reports",
+   "op": "count_eq",
+   "column": "counted",
+   "arg": "t",
+   "value": 599375
+  },
+  {
+   "table": "moderation_actions",
+   "op": "nulls",
+   "column": "moderator_id",
+   "value": 4220921
+  },
+  {
+   "table": "moderation_actions",
+   "op": "nulls",
+   "column": "report_id",
+   "value": 2815346
+  },
+  {
+   "table": "moderation_actions",
+   "op": "nulls",
+   "column": "sanction_id",
+   "value": 4348810
+  },
+  {
+   "table": "moderation_actions",
+   "op": "nulls",
+   "column": "verdict",
+   "value": 4535273
+  },
+  {
+   "table": "moderation_actions",
+   "op": "nulls",
+   "column": "note",
+   "value": 1729595
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "opened",
+   "value": 1233632
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "report",
+   "value": 1729595
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "threshold",
+   "value": 190527
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "sanction",
+   "value": 194385
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "assigned",
+   "value": 156304
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "reviewed",
+   "value": 873
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "content_removed",
+   "value": 117563
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "dismissed",
+   "value": 37866
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "expired",
+   "value": 871909
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "appeal",
+   "value": 873
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "overturned",
+   "value": 1746
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "action",
+   "arg": "spot_check",
+   "value": 9668
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "verdict",
+   "arg": "correct",
+   "value": 8396
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "verdict",
+   "arg": "false_positive",
+   "value": 654
+  },
+  {
+   "table": "moderation_actions",
+   "op": "count_eq",
+   "column": "verdict",
+   "arg": "too_lenient",
+   "value": 618
+  },
+  {
+   "table": "moderation_actions",
+   "op": "distinct",
+   "column": "moderator_id",
+   "value": 48
+  },
+  {
+   "table": "receipt_checks",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "valid",
+   "value": 108267
+  },
+  {
+   "table": "receipt_checks",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "already_consumed",
+   "value": 7521
+  },
+  {
+   "table": "receipt_checks",
+   "op": "count_eq",
+   "column": "result",
+   "arg": "invalid",
+   "value": 2271
   }
  ]
 }

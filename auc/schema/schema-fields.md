@@ -598,3 +598,83 @@
 | `delivered_at` | moment | да | Доставлено | генератор |
 | `attempts` | smallint |  | Попыток отправки | генератор |
 | `status` | text |  | На «сейчас»: доставлено, ошибка, подавлено (тихие часы push 23:00–08:00 по местному, отписка), в очереди: `delivered`, `failed`, `suppressed`, `pending` | генератор |
+
+### История и интеграция: аудит клиентов, история хранилища, outbox торгов
+
+#### `revinfo` — Ревизии аудита в духе Envers (REVINFO): одна транзакция — одна ревизия; номер — по моменту
+
+Ключ — `rev`; строки упорядочены по `rev`.
+
+| поле | тип | NULL | что | откуда |
+|---|---|---|---|---|
+| `rev` | int |  | Ревизия (REV): 1, 2, … по моменту | генератор |
+| `revtstmp` | bigint |  | Момент ревизии (REVTSTMP) — миллисекунды Unix, UTC (не секунды!) | генератор |
+| `staff_id` | int → `staff` | да | Сотрудник, если правка из CRM; NULL — сайт клиента или пакетная задача | генератор |
+| `source` | text |  | Откуда правка: web — сайт и приложение клиента, crm — сотрудник, batch — пакетная задача (автоматическая проверка, блокировка за неуплату): `web`, `crm`, `batch` | генератор |
+
+#### `clients_aud` — Аудит клиентов (CLIENTS_AUD, стратегия «с концом»): состояние клиента после каждой ревизии, кроме почты (@NotAudited); последняя ревизия клиента = строка clients
+
+Ключ — `id, rev`; строки упорядочены по `id, rev`.
+
+| поле | тип | NULL | что | откуда |
+|---|---|---|---|---|
+| `id` | int → `clients` |  | Клиент | генератор |
+| `rev` | int → `revinfo` |  | Ревизия | генератор |
+| `revtype` | smallint |  | REVTYPE: 0 — вставка, 1 — изменение, 2 — удаление (удалений клиентов нет) | генератор |
+| `revend` | int → `revinfo` | да | REVEND — ревизия, сменившая эту строку; NULL — действует на «сейчас» | генератор |
+| `kind` | text |  | Человек или организация: `person`, `company` | генератор |
+| `first_name` | text | да | Имя (у людей) | генератор |
+| `patronymic` | text | да | Отчество (у людей, не у всех) | генератор |
+| `last_name` | text | да | Фамилия (у людей) | генератор |
+| `company_name` | text | да | Название (у организаций) | генератор |
+| `gender` | text | да | Пол (у людей): `m`, `f` | генератор |
+| `birth_year` | smallint | да | Год рождения (у людей) | генератор |
+| `city_id` | int → `cities` |  | Город на эту ревизию | генератор |
+| `language` | text |  | Язык общения на эту ревизию: `ru`, `en` | генератор |
+| `is_dealer` | bool |  | Дилерский договор на эту ревизию | генератор |
+| `registered_at` | moment |  | Зарегистрирован | генератор |
+| `verified_at` | moment | да | Документ и карта проверены (на эту ревизию) | генератор |
+| `enhanced_verified_at` | moment | да | Расширенная проверка (на эту ревизию) | генератор |
+| `marketing_consent` | bool |  | Согласие на рассылки на эту ревизию | генератор |
+| `blocked_at` | moment | да | Заблокирован (на эту ревизию) | генератор |
+| `block_reason` | text | да | Причина блокировки: `non_payment`, `shill_suspected`, `own_request` | генератор |
+
+#### `client_history_dwh` — История клиентов в хранилище (SCD2 по ночным выгрузкам) — НАРОЧНО «грязная»: наложения, две текущих версии, версии нулевой длины, сбой выгрузки; даты — по Москве; чистая история восстанавливается по clients_aud
+
+Ключ — `client_sk`; строки упорядочены по `client_sk`.
+
+| поле | тип | NULL | что | откуда |
+|---|---|---|---|---|
+| `client_sk` | int |  | Суррогатный ключ версии (по порядку загрузки) | генератор |
+| `client_id` | int → `clients` |  | Клиент | генератор |
+| `city_id` | int → `cities` |  | Город | генератор |
+| `language` | text |  | Язык общения: `ru`, `en` | генератор |
+| `is_dealer` | bool |  | Дилер | генератор |
+| `verification` | text |  | Уровень проверки: none — нет, basic — документ и карта, enhanced — расширенная: `none`, `basic`, `enhanced` | генератор |
+| `marketing_consent` | bool |  | Согласие на рассылки | генератор |
+| `is_blocked` | bool |  | Заблокирован | генератор |
+| `block_reason` | text | да | Причина блокировки: `non_payment`, `shill_suspected`, `own_request` | генератор |
+| `valid_from` | date |  | Действует с (дата по Москве, включительно) | генератор |
+| `valid_to` | date | да | Действует по (дата по Москве, исключая); NULL — текущая | генератор |
+| `is_current` | bool |  | Текущая версия (valid_to пусто) | генератор |
+| `load_batch` | int |  | Ночная выгрузка, вставившая строку: 1 — первая загрузка истории, дальше — номер ночи | генератор |
+| `loaded_at` | moment |  | Момент выгрузки | генератор |
+
+#### `outbox_events` — Outbox торгов за 30 суток до «сейчас» — записи темы Kafka после Debezium Outbox Event Router: лоты, ставки, счета, платежи; повторная доставка — тот же id
+
+Ключ — `topic, kafka_partition, kafka_offset`; строки упорядочены по `topic, kafka_partition, kafka_offset`.
+
+| поле | тип | NULL | что | откуда |
+|---|---|---|---|---|
+| `topic` | text |  | Тема: outbox.event.<aggregatetype> | генератор |
+| `kafka_partition` | smallint |  | Раздел — по хешу aggregateid: события агрегата — в одном разделе | генератор |
+| `kafka_offset` | bigint |  | Смещение в разделе (тема хранится ограниченно — не с нуля) | генератор |
+| `id` | text |  | Идентификатор события (UUID): по нему потребитель отсеивает повторы | генератор |
+| `aggregatetype` | text |  | Вид агрегата: `lot`, `bid`, `invoice`, `payment` | генератор |
+| `aggregateid` | text |  | Ключ агрегата — id лота, ставки, счёта, платежа (строкой, как в outbox) | генератор |
+| `type` | text |  | Событие: `LotPublished`, `LotOpened`, `LotReserveMet`, `LotExtended`, `LotExtensionCapped`, `LotFairWarning`, `LotSold`, `LotBoughtIn`, `LotWithdrawn`, `LotSoldAfterSale`, `BidPlaced`, `BidRejected`, `InvoiceIssued`, `InvoicePaid`, `InvoiceCancelled`, `PaymentReceived`, `PaymentFailed`, `DepositReceived`, `DepositApplied`, `DepositRefunded`, `DepositForfeited`, `RefundIssued`, `PayoutSent` | генератор |
+| `payload` | json |  | Тело события (JSON, camelCase): поля строки агрегата на момент события | генератор |
+| `created_at` | moment |  | Запись в outbox — момент события, секунды | генератор |
+| `created_ms` | smallint |  | Миллисекунды (0–999) | генератор |
+| `delivered_at` | moment |  | Запись в тему, секунды | генератор |
+| `delivered_ms` | smallint |  | Миллисекунды (0–999) | генератор |

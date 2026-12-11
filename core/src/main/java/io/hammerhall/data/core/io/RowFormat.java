@@ -101,7 +101,23 @@ public final class RowFormat {
                 else if (v instanceof Instant i) sb.append(i.getEpochSecond());
                 else throw bad(t, c, v);
             }
+            case JSON -> sb.append(json(t, c, v));
         }
+    }
+
+    /**
+     * Значение поля JSON — компактной записью ({@link Json#compact}): объект или массив пишется, готовый текст
+     * ({@code String}) проверяется — разбор и запись обратно дают те же символы ({@link Json#canonical}). В записи нет
+     * TAB, перевода строки и обратной косой — {@code COPY … FORMAT text} читает поле как есть.
+     */
+    public static String json(Table t, Column c, Object v) {
+        try {
+            if (v instanceof String s) return Json.canonical(s);
+            if (v instanceof java.util.Map<?, ?> || v instanceof List<?>) return Json.compact(v);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(t + "." + c.name() + ": " + e.getMessage(), e);
+        }
+        throw bad(t, c, v);
     }
 
     private static IllegalArgumentException bad(Table t, Column c, Object v) {

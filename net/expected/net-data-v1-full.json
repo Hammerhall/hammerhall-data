@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "net-data-v1",
-  "generator": "net-gen 0.1.0",
+  "generator": "net-gen 0.2.0",
   "seed": 20261205,
   "profile": "full",
   "scale": "1.0",
@@ -21,7 +21,8 @@
    "video",
    "telemetry",
    "logs",
-   "response"
+   "response",
+   "raw"
   ],
   "inputs": [
    {
@@ -393,6 +394,13 @@
    "rows": 471,
    "sha256_tsv": "baf239bdbf2f8f6626146ee1dc23a8b6cbd8c77f4e6a3fec5e81c0db3e0e7798",
    "sha256_gz_reference": "10a0d83227dfe00dd6f8f6ed5b16314c337a9c436248e19ca322d2357ed2dd95"
+  },
+  {
+   "name": "alert_webhooks.tsv.gz",
+   "table": "alert_webhooks",
+   "rows": 110604,
+   "sha256_tsv": "772f90fc28d1492c8fadad088f4bd881bc5e033b55fc6edaaa2098a58775408f",
+   "sha256_gz_reference": "4ffba8d7cbadff962a3edfd5bf92163c80d56e5b44f742ce97682a804702416e"
   }
  ],
  "texts": [
@@ -402,23 +410,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "4053d46576b66fc5f143944888c08cdc3de111f4998e6c99d388e110a6010db3"
+   "sha256": "8dae0990a28d1b12a311060515b3fedc4138dc1dd9fab29cdbd8298c1b808ea4"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "47f8c344afbab21da50ab604d64574e72f1d5004e5824e8644e762f42b61ab4e"
+   "sha256": "79922758e9f52b8e5afcc6a2cc5b543406757ead87a9a642e9fb66add867938e"
   },
   {
    "name": "schema.mmd",
-   "sha256": "46ec8063b81ffd1f27bf9e4dbc60d8470c727e336080818497bf379e79021663"
+   "sha256": "023a88829ac8e8e6eb819f6aca5b9be6dde2d0cf16171550b23e5d09ebe9e65c"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "b1b96abdae368232c37818009e48fd19ca4a2ab4079fb51be1efc3e2b98fa9ca"
+   "sha256": "0cf2c2b1d32b97618f8294d2e876ad0425ee54700d38ce9660cb42724a35a1df"
   },
   {
    "name": "schema.svg",
-   "sha256": "07cddf4cf310cd2fe6d5ba8533b451efb3d8303a716741149e1feb7ba5ddab58"
+   "sha256": "f3ee74e84b1370b5a72c37d28f5f3372e75279ab8241271ea378ed34dceb7127"
   },
   {
    "name": "schema-world.svg",
@@ -443,6 +451,10 @@
   {
    "name": "schema-response.svg",
    "sha256": "53274495de3da7e98a78419db5a2473281d01da709ec94beffe951cb808664e6"
+  },
+  {
+   "name": "schema-changes.svg",
+   "sha256": "b1f4513c6f79c493391b53808e6ac8eca9cf27a4cf5db0e6172080fef2469db6"
   }
  ],
  "reference_only": [
@@ -989,6 +1001,48 @@
    "op": "nulls",
    "column": "done_on",
    "value": 152
+  },
+  {
+   "table": "alert_webhooks",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "firing",
+   "value": 45300
+  },
+  {
+   "table": "alert_webhooks",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "repeat",
+   "value": 20004
+  },
+  {
+   "table": "alert_webhooks",
+   "op": "count_eq",
+   "column": "kind",
+   "arg": "resolved",
+   "value": 45300
+  },
+  {
+   "table": "alert_webhooks",
+   "op": "count_eq",
+   "column": "replica",
+   "arg": "am-1",
+   "value": 321
+  },
+  {
+   "table": "alert_webhooks",
+   "op": "min",
+   "column": "sent_at",
+   "scale": 0,
+   "value": "1759277040"
+  },
+  {
+   "table": "alert_webhooks",
+   "op": "max",
+   "column": "sent_at",
+   "scale": 0,
+   "value": "1819754220"
   }
  ]
 }

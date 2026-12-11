@@ -298,6 +298,7 @@ public final class MovSchema {
                 .pk("movie_id", "place_id"));
         SiteSchema.addTo(s);
         io.hammerhall.data.mov.player.PlayerSchema.addTo(s);
+        io.hammerhall.data.mov.cdc.CdcSchema.addTo(s);
         return s;
     }
 }

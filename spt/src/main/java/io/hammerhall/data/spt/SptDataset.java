@@ -8,6 +8,7 @@ import io.hammerhall.data.core.gen.Release;
 import io.hammerhall.data.core.schema.Schema;
 import io.hammerhall.data.core.time.Period;
 import io.hammerhall.data.spt.league.LeagueModules;
+import io.hammerhall.data.spt.raw.FeedPayloadsModule;
 import io.hammerhall.data.spt.stadium.StadiumModule;
 import io.hammerhall.data.spt.tv.TvModule;
 
@@ -19,7 +20,7 @@ import java.util.Map;
 /** Набор {@code spt-data-v1}: футбольная лига «Девять миров». */
 public final class SptDataset implements Dataset {
     public static final String CODE = "spt";
-    public static final String GENERATOR_VERSION = "spt-gen 0.1.0";
+    public static final String GENERATOR_VERSION = "spt-gen 0.2.0";
     public static final long DEFAULT_SEED = 20261206L;
     static final Period PERIOD = Period.common(Period.MOSCOW);
 
@@ -61,7 +62,8 @@ public final class SptDataset implements Dataset {
     @Override
     public List<Module> modules() {
         return List.of(new LeagueModules.LeagueModule(), new LeagueModules.PlayersModule(), new LeagueModules.MatchesModule(),
-                new LeagueModules.EventsModule(), new LeagueModules.AwardsModule(), new StadiumModule(), new TvModule());
+                new LeagueModules.EventsModule(), new LeagueModules.AwardsModule(), new StadiumModule(), new TvModule(),
+                new FeedPayloadsModule());
     }
 
     @Override

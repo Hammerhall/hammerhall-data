@@ -1,5 +1,7 @@
 package io.hammerhall.data.bnk;
 
+import io.hammerhall.data.bnk.changes.RawModule;
+import io.hammerhall.data.bnk.changes.ScdModule;
 import io.hammerhall.data.bnk.life.LifeModule;
 import io.hammerhall.data.bnk.people.PeopleModule;
 import io.hammerhall.data.bnk.world.WorldModule;
@@ -17,7 +19,7 @@ import java.util.Map;
 /** Набор {@code bnk-data-v1}: банки «Драупнир» и тринадцать иностранных. */
 public final class BankDataset implements Dataset {
     public static final String CODE = "bnk";
-    public static final String GENERATOR_VERSION = "bnk-gen 0.3.0";
+    public static final String GENERATOR_VERSION = "bnk-gen 0.4.0";
     public static final long DEFAULT_SEED = 20261205L;
     static final Period PERIOD = Period.common(Period.MOSCOW);
 
@@ -58,7 +60,8 @@ public final class BankDataset implements Dataset {
 
     @Override
     public List<Module> modules() {
-        return List.of(new WorldModule(), new PeopleModule(), new LifeModule(LifeModule.defaultBehaviors()));
+        return List.of(new WorldModule(), new PeopleModule(), new LifeModule(LifeModule.defaultBehaviors()), new ScdModule(),
+                new RawModule());
     }
 
     @Override

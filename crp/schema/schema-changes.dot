@@ -1,0 +1,18 @@
+// crp-data-v1 — группа «Ответы узлов сети»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh crp.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_changes" {
+    label=<<B>Ответы узлов сети</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "chain_payloads" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>chain_payloads</B><BR/>Ответы узлов</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="deposit_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>deposit_id</TD></TR><TR><TD ALIGN="LEFT" PORT="withdrawal_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>withdrawal_id</TD></TR><TR><TD ALIGN="LEFT" PORT="chain"><FONT FACE="DejaVu Sans Mono">∗ </FONT>chain</TD></TR><TR><TD ALIGN="LEFT" PORT="txid"><FONT FACE="DejaVu Sans Mono">∗ </FONT>txid</TD></TR><TR><TD ALIGN="LEFT" PORT="method"><FONT FACE="DejaVu Sans Mono">∗ </FONT>method</TD></TR><TR><TD ALIGN="LEFT" PORT="called_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>called_at</TD></TR><TR><TD ALIGN="LEFT" PORT="called_ms"><FONT FACE="DejaVu Sans Mono">∗ </FONT>called_ms</TD></TR><TR><TD ALIGN="LEFT" PORT="latency_ms"><FONT FACE="DejaVu Sans Mono">∗ </FONT>latency_ms</TD></TR><TR><TD ALIGN="LEFT" PORT="confirmations"><FONT FACE="DejaVu Sans Mono">∗ </FONT>confirmations</TD></TR><TR><TD ALIGN="LEFT" PORT="block_height"><FONT FACE="DejaVu Sans Mono">○ </FONT>block_height</TD></TR><TR><TD ALIGN="LEFT" PORT="block_hash"><FONT FACE="DejaVu Sans Mono">○ </FONT>block_hash</TD></TR><TR><TD ALIGN="LEFT" PORT="request"><FONT FACE="DejaVu Sans Mono">∗ </FONT>request</TD></TR><TR><TD ALIGN="LEFT" PORT="response"><FONT FACE="DejaVu Sans Mono">∗ </FONT>response</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "chains" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">chains<BR/>Сети</FONT></TD></TR></TABLE>>];
+  "deposits" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">deposits<BR/>Депозиты</FONT></TD></TR></TABLE>>];
+  "withdrawals" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">withdrawals<BR/>Выводы</FONT></TD></TR></TABLE>>];
+  "deposits" -> "chain_payloads":"deposit_id" [style=dashed];
+  "withdrawals" -> "chain_payloads":"withdrawal_id" [style=dashed];
+  "chains" -> "chain_payloads":"chain";
+}

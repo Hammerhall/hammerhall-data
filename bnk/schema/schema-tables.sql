@@ -2,6 +2,7 @@
 -- Порядок развёртывания: schema-tables.sql → загрузка TSV (COPY) → schema-constraints.sql.
 -- Моменты — timestamptz; в TSV они — секунды Unix (UTC): загрузчик переводит to_timestamp(...).
 -- Деньги — numeric(14,2), рубли; пустое поле TSV — NULL.
+-- Сырые нагрузки — jsonb; в TSV они — компактный JSON одной строкой (без пробелов и обратной косой).
 
 -- ======================================================================
 -- Банки и справочники
@@ -458,3 +459,50 @@ COMMENT ON COLUMN fraud_checks.rule IS 'Признак: cb_base, new_recipient_a
 COMMENT ON COLUMN fraud_checks.decision IS 'suspend — держать два дня, refuse — отказ: suspend, refuse';
 COMMENT ON COLUMN fraud_checks.decided_at IS 'Решение (в TSV — секунды Unix, UTC)';
 COMMENT ON COLUMN fraud_checks.outcome IS 'released — исполнен после проверки, cancelled — отменён клиентом, refused — отказ: released, cancelled, refused';
+
+-- ======================================================================
+-- История сегментов и ответы антифрода
+
+CREATE TABLE client_segments (
+    segment_sk  bigint NOT NULL,
+    client_id   bigint NOT NULL,
+    version     smallint NOT NULL,
+    segment     text NOT NULL,
+    avg_balance numeric(14,2),
+    currency    text NOT NULL,
+    valid_from  date NOT NULL,
+    valid_to    date,
+    is_current  boolean NOT NULL
+);
+COMMENT ON TABLE client_segments IS 'История сегмента клиента (SCD2): сегмент на 1-е число месяца по среднему дневному остатку прошлого месяца в валюте банка; версия — сутки [valid_from, valid_to)';
+COMMENT ON COLUMN client_segments.segment_sk IS 'Суррогатный ключ версии: по началу действия, затем по клиенту';
+COMMENT ON COLUMN client_segments.client_id IS 'Клиент';
+COMMENT ON COLUMN client_segments.version IS 'Номер версии клиента: 1, 2, …';
+COMMENT ON COLUMN client_segments.segment IS 'Сегмент — по среднему остатку и порогам валюты банка (README): mass, affluent, premium, private';
+COMMENT ON COLUMN client_segments.avg_balance IS 'Средний дневной остаток прошлого месяца, по которому назначен сегмент, в валюте банка: остатки на конец суток по Москве текущих, накопительных, вкладных и валютных счетов (кредиты — нет), валютные — по курсу дня; NULL — версия 1 нового клиента (mass до первого пересчёта)';
+COMMENT ON COLUMN client_segments.currency IS 'Валюта банка (banks.currency) — валюта остатка и порогов';
+COMMENT ON COLUMN client_segments.valid_from IS 'Действует с (включительно): у версии 1 — день, когда стал клиентом (joined_on), дальше — 1-е число месяца';
+COMMENT ON COLUMN client_segments.valid_to IS 'Действует до (не включая); NULL — версия на «сейчас»';
+COMMENT ON COLUMN client_segments.is_current IS 'Версия на «сейчас»: valid_to пусто';
+
+CREATE TABLE fraud_payloads (
+    fraud_check_id bigint NOT NULL,
+    transfer_id    bigint NOT NULL,
+    request_id     text NOT NULL,
+    requested_at   timestamptz NOT NULL,
+    requested_ms   smallint NOT NULL,
+    latency_ms     integer NOT NULL,
+    score          smallint NOT NULL,
+    request        jsonb NOT NULL,
+    response       jsonb NOT NULL
+);
+COMMENT ON TABLE fraud_payloads IS 'Запрос к антифроду и его ответ — как ушли и пришли (JSON): 1 : 1 с fraud_checks; признаки перевода, сработавшие правила, оценка';
+COMMENT ON COLUMN fraud_payloads.fraud_check_id IS 'Проверка (fraud_checks.id)';
+COMMENT ON COLUMN fraud_payloads.transfer_id IS 'Перевод (fraud_checks.transfer_id)';
+COMMENT ON COLUMN fraud_payloads.request_id IS 'Номер запроса (request_id в обоих телах)';
+COMMENT ON COLUMN fraud_payloads.requested_at IS 'Запрос — в момент запроса перевода (transfers.created_at = fraud_checks.decided_at) (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN fraud_payloads.requested_ms IS 'Миллисекунды запроса (0–999)';
+COMMENT ON COLUMN fraud_payloads.latency_ms IS 'Время ответа, мс';
+COMMENT ON COLUMN fraud_payloads.score IS 'Оценка риска 0–1000 (score ответа): 900 и выше — отказ, ниже — приостановка';
+COMMENT ON COLUMN fraud_payloads.request IS 'Тело запроса (JSON): перевод, получатель, клиент, счёт, признаки';
+COMMENT ON COLUMN fraud_payloads.response IS 'Тело ответа (JSON): решение, оценка, сработавшее правило, сигналы, срок удержания';

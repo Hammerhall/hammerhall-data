@@ -15,7 +15,7 @@ import static io.hammerhall.data.core.schema.ColType.MONEY;
 import static io.hammerhall.data.core.schema.ColType.SMALLINT;
 import static io.hammerhall.data.core.schema.ColType.TEXT;
 
-/** Схема выпуска {@code crp-data-v1}: 27 таблиц в шести группах. */
+/** Схема выпуска {@code crp-data-v1}: 28 таблиц в семи группах. */
 public final class CrpSchema {
     public static final String VERSION = "crp-data-v1";
 
@@ -59,6 +59,7 @@ public final class CrpSchema {
         p2p(s);
         chain(s);
         ledger(s);
+        io.hammerhall.data.crp.changes.ChangesTables.define(s);
         return s;
     }
 

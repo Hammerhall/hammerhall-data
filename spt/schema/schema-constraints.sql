@@ -38,6 +38,7 @@ ALTER TABLE tickets ADD CONSTRAINT tickets_pkey PRIMARY KEY (id);
 ALTER TABLE entries ADD CONSTRAINT entries_pkey PRIMARY KEY (id);
 ALTER TABLE broadcasts ADD CONSTRAINT broadcasts_pkey PRIMARY KEY (id);
 ALTER TABLE broadcast_views ADD CONSTRAINT broadcast_views_pkey PRIMARY KEY (id);
+ALTER TABLE feed_payloads ADD CONSTRAINT feed_payloads_pkey PRIMARY KEY (feed_message_id);
 
 -- уникальность
 ALTER TABLE competitions ADD CONSTRAINT competitions_code_key UNIQUE (code);
@@ -96,6 +97,7 @@ ALTER TABLE tickets ADD CONSTRAINT tickets_status_check CHECK (status IN ('valid
 ALTER TABLE entries ADD CONSTRAINT entries_result_check CHECK (result IN ('ok', 'duplicate', 'wrong_match', 'invalid', 'passback'));
 ALTER TABLE broadcast_views ADD CONSTRAINT broadcast_views_mode_check CHECK (mode IN ('live', 'replay'));
 ALTER TABLE broadcast_views ADD CONSTRAINT broadcast_views_quality_check CHECK (quality IN ('SD', 'HD', 'FHD', 'UHD'));
+ALTER TABLE feed_payloads ADD CONSTRAINT feed_payloads_provider_check CHECK (provider IN ('runa', 'skald'));
 
 -- внешние ключи
 ALTER TABLE seasons ADD CONSTRAINT seasons_competition_id_fkey FOREIGN KEY (competition_id) REFERENCES competitions (id);
@@ -174,6 +176,8 @@ ALTER TABLE entries ADD CONSTRAINT entries_season_ticket_id_fkey FOREIGN KEY (se
 ALTER TABLE entries ADD CONSTRAINT entries_fan_id_fkey FOREIGN KEY (fan_id) REFERENCES fans (id);
 ALTER TABLE broadcasts ADD CONSTRAINT broadcasts_match_id_fkey FOREIGN KEY (match_id) REFERENCES matches (id);
 ALTER TABLE broadcast_views ADD CONSTRAINT broadcast_views_broadcast_id_fkey FOREIGN KEY (broadcast_id) REFERENCES broadcasts (id);
+ALTER TABLE feed_payloads ADD CONSTRAINT feed_payloads_feed_message_id_fkey FOREIGN KEY (feed_message_id) REFERENCES feed_messages (id);
+ALTER TABLE feed_payloads ADD CONSTRAINT feed_payloads_match_id_fkey FOREIGN KEY (match_id) REFERENCES matches (id);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX clubs_stadium_id_idx ON clubs (stadium_id);
@@ -242,3 +246,4 @@ CREATE INDEX entries_season_ticket_id_idx ON entries (season_ticket_id);
 CREATE INDEX entries_fan_id_idx ON entries (fan_id);
 CREATE INDEX broadcast_views_broadcast_id_idx ON broadcast_views (broadcast_id);
 CREATE INDEX broadcast_views_user_id_idx ON broadcast_views (user_id);
+CREATE INDEX feed_payloads_match_id_idx ON feed_payloads (match_id);

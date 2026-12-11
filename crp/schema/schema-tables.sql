@@ -2,6 +2,7 @@
 -- Порядок развёртывания: schema-tables.sql → загрузка TSV (COPY) → schema-constraints.sql.
 -- Моменты — timestamptz; в TSV они — секунды Unix (UTC): загрузчик переводит to_timestamp(...).
 -- Деньги — numeric(14,2), рубли; пустое поле TSV — NULL.
+-- Сырые нагрузки — jsonb; в TSV они — компактный JSON одной строкой (без пробелов и обратной косой).
 
 -- ======================================================================
 -- Биржа и мир: активы, сети, пары, комиссии, лимиты, индекс
@@ -658,3 +659,38 @@ COMMENT ON COLUMN reserves_daily.deposit_wallets IS 'На депозитных �
 COMMENT ON COLUMN reserves_daily.hot IS 'Горячий кошелёк (у рубля — расчётный счёт)';
 COMMENT ON COLUMN reserves_daily.cold IS 'Холодный кошелёк';
 COMMENT ON COLUMN reserves_daily.in_transit IS 'В пути: отправленные и не подтверждённые';
+
+-- ======================================================================
+-- Ответы узлов сети
+
+CREATE TABLE chain_payloads (
+    id            bigint NOT NULL,
+    deposit_id    bigint,
+    withdrawal_id bigint,
+    chain         text NOT NULL,
+    txid          text NOT NULL,
+    method        text NOT NULL,
+    called_at     timestamptz NOT NULL,
+    called_ms     smallint NOT NULL,
+    latency_ms    integer NOT NULL,
+    confirmations integer NOT NULL,
+    block_height  bigint,
+    block_hash    text,
+    request       jsonb NOT NULL,
+    response      jsonb NOT NULL
+);
+COMMENT ON TABLE chain_payloads IS 'Запросы наблюдателя биржи к своим узлам о транзакциях депозитов и выводов и ответы — как ушли и пришли (JSON): подтверждения, блок, выпавший блок';
+COMMENT ON COLUMN chain_payloads.id IS 'Запрос — по моменту';
+COMMENT ON COLUMN chain_payloads.deposit_id IS 'Депозит — если запрос о нём';
+COMMENT ON COLUMN chain_payloads.withdrawal_id IS 'Вывод — если запрос о нём';
+COMMENT ON COLUMN chain_payloads.chain IS 'Сеть узла';
+COMMENT ON COLUMN chain_payloads.txid IS 'Транзакция (как в deposits.txid, withdrawals.txid) — не настоящая';
+COMMENT ON COLUMN chain_payloads.method IS 'Метод: gettransaction (узел биткоина, JSON-RPC 1.0) или eth_getTransactionReceipt пачкой с eth_blockNumber (узел эфира, JSON-RPC 2.0): gettransaction, eth_getTransactionReceipt';
+COMMENT ON COLUMN chain_payloads.called_at IS 'Запрос отправлен (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN chain_payloads.called_ms IS 'Миллисекунды запроса (0–999)';
+COMMENT ON COLUMN chain_payloads.latency_ms IS 'Время ответа, мс';
+COMMENT ON COLUMN chain_payloads.confirmations IS 'Подтверждений в ответе: у эфира — eth_blockNumber − blockNumber + 1; 0 — транзакция ещё не в блоке';
+COMMENT ON COLUMN chain_payloads.block_height IS 'Высота блока транзакции в ответе; NULL — не в блоке';
+COMMENT ON COLUMN chain_payloads.block_hash IS 'Хеш блока в ответе (у биткоина — blocks.hash, в том числе сироты); NULL — не в блоке';
+COMMENT ON COLUMN chain_payloads.request IS 'Тело запроса (JSON)';
+COMMENT ON COLUMN chain_payloads.response IS 'Тело ответа (JSON)';

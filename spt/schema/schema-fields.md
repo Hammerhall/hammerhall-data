@@ -597,3 +597,16 @@
 | `mode` | text |  | live — прямой эфир, replay — повтор: `live`, `replay` | генератор |
 | `quality` | text |  | Качество: не выше тарифа подписки: `SD`, `HD`, `FHD`, `UHD` | генератор |
 | `ad_breaks` | smallint |  | Рекламных пауз показано | генератор |
+
+### Сырые нагрузки: тела сообщений ленты поставщиков
+
+#### `feed_payloads` — Тела сообщений ленты как пришли (JSON) — 1 : 1 с feed_messages: у «руны» — плоский объект camelCase (минута и добавленное время), у «скальда» — вложенный event, период и часы матча «ММ:СС»; поля тела совпадают с полями строки ленты
+
+Ключ — `feed_message_id`; строки упорядочены по `feed_message_id`.
+
+| поле | тип | NULL | что | откуда |
+|---|---|---|---|---|
+| `feed_message_id` | bigint → `feed_messages` |  | Сообщение ленты (feed_messages.id) | генератор |
+| `provider` | text |  | Поставщик (feed_messages.provider): форма тела: `runa`, `skald` | генератор |
+| `match_id` | int → `matches` |  | Матч (feed_messages.match_id) | генератор |
+| `body` | json |  | Тело сообщения (JSON): runa — eventId, matchId, action, type, minute, addedTime, teamId, playerId, sentAt; skald — feed, msg_type, fixture_id, event {id, category, period, clock, team, player}, sent_ts | генератор |

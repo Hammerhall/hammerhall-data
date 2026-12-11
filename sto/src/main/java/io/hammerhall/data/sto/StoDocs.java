@@ -39,7 +39,8 @@ public final class StoDocs implements Release.Docs {
 
         sb.append("## Формат\n\nTSV, UTF-8, разделитель — табуляция, первая строка — заголовок, NULL — пустое поле, gzip без\n")
                 .append("отметки времени. Моменты — секунды Unix (UTC), даты — `YYYY-MM-DD`, деньги — десятичная строка с двумя\n")
-                .append("знаками (рубли), логические — `t` / `f`. Схема — `schema-tables.sql` (таблицы) и `schema-constraints.sql`\n")
+                .append("знаками (рубли), логические — `t` / `f`; сырые нагрузки (журнал изменений, тела вебхуков) — компактный JSON\n")
+                .append("одной строкой (в Postgres — `jsonb`). Схема — `schema-tables.sql` (таблицы) и `schema-constraints.sql`\n")
                 .append("(ключи, проверки, связи, индексы — после загрузки); ER-диаграмма — `schema.mmd` (Mermaid). Загрузка в\n")
                 .append("Postgres: `psql -v ON_ERROR_STOP=1 -d БАЗА -f schema-tables.sql -f load-postgres.psql -f schema-constraints.sql`\n")
                 .append("из папки выпуска (моменты переводятся `to_timestamp`).\n\n");
@@ -107,6 +108,7 @@ public final class StoDocs implements Release.Docs {
         sb.append(io.hammerhall.data.sto.orders.OrderDocs.section(files));
         sb.append(io.hammerhall.data.sto.search.SearchDocs.section(files));
         sb.append(io.hammerhall.data.sto.feedback.FeedbackDocs.section(files));
+        sb.append(io.hammerhall.data.sto.changes.ChangesDocs.section(files));
 
         sb.append("## Поля\n").append(SchemaExport.fieldsMarkdown(schema));
         sb.append("\n## Происхождение полей\n\n");

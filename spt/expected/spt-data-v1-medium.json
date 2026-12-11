@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "spt-data-v1",
-  "generator": "spt-gen 0.1.0",
+  "generator": "spt-gen 0.2.0",
   "seed": 20261206,
   "profile": "medium",
   "scale": "0.1",
@@ -21,7 +21,8 @@
    "events",
    "awards",
    "stadium",
-   "tv"
+   "tv",
+   "raw"
   ],
   "inputs": [
    {
@@ -373,6 +374,13 @@
    "rows": 134827,
    "sha256_tsv": "e8a2f8f6fb90ccbb0a5adae0c175dd35b2746453445e5d4bf3be78efd4d83b10",
    "sha256_gz_reference": "bc1d6e6545aafa97b5c4e15b7c7c03c9463619320c6fd3a3348f6be73d958412"
+  },
+  {
+   "name": "feed_payloads.tsv.gz",
+   "table": "feed_payloads",
+   "rows": 356408,
+   "sha256_tsv": "dbb912f4d44aa53dabc877a36a372f8d9a2d8b50eca99f1e4827ab666b0b446a",
+   "sha256_gz_reference": "a59a7b838172ec87b6b79b9424b13ceb6df84b079f7162f6066bb474afc1126a"
   }
  ],
  "texts": [
@@ -382,23 +390,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "595aeb6d44759d107e08992da45ea0fa0d637c7dd5927c76eaf9eff96a73abe1"
+   "sha256": "143cb71e674628d33d9b1f3c1eb18fae16d0feb83dfc3e9975794121971dd95b"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "04917ae6cc665d479d7b01b14fb5f35b7950499cfbaad6089347032d5d197d62"
+   "sha256": "0e822088a9e508e2af8dfbef15a5ad3389f390163ab33dc3d822c25d44a5a713"
   },
   {
    "name": "schema.mmd",
-   "sha256": "eba0716587e1f4d9f081d4cf3b658b4b3831dec58b10ea9f98bed3859a561b74"
+   "sha256": "b3ad06aa0fe5841faf5b7232ae7d306cba42971dde3e9d403c869d446269bbb9"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "c0fc5f528036d026ed5a97889b13c85514dae4d1d8dae542c4b5646c6f0a1454"
+   "sha256": "256016dabe9c1868628000a458641f7b2838b382ac630b8e887162aa01951db5"
   },
   {
    "name": "schema.svg",
-   "sha256": "0a8735ec9aee1a25ad50eb07542a8f8632ccc9af32f989476589648a9e0abce3"
+   "sha256": "cea725d44b5df32157647990d9125fa1e85dd52946e986dc6f3bc18a4b674840"
   },
   {
    "name": "schema-league.svg",
@@ -427,6 +435,10 @@
   {
    "name": "schema-tv.svg",
    "sha256": "39ddec870f7fd2e6e4923ec3afd8c84544fb004b8a04186d8705d570eeb310a0"
+  },
+  {
+   "name": "schema-raw.svg",
+   "sha256": "0c544bc12b84cf3e3cc46bcbbc6c52ae7d8476885aafcbafa074ef2a2ac6bb2a"
   }
  ],
  "reference_only": [
@@ -1084,6 +1096,26 @@
    "column": "ad_breaks",
    "scale": 0,
    "value": "138430"
+  },
+  {
+   "table": "feed_payloads",
+   "op": "count_eq",
+   "column": "provider",
+   "arg": "runa",
+   "value": 178308
+  },
+  {
+   "table": "feed_payloads",
+   "op": "count_eq",
+   "column": "provider",
+   "arg": "skald",
+   "value": 178100
+  },
+  {
+   "table": "feed_payloads",
+   "op": "distinct",
+   "column": "match_id",
+   "value": 1308
   }
  ]
 }

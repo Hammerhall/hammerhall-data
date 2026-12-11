@@ -13,11 +13,16 @@ package io.hammerhall.data.core.schema;
  *   <tr><td>BOOL</td><td>{@code Boolean}</td><td>{@code t} / {@code f}</td><td>boolean</td></tr>
  *   <tr><td>DATE</td><td>{@code LocalDate}</td><td>{@code 2026-12-01}</td><td>date</td></tr>
  *   <tr><td>MOMENT</td><td>{@code Long} — секунды Unix, UTC</td><td>{@code 1764536400}</td><td>timestamptz (загрузчик: to_timestamp)</td></tr>
+ *   <tr><td>JSON</td><td>{@code Map} (порядок ключей постоянный) или {@code List} — либо уже записанный компактный JSON
+ *       ({@code String}); правила — {@link io.hammerhall.data.core.io.Json#compact}</td><td>{@code {"id":7,"ok":true}}</td><td>jsonb</td></tr>
  * </table>
  * NULL — {@code null}, в TSV — пустое поле.
+ *
+ * <p>{@code JSON} — только для сырых полезных нагрузок (тела вебхуков, конверты журнала изменений): факты — полями, ключевые
+ * поля нагрузки продублированы столбцами. Поле JSON не бывает ключом, порядком строк, ссылкой, индексом и перечислением.
  */
 public enum ColType {
-    SMALLINT, INT, BIGINT, MONEY, DECIMAL, DOUBLE, TEXT, BOOL, DATE, MOMENT;
+    SMALLINT, INT, BIGINT, MONEY, DECIMAL, DOUBLE, TEXT, BOOL, DATE, MOMENT, JSON;
 
     public boolean integral() {
         return this == SMALLINT || this == INT || this == BIGINT;
@@ -36,6 +41,7 @@ public enum ColType {
             case BOOL -> "boolean";
             case DATE -> "date";
             case MOMENT -> "timestamptz";
+            case JSON -> "jsonb";
         };
     }
 
@@ -52,6 +58,7 @@ public enum ColType {
             case BOOL -> "bool";
             case DATE -> "date";
             case MOMENT -> "moment";
+            case JSON -> "json";
         };
     }
 }

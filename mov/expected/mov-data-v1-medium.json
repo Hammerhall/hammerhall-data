@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "mov-data-v1",
-  "generator": "mov-gen 0.2.0",
+  "generator": "mov-gen 0.3.0",
   "seed": 20261123,
   "profile": "medium",
   "scale": "0.1",
@@ -17,7 +17,8 @@
   "modules": [
    "cinema",
    "site",
-   "player"
+   "player",
+   "cdc"
   ],
   "inputs": [
    {
@@ -576,6 +577,13 @@
    "rows": 14545565,
    "sha256_tsv": "c643b934c286f113939751039fa1898e7160520c479818fad9db018464121e8b",
    "sha256_gz_reference": "43c9e04a5b8bad010d8c5524e750853b55e15d9337f390b806c2eafedf752c18"
+  },
+  {
+   "name": "cdc_events.tsv.gz",
+   "table": "cdc_events",
+   "rows": 174057,
+   "sha256_tsv": "c3ad74a0fec659349ae0b5949dcf030a8dd4cde81b39b9af618fc980fcd425a9",
+   "sha256_gz_reference": "9fdf7c239c32a2064b2f4ada1b362ce1efe2c1f6f380fa64d0c0554f36868eff"
   }
  ],
  "texts": [
@@ -585,23 +593,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "2c336548491b306aeb5db467e959f54b4877f3f6d0c2c7e7565adc6feb380161"
+   "sha256": "81d9fba8a51646406f483433af68e3c48836650ca1f84e6ed762ec4c97ce7a1b"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "87efebe4dffbd410777fd5a2c9fff93610c75f1acaeb6c0cfa511c905173baf3"
+   "sha256": "7aba04cc7c4122555490c96c578d1ad00648fa59ad535a001a77815a5b3b47bf"
   },
   {
    "name": "schema.mmd",
-   "sha256": "f2684205a553d16daf7917c6230f262b0a1c9f99e6cb2cbd9452d1ee8b29e290"
+   "sha256": "6d9f542d045fc037372319e8c56e40a991246a7369557eaac700d59d48fdbe5d"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "bd2584af2ef8872b913619cb2efd87f612b385e2589c5a93fb675a09710c950d"
+   "sha256": "fbf3f943f1aba4b78c46c7170c7be31f85e0a35cdf8c02579bc8808cfc137cfd"
   },
   {
    "name": "schema.svg",
-   "sha256": "9e0a8ecdf8a63efdacc884cdd38ee6ab81a7454e07d6d8c48ddd731eb2fef640"
+   "sha256": "d52efe5b9fee640e473dcd70696e93cd50686925e1fbbd440542822c1a8a1783"
   },
   {
    "name": "schema-cinema.svg",
@@ -646,6 +654,10 @@
   {
    "name": "schema-player.svg",
    "sha256": "267460bd6d30f232e55c2173da4c085b35dbf56192c2e7e79b39114543d6cc76"
+  },
+  {
+   "name": "schema-changes.svg",
+   "sha256": "530b30e1a0a31e2a429c9a96afc275baa1f1ddd6c7a686dd71e06c2b1d100212"
   }
  ],
  "reference_only": [
@@ -1746,6 +1758,123 @@
    "column": "stall_ms",
    "scale": 0,
    "value": "3616371558"
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "op",
+   "value": 338
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "before",
+   "value": 95582
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "after",
+   "value": 676
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "source",
+   "value": 338
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "transaction",
+   "value": 1667
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "lsn",
+   "value": 338
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "tx_id",
+   "value": 338
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "source_at",
+   "value": 338
+  },
+  {
+   "table": "cdc_events",
+   "op": "nulls",
+   "column": "source_ms",
+   "value": 338
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "op",
+   "arg": "c",
+   "value": 93915
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "op",
+   "arg": "u",
+   "value": 78137
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "op",
+   "arg": "d",
+   "value": 338
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "op",
+   "arg": "r",
+   "value": 1329
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "topic",
+   "arg": "svartalfheim.public.subscriptions",
+   "value": 89726
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "topic",
+   "arg": "svartalfheim.public.ratings",
+   "value": 57810
+  },
+  {
+   "table": "cdc_events",
+   "op": "count_eq",
+   "column": "topic",
+   "arg": "svartalfheim.public.collection_items",
+   "value": 26521
+  },
+  {
+   "table": "cdc_events",
+   "op": "max",
+   "column": "lsn",
+   "scale": 0,
+   "value": "95107172222"
+  },
+  {
+   "table": "cdc_events",
+   "op": "max",
+   "column": "tx_id",
+   "scale": 0,
+   "value": "1542356"
   }
  ]
 }

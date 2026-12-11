@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "auc-data-v1",
-  "generator": "auc-gen 0.1.0",
+  "generator": "auc-gen 0.2.0",
   "seed": 20261018,
   "profile": "full",
   "scale": "1.0",
@@ -21,7 +21,10 @@
    "auction",
    "clients",
    "money",
-   "site"
+   "site",
+   "audit",
+   "scd",
+   "outbox"
   ],
   "inputs": [
    {
@@ -261,6 +264,34 @@
    "rows": 19790702,
    "sha256_tsv": "45df34f270551a3b6dbc02e6003798885d74a57cad29461d80d0b3463b3cff52",
    "sha256_gz_reference": "1f29d81d42bb38cb12143310a5e661eebab9cba70c351114346ceb7b362d24fb"
+  },
+  {
+   "name": "revinfo.tsv.gz",
+   "table": "revinfo",
+   "rows": 1575799,
+   "sha256_tsv": "52ec4bbfaca178a2eb0d1ae0f378e9847a5da5578eddd625fd334ed21150ce21",
+   "sha256_gz_reference": "a4d4eb164fd9f4376cf48df2f5ddacaa4df74bd1098119b39f08811e8198640c"
+  },
+  {
+   "name": "clients_aud.tsv.gz",
+   "table": "clients_aud",
+   "rows": 1575799,
+   "sha256_tsv": "4424caefbbb69e0fb04e082f62eb6159d08cd4537b5fd8953a905699c32d3513",
+   "sha256_gz_reference": "38043edd49fc6b16ab9a290ab400e8aeb37974831aa5840621b61241f5c05f32"
+  },
+  {
+   "name": "client_history_dwh.tsv.gz",
+   "table": "client_history_dwh",
+   "rows": 1149121,
+   "sha256_tsv": "cf3a4844fb4c33c078d05ea661e6578d61649c339e1f28ea7c88ae65734839c2",
+   "sha256_gz_reference": "a9c74d26bb513f5f983eb16df56e378f8c725f2a2305c9d6174665a3b89e65bc"
+  },
+  {
+   "name": "outbox_events.tsv.gz",
+   "table": "outbox_events",
+   "rows": 887782,
+   "sha256_tsv": "5efb6681385d2e9e55d989f2b34d43eebadebc2c3e15e02bc4939f3bc2e69c90",
+   "sha256_gz_reference": "09495fd7813f3c4eeeb94b26a865e210610529236eab1d2d56b4bae87d666958"
   }
  ],
  "texts": [
@@ -270,23 +301,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "79b7e5fafe2a8085b3f142172fe0516afe42dad0afc6bbc0f4adc2a7c9e517e6"
+   "sha256": "d42286654ca20b1fd357130fceef0301d1e2da9203d2b4366b316e8e7f5d1b4d"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "0f559dc10ebcfe424a2a9de853072be6a906d0ab57ed0362fbf38c06f3f78332"
+   "sha256": "678c45cb79df13db8bcfa7e73279227b7e010b52841ffbccc88345e9df92f912"
   },
   {
    "name": "schema.mmd",
-   "sha256": "c099f6f92d7c257d4ba3e55e9cef07447e451b1e5b8bf54e519e3f2f951bb0bd"
+   "sha256": "8d108e7be35ca4d49d1d0f92a4ee0d361f9772200f6003d5829be89b4a405bf3"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "f7c3a0e7fe2fe80b9b485d9791c219f79bea6686873e4ffa41164482030c6cb8"
+   "sha256": "e3aa60cfa801c35ef5eb9a050bed4efd799cb87e4a3074dee57a1dd363886843"
   },
   {
    "name": "schema.svg",
-   "sha256": "98d86267cd21412d1956d39c853521b1f1c6227962cfba87cf8293f2b6540808"
+   "sha256": "b9c4158ab7728bbb97fd2dce84c7cd2250619e88fd41b200d5fe24675cee1c45"
   },
   {
    "name": "schema-house.svg",
@@ -311,6 +342,10 @@
   {
    "name": "schema-site.svg",
    "sha256": "18531a8cbb402b752c31ed7a8fc24d0406a507274022510a2f07e3bc6a8543fd"
+  },
+  {
+   "name": "schema-history.svg",
+   "sha256": "d111d929ad2d2ee2bcd5281862573bd35b93b27e8c6a4928521bf8a1496e66c4"
   }
  ],
  "reference_only": [
@@ -2413,6 +2448,193 @@
    "column": "attempts",
    "scale": 0,
    "value": "18908261"
+  },
+  {
+   "table": "revinfo",
+   "op": "nulls",
+   "column": "staff_id",
+   "value": 1161297
+  },
+  {
+   "table": "revinfo",
+   "op": "count_eq",
+   "column": "source",
+   "arg": "web",
+   "value": 777753
+  },
+  {
+   "table": "revinfo",
+   "op": "count_eq",
+   "column": "source",
+   "arg": "crm",
+   "value": 414502
+  },
+  {
+   "table": "revinfo",
+   "op": "count_eq",
+   "column": "source",
+   "arg": "batch",
+   "value": 383544
+  },
+  {
+   "table": "revinfo",
+   "op": "max",
+   "column": "revtstmp",
+   "scale": 0,
+   "value": "1819756202347"
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "revend",
+   "value": 728948
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "first_name",
+   "value": 99778
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "patronymic",
+   "value": 394596
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "last_name",
+   "value": 99778
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "company_name",
+   "value": 1476021
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "gender",
+   "value": 99778
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "birth_year",
+   "value": 99778
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "verified_at",
+   "value": 748910
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "enhanced_verified_at",
+   "value": 1572699
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "blocked_at",
+   "value": 1544811
+  },
+  {
+   "table": "clients_aud",
+   "op": "nulls",
+   "column": "block_reason",
+   "value": 1544811
+  },
+  {
+   "table": "clients_aud",
+   "op": "count_eq",
+   "column": "revtype",
+   "arg": "0",
+   "value": 728948
+  },
+  {
+   "table": "clients_aud",
+   "op": "count_eq",
+   "column": "revtype",
+   "arg": "1",
+   "value": 846851
+  },
+  {
+   "table": "client_history_dwh",
+   "op": "nulls",
+   "column": "block_reason",
+   "value": 1118133
+  },
+  {
+   "table": "client_history_dwh",
+   "op": "nulls",
+   "column": "valid_to",
+   "value": 731163
+  },
+  {
+   "table": "client_history_dwh",
+   "op": "count_eq",
+   "column": "is_current",
+   "arg": "t",
+   "value": 731163
+  },
+  {
+   "table": "client_history_dwh",
+   "op": "count_eq",
+   "column": "verification",
+   "arg": "enhanced",
+   "value": 3100
+  },
+  {
+   "table": "client_history_dwh",
+   "op": "distinct",
+   "column": "client_id",
+   "value": 728940
+  },
+  {
+   "table": "client_history_dwh",
+   "op": "max",
+   "column": "load_batch",
+   "scale": 0,
+   "value": "700"
+  },
+  {
+   "table": "outbox_events",
+   "op": "count_eq",
+   "column": "aggregatetype",
+   "arg": "lot",
+   "value": 306341
+  },
+  {
+   "table": "outbox_events",
+   "op": "count_eq",
+   "column": "aggregatetype",
+   "arg": "bid",
+   "value": 423426
+  },
+  {
+   "table": "outbox_events",
+   "op": "count_eq",
+   "column": "aggregatetype",
+   "arg": "invoice",
+   "value": 74352
+  },
+  {
+   "table": "outbox_events",
+   "op": "count_eq",
+   "column": "aggregatetype",
+   "arg": "payment",
+   "value": 83663
+  },
+  {
+   "table": "outbox_events",
+   "op": "distinct",
+   "column": "id",
+   "value": 885175
   }
  ]
 }

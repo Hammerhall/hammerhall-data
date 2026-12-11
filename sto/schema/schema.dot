@@ -80,6 +80,13 @@ digraph schema {
     "product_questions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>product_questions</B><BR/>Вопросы о товарах</TD></TR></TABLE>>];
     "product_answers" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>product_answers</B><BR/>Ответы на вопросы</TD></TR></TABLE>>];
   }
+  subgraph "cluster_changes" {
+    label=<<B>История, журнал изменений, вебхуки</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "customer_versions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>customer_versions</B><BR/>Версии клиентов</TD></TR></TABLE>>];
+    "cdc_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>cdc_events</B><BR/>Журнал изменений</TD></TR></TABLE>>];
+    "payment_webhooks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>payment_webhooks</B><BR/>Вебхуки платежей</TD></TR></TABLE>>];
+  }
   "brands" -> "products";
   "categories" -> "products";
   "products" -> "product_specs";
@@ -143,4 +150,7 @@ digraph schema {
   "product_questions" -> "product_answers";
   "sellers" -> "product_answers" [style=dashed];
   "customers" -> "product_answers" [style=dashed];
+  "customers" -> "customer_versions";
+  "payments" -> "payment_webhooks";
+  "orders" -> "payment_webhooks";
 }

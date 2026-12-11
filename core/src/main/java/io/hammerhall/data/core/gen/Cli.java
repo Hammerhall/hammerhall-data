@@ -39,7 +39,8 @@ import java.util.zip.GZIPInputStream;
  *   freeze   DIR [--out FILE]          файл ожиданий из готового выпуска (по умолчанию &lt;код&gt;/expected/ВЕРСИЯ-ПРОФИЛЬ.json)
  *   check    DIR [--expected FILE] [--aggregates no]   проверить выпуск против ожиданий (как tools/check_data.py)
  *   names    ПУТЬ                      нет ли в файлах (выпуск, исходники) внутренних имён платформы; в выпуске этого
- *                                      набора значения полей «как есть» из внешнего источника не проверяются
+ *                                      набора значения полей «как есть» из внешнего источника не проверяются, поля
+ *                                      JSON — по значениям нагрузки и частям ключей
  * </pre>
  * {@code --inputs strict} — входы обязаны совпасть с эталоном ({@link Dataset#readInputs}); без него расхождение —
  * предупреждение. Путь ко входу — {@link #inputPath}; папка набора (паспорт, схема, ожидания) — {@link #dataDir}.
@@ -270,20 +271,33 @@ public final class Cli {
      * Поля «как есть» для проверки имён: папка — выпуск этого набора ({@code manifest.json} с его версией) — по схеме
      * набора ({@link PublicNames#verbatimColumns}); иначе (исходники, чужой выпуск, отдельный файл) — нет.
      */
-    @SuppressWarnings("unchecked")
     public static Map<String, java.util.Set<String>> verbatimFor(Dataset d, Path path) {
+        return ownRelease(d, path) ? PublicNames.verbatimColumns(d.schema()) : Map.of();
+    }
+
+    /**
+     * Поля JSON для проверки имён (по значениям нагрузки и частям ключей, {@link PublicNames#jsonColumns}): папка —
+     * выпуск этого набора, как у {@link #verbatimFor}; иначе — нет (поле читается как текст).
+     */
+    public static Map<String, java.util.Set<String>> jsonFor(Dataset d, Path path) {
+        return ownRelease(d, path) ? PublicNames.jsonColumns(d.schema()) : Map.of();
+    }
+
+    /** Папка — выпуск этого набора: {@code manifest.json} с его версией. */
+    @SuppressWarnings("unchecked")
+    static boolean ownRelease(Dataset d, Path path) {
         Path m = path.resolve("manifest.json");
-        if (!Files.isDirectory(path) || !Files.isRegularFile(m)) return Map.of();
+        if (!Files.isDirectory(path) || !Files.isRegularFile(m)) return false;
         try {
             Object v = ((Map<String, Object>) Json.parse(Files.readString(m, StandardCharsets.UTF_8))).get("version");
-            return d.version().equals(v) ? PublicNames.verbatimColumns(d.schema()) : Map.of();
+            return d.version().equals(v);
         } catch (IOException | RuntimeException e) {
-            return Map.of();
+            return false;
         }
     }
 
     static boolean names(Dataset d, Path path) throws IOException {
-        PublicNames.Scan s = PublicNames.scan(path, verbatimFor(d, path));
+        PublicNames.Scan s = PublicNames.scan(path, verbatimFor(d, path), jsonFor(d, path));
         for (Map.Entry<String, Integer> h : s.hits().entrySet()) {
             System.out.println("НЕТ  " + h.getKey() + " — внутренних имён платформы: " + h.getValue());
         }

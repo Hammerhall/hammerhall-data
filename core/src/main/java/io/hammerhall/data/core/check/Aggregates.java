@@ -82,7 +82,7 @@ public final class Aggregates {
             case SMALLINT, INT, BIGINT, MOMENT -> 0;
             case MONEY -> 2;
             case DECIMAL, DOUBLE -> c.scale();
-            case TEXT, BOOL, DATE -> null;
+            case TEXT, BOOL, DATE, JSON -> null;
         };
     }
 

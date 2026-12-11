@@ -4,7 +4,7 @@
  "identity": "manifest (без files) + rows и sha256_tsv каждой таблицы + sha256 texts + aggregates; sha256 и bytes файлов .tsv.gz, manifest.json и SOURCE.md — справочно (зависят от сборки zlib)",
  "manifest": {
   "version": "crp-data-v1",
-  "generator": "crp-gen 0.1.0",
+  "generator": "crp-gen 0.2.0",
   "seed": 20261206,
   "profile": "small",
   "scale": "0.01",
@@ -17,7 +17,8 @@
   "modules": [
    "world",
    "people",
-   "exchange"
+   "exchange",
+   "raw"
   ],
   "inputs": [
    {
@@ -274,6 +275,13 @@
    "rows": 5778,
    "sha256_tsv": "883415225803b1f9c7bded3cd64713f62d02cb24bef2433e9d241fee99b5eb0d",
    "sha256_gz_reference": "b4db5ea17976f2b03f54dd878d4a412e4e60edc030941db389b0f6ce0d0265a1"
+  },
+  {
+   "name": "chain_payloads.tsv.gz",
+   "table": "chain_payloads",
+   "rows": 21553,
+   "sha256_tsv": "7ad44ac73da95688894d5064e1b77270583f7c2fc2c40e50bf45eeb4e3e68258",
+   "sha256_gz_reference": "9d2bb19339eb970053b93bb30e819f2bb5b9d019c3a68d31a28650cc51fb5599"
   }
  ],
  "texts": [
@@ -283,23 +291,23 @@
   },
   {
    "name": "schema-tables.sql",
-   "sha256": "61395354044f0e4b3266cece694bd75b77955451f169d93a2406f8a8de9d2f44"
+   "sha256": "2faa87c840803d8c7f01342b06a671c4f0968798b102bbddacb0f71f5c06f44c"
   },
   {
    "name": "schema-constraints.sql",
-   "sha256": "2cb0346c7c4a3fc25a7cb7cd7f6559de229e7dec4cb4f065f9e6cbac45ee4902"
+   "sha256": "762ab153671eba30c673acccfd2ffcf1464ef43ca36a8a51bbf0035b70276146"
   },
   {
    "name": "schema.mmd",
-   "sha256": "184f58c6cf7fb29faae7a5258ece234e09f834ab5b7dc8d162a09c049496778a"
+   "sha256": "27d26dd2200bd4e4970719d8915e88a29adf3954cac2d13f45f10c144ddf5875"
   },
   {
    "name": "load-postgres.psql",
-   "sha256": "729463bf045c1540d110ff24580e453161dca13dc3d82e376474a9233effe9b8"
+   "sha256": "f42062efc1a00a6ca956b42fd5dbf4f37a28559b2490f1c0f171edad86a02edb"
   },
   {
    "name": "schema.svg",
-   "sha256": "4419906b7d07df2caef3099216a47638ae5ab97739bd5db3b34074498e6ddfb6"
+   "sha256": "47e3d6379ca351e430b4b7223fa64d62fd46957191ed4322996d837d72e36658"
   },
   {
    "name": "schema-world.svg",
@@ -324,6 +332,10 @@
   {
    "name": "schema-ledger.svg",
    "sha256": "0444a5d0728147c8ab50c9909b0688badd5cba5f17709330eb0063c89877e425"
+  },
+  {
+   "name": "schema-changes.svg",
+   "sha256": "982165b2a5ee1e2623e482dd83a61b23f689dae6755fa23f8285235bb371684c"
   }
  ],
  "reference_only": [
@@ -975,6 +987,65 @@
    "column": "kind",
    "arg": "trade",
    "value": 290940
+  },
+  {
+   "table": "chain_payloads",
+   "op": "nulls",
+   "column": "deposit_id",
+   "value": 8007
+  },
+  {
+   "table": "chain_payloads",
+   "op": "nulls",
+   "column": "withdrawal_id",
+   "value": 13546
+  },
+  {
+   "table": "chain_payloads",
+   "op": "nulls",
+   "column": "block_height",
+   "value": 0
+  },
+  {
+   "table": "chain_payloads",
+   "op": "nulls",
+   "column": "block_hash",
+   "value": 0
+  },
+  {
+   "table": "chain_payloads",
+   "op": "count_eq",
+   "column": "chain",
+   "arg": "bitcoin",
+   "value": 5512
+  },
+  {
+   "table": "chain_payloads",
+   "op": "count_eq",
+   "column": "confirmations",
+   "arg": "0",
+   "value": 0
+  },
+  {
+   "table": "chain_payloads",
+   "op": "sum",
+   "column": "confirmations",
+   "scale": 0,
+   "value": "208997"
+  },
+  {
+   "table": "chain_payloads",
+   "op": "min",
+   "column": "called_at",
+   "scale": 0,
+   "value": "1759287758"
+  },
+  {
+   "table": "chain_payloads",
+   "op": "max",
+   "column": "called_at",
+   "scale": 0,
+   "value": "1819756745"
   }
  ]
 }

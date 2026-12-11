@@ -40,7 +40,7 @@ import java.util.Map;
  */
 public final class MovDataset implements Dataset {
     public static final String CODE = "mov";
-    public static final String GENERATOR_VERSION = "mov-gen 0.2.0";
+    public static final String GENERATOR_VERSION = "mov-gen 0.3.0";
     /** seed набора: рейтинг и пол там, где источник молчит, — от него и id. */
     public static final long DEFAULT_SEED = 20261123L;
     /** Снимок источников: выпуск этого репозитория; файл и sha256 — те же, что в паспорте. */
@@ -160,7 +160,8 @@ public final class MovDataset implements Dataset {
     @Override
     public List<Module> modules() {
         return List.of(new CinemaModule(source, cities, exclusions), SiteModule.ofCinema(source, ctx -> storeCodes(), ctx -> flights()),
-                new PlayerModule(ctx -> cities.loaded(), ctx -> ctx.config().input(AIRPORTS.name())));
+                new PlayerModule(ctx -> cities.loaded(), ctx -> ctx.config().input(AIRPORTS.name())),
+                new io.hammerhall.data.mov.cdc.CdcModule());
     }
 
     @Override

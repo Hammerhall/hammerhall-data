@@ -2,6 +2,7 @@ package io.hammerhall.data.spt;
 
 import io.hammerhall.data.core.schema.Schema;
 import io.hammerhall.data.spt.league.LeagueTables;
+import io.hammerhall.data.spt.raw.RawTables;
 import io.hammerhall.data.spt.stadium.StadiumTables;
 import io.hammerhall.data.spt.tv.TvTables;
 
@@ -17,6 +18,7 @@ public final class SptSchema {
         LeagueTables.define(s);
         StadiumTables.define(s);
         TvTables.define(s);
+        RawTables.define(s);
         return s;
     }
 }

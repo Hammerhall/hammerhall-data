@@ -465,3 +465,26 @@
 | `hot` | decimal |  | Горячий кошелёк (у рубля — расчётный счёт) | генератор |
 | `cold` | decimal |  | Холодный кошелёк | генератор |
 | `in_transit` | decimal |  | В пути: отправленные и не подтверждённые | генератор |
+
+### Ответы узлов сети
+
+#### `chain_payloads` — Запросы наблюдателя биржи к своим узлам о транзакциях депозитов и выводов и ответы — как ушли и пришли (JSON): подтверждения, блок, выпавший блок
+
+Ключ — `id`; строки упорядочены по `id`.
+
+| поле | тип | NULL | что | откуда |
+|---|---|---|---|---|
+| `id` | bigint |  | Запрос — по моменту | генератор |
+| `deposit_id` | bigint → `deposits` | да | Депозит — если запрос о нём | генератор |
+| `withdrawal_id` | bigint → `withdrawals` | да | Вывод — если запрос о нём | генератор |
+| `chain` | text → `chains` |  | Сеть узла | генератор |
+| `txid` | text |  | Транзакция (как в deposits.txid, withdrawals.txid) — не настоящая | генератор |
+| `method` | text |  | Метод: gettransaction (узел биткоина, JSON-RPC 1.0) или eth_getTransactionReceipt пачкой с eth_blockNumber (узел эфира, JSON-RPC 2.0): `gettransaction`, `eth_getTransactionReceipt` | генератор |
+| `called_at` | moment |  | Запрос отправлен | генератор |
+| `called_ms` | smallint |  | Миллисекунды запроса (0–999) | генератор |
+| `latency_ms` | int |  | Время ответа, мс | генератор |
+| `confirmations` | int |  | Подтверждений в ответе: у эфира — eth_blockNumber − blockNumber + 1; 0 — транзакция ещё не в блоке | генератор |
+| `block_height` | bigint | да | Высота блока транзакции в ответе; NULL — не в блоке | генератор |
+| `block_hash` | text | да | Хеш блока в ответе (у биткоина — blocks.hash, в том числе сироты); NULL — не в блоке | генератор |
+| `request` | json |  | Тело запроса (JSON) | генератор |
+| `response` | json |  | Тело ответа (JSON) | генератор |

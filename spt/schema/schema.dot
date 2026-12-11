@@ -68,6 +68,11 @@ digraph schema {
     "broadcasts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>broadcasts</B><BR/>Эфиры</TD></TR></TABLE>>];
     "broadcast_views" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>broadcast_views</B><BR/>Просмотры эфиров</TD></TR></TABLE>>];
   }
+  subgraph "cluster_raw" {
+    label=<<B>Сырые нагрузки</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "feed_payloads" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>feed_payloads</B><BR/>Тела ленты</TD></TR></TABLE>>];
+  }
   "players" -> "contracts";
   "players" -> "transfers";
   "players" -> "registrations";
@@ -110,4 +115,6 @@ digraph schema {
   "fans" -> "entries";
   "matches" -> "broadcasts";
   "broadcasts" -> "broadcast_views";
+  "feed_messages" -> "feed_payloads";
+  "matches" -> "feed_payloads";
 }

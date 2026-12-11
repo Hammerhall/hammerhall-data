@@ -1,0 +1,16 @@
+// spt-data-v1 — группа «Сырые нагрузки»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh spt.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_raw" {
+    label=<<B>Сырые нагрузки</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "feed_payloads" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>feed_payloads</B><BR/>Тела ленты</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="feed_message_id"><FONT FACE="DejaVu Sans Mono"># </FONT>feed_message_id</TD></TR><TR><TD ALIGN="LEFT" PORT="provider"><FONT FACE="DejaVu Sans Mono">∗ </FONT>provider</TD></TR><TR><TD ALIGN="LEFT" PORT="match_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>match_id</TD></TR><TR><TD ALIGN="LEFT" PORT="body"><FONT FACE="DejaVu Sans Mono">∗ </FONT>body</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "matches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">matches<BR/>Матчи</FONT></TD></TR></TABLE>>];
+  "feed_messages" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">feed_messages<BR/>Лента поставщиков</FONT></TD></TR></TABLE>>];
+  "feed_messages" -> "feed_payloads":"feed_message_id";
+  "matches" -> "feed_payloads":"match_id";
+}

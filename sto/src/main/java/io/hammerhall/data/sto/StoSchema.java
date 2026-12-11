@@ -9,6 +9,7 @@ import static io.hammerhall.data.core.schema.ColType.DATE;
 import static io.hammerhall.data.core.schema.ColType.DECIMAL;
 import static io.hammerhall.data.core.schema.ColType.DOUBLE;
 import static io.hammerhall.data.core.schema.ColType.INT;
+import static io.hammerhall.data.core.schema.ColType.JSON;
 import static io.hammerhall.data.core.schema.ColType.MOMENT;
 import static io.hammerhall.data.core.schema.ColType.MONEY;
 import static io.hammerhall.data.core.schema.ColType.SMALLINT;
@@ -45,7 +46,8 @@ public final class StoSchema {
                 .group("orders", "Заказы")
                 .group("site", "Сайт и приложение")
                 .group("search", "Поиск по сайту")
-                .group("feedback", "Отзывы и вопросы");
+                .group("feedback", "Отзывы и вопросы")
+                .group("changes", "История, журнал изменений, вебхуки");
 
         // ============================================================ каталог
         s.add(Table.of("categories", "catalog", "Категории — дерево с одним корнем, до 6 уровней").title("Категории")
@@ -480,6 +482,7 @@ public final class StoSchema {
                 .pk("session_id", "seq"));
         searchTables(s);
         feedbackTables(s);
+        changesTables(s);
         return s;
     }
 
@@ -620,5 +623,65 @@ public final class StoSchema {
                 .col("text", TEXT, "Текст ответа")
                 .pk("question_id", "seq")
                 .check("author_ref", "(author = 'seller') = (seller_id IS NOT NULL) AND (author = 'buyer') = (customer_id IS NOT NULL)"));
+    }
+    public static final String[] SEGMENTS = {"new", "active", "loyal", "sleeping", "lost"};
+    public static final String[] VERSION_REASONS = {"registration", "segment", "move"};
+    public static final String[] WEBHOOK_TYPES = {"payment.authorized", "payment.succeeded", "payment.failed",
+            "payment.refunded", "payment.cancelled"};
+
+    /**
+     * История, журнал изменений и сырые нагрузки (модули {@code scd}, {@code cdc}, {@code raw}): версии клиентов
+     * (SCD2), журнал изменений заказов, платежей и отгрузок в конверте Debezium, вебхуки платёжного шлюза.
+     */
+    private static void changesTables(Schema s) {
+        s.add(Table.of("customer_versions", "changes",
+                        "История клиентов (SCD2): город проживания и сегмент на 1-е число месяца; версия — интервал "
+                                + "[valid_from, valid_to)")
+                .title("Версии клиентов").rows("≈ 6,5 млн")
+                .col("customer_sk", INT, "Суррогатный ключ версии (по началу действия)")
+                .col("customer_id", INT, "Клиент").ref("customers")
+                .col("version", SMALLINT, "Номер версии клиента: 1, 2, …")
+                .col("city_id", INT, "Город проживания (версия 1 — город регистрации, customers.city_id; переезд — "
+                        + "новая версия)").ref("cities")
+                .col("segment", TEXT, "Сегмент: new — зарегистрирован меньше 3 месяцев назад; loyal — 4+ оплаченных "
+                        + "заказа за 12 месяцев и оплата за 6; active — оплата за 6 месяцев; sleeping — за 12; lost — "
+                        + "оплат за 12 месяцев нет; пересчёт — 1-го числа в 00:00 по Москве").values(SEGMENTS)
+                .col("is_b2b", BOOL, "Юрлицо или ИП (customers.is_b2b)")
+                .col("valid_from", MOMENT, "Действует с (включительно)")
+                .col("valid_to", MOMENT, "Действует по (исключая); NULL — текущая версия").nullable()
+                .col("is_current", BOOL, "Текущая версия (valid_to пусто)")
+                .col("reason", TEXT, "Почему началась версия: регистрация, смена сегмента, переезд")
+                .values(VERSION_REASONS)
+                .pk("customer_sk").unique("customer_id", "version").index("valid_from")
+                .check("interval", "valid_to IS NULL OR valid_to > valid_from")
+                .check("current", "is_current = (valid_to IS NULL)")
+                .check("first", "(version = 1) = (reason = 'registration')"));
+
+        s.add(io.hammerhall.data.core.cdc.Cdc.table("changes",
+                        "Журнал изменений (CDC) заказов, платежей и отгрузок за 30 суток до «сейчас» в конверте Debezium: "
+                                + "снимок незакрытых заказов в начале окна, поток, инкрементальный снимок после потери слота")
+                .rows("≈ 3 млн"));
+
+        s.add(Table.of("payment_webhooks", "changes",
+                        "Вебхуки платёжного шлюза за 90 суток до «сейчас» — журнал приёма: каждая доставка, с повторами, "
+                                + "дублями и подделками; тело — как пришло")
+                .title("Вебхуки платежей").rows("≈ 1 млн")
+                .col("id", INT, "Доставка (по моменту получения)")
+                .col("event_id", TEXT, "Событие шлюза (evt_…): у повтора и дубля — то же")
+                .col("event_type", TEXT, "Тип события").values(WEBHOOK_TYPES)
+                .col("payment_id", INT, "Платёж магазина (data.object.metadata.payment_id тела)").ref("payments")
+                .col("order_id", INT, "Заказ (data.object.metadata.order_id)").ref("orders")
+                .col("attempt", SMALLINT, "Попытка доставки события шлюзом: 1, 2, …")
+                .col("sent_at", MOMENT, "Отправлено (t= в подписи)")
+                .col("received_at", MOMENT, "Получено приёмником")
+                .col("received_ms", SMALLINT, "Миллисекунды получения (0–999)")
+                .col("response_code", SMALLINT, "Ответ приёмника: 200 — принято, 5xx — ошибка (шлюз повторит)")
+                .col("signature", TEXT, "Заголовок подписи: t=<sent_at>,v1=<HMAC-SHA256 от «t.тело», hex>")
+                .col("amount_kop", BIGINT, "Сумма события в копейках (у возврата — положительная, как у шлюза)")
+                .col("body", JSON, "Тело запроса как пришло (JSON)")
+                .pk("id").index("payment_id").index("event_id")
+                .check("attempt", "attempt >= 1")
+                .check("received", "received_at >= sent_at AND received_ms >= 0 AND received_ms <= 999")
+                .check("response", "response_code >= 200 AND response_code <= 599"));
     }
 }

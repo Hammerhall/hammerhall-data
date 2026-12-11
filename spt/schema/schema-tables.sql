@@ -2,6 +2,7 @@
 -- Порядок развёртывания: schema-tables.sql → загрузка TSV (COPY) → schema-constraints.sql.
 -- Моменты — timestamptz; в TSV они — секунды Unix (UTC): загрузчик переводит to_timestamp(...).
 -- Деньги — numeric(14,2), рубли; пустое поле TSV — NULL.
+-- Сырые нагрузки — jsonb; в TSV они — компактный JSON одной строкой (без пробелов и обратной косой).
 
 -- ======================================================================
 -- Лига: соревнования, сезоны, стадионы, клубы, тренеры, судьи
@@ -827,3 +828,18 @@ COMMENT ON COLUMN broadcast_views.ended_at IS 'Конец (в TSV — секун
 COMMENT ON COLUMN broadcast_views.mode IS 'live — прямой эфир, replay — повтор: live, replay';
 COMMENT ON COLUMN broadcast_views.quality IS 'Качество: не выше тарифа подписки: SD, HD, FHD, UHD';
 COMMENT ON COLUMN broadcast_views.ad_breaks IS 'Рекламных пауз показано';
+
+-- ======================================================================
+-- Сырые нагрузки: тела сообщений ленты поставщиков
+
+CREATE TABLE feed_payloads (
+    feed_message_id bigint NOT NULL,
+    provider        text NOT NULL,
+    match_id        integer NOT NULL,
+    body            jsonb NOT NULL
+);
+COMMENT ON TABLE feed_payloads IS 'Тела сообщений ленты как пришли (JSON) — 1 : 1 с feed_messages: у «руны» — плоский объект camelCase (минута и добавленное время), у «скальда» — вложенный event, период и часы матча «ММ:СС»; поля тела совпадают с полями строки ленты';
+COMMENT ON COLUMN feed_payloads.feed_message_id IS 'Сообщение ленты (feed_messages.id)';
+COMMENT ON COLUMN feed_payloads.provider IS 'Поставщик (feed_messages.provider): форма тела: runa, skald';
+COMMENT ON COLUMN feed_payloads.match_id IS 'Матч (feed_messages.match_id)';
+COMMENT ON COLUMN feed_payloads.body IS 'Тело сообщения (JSON): runa — eventId, matchId, action, type, minute, addedTime, teamId, playerId, sentAt; skald — feed, msg_type, fixture_id, event {id, category, period, clock, team, player}, sent_ts';

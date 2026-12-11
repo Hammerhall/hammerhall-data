@@ -5,6 +5,9 @@ import io.hammerhall.data.core.gen.DatasetContract;
 import io.hammerhall.data.core.gen.Module;
 import io.hammerhall.data.core.gen.Release;
 import io.hammerhall.data.core.io.GzipTsvFile;
+import io.hammerhall.data.sto.changes.CdcModule;
+import io.hammerhall.data.sto.changes.RawModule;
+import io.hammerhall.data.sto.changes.ScdModule;
 import io.hammerhall.data.sto.feedback.FeedbackModule;
 import io.hammerhall.data.sto.search.SearchModule;
 import org.junit.jupiter.api.BeforeAll;
@@ -31,10 +34,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Расширение не трогает прежнее: модули {@code search} и {@code feedback} — в конце списка, прежние таблицы прогона
- * со всеми модулями — те же байты, что у прогона только прежних (строки и {@code sha256_tsv} каждой); потоки
- * случайности новых модулей — свои ({@code search.*}, {@code feedback.*}) и с прежними не пересекаются (по исходникам).
- * Плюс стабильность новых таблиц при продлении окна: короткий прогон — начало длинного.
+ * Расширение не трогает прежнее: модули {@code search}, {@code feedback} (Р3.2) и {@code scd}, {@code cdc}, {@code raw}
+ * (Р3.4) — в конце списка, прежние таблицы прогона со всеми модулями — те же байты, что у прогона только прежних
+ * (строки и {@code sha256_tsv} каждой); потоки случайности новых модулей — свои ({@code search.*}, {@code feedback.*},
+ * {@code scd.*}, {@code cdc.*}, {@code raw.*}) и с прежними не пересекаются (по исходникам). Плюс стабильность новых
+ * таблиц при продлении окна: короткий прогон — начало длинного (у журнала изменений и вебхуков окно — последние
+ * 30 и 90 суток до «сейчас»: при продлении оно сдвигается, как у темы с ограниченным хранением).
  */
 class ExtensionKeepsOldTablesTest {
     static final String TO = "2025-11-20";
@@ -56,16 +61,20 @@ class ExtensionKeepsOldTablesTest {
     static List<String> newTables() {
         List<String> t = new ArrayList<>(SearchModule.TABLES);
         t.addAll(FeedbackModule.TABLES);
+        t.addAll(ScdModule.TABLES);
+        t.addAll(CdcModule.TABLES);
+        t.addAll(RawModule.TABLES);
         return t;
     }
 
     @Test
     void newModulesComeLast() {
         List<Module> m = StoReleaseTest.STO.modules();
-        assertEquals(List.of("search", "feedback"), m.subList(m.size() - 2, m.size()).stream().map(Module::name).toList());
-        assertEquals(40, StoSchema.build().tables().size());
+        assertEquals(List.of("search", "feedback", "scd", "cdc", "raw"),
+                m.subList(m.size() - 5, m.size()).stream().map(Module::name).toList());
+        assertEquals(43, StoSchema.build().tables().size());
         List<String> names = StoSchema.build().tables().stream().map(t -> t.name()).toList();
-        assertEquals(newTables(), names.subList(32, 40), "новые таблицы — в конце схемы");
+        assertEquals(newTables(), names.subList(32, 43), "новые таблицы — в конце схемы");
     }
 
     /** Проваленные самопроверки прогона (короткое окно не годится для коридоров прежних модулей — это не про расширение). */
@@ -109,16 +118,20 @@ class ExtensionKeepsOldTablesTest {
         }
         for (Path f : files) {
             String rel = src.relativize(f).toString().replace('\\', '/');
-            boolean isNew = rel.startsWith("search/") || rel.startsWith("feedback/") || rel.startsWith("ext/");
+            boolean isNew = rel.startsWith("search/") || rel.startsWith("feedback/") || rel.startsWith("ext/")
+                    || rel.startsWith("changes/");
             Matcher m = p.matcher(Files.readString(f, StandardCharsets.UTF_8));
             while (m.find()) (isNew ? fresh : old).add(m.group(1));
         }
         assertTrue(old.size() > 20 && fresh.size() > 10, "потоков: прежних " + old.size() + ", новых " + fresh.size());
+        List<String> prefixes = List.of("search.", "feedback.", "scd.", "cdc.", "raw.");
         for (String s : fresh) {
-            assertTrue(s.startsWith("search.") || s.startsWith("feedback."), "поток нового модуля — со своей приставкой: " + s);
+            assertTrue(prefixes.stream().anyMatch(s::startsWith), "поток нового модуля — со своей приставкой: " + s);
             assertTrue(!old.contains(s), "поток делят прежний и новый модули: " + s);
         }
-        for (String s : old) assertTrue(!s.startsWith("search.") && !s.startsWith("feedback."), "прежний поток с новой приставкой: " + s);
+        for (String s : old) assertTrue(prefixes.stream().noneMatch(s::startsWith), "прежний поток с новой приставкой: " + s);
+        assertTrue(fresh.stream().filter(s -> s.startsWith("cdc.") || s.startsWith("raw.")).count() >= 5,
+                "потоки журнала и вебхуков: " + fresh);
     }
 
     /**
@@ -172,5 +185,25 @@ class ExtensionKeepsOldTablesTest {
         for (String[] s : StoReleaseTest.rows(allDir, "product_questions")) {
             if (Long.parseLong(s[3]) < end2) assertArrayEquals(s, lp.get(s[0] + "|"), "вопрос " + s[0]);
         }
+    }
+    /**
+     * Продление окна у истории клиентов: версии, начавшиеся до конца короткого прогона, в длинном — те же (суррогатный
+     * ключ, клиент, номер, город, сегмент, юрлицо, начало, причина); у закрытых в коротком — тот же конец.
+     */
+    @Test
+    void customerVersionsSurviveExtension() throws IOException {
+        Path longDir = DatasetContract.small(StoReleaseTest.STO).dir();
+        long cutoff = LocalDate.parse(TO).plusDays(1).toEpochDay() * 86_400L;
+        Map<String, String[]> lv = StoReleaseTest.byKey(StoReleaseTest.rows(longDir, "customer_versions"), 0);
+        int same = 0;
+        for (String[] s : StoReleaseTest.rows(allDir, "customer_versions")) {
+            if (Long.parseLong(s[6]) >= cutoff) continue;
+            String[] l = lv.get(s[0] + "|");
+            assertTrue(l != null, "версия " + s[0]);
+            for (int c : new int[]{0, 1, 2, 3, 4, 5, 6, 9}) assertEquals(s[c], l[c], "версия " + s[0] + ", поле " + c);
+            if (!s[7].isEmpty()) assertEquals(s[7], l[7], "конец версии " + s[0]);
+            same++;
+        }
+        assertTrue(same > 1000, "версий до среза " + same);
     }
 }

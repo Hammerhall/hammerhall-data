@@ -126,4 +126,47 @@ class PublicNamesTest {
                 .add(Table.of("x", "g", "X").title("X").col("code", ColType.TEXT, "Код").verbatimSource().pk("code"));
         assertTrue(bad.validate().getFirst().contains("verbatimSource без source"), bad.validate().toString());
     }
+    /**
+     * Поля JSON — по значениям: подставное слово в строке нагрузки находится, ключи — по частям имени (склейка двух
+     * обычных частей не находка, подставное слово частью ключа — находка), числа и литералы — не слова; без пометки поле
+     * читается как текст целиком (склейка в ключе тогда — находка).
+     */
+    @Test
+    void jsonColumnsAreScannedByValues(@TempDir Path dir) throws IOException {
+        Schema schema = new Schema("t", "t-data-v1").group("g", "Группа")
+                .add(Table.of("hooks", "g", "Вебхуки").title("Вебхуки")
+                        .col("id", ColType.INT, "Доставка")
+                        .col("body", ColType.JSON, "Тело")
+                        .col("raw", ColType.JSON, "Как есть").nullable().source("ext").verbatimSource()
+                        .pk("id"));
+        assertEquals(List.of(), schema.validate());
+        Map<String, Set<String>> json = PublicNames.jsonColumns(schema);
+        assertEquals(Map.of("hooks.tsv.gz", Set.of("body")), json, "помеченное «как есть» — пропускается целиком");
+        Map<String, Set<String>> verbatim = PublicNames.verbatimColumns(schema);
+
+        // ключ «quWex» — склейка частей «qu» и «Wex»: подставное «qwex» в нём не находка, а сырым текстом — находка
+        try (GzipTsvFile f = new GzipTsvFile(dir.resolve("hooks.tsv.gz"), 6)) {
+            f.line("id\tbody\traw");
+            f.line("1\t{\"qWex\":1,\"note\":\"обычная заметка\",\"n\":[true,null,12]}\t{\"x\":\"Zorbix\"}");
+        }
+        assertEquals(Map.of(), PublicNames.scan(dir, verbatim, json, LAT, CYR).hits(), "по частям ключа — чисто");
+        Set<String> w = new java.util.TreeSet<>();
+        PublicNames.jsonWords("{\"txId\":5,\"total_order\":1,\"HTTPStatus\":\"ok\",\"s\":\"два слова\"}", w);
+        assertEquals(Set.of("tx", "Id", "total", "order", "HTTP", "Status", "ok", "два", "слова", "s"), w);
+        assertEquals(Map.of("hooks.tsv.gz", 2), PublicNames.scan(dir, LAT, CYR).hits(), "без пометок — текстом целиком");
+
+        // подставное слово в строке нагрузки и частью ключа
+        try (GzipTsvFile f = new GzipTsvFile(dir.resolve("hooks.tsv.gz"), 6)) {
+            f.line("id\tbody\traw");
+            f.line("1\t{\"note\":\"заметка про qwex\"}\t");
+            f.line("2\t{\"zorbixId\":1}\t");
+        }
+        assertEquals(Map.of("hooks.tsv.gz", 2), PublicNames.scan(dir, verbatim, json, LAT, CYR).hits(), "значение и часть ключа");
+        // не разобралось — текст целиком
+        try (GzipTsvFile f = new GzipTsvFile(dir.resolve("hooks.tsv.gz"), 6)) {
+            f.line("id\tbody\traw");
+            f.line("1\tnot json qwex\t");
+        }
+        assertEquals(Map.of("hooks.tsv.gz", 1), PublicNames.scan(dir, verbatim, json, LAT, CYR).hits());
+    }
 }

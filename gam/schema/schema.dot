@@ -67,6 +67,21 @@ digraph schema {
     "replay_snapshots" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>replay_snapshots</B><BR/>Снимки записей</TD></TR></TABLE>>];
     "replay_shots" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>replay_shots</B><BR/>Выстрелы записей</TD></TR></TABLE>>];
   }
+  subgraph "cluster_chat" {
+    label=<<B>Чат</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "chat_messages" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>chat_messages</B><BR/>Чат матчей</TD></TR></TABLE>>];
+    "clan_messages" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>clan_messages</B><BR/>Чат кланов</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_moderation" {
+    label=<<B>Модерация</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "moderators" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>moderators</B><BR/>Модераторы</TD></TR></TABLE>>];
+    "moderation_cases" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>moderation_cases</B><BR/>Дела модерации</TD></TR></TABLE>>];
+    "case_reports" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>case_reports</B><BR/>Жалобы в делах</TD></TR></TABLE>>];
+    "moderation_actions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>moderation_actions</B><BR/>Действия модерации</TD></TR></TABLE>>];
+    "receipt_checks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>receipt_checks</B><BR/>Проверки чеков</TD></TR></TABLE>>];
+  }
   "players" -> "nickname_changes";
   "players" -> "platforms";
   "players" -> "account_links";
@@ -103,4 +118,19 @@ digraph schema {
   "matches" -> "replay_inputs";
   "matches" -> "replay_snapshots";
   "matches" -> "replay_shots";
+  "matches" -> "chat_messages";
+  "players" -> "chat_messages";
+  "clans" -> "clan_messages";
+  "players" -> "clan_messages";
+  "sessions" -> "clan_messages";
+  "players" -> "moderation_cases";
+  "moderators" -> "moderation_cases" [style=dashed];
+  "sanctions" -> "moderation_cases" [style=dashed];
+  "reports" -> "case_reports";
+  "moderation_cases" -> "case_reports";
+  "moderation_cases" -> "moderation_actions";
+  "moderators" -> "moderation_actions" [style=dashed];
+  "reports" -> "moderation_actions" [style=dashed];
+  "sanctions" -> "moderation_actions" [style=dashed];
+  "purchases" -> "receipt_checks";
 }

@@ -55,6 +55,11 @@ digraph schema {
     "ledger_entries" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>ledger_entries</B><BR/>Проводки</TD></TR></TABLE>>];
     "reserves_daily" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>reserves_daily</B><BR/>Резервы</TD></TR></TABLE>>];
   }
+  subgraph "cluster_changes" {
+    label=<<B>Ответы узлов сети</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "chain_payloads" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>chain_payloads</B><BR/>Ответы узлов</TD></TR></TABLE>>];
+  }
   "users" -> "kyc_checks";
   "users" -> "bank_details";
   "users" -> "fee_tier_history";
@@ -82,4 +87,6 @@ digraph schema {
   "withdrawals" -> "ledger_entries" [style=dashed];
   "p2p_orders" -> "ledger_entries" [style=dashed];
   "fiat_transfers" -> "ledger_entries" [style=dashed];
+  "deposits" -> "chain_payloads" [style=dashed];
+  "withdrawals" -> "chain_payloads" [style=dashed];
 }

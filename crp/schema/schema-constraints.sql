@@ -29,6 +29,7 @@ ALTER TABLE withdrawals ADD CONSTRAINT withdrawals_pkey PRIMARY KEY (id);
 ALTER TABLE custody_moves ADD CONSTRAINT custody_moves_pkey PRIMARY KEY (id);
 ALTER TABLE ledger_entries ADD CONSTRAINT ledger_entries_pkey PRIMARY KEY (id);
 ALTER TABLE reserves_daily ADD CONSTRAINT reserves_daily_pkey PRIMARY KEY (day, asset);
+ALTER TABLE chain_payloads ADD CONSTRAINT chain_payloads_pkey PRIMARY KEY (id);
 
 -- уникальность
 ALTER TABLE markets ADD CONSTRAINT markets_symbol_key UNIQUE (symbol);
@@ -84,6 +85,10 @@ ALTER TABLE withdrawals ADD CONSTRAINT withdrawals_status_check CHECK (status IN
 ALTER TABLE withdrawals ADD CONSTRAINT withdrawals_reason_check CHECK (reason IN ('limit_day', 'aml_review', 'user_cancelled'));
 ALTER TABLE custody_moves ADD CONSTRAINT custody_moves_kind_check CHECK (kind IN ('sweep', 'hot_to_cold', 'cold_to_hot', 'treasury'));
 ALTER TABLE ledger_entries ADD CONSTRAINT ledger_entries_kind_check CHECK (kind IN ('deposit', 'correction', 'withdrawal', 'withdrawal_fee', 'trade', 'p2p_buy', 'p2p_sell', 'fiat_deposit', 'fiat_withdrawal', 'fiat_fee'));
+ALTER TABLE chain_payloads ADD CONSTRAINT chain_payloads_method_check CHECK (method IN ('gettransaction', 'eth_getTransactionReceipt'));
+ALTER TABLE chain_payloads ADD CONSTRAINT chain_payloads_one_op_check CHECK ((deposit_id IS NULL) <> (withdrawal_id IS NULL));
+ALTER TABLE chain_payloads ADD CONSTRAINT chain_payloads_ms_check CHECK (called_ms >= 0 AND called_ms <= 999 AND latency_ms > 0);
+ALTER TABLE chain_payloads ADD CONSTRAINT chain_payloads_block_check CHECK ((block_height IS NULL) = (block_hash IS NULL) AND confirmations >= 0 AND (block_height IS NOT NULL OR confirmations = 0));
 
 -- внешние ключи
 ALTER TABLE assets ADD CONSTRAINT assets_chain_fkey FOREIGN KEY (chain) REFERENCES chains (code);
@@ -138,6 +143,9 @@ ALTER TABLE ledger_entries ADD CONSTRAINT ledger_entries_withdrawal_id_fkey FORE
 ALTER TABLE ledger_entries ADD CONSTRAINT ledger_entries_p2p_order_id_fkey FOREIGN KEY (p2p_order_id) REFERENCES p2p_orders (id);
 ALTER TABLE ledger_entries ADD CONSTRAINT ledger_entries_fiat_transfer_id_fkey FOREIGN KEY (fiat_transfer_id) REFERENCES fiat_transfers (id);
 ALTER TABLE reserves_daily ADD CONSTRAINT reserves_daily_asset_fkey FOREIGN KEY (asset) REFERENCES assets (code);
+ALTER TABLE chain_payloads ADD CONSTRAINT chain_payloads_deposit_id_fkey FOREIGN KEY (deposit_id) REFERENCES deposits (id);
+ALTER TABLE chain_payloads ADD CONSTRAINT chain_payloads_withdrawal_id_fkey FOREIGN KEY (withdrawal_id) REFERENCES withdrawals (id);
+ALTER TABLE chain_payloads ADD CONSTRAINT chain_payloads_chain_fkey FOREIGN KEY (chain) REFERENCES chains (code);
 
 -- индексы (внешние ключи и поиск по времени)
 CREATE INDEX assets_chain_idx ON assets (chain);
@@ -189,3 +197,7 @@ CREATE INDEX ledger_entries_p2p_order_id_idx ON ledger_entries (p2p_order_id);
 CREATE INDEX ledger_entries_fiat_transfer_id_idx ON ledger_entries (fiat_transfer_id);
 CREATE INDEX ledger_entries_user_id_asset_idx ON ledger_entries (user_id, asset);
 CREATE INDEX reserves_daily_asset_idx ON reserves_daily (asset);
+CREATE INDEX chain_payloads_deposit_id_idx ON chain_payloads (deposit_id);
+CREATE INDEX chain_payloads_withdrawal_id_idx ON chain_payloads (withdrawal_id);
+CREATE INDEX chain_payloads_chain_idx ON chain_payloads (chain);
+CREATE INDEX chain_payloads_txid_idx ON chain_payloads (txid);

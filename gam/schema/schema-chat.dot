@@ -1,0 +1,22 @@
+// gam-data-v1 — группа «Чат»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh gam.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_chat" {
+    label=<<B>Чат</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "chat_messages" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>chat_messages</B><BR/>Чат матчей</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="match_id"><FONT FACE="DejaVu Sans Mono"># </FONT>match_id</TD></TR><TR><TD ALIGN="LEFT" PORT="seq"><FONT FACE="DejaVu Sans Mono"># </FONT>seq</TD></TR><TR><TD ALIGN="LEFT" PORT="player_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>player_id</TD></TR><TR><TD ALIGN="LEFT" PORT="team"><FONT FACE="DejaVu Sans Mono">∗ </FONT>team</TD></TR><TR><TD ALIGN="LEFT" PORT="channel"><FONT FACE="DejaVu Sans Mono">∗ </FONT>channel</TD></TR><TR><TD ALIGN="LEFT" PORT="at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>at</TD></TR><TR><TD ALIGN="LEFT" PORT="ms"><FONT FACE="DejaVu Sans Mono">∗ </FONT>ms</TD></TR><TR><TD ALIGN="LEFT" PORT="language"><FONT FACE="DejaVu Sans Mono">∗ </FONT>language</TD></TR><TR><TD ALIGN="LEFT" PORT="text"><FONT FACE="DejaVu Sans Mono">∗ </FONT>text</TD></TR><TR><TD ALIGN="LEFT" PORT="filter"><FONT FACE="DejaVu Sans Mono">∗ </FONT>filter</TD></TR><TR><TD ALIGN="LEFT" PORT="status"><FONT FACE="DejaVu Sans Mono">∗ </FONT>status</TD></TR><TR><TD ALIGN="LEFT" PORT="score"><FONT FACE="DejaVu Sans Mono">○ </FONT>score</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "clan_messages" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>clan_messages</B><BR/>Чат кланов</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="clan_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>clan_id</TD></TR><TR><TD ALIGN="LEFT" PORT="player_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>player_id</TD></TR><TR><TD ALIGN="LEFT" PORT="session_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>session_id</TD></TR><TR><TD ALIGN="LEFT" PORT="at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>at</TD></TR><TR><TD ALIGN="LEFT" PORT="ms"><FONT FACE="DejaVu Sans Mono">∗ </FONT>ms</TD></TR><TR><TD ALIGN="LEFT" PORT="language"><FONT FACE="DejaVu Sans Mono">∗ </FONT>language</TD></TR><TR><TD ALIGN="LEFT" PORT="text"><FONT FACE="DejaVu Sans Mono">∗ </FONT>text</TD></TR><TR><TD ALIGN="LEFT" PORT="filter"><FONT FACE="DejaVu Sans Mono">∗ </FONT>filter</TD></TR><TR><TD ALIGN="LEFT" PORT="status"><FONT FACE="DejaVu Sans Mono">∗ </FONT>status</TD></TR><TR><TD ALIGN="LEFT" PORT="score"><FONT FACE="DejaVu Sans Mono">○ </FONT>score</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "players" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">players<BR/>Игроки</FONT></TD></TR></TABLE>>];
+  "clans" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">clans<BR/>Кланы</FONT></TD></TR></TABLE>>];
+  "sessions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">sessions<BR/>Сессии</FONT></TD></TR></TABLE>>];
+  "matches" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">matches<BR/>Матчи</FONT></TD></TR></TABLE>>];
+  "matches" -> "chat_messages":"match_id";
+  "players" -> "chat_messages":"player_id";
+  "clans" -> "clan_messages":"clan_id";
+  "players" -> "clan_messages":"player_id";
+  "sessions" -> "clan_messages":"session_id";
+}

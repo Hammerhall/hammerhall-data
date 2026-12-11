@@ -2,6 +2,7 @@
 -- Порядок развёртывания: schema-tables.sql → загрузка TSV (COPY) → schema-constraints.sql.
 -- Моменты — timestamptz; в TSV они — секунды Unix (UTC): загрузчик переводит to_timestamp(...).
 -- Деньги — numeric(14,2), рубли; пустое поле TSV — NULL.
+-- Сырые нагрузки — jsonb; в TSV они — компактный JSON одной строкой (без пробелов и обратной косой).
 
 -- ======================================================================
 -- Мир: клиенты провайдера, команды, площадки, адреса, узлы, сервисы
@@ -818,3 +819,28 @@ COMMENT ON COLUMN action_items.assignee_id IS 'Кому';
 COMMENT ON COLUMN action_items.title IS 'Что сделать';
 COMMENT ON COLUMN action_items.due_on IS 'Срок';
 COMMENT ON COLUMN action_items.done_on IS 'Сделан; NULL — нет';
+
+-- ======================================================================
+-- Вебхуки тревог
+
+CREATE TABLE alert_webhooks (
+    id        integer NOT NULL,
+    alert_id  integer NOT NULL,
+    kind      text NOT NULL,
+    receiver  text NOT NULL,
+    group_key text NOT NULL,
+    replica   text NOT NULL,
+    sent_at   timestamptz NOT NULL,
+    sent_ms   smallint NOT NULL,
+    body      jsonb NOT NULL
+);
+COMMENT ON TABLE alert_webhooks IS 'Вебхуки тревог Alertmanager (формат version 4): каждая отправка группы получателю — загорелась, повтор каждые 4 ч, погасла; тело — как ушло (JSON)';
+COMMENT ON COLUMN alert_webhooks.id IS 'Отправка — по моменту';
+COMMENT ON COLUMN alert_webhooks.alert_id IS 'Тревога (группа — одна тревога: правило и то, на чём оно горит)';
+COMMENT ON COLUMN alert_webhooks.kind IS 'firing — загорелась (в секунду срабатывания), repeat — повтор каждые 4 ч, пока горит, resolved — погасла (на ближайшем такте группы, раз в 5 мин): firing, repeat, resolved';
+COMMENT ON COLUMN alert_webhooks.receiver IS 'Получатель: <команда>-pager (тревоги page) или <команда>-tickets (ticket)';
+COMMENT ON COLUMN alert_webhooks.group_key IS 'Ключ группы (groupKey тела): метки группировки, без кавычек';
+COMMENT ON COLUMN alert_webhooks.replica IS 'Реплика Alertmanager (пара высокой доступности), отправившая вебхук: am-0, am-1';
+COMMENT ON COLUMN alert_webhooks.sent_at IS 'Отправлено (в TSV — секунды Unix, UTC)';
+COMMENT ON COLUMN alert_webhooks.sent_ms IS 'Миллисекунды отправки (0–999)';
+COMMENT ON COLUMN alert_webhooks.body IS 'Тело запроса как ушло (JSON): receiver, status, alerts, groupLabels, commonLabels, commonAnnotations, externalURL, version, groupKey, truncatedAlerts';

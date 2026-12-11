@@ -1,0 +1,41 @@
+# Заметки модераторов и правил — шаблоны: ключ<TAB>текст. Ключ — действие и уточнение. Без кавычек и обратной косой.
+opened.reports	Открыто первой жалобой
+opened.reports	Дело по жалобам открыто правилом
+opened.proactive	Строка не доставлена фильтром
+opened.proactive	Фильтр чата: в очередь
+opened.appeal	Игрок обжаловал санкцию
+opened.anticheat	Сильный сигнал античита
+opened.anticheat	Сигнал античита: в очередь волны
+opened.payments	Платёжный контроль: подозрительная операция
+threshold.reports	Порог жалоб за 7 суток достигнут
+threshold.banned	Порог достигнут, игрок уже заблокирован
+sanction.warning	Предупреждение по правилу порогов
+sanction.chat_mute	Немота в чате по правилу порогов
+sanction.ranked_ban	Запрет рейтинговых за уходы из матчей
+sanction.temp_ban	Временная блокировка
+sanction.perm_ban	Постоянная блокировка
+sanction.payment_lock	Блокировка платежей: оспаривание после траты рун
+expired.reports	Истекло: 7 суток без жалоб
+assigned.any	Взято в работу
+assigned.any	Взято из очереди
+removed.tox	Подтверждено: оскорбления в общем чате
+removed.tox	Подтверждено: тяжёлые оскорбления, строка скрыта
+removed.threat	Подтверждено: угрозы
+removed.discrimination	Подтверждено: дискриминация
+removed.link	Подтверждено: спам со ссылкой
+removed.phone	Подтверждено: спам с номером телефона
+dismissed.trigger	Ложное срабатывание: игровая речь
+dismissed.trigger	Контекст матча, нарушения нет
+dismissed.other	Дружеская перепалка, без нарушения
+dismissed.other	Нарушения не найдено
+appeal.any	Санкция обжалована игроком
+reviewed.appeal	Просмотрены матчи и сигналы
+reviewed.appeal	Проверены записи и статистика
+overturned.any	Снято по обжалованию: нарушение не подтвердилось
+overturned.any	Снято: сигнал античита не подтвердился
+spot.correct	Проверка: решение верное
+spot.correct	Проверка: улика однозначная
+spot.false_positive	Проверка: дружеская перепалка, наказан зря
+spot.false_positive	Проверка: нарушения не было
+spot.too_lenient	Проверка: слишком мягко для таких слов
+spot.too_lenient	Проверка: заслуживал более строгой меры

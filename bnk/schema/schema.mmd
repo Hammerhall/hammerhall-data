@@ -219,6 +219,28 @@ erDiagram
         moment decided_at "Решение"
         text outcome "released — исполнен после проверки, cancelled — отменён клиентом, refused — отказ"
     }
+    client_segments {
+        bigint segment_sk PK "Суррогатный ключ версии: по началу действия, затем по клиенту"
+        bigint client_id FK "Клиент"
+        smallint version "Номер версии клиента: 1, 2, …"
+        text segment "Сегмент — по среднему остатку и порогам валюты банка (README)"
+        money avg_balance "Средний дневной остаток прошлого месяца, по которому назначен сегмент, в валюте банка: остатки на конец суток по Москве текущих, накопительных, вкладных и валютных счетов (кредиты — нет), валютные — по курсу дня; NULL — версия 1 нового клиента (mass до первого пересчёта)"
+        text currency "Валюта банка (banks.currency) — валюта остатка и порогов"
+        date valid_from "Действует с (включительно): у версии 1 — день, когда стал клиентом (joined_on), дальше — 1-е число месяца"
+        date valid_to "Действует до (не включая); NULL — версия на «сейчас»"
+        bool is_current "Версия на «сейчас»: valid_to пусто"
+    }
+    fraud_payloads {
+        bigint fraud_check_id PK, FK "Проверка (fraud_checks.id)"
+        bigint transfer_id FK "Перевод (fraud_checks.transfer_id)"
+        text request_id "Номер запроса (request_id в обоих телах)"
+        moment requested_at "Запрос — в момент запроса перевода (transfers.created_at = fraud_checks.decided_at)"
+        smallint requested_ms "Миллисекунды запроса (0–999)"
+        int latency_ms "Время ответа, мс"
+        smallint score "Оценка риска 0–1000 (score ответа): 900 и выше — отказ, ниже — приостановка"
+        json request "Тело запроса (JSON): перевод, получатель, клиент, счёт, признаки"
+        json response "Тело ответа (JSON): решение, оценка, сработавшее правило, сигналы, срок удержания"
+    }
     mcc ||--o{ merchants : "mcc"
     banks |o--o{ merchants : "bank_id"
     banks ||--o{ clients : "bank_id"
@@ -256,3 +278,6 @@ erDiagram
     devices ||--o{ logins : "device_id"
     transfers ||--o{ fraud_checks : "transfer_id"
     clients ||--o{ fraud_checks : "client_id"
+    clients ||--o{ client_segments : "client_id"
+    fraud_checks ||--o{ fraud_payloads : "fraud_check_id"
+    transfers ||--o{ fraud_payloads : "transfer_id"

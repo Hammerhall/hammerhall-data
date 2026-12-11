@@ -53,9 +53,19 @@ final class SiteOnlyDataset implements Dataset {
         this.codes = codes;
     }
 
+    /** С модулем {@code cdc} (журнал изменений) после {@code player} — как у набора ({@code mov-gen 0.3.0}). */
+    boolean cdc;
+
     /** Тот же набор с модулем {@code player} после {@code site}. */
     SiteOnlyDataset withPlayer() {
         player = true;
+        return this;
+    }
+
+    /** Тот же набор с модулями {@code player} и {@code cdc}. */
+    SiteOnlyDataset withCdc() {
+        player = true;
+        cdc = true;
         return this;
     }
 
@@ -106,6 +116,10 @@ final class SiteOnlyDataset implements Dataset {
     @Override
     public List<Module> modules() {
         site = new SiteModule(List.of("cinema"), ctx -> input, ctx -> codes, ctx -> StubInput.flights(), texts);
+        if (cdc) {
+            return List.of(new MoviesOnly(input), site, new PlayerModule(ctx -> null, ctx -> null),
+                    new io.hammerhall.data.mov.cdc.CdcModule());
+        }
         if (player) return List.of(new MoviesOnly(input), site, new PlayerModule(ctx -> null, ctx -> null));
         return List.of(new MoviesOnly(input), site);
     }

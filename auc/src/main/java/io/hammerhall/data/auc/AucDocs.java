@@ -97,6 +97,7 @@ public final class AucDocs implements Release.Docs {
             """;
 
     @Override
+    @SuppressWarnings("unchecked")
     public String sourceMd(Schema schema, Map<String, Object> m) {
         StringBuilder sb = new StringBuilder();
         sb.append("# ").append(AucDataset.HOUSE_NAME).append(" (").append(AucDataset.HOUSE_NAME_EN).append(") — набор данных `")
@@ -116,6 +117,7 @@ public final class AucDocs implements Release.Docs {
                 .append("Postgres Professional).\n\n");
         sb.append("## Схема\n\n").append(SchemaDot.sourceMd(schema)).append('\n');
         for (String s : sections()) sb.append(s.strip()).append("\n\n");
+        sb.append(io.hammerhall.data.auc.history.HistoryDocs.section((List<Map<String, Object>>) m.get("files")));
         sb.append("## Поля\n").append(SchemaExport.fieldsMarkdown(schema));
         return sb.toString();
     }

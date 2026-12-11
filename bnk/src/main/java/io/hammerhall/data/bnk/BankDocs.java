@@ -109,6 +109,8 @@ final class BankDocs implements Release.Docs {
                 .append("  перевода новому получателю вскоре после крупного самоперевода по СБП, «дропперы» — много входящих от\n")
                 .append("  незнакомых и сразу дальше, крупный перевод вне привычек (`fraud_checks`).\n\n");
 
+        sb.append(io.hammerhall.data.bnk.changes.ChangesDocs.section(files));
+
         sb.append("## Поля\n").append(SchemaExport.fieldsMarkdown(schema));
         sb.append("\n## Происхождение\n\n");
         sb.append("Всё — генератор; имена части клиентов и их города — из соседних выпусков (входы и их sha256 — в\n")

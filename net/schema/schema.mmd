@@ -399,6 +399,17 @@ erDiagram
         date due_on "Срок"
         date done_on "Сделан; NULL — нет"
     }
+    alert_webhooks {
+        int id PK "Отправка — по моменту"
+        int alert_id FK "Тревога (группа — одна тревога: правило и то, на чём оно горит)"
+        text kind "firing — загорелась (в секунду срабатывания), repeat — повтор каждые 4 ч, пока горит, resolved — погасла (на ближайшем такте группы, раз в 5 мин)"
+        text receiver "Получатель: <команда>-pager (тревоги page) или <команда>-tickets (ticket)"
+        text group_key "Ключ группы (groupKey тела): метки группировки, без кавычек"
+        text replica "Реплика Alertmanager (пара высокой доступности), отправившая вебхук"
+        moment sent_at "Отправлено"
+        smallint sent_ms "Миллисекунды отправки (0–999)"
+        json body "Тело запроса как ушло (JSON): receiver, status, alerts, groupLabels, commonLabels, commonAnnotations, externalURL, version, groupKey, truncatedAlerts"
+    }
     tenants ||--o{ teams : "tenant_id"
     teams ||--o{ engineers : "team_id"
     subnets |o--o{ subnets : "parent_id"
@@ -463,3 +474,4 @@ erDiagram
     engineers ||--o{ incident_events : "author_id"
     incidents ||--o{ action_items : "incident_id"
     engineers ||--o{ action_items : "assignee_id"
+    alerts ||--o{ alert_webhooks : "alert_id"
