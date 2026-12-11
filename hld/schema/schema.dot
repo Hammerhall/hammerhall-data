@@ -1,0 +1,104 @@
+// hld-data-v1 — карта схемы: таблицы по группам без полей, связи между таблицами (одна на пару; в справочные группы — не рисуются).
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh hld.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_group" {
+    label=<<B>Группа</B><BR/><FONT POINT-SIZE="10">справочник: связи с ним — на картинках групп</FONT>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "entities" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>entities</B><BR/>Юрлица</TD></TR></TABLE>>];
+    "ownership" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>ownership</B><BR/>Доли</TD></TR></TABLE>>];
+    "bank_accounts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>bank_accounts</B><BR/>Счета юрлиц</TD></TR></TABLE>>];
+    "org_units" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>org_units</B><BR/>Подразделения</TD></TR></TABLE>>];
+    "counterparties" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>counterparties</B><BR/>Контрагенты</TD></TR></TABLE>>];
+    "contracts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>contracts</B><BR/>Договоры</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_chart" {
+    label=<<B>Учёт</B><BR/><FONT POINT-SIZE="10">справочник: связи с ним — на картинках групп</FONT>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "gl_accounts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>gl_accounts</B><BR/>План счетов</TD></TR></TABLE>>];
+    "report_lines" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>report_lines</B><BR/>Строки отчётности</TD></TR></TABLE>>];
+    "account_mapping" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>account_mapping</B><BR/>Счёт → строка</TD></TR></TABLE>>];
+    "budget_items" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>budget_items</B><BR/>Статьи бюджета</TD></TR></TABLE>>];
+    "fx_rates" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fx_rates</B><BR/>Курсы</TD></TR></TABLE>>];
+    "tax_rates" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>tax_rates</B><BR/>Ставки</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_book" {
+    label=<<B>Книга</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "documents" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>documents</B><BR/>Документы</TD></TR></TABLE>>];
+    "gl_lines" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>gl_lines</B><BR/>Проводки</TD></TR></TABLE>>];
+    "document_events" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>document_events</B><BR/>Журнал документов</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_settle" {
+    label=<<B>Расчёты</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "supplier_invoices" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>supplier_invoices</B><BR/>Счета поставщиков</TD></TR></TABLE>>];
+    "supplier_invoice_lines" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>supplier_invoice_lines</B><BR/>Строки счетов поставщиков</TD></TR></TABLE>>];
+    "customer_invoices" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>customer_invoices</B><BR/>Счета покупателям</TD></TR></TABLE>>];
+    "customer_invoice_lines" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>customer_invoice_lines</B><BR/>Строки счетов покупателям</TD></TR></TABLE>>];
+    "bank_statement_lines" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>bank_statement_lines</B><BR/>Выписки</TD></TR></TABLE>>];
+    "payment_allocations" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>payment_allocations</B><BR/>Разноска платежей</TD></TR></TABLE>>];
+    "purchase_requests" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>purchase_requests</B><BR/>Заявки на закупку</TD></TR></TABLE>>];
+    "approvals" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>approvals</B><BR/>Согласования</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_people" {
+    label=<<B>Кадры и зарплата</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "positions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>positions</B><BR/>Должности</TD></TR></TABLE>>];
+    "employees" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>employees</B><BR/>Сотрудники</TD></TR></TABLE>>];
+    "employment_history" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>employment_history</B><BR/>Кадровая история</TD></TR></TABLE>>];
+    "timesheets" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>timesheets</B><BR/>Табель</TD></TR></TABLE>>];
+    "courier_deliveries" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>courier_deliveries</B><BR/>Доставки курьеров</TD></TR></TABLE>>];
+    "absences" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>absences</B><BR/>Отсутствия</TD></TR></TABLE>>];
+    "payroll_lines" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>payroll_lines</B><BR/>Начисления</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_assets" {
+    label=<<B>Активы, аренда, бюджет, закрытие</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "fixed_assets" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>fixed_assets</B><BR/>ОС и НМА</TD></TR></TABLE>>];
+    "leases" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>leases</B><BR/>Аренда</TD></TR></TABLE>>];
+    "lease_schedule" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>lease_schedule</B><BR/>График аренды</TD></TR></TABLE>>];
+    "budget_versions" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>budget_versions</B><BR/>Версии бюджета</TD></TR></TABLE>>];
+    "budget_lines" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>budget_lines</B><BR/>Строки бюджета</TD></TR></TABLE>>];
+    "periods" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>periods</B><BR/>Периоды</TD></TR></TABLE>>];
+    "close_tasks" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>close_tasks</B><BR/>Задачи закрытия</TD></TR></TABLE>>];
+    "reconciliation_acts" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>reconciliation_acts</B><BR/>Акты сверки</TD></TR></TABLE>>];
+  }
+  subgraph "cluster_cons" {
+    label=<<B>Консолидация</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "consolidation_entries" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>consolidation_entries</B><BR/>Корректировки</TD></TR></TABLE>>];
+    "reported_figures" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>reported_figures</B><BR/>Поданные цифры</TD></TR></TABLE>>];
+  }
+  "employees" -> "org_units" [style=dashed];
+  "employees" -> "documents" [style=dashed];
+  "documents" -> "gl_lines";
+  "employees" -> "gl_lines" [style=dashed];
+  "fixed_assets" -> "gl_lines" [style=dashed];
+  "documents" -> "document_events";
+  "employees" -> "document_events" [style=dashed];
+  "purchase_requests" -> "supplier_invoices" [style=dashed];
+  "documents" -> "supplier_invoices" [style=dashed];
+  "supplier_invoices" -> "supplier_invoice_lines";
+  "documents" -> "customer_invoices" [style=dashed];
+  "customer_invoices" -> "customer_invoice_lines";
+  "documents" -> "bank_statement_lines" [style=dashed];
+  "bank_statement_lines" -> "payment_allocations";
+  "supplier_invoices" -> "payment_allocations" [style=dashed];
+  "customer_invoices" -> "payment_allocations" [style=dashed];
+  "employees" -> "purchase_requests";
+  "employees" -> "approvals";
+  "employees" -> "employment_history";
+  "positions" -> "employment_history";
+  "employees" -> "timesheets";
+  "employees" -> "courier_deliveries";
+  "employees" -> "absences";
+  "employees" -> "payroll_lines";
+  "leases" -> "lease_schedule";
+  "employees" -> "budget_versions" [style=dashed];
+  "budget_versions" -> "budget_lines";
+  "employees" -> "close_tasks" [style=dashed];
+  "employees" -> "consolidation_entries";
+}

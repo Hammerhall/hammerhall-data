@@ -25,6 +25,7 @@
         <module>net</module>
         <module>crp</module>
         <module>sup</module>
+        <module>hld</module>
     </modules>
 
     <properties>

@@ -20,6 +20,7 @@
 | `net` · [схема](net/README.md#схема) | `net-data-v1` | сеть «Хвергельмир»: выдуманный провайдер «Свартальвхейма», «Кременъ» и «Драупнира» — 3 ЦОДа и 30 точек CDN в городах World, 576 узлов, 55 сервисов и граф вызовов, геобаза 32 операторов; запросы на краю (те же просмотры, заказы, оплаты и входы, что у соседей, — с тем же моментом и номером, плюс отказы, повторы, атаки и фон), сессии видео и трасса точки, ряды узлов, сервисов и точек, внешний опрос, сырые журналы, выкатки и поды, тревоги, вызовы дежурных, инциденты и разборы; 35 таблиц, профили `full` (≈ 97 млн строк), `medium` (≈ 14,8 млн) и `small` (≈ 4,9 млн) | ≈ 2,1 ГБ, 35 таблиц TSV.gz + архивы `small` и `medium` | MIT; города — GeoNames (CC BY 4.0) через `wld-data-v1`; коды аэропортов — MIT © 2025 Postgres Professional через `air-data-v1` |
 | `crp` · [схема](crp/README.md#схема) | `crp-data-v1` | криптобиржа: выдуманная биржа «Гротти» — спот по книге заявок (12 пар, круглосуточно), монеты с настоящими тикерами и выдуманными ценами, сетями, блоками, адресами и хешами (в каждом адресе и хеше — слово `hammerhall`), индекс каждые 5 минут; 224 278 пользователей с проверками личности и реквизитами (часть — клиенты «Драупнира»: их сделки P2P за рубли — переводы банка ровно по сумме и моменту), 86,6 млн заявок и 53 млн сделок, снимки стакана и свечи, объявления и 2,1 млн сделок P2P, рубли напрямую с 01.12.2026, депозиты и выводы по выдуманной сети, горячий и холодный кошельки, 31 млн проводок и резервы на конец суток, срабатывания AML; 27 таблиц, профили `full` (≈ 182 млн строк), `medium` (10 % пользователей, ≈ 27,9 млн) и `small` (1 %, ≈ 8 млн) | ≈ 5,4 ГБ, 27 таблиц TSV.gz (заявки — двумя частями) + архивы `small` и `medium` | MIT; города — GeoNames (CC BY 4.0) через `wld-data-v1` |
 | `sup` · [схема](sup/README.md#схема) | `sup-data-v1` | служба поддержки: выдуманный общий центр «Фенсалир» отвечает клиентам семи брендов мира — «Кременъ», «Драупнир», «Гротти», «Вигрид», «Дом Одина», «Девять миров», «Свартальвхейм» (по сбоям провайдера «Хвергельмир» — заявки-проблемы третьей линии); 5,0 млн заявок по событиям соседей (с их ключом и моментом) и по фону, журнал и сообщения (грамматики без модели), SLA по производственному календарю, CSAT и NPS; контакт-центр — звонки, чаты и бот, операторы (ключ стабилен, `employer_code = fensalir`), навыки, смены, состояния, интервалы очередей по 15 минут (Erlang C); центр помощи — статьи с версиями по правилам брендов, поиск с опечатками, просмотры; единый клиент — записи брендов и профили поддержки, контакты, согласия, пары-кандидаты, золотые записи, ручная проверка; истина «кто есть кто» — отдельной группой (по общим правилам мира `core.world`); 40 таблиц, профили `full` (6,4 млн человек, ≈ 311 млн строк), `medium` (10 % людей, ≈ 37,1 млн) и `small` (1 %, ≈ 4,3 млн) | ≈ 4,4 ГБ, 40 таблиц TSV.gz + архивы `small` и `medium` | MIT; города — GeoNames (CC BY 4.0) через `wld-data-v1`; ключи и имена людей — выпуски наборов этого репозитория |
+| `hld` · [схема](hld/README.md#схема) | `hld-data-v1` | холдинг: группа «Бильскирнир» из двенадцати юрлиц связанного мира (управляющая компания и одиннадцать дочерних — магазин «Кременъ» и его доставка, банк «Драупнир», «Свартальвхейм», его продакшн и игровая студия, «Дом Одина», лига «Девять миров», облако «Хвергельмир», биржа «Гротти», центр обслуживания «Фенсалир»); книга по плану счетов группы (94н, и у банка): операции соседей — документами с их ключом и моментом и проводками, сходятся с ними до копейки, кроме заложенного малой долей; внутригрупповое — каждая сторона сама, акты сверки; закупки, заявки и согласования, выписки с разноской; кадры (люди соседей как есть), табель, зарплата с НДФЛ по шкале и взносами, ГПХ, командировки; ОС и аренда по МСФО 16; бюджеты и прогнозы; закрытие периодов, налоги, дивиденды; консолидация по МСФО и поданная отчётность (РСБУ, МСФО, декларации); реквизиты заведомо ненастоящие; ссылки на соседей — тройкой (набор, таблица, id строки); режим «срез» для общей базы (по одному — документы строк среза мира); 40 таблиц, профили `full` (≈ 148,1 млн строк: 22 млн документов, 116,4 млн строк проводок), `medium` (по одному — 10 % массовых документов, ≈ 25,3 млн) и `small` (1 %, ≈ 12,9 млн) | ≈ 1,5 ГБ, 40 таблиц TSV.gz + архивы `small` и `medium` | MIT; города и страны — GeoNames (CC BY 4.0) через `wld-data-v1`; рейсы — MIT © 2025 Postgres Professional через `air-data-v1`; ключи и суммы операций — выпуски соседей (MIT, CC0 1.0) |
 
 Все наборы устроены по одному шаблону: у каждого — папка `<код>/` с генератором, паспортом, схемой и ожиданиями,
 профиль `small` рядом с `full` (у генераторов — ≈ 1 % масштаба, у справочника мира — крупные города; где нужен средний —
@@ -54,6 +55,7 @@ flowchart LR
   crp["crp · Криптобиржа «Гротти»"]
   net["net · Сеть «Хвергельмир»: узлы, журналы, инциденты"]
   sup["sup · Служба поддержки «Фенсалир»"]
+  hld["hld · Холдинг «Бильскирнир»: учёт, кадры, бюджеты, консолидация"]
   wld -- "cities, countries" --> air
   air -- "airports" --> sto
   sto -- "cities" --> auc
@@ -89,6 +91,17 @@ flowchart LR
   bnk -- "bank_accounts, bank_banks, bank_cards, bank_clients, bank_devices, bank_fraud_checks, bank_logins, bank_operations" --> sup
   crp -- "crypto_aml, crypto_deposits, crypto_details, crypto_fiat, crypto_kyc, crypto_p2p, crypto_users, crypto_withdrawals" --> sup
   net -- "net_incident_services, net_incidents, net_requests, net_routes, net_services, net_tenants" --> sup
+  wld -- "wld_cities, wld_countries" --> hld
+  air -- "air_airports, air_flights, air_routes" --> hld
+  sto -- "sto_activation_codes, sto_batches, sto_carriers, sto_categories, sto_cities, sto_customers, sto_order_items, sto_orders, sto_payments, sto_products, sto_purchase_orders, sto_returns, sto_sellers, sto_shipments, sto_stock_movements, sto_suppliers, sto_warehouses" --> hld
+  auc -- "auc_consignments, auc_departments, auc_invoice_lines, auc_invoices, auc_lots, auc_offices, auc_payments, auc_sale_sessions, auc_settlement_lines, auc_settlements, auc_staff" --> hld
+  mov -- "mov_activations, mov_crew, mov_originals, mov_payments, mov_plan_prices, mov_plans, mov_production_trips, mov_purchases, mov_shoot_blocks, mov_subscriptions, mov_views" --> hld
+  gam -- "gam_purchases, gam_regions, gam_reports, gam_servers" --> hld
+  spt -- "spt_broadcasts, spt_clubs, spt_competitions, spt_matches, spt_referees, spt_season_tickets, spt_seasons, spt_stadiums, spt_ticket_orders" --> hld
+  bnk -- "bnk_account_entries, bnk_accounts, bnk_banks, bnk_card_statements, bnk_cashback, bnk_credit_cards, bnk_deposits, bnk_fx_rates, bnk_key_rates, bnk_loan_payments, bnk_loans, bnk_merchants, bnk_transfers" --> hld
+  crp -- "crp_assets, crp_custody_moves, crp_fiat_transfers, crp_index_prices, crp_markets, crp_trades, crp_withdrawals" --> hld
+  net -- "net_engineers, net_hosts, net_incidents, net_oncall_shifts, net_playback_sessions, net_pop_metrics, net_service_metrics, net_services, net_sites, net_teams, net_tenants" --> hld
+  sup -- "sup_agents, sup_brands, sup_shifts, sup_sites, sup_tickets" --> hld
 ```
 <!-- /граф входов -->
 
@@ -98,7 +111,7 @@ flowchart LR
 |---|---|
 | `core/` | ядро генераторов (Java 25, `io.hammerhall.data.core.*`): описание схемы, запись TSV.gz, манифест, самопроверки ключей и ссылок, агрегаты, ожидания (`freeze` / `check`), профили, командная строка `Cli`, проверка публичных имён; тесты ядра и общие тесты набора (`DatasetContract`) |
 | `<код>/` | набор: `README.md`; `dataset.properties` — паспорт; `src/` — генератор (`io.hammerhall.data.<код>.*`) и его тесты; `schema/` — DDL, ER-диаграмма, поля, картинки схемы (`schema*.dot` и `schema*.svg`); `expected/<версия>-<профиль>.json` — ожидания выпуска; `pg-check.sql` — контрольные запросы (если есть) |
-| `build.sh`, `pom.xml` | сборка: `build.sh` — основная, без Maven; `pom.xml` (модули `core`, `sto`, `air`, `auc`, `wld`, `mov`, `bnk`, `spt`, `gam`, `net`, `crp`, `sup`) — для IDE и `mvn -o test` |
+| `build.sh`, `pom.xml` | сборка: `build.sh` — основная, без Maven; `pom.xml` (модули `core`, `sto`, `air`, `auc`, `wld`, `mov`, `bnk`, `spt`, `gam`, `net`, `crp`, `sup`, `hld`) — для IDE и `mvn -o test` |
 | `tools/check_data.py` | проверка скачанного выпуска любого набора (только стандартная библиотека Python) |
 | `tools/compare_manifests.py` | сверка двух `manifest.json` (два прогона, две ОС) |
 | `tools/graph.py` | граф входов наборов по паспортам: проверка (без кругов, входы — выпуски наборов или свои снимки), порядок сборки, кого пересобрать после выпуска (`--after <код>`), граф в README (`--readme`) |

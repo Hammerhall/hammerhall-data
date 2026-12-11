@@ -1,0 +1,22 @@
+// hld-data-v1 — группа «Консолидация»: все поля её таблиц; таблицы других групп, на которые они ссылаются, — серой рамкой.
+// Сгенерировано из описания схемы; руками не править. Картинка (SVG): tools/schema-svg.sh hld.
+digraph schema {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, nodesep=0.35, ranksep=0.9, pad=0.3, splines=true, newrank=true];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [dir=both, arrowtail=none, arrowhead=crow, arrowsize=0.9, color="#333333"];
+  subgraph "cluster_cons" {
+    label=<<B>Консолидация</B>>;
+    style="rounded,filled"; fillcolor="#ececec"; color="#bbbbbb"; margin=14;
+    "consolidation_entries" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>consolidation_entries</B><BR/>Корректировки</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="entry_no"><FONT FACE="DejaVu Sans Mono">∗ </FONT>entry_no</TD></TR><TR><TD ALIGN="LEFT" PORT="period"><FONT FACE="DejaVu Sans Mono">∗ </FONT>period</TD></TR><TR><TD ALIGN="LEFT" PORT="kind"><FONT FACE="DejaVu Sans Mono">∗ </FONT>kind</TD></TR><TR><TD ALIGN="LEFT" PORT="entity_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>entity_id</TD></TR><TR><TD ALIGN="LEFT" PORT="partner_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>partner_id</TD></TR><TR><TD ALIGN="LEFT" PORT="report_line_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>report_line_id</TD></TR><TR><TD ALIGN="LEFT" PORT="side"><FONT FACE="DejaVu Sans Mono">∗ </FONT>side</TD></TR><TR><TD ALIGN="LEFT" PORT="amount"><FONT FACE="DejaVu Sans Mono">∗ </FONT>amount</TD></TR><TR><TD ALIGN="LEFT" PORT="author_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>author_id</TD></TR><TR><TD ALIGN="LEFT" PORT="created_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>created_at</TD></TR><TR><TD ALIGN="LEFT" PORT="comment"><FONT FACE="DejaVu Sans Mono">○ </FONT>comment</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+    "reported_figures" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="white"><TR><TD BGCOLOR="#cfcfcf" CELLPADDING="6"><B>reported_figures</B><BR/>Поданные цифры</TD></TR><TR><TD CELLPADDING="1"></TD></TR><TR><TD ALIGN="LEFT" PORT="id"><FONT FACE="DejaVu Sans Mono"># </FONT>id</TD></TR><TR><TD ALIGN="LEFT" PORT="framework"><FONT FACE="DejaVu Sans Mono">∗ </FONT>framework</TD></TR><TR><TD ALIGN="LEFT" PORT="form"><FONT FACE="DejaVu Sans Mono">∗ </FONT>form</TD></TR><TR><TD ALIGN="LEFT" PORT="entity_id"><FONT FACE="DejaVu Sans Mono">○ </FONT>entity_id</TD></TR><TR><TD ALIGN="LEFT" PORT="period_end"><FONT FACE="DejaVu Sans Mono">∗ </FONT>period_end</TD></TR><TR><TD ALIGN="LEFT" PORT="period_kind"><FONT FACE="DejaVu Sans Mono">∗ </FONT>period_kind</TD></TR><TR><TD ALIGN="LEFT" PORT="report_line_id"><FONT FACE="DejaVu Sans Mono">∗ </FONT>report_line_id</TD></TR><TR><TD ALIGN="LEFT" PORT="amount"><FONT FACE="DejaVu Sans Mono">∗ </FONT>amount</TD></TR><TR><TD ALIGN="LEFT" PORT="filed_at"><FONT FACE="DejaVu Sans Mono">∗ </FONT>filed_at</TD></TR><TR><TD ALIGN="LEFT" PORT="version"><FONT FACE="DejaVu Sans Mono">∗ </FONT>version</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+  }
+  "entities" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">entities<BR/>Юрлица</FONT></TD></TR></TABLE>>];
+  "report_lines" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">report_lines<BR/>Строки отчётности</FONT></TD></TR></TABLE>>];
+  "employees" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#999999" BGCOLOR="white"><TR><TD><FONT COLOR="#666666">employees<BR/>Сотрудники</FONT></TD></TR></TABLE>>];
+  "entities" -> "consolidation_entries":"entity_id" [style=dashed];
+  "entities" -> "consolidation_entries":"partner_id" [style=dashed];
+  "report_lines" -> "consolidation_entries":"report_line_id";
+  "employees" -> "consolidation_entries":"author_id";
+  "entities" -> "reported_figures":"entity_id" [style=dashed];
+  "report_lines" -> "reported_figures":"report_line_id";
+}
