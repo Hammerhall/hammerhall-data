@@ -1,0 +1,7 @@
+id	entity_id	counterparty_id	contract_id	kind	number	invoice_date	amount	vat	currency	due_on	status	corrects_id	document_id
+1115	9	6379	6448	agent_report	ОА-1-2025-09-29	2025-10-06	130192.50	21698.75	RUB	2025-10-08	settled		11324
+1116	9	6379	6448	agent_report	ОА-1-2025-10-06	2025-10-13	375781.50	62630.25	RUB	2025-10-15	settled		16891
+2266	9	6398	6467	agent_report	ОА-20-2025-09-29	2025-10-06	113526.00	18921.00	RUB	2025-10-08	settled		11337
+2267	9	6398	6467	agent_report	ОА-20-2025-10-06	2025-10-13	37911.00	6318.50	RUB	2025-10-15	settled		16904
+3331	4	1	19	ic_act	ДРП-АКТ-003331	2025-10-31	18000.00	3000.00	RUB	2025-11-15	open		35123
+3342	4	1	19	ic_act	ДРП-АКТ-003342	2025-11-30	18000.00	3000.00	RUB	2025-12-15	open		75854

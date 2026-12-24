@@ -1,0 +1,9 @@
+id	code	kind	city_id	name_ru	name_en	has_saleroom	opened_on	closed_on
+1	msk	headquarters	67	Москва — главный офис и зал торгов	Moscow — headquarters and saleroom	t	2006-03-01	
+2	spb	saleroom	99	Санкт-Петербург — зал торгов	Saint Petersburg — saleroom	t	2011-09-05	
+3	kzn	intake	40	Казань — приёмная	Kazan — consignment office	f	2016-04-04	
+4	nnv	intake	76	Нижний Новгород — приёмная	Nizhny Novgorod — consignment office	f	2018-02-12	
+5	ekb	intake	143	Екатеринбург — приёмная	Yekaterinburg — consignment office	f	2017-10-02	
+6	nsk	intake	79	Новосибирск — приёмная	Novosibirsk — consignment office	f	2019-05-20	
+7	krd	intake	53	Краснодар — приёмная	Krasnodar — consignment office	f	2026-03-02	
+8	vvo	intake	136	Владивосток — приёмная	Vladivostok — consignment office	f	2026-10-01	

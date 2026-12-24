@@ -1,0 +1,9 @@
+id	kind	service_id	site_id	author_id	planned_at	started_at	finished_at	status	summary
+1	feature_flag	21		118		1759307616	1759307745	done	Enable one-click-pay for 1% of users in svart-web
+917	feature_flag	21		118		1770029422	1770029490	done	Enable offline-download for 1% of users in svart-web
+1833	scaling	1		67		1778566388	1778566553	done	Set max instances of kremen-web to 40
+2749	config	50		62		1786357053	1786357160	done	Change request timeout of managed-db to 158 ms
+3665	waf_rule	42		10		1793182653	1793182689	done	Challenge suspicious clients on login, score 150
+4581	scaling	46		92		1801444584	1801444729	done	Set max instances of metrics-store to 12
+5497	dns			72		1808121591	1808121875	done	Lower TTL for video.svartalfheim.example to 60s
+6413	maintenance		4	26	1814307469	1814307531	1814316121	done	Upgrade border router firmware in OSF

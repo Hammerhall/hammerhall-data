@@ -11,15 +11,15 @@
 # Выпуск: gh release download, если gh вошёл (в CI — GH_TOKEN), иначе curl со страницы выпуска (репозиторий открытый;
 # GITHUB_REPOSITORY по умолчанию — Hammerhall/hammerhall-data). Файл больше 2 ГиБ лежит в выпуске частями
 # <файл>.001, <файл>.002, … — части скачиваются и склеиваются в тот самый файл.
-# Запуск: tools/ci/inputs.sh КОД ПАПКА   (Python — PYTHON, по умолчанию python, нет его — python3)
+# Вход, который уже лежит в ПАПКЕ с верной суммой, не качается: повтор после обрыва продолжает с места.
+# Запуск: tools/ci/inputs.sh КОД ПАПКА   (Python — PYTHON; без неё — первый, который запускается: py -3, python3, python)
 set -euo pipefail
 . "$(dirname "$0")/passport.sh"
 CODE="$1"
 mkdir -p "$2"
 DIR="$(cd "$2" && pwd)"
 REPO="${GITHUB_REPOSITORY:-Hammerhall/hammerhall-data}"
-PY="${PYTHON:-python}"
-command -v "$PY" >/dev/null 2>&1 || PY=python3
+pick_python || fail "нет Python 3: ни py -3, ни python3, ни python не запускаются"
 case "$(uname -s)" in MINGW* | MSYS* | CYGWIN*) WIN=1 ;; *) WIN=0 ;; esac
 if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then GH=1; else GH=0; fi
 
@@ -55,6 +55,34 @@ release_assets() {
 # has_asset ВЫПУСК ФАЙЛ — ФАЙЛ есть среди файлов выпуска (после release_assets)
 has_asset() { grep -qxF -- "$1/$2" <<< "$ASSETS"; }
 
+# again КОМАНДА … — команда с повторами через 5, 10, 20 с (сеть, ответ GitHub)
+again() {
+  local d
+  for d in 5 10 20 -; do
+    "$@" && return 0
+    [ "$d" != - ] || return 1
+    echo "не вышло: ${*:1:4} … — повтор через $d с"
+    sleep "$d"
+  done
+}
+
+# sum_of ФАЙЛ tsv|raw — сумма: содержимого разжатого .tsv.gz или файла; не читается — пусто
+sum_of() {
+  local f="$1"
+  [ "$WIN" = 1 ] && f="$(cygpath -m "$f")"
+  "${PY[@]}" -X utf8 -I -c '
+import gzip, hashlib, sys, zlib
+path, kind = sys.argv[1], sys.argv[2]
+h = hashlib.sha256()
+try:
+    with (gzip.open(path, "rb") if kind == "tsv" else open(path, "rb")) as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+except (OSError, EOFError, zlib.error) as e:
+    sys.exit("%s: %s" % (path, e))
+print(h.hexdigest())' "$f" "$2" | tr -d '\r'
+}
+
 # release_get ВЫПУСК ФАЙЛ ПАПКА — файл выпуска (или его части, склеенные по порядку) в ПАПКА/ФАЙЛ
 release_get() {
   local rel="$1" file="$2" dir="$3" base i part
@@ -62,9 +90,10 @@ release_get() {
   if [ "$GH" = 1 ]; then
     release_assets "$rel"
     if has_asset "$rel" "$file"; then
-      gh release download "$rel" --repo "$REPO" --pattern "$file" --dir "$dir"
+      again gh release download "$rel" --repo "$REPO" --pattern "$file" --dir "$dir" --clobber || fail "выпуск $rel: $file не скачан"
     elif has_asset "$rel" "$file.001"; then
-      gh release download "$rel" --repo "$REPO" --pattern "$file.[0-9][0-9][0-9]" --dir "$dir"
+      again gh release download "$rel" --repo "$REPO" --pattern "$file.[0-9][0-9][0-9]" --dir "$dir" --clobber \
+        || fail "выпуск $rel: части $file не скачаны"
     else
       fail "выпуск $rel: нет ни $file, ни его частей $file.001… (файлов в выпуске — $(awk -v p="$rel/" 'index($0, p) == 1 {n++} END {print n + 0}' <<< "$ASSETS"))"
     fi
@@ -97,13 +126,6 @@ for NAME in $NAMES; do
   for F in $FILES; do [ "$F" = "$FILE" ] && SAME=$((SAME + 1)); done
   if [ "$SAME" -gt 1 ]; then D="$DIR/$NAME"; else D="$DIR"; fi
   mkdir -p "$D"
-  if [ -n "$RELEASE" ]; then
-    release_get "$RELEASE" "$FILE" "$D"
-  elif [ -n "$URL" ]; then
-    curl -fsSL --retry 5 --retry-delay 3 -o "$D/$FILE" "$URL"
-  else
-    fail "$CODE/dataset.properties: у входа $NAME нет ни input.$NAME.release, ни input.$NAME.url"
-  fi
   if [ -n "$WANT_TSV" ]; then
     KIND=tsv; SUM=sha256_tsv; WANT="$WANT_TSV"
   elif [ -n "$WANT_RAW" ]; then
@@ -112,16 +134,20 @@ for NAME in $NAMES; do
     fail "$CODE/dataset.properties: у входа $NAME нет эталонной суммы (input.$NAME.sha256_tsv или input.$NAME.sha256)"
   fi
   P="$D/$FILE"
-  [ "$WIN" = 1 ] && P="$(cygpath -m "$P")"
-  HAVE="$("$PY" -X utf8 -I -c '
-import gzip, hashlib, sys
-path, kind = sys.argv[1], sys.argv[2]
-h = hashlib.sha256()
-with (gzip.open(path, "rb") if kind == "tsv" else open(path, "rb")) as f:
-    for chunk in iter(lambda: f.read(1 << 20), b""):
-        h.update(chunk)
-print(h.hexdigest())' "$P" "$KIND")"
+  HAVE=""
+  if [ -f "$P" ]; then HAVE="$(sum_of "$P" "$KIND" 2>/dev/null)" || HAVE=""; fi
+  if [ "$HAVE" != "$WANT" ]; then
+    if [ -n "$RELEASE" ]; then
+      release_get "$RELEASE" "$FILE" "$D"
+    elif [ -n "$URL" ]; then
+      again curl -fsSL --retry 5 --retry-delay 3 -o "$P" "$URL" || fail "вход $NAME: не скачан — $URL"
+    else
+      fail "$CODE/dataset.properties: у входа $NAME нет ни input.$NAME.release, ни input.$NAME.url"
+    fi
+    HAVE="$(sum_of "$P" "$KIND")" || fail "вход $NAME ($FILE): не читается (Python — ${PY[*]})"
+  fi
   [ "$HAVE" = "$WANT" ] || fail "вход $NAME ($FILE): $SUM $HAVE, в паспорте $WANT — не тот файл"
+  [ "$WIN" = 1 ] && P="$(cygpath -m "$P")"
   VAR="$(printf '%s_%s' "$CODE" "$NAME" | tr '[:lower:]' '[:upper:]')"
   echo "вход $NAME: $FILE — сумма совпала с паспортом; $VAR=$P"
   echo "$VAR=$P" >> "${GITHUB_ENV:-/dev/null}"

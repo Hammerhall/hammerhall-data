@@ -1,0 +1,8 @@
+id	consignor_id	office_id	specialist_id	kind	signed_at	commission_schedule_id	commission_rate	dealer_discount	unsold_policy	expires_on
+15	4893	1	140	estate	1751389702	4		f	return	2026-07-01
+20	3781	1	74	private	1752578264	4		f	return	2026-07-15
+56	620	6	208	institution	1755614322	4		f	reoffer	2026-08-19
+90	1741	1	213	estate	1756385001	4		f	return	2026-08-28
+93	1307	2	211	dealer	1756468768	4		t	return	2026-08-29
+886	620	2	215	institution	1775652818	4		f	return	2027-04-08
+1552	107	2	141	resale	1790436332	4		f	ask	2027-09-26

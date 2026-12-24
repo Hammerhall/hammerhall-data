@@ -1,0 +1,5 @@
+id	code	name	kind	domain	dataset	since
+1	hvergelmir	Хвергельмир	provider	hvergelmir.example		2019-03-01
+2	svartalfheim	Свартальвхейм	customer	svartalfheim.example	mov-data-v1	2021-06-01
+3	kremen	Кременъ	customer	kremen.example	sto-data-v1	2020-09-01
+4	draupnir	Драупнир	customer	draupnir.example	bnk-data-v1	2023-02-01

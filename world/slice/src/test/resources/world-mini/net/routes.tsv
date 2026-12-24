@@ -1,0 +1,239 @@
+id	service_id	host	method	path	ref_kind	kind	sampled	base_ms
+1	1	kremen.example	GET	/		read	t	110
+2	1	kremen.example	GET	/catalog/{id}	category	read	t	130
+3	1	kremen.example	GET	/product/{id}	product	read	t	140
+4	1	kremen.example	GET	/search		read	t	150
+5	1	kremen.example	GET	/cart		read	t	100
+6	1	kremen.example	GET	/checkout		read	t	120
+7	1	kremen.example	GET	/account/orders		read	t	120
+8	2	static.kremen.example	GET	/assets/{id}		static	t	6
+9	3	img.kremen.example	GET	/products/{id}	product	static	t	20
+10	5	api.kremen.example	GET	/api/products/{id}	product	read	t	45
+11	5	api.kremen.example	GET	/api/categories/{id}/products	category	read	t	70
+12	6	api.kremen.example	GET	/api/search		read	t	90
+13	6	api.kremen.example	GET	/api/search/suggest		read	t	25
+14	7	api.kremen.example	GET	/api/products/{id}/price	product	read	t	18
+15	8	api.kremen.example	GET	/api/products/{id}/stock	product	read	t	22
+16	14	api.kremen.example	GET	/api/products/{id}/reviews	product	read	t	50
+17	13	api.kremen.example	GET	/api/recommendations		read	t	70
+18	12	api.kremen.example	GET	/api/promo/active		read	t	28
+19	16	api.kremen.example	GET	/api/delivery/options		read	t	80
+20	9	api.kremen.example	GET	/api/cart		read	t	35
+21	9	api.kremen.example	POST	/api/cart/items		write	t	45
+22	9	api.kremen.example	DELETE	/api/cart/items/{id}	product	write	t	40
+23	15	api.kremen.example	GET	/api/me		read	t	40
+24	15	api.kremen.example	POST	/api/auth/login		write	t	160
+25	10	api.kremen.example	POST	/api/orders	order	write	f	180
+26	10	api.kremen.example	GET	/api/orders/{id}	order	read	t	50
+27	11	api.kremen.example	POST	/api/orders/{id}/pay	order	write	f	450
+28	18	backoffice.kremen.example	POST	/internal/orders/{id}/refund	order	write	f	160
+29	18	backoffice.kremen.example	POST	/internal/orders/{id}/cancel-payment	order	write	f	140
+30	21	svartalfheim.example	GET	/		read	t	100
+31	21	svartalfheim.example	GET	/title/{id}	title	read	t	120
+32	23	api.svartalfheim.example	GET	/api/home		read	t	60
+33	23	api.svartalfheim.example	GET	/api/titles/{id}	title	read	t	40
+34	23	api.svartalfheim.example	GET	/api/titles/{id}/episodes	title	read	t	45
+35	23	api.svartalfheim.example	GET	/api/titles/{id}/preview	title	read	t	35
+36	23	api.svartalfheim.example	GET	/api/originals/{id}	original	read	t	40
+37	24	api.svartalfheim.example	GET	/api/search		read	t	85
+38	25	api.svartalfheim.example	GET	/api/recommendations		read	t	90
+39	28	api.svartalfheim.example	GET	/api/me		read	t	45
+40	29	api.svartalfheim.example	GET	/api/subscription		read	t	70
+41	30	api.svartalfheim.example	GET	/api/titles/{id}/rating	title	read	t	35
+42	27	api.svartalfheim.example	POST	/api/license		write	t	60
+43	26	api.svartalfheim.example	POST	/api/playback	view	write	f	120
+44	26	api.svartalfheim.example	POST	/api/playback/{id}/stop	view	write	f	50
+45	33	draupnir.example	GET	/		read	t	120
+46	35	api.draupnir.example	POST	/api/auth/login	login	write	f	220
+47	35	api.draupnir.example	POST	/api/auth/logout		write	t	40
+48	36	api.draupnir.example	GET	/api/accounts		read	t	70
+49	37	api.draupnir.example	GET	/api/history		read	t	140
+50	38	api.draupnir.example	GET	/api/cards		read	t	60
+51	39	api.draupnir.example	GET	/api/transfers/templates		read	t	80
+52	40	api.draupnir.example	GET	/api/notifications		read	t	50
+53	1	kremen.example	GET	/healthz		probe	f	8
+54	4	api.kremen.example	GET	/healthz		probe	f	6
+55	3	img.kremen.example	GET	/healthz		probe	f	5
+56	21	svartalfheim.example	GET	/healthz		probe	f	8
+57	22	api.svartalfheim.example	GET	/healthz		probe	f	6
+58	43	video.svartalfheim.example	GET	/healthz		probe	f	4
+59	33	draupnir.example	GET	/healthz		probe	f	8
+60	34	api.draupnir.example	GET	/healthz		probe	f	6
+61	41	status.hvergelmir.example	GET	/healthz		probe	f	5
+62	55	bastion.hvergelmir.example	GET	/healthz		probe	f	5
+63	1	kremen-web.svc.hvergelmir.example	GET	/healthz		internal	f	2
+64	1	kremen-web.svc.hvergelmir.example	GET	/metrics		internal	f	4
+65	1	kremen-web.svc.hvergelmir.example	GET	/readyz		internal	f	2
+66	2	kremen-static.svc.hvergelmir.example	GET	/healthz		internal	f	2
+67	2	kremen-static.svc.hvergelmir.example	GET	/metrics		internal	f	4
+68	2	kremen-static.svc.hvergelmir.example	GET	/readyz		internal	f	2
+69	3	kremen-images.svc.hvergelmir.example	GET	/healthz		internal	f	2
+70	3	kremen-images.svc.hvergelmir.example	GET	/metrics		internal	f	4
+71	3	kremen-images.svc.hvergelmir.example	GET	/readyz		internal	f	2
+72	4	kremen-api-gateway.svc.hvergelmir.example	GET	/healthz		internal	f	2
+73	4	kremen-api-gateway.svc.hvergelmir.example	GET	/metrics		internal	f	4
+74	4	kremen-api-gateway.svc.hvergelmir.example	GET	/readyz		internal	f	2
+75	5	kremen-catalog.svc.hvergelmir.example	GET	/healthz		internal	f	2
+76	5	kremen-catalog.svc.hvergelmir.example	GET	/metrics		internal	f	4
+77	5	kremen-catalog.svc.hvergelmir.example	GET	/readyz		internal	f	2
+78	6	kremen-search.svc.hvergelmir.example	GET	/healthz		internal	f	2
+79	6	kremen-search.svc.hvergelmir.example	GET	/metrics		internal	f	4
+80	6	kremen-search.svc.hvergelmir.example	GET	/readyz		internal	f	2
+81	7	kremen-prices.svc.hvergelmir.example	GET	/healthz		internal	f	2
+82	7	kremen-prices.svc.hvergelmir.example	GET	/metrics		internal	f	4
+83	7	kremen-prices.svc.hvergelmir.example	GET	/readyz		internal	f	2
+84	8	kremen-stock.svc.hvergelmir.example	GET	/healthz		internal	f	2
+85	8	kremen-stock.svc.hvergelmir.example	GET	/metrics		internal	f	4
+86	8	kremen-stock.svc.hvergelmir.example	GET	/readyz		internal	f	2
+87	9	kremen-cart.svc.hvergelmir.example	GET	/healthz		internal	f	2
+88	9	kremen-cart.svc.hvergelmir.example	GET	/metrics		internal	f	4
+89	9	kremen-cart.svc.hvergelmir.example	GET	/readyz		internal	f	2
+90	10	kremen-orders.svc.hvergelmir.example	GET	/healthz		internal	f	2
+91	10	kremen-orders.svc.hvergelmir.example	GET	/metrics		internal	f	4
+92	10	kremen-orders.svc.hvergelmir.example	GET	/readyz		internal	f	2
+93	11	kremen-payments.svc.hvergelmir.example	GET	/healthz		internal	f	2
+94	11	kremen-payments.svc.hvergelmir.example	GET	/metrics		internal	f	4
+95	11	kremen-payments.svc.hvergelmir.example	GET	/readyz		internal	f	2
+96	12	kremen-promo.svc.hvergelmir.example	GET	/healthz		internal	f	2
+97	12	kremen-promo.svc.hvergelmir.example	GET	/metrics		internal	f	4
+98	12	kremen-promo.svc.hvergelmir.example	GET	/readyz		internal	f	2
+99	13	kremen-recommendations.svc.hvergelmir.example	GET	/healthz		internal	f	2
+100	13	kremen-recommendations.svc.hvergelmir.example	GET	/metrics		internal	f	4
+101	13	kremen-recommendations.svc.hvergelmir.example	GET	/readyz		internal	f	2
+102	14	kremen-reviews.svc.hvergelmir.example	GET	/healthz		internal	f	2
+103	14	kremen-reviews.svc.hvergelmir.example	GET	/metrics		internal	f	4
+104	14	kremen-reviews.svc.hvergelmir.example	GET	/readyz		internal	f	2
+105	15	kremen-accounts.svc.hvergelmir.example	GET	/healthz		internal	f	2
+106	15	kremen-accounts.svc.hvergelmir.example	GET	/metrics		internal	f	4
+107	15	kremen-accounts.svc.hvergelmir.example	GET	/readyz		internal	f	2
+108	16	kremen-delivery.svc.hvergelmir.example	GET	/healthz		internal	f	2
+109	16	kremen-delivery.svc.hvergelmir.example	GET	/metrics		internal	f	4
+110	16	kremen-delivery.svc.hvergelmir.example	GET	/readyz		internal	f	2
+111	17	kremen-notifications.svc.hvergelmir.example	GET	/healthz		internal	f	2
+112	17	kremen-notifications.svc.hvergelmir.example	GET	/metrics		internal	f	4
+113	17	kremen-notifications.svc.hvergelmir.example	GET	/readyz		internal	f	2
+114	18	kremen-backoffice.svc.hvergelmir.example	GET	/healthz		internal	f	2
+115	18	kremen-backoffice.svc.hvergelmir.example	GET	/metrics		internal	f	4
+116	18	kremen-backoffice.svc.hvergelmir.example	GET	/readyz		internal	f	2
+117	19	kremen-callcenter.svc.hvergelmir.example	GET	/healthz		internal	f	2
+118	19	kremen-callcenter.svc.hvergelmir.example	GET	/metrics		internal	f	4
+119	19	kremen-callcenter.svc.hvergelmir.example	GET	/readyz		internal	f	2
+120	20	kremen-analytics.svc.hvergelmir.example	GET	/healthz		internal	f	2
+121	20	kremen-analytics.svc.hvergelmir.example	GET	/metrics		internal	f	4
+122	20	kremen-analytics.svc.hvergelmir.example	GET	/readyz		internal	f	2
+123	21	svart-web.svc.hvergelmir.example	GET	/healthz		internal	f	2
+124	21	svart-web.svc.hvergelmir.example	GET	/metrics		internal	f	4
+125	21	svart-web.svc.hvergelmir.example	GET	/readyz		internal	f	2
+126	22	svart-api-gateway.svc.hvergelmir.example	GET	/healthz		internal	f	2
+127	22	svart-api-gateway.svc.hvergelmir.example	GET	/metrics		internal	f	4
+128	22	svart-api-gateway.svc.hvergelmir.example	GET	/readyz		internal	f	2
+129	23	svart-catalog.svc.hvergelmir.example	GET	/healthz		internal	f	2
+130	23	svart-catalog.svc.hvergelmir.example	GET	/metrics		internal	f	4
+131	23	svart-catalog.svc.hvergelmir.example	GET	/readyz		internal	f	2
+132	24	svart-search.svc.hvergelmir.example	GET	/healthz		internal	f	2
+133	24	svart-search.svc.hvergelmir.example	GET	/metrics		internal	f	4
+134	24	svart-search.svc.hvergelmir.example	GET	/readyz		internal	f	2
+135	25	svart-recommendations.svc.hvergelmir.example	GET	/healthz		internal	f	2
+136	25	svart-recommendations.svc.hvergelmir.example	GET	/metrics		internal	f	4
+137	25	svart-recommendations.svc.hvergelmir.example	GET	/readyz		internal	f	2
+138	26	svart-playback.svc.hvergelmir.example	GET	/healthz		internal	f	2
+139	26	svart-playback.svc.hvergelmir.example	GET	/metrics		internal	f	4
+140	26	svart-playback.svc.hvergelmir.example	GET	/readyz		internal	f	2
+141	27	svart-license.svc.hvergelmir.example	GET	/healthz		internal	f	2
+142	27	svart-license.svc.hvergelmir.example	GET	/metrics		internal	f	4
+143	27	svart-license.svc.hvergelmir.example	GET	/readyz		internal	f	2
+144	28	svart-accounts.svc.hvergelmir.example	GET	/healthz		internal	f	2
+145	28	svart-accounts.svc.hvergelmir.example	GET	/metrics		internal	f	4
+146	28	svart-accounts.svc.hvergelmir.example	GET	/readyz		internal	f	2
+147	29	svart-billing.svc.hvergelmir.example	GET	/healthz		internal	f	2
+148	29	svart-billing.svc.hvergelmir.example	GET	/metrics		internal	f	4
+149	29	svart-billing.svc.hvergelmir.example	GET	/readyz		internal	f	2
+150	30	svart-ratings.svc.hvergelmir.example	GET	/healthz		internal	f	2
+151	30	svart-ratings.svc.hvergelmir.example	GET	/metrics		internal	f	4
+152	30	svart-ratings.svc.hvergelmir.example	GET	/readyz		internal	f	2
+153	31	svart-media-origin.svc.hvergelmir.example	GET	/healthz		internal	f	2
+154	31	svart-media-origin.svc.hvergelmir.example	GET	/metrics		internal	f	4
+155	31	svart-media-origin.svc.hvergelmir.example	GET	/readyz		internal	f	2
+156	32	svart-transcoder.svc.hvergelmir.example	GET	/healthz		internal	f	2
+157	32	svart-transcoder.svc.hvergelmir.example	GET	/metrics		internal	f	4
+158	32	svart-transcoder.svc.hvergelmir.example	GET	/readyz		internal	f	2
+159	33	draupnir-web.svc.hvergelmir.example	GET	/healthz		internal	f	2
+160	33	draupnir-web.svc.hvergelmir.example	GET	/metrics		internal	f	4
+161	33	draupnir-web.svc.hvergelmir.example	GET	/readyz		internal	f	2
+162	34	draupnir-api-gateway.svc.hvergelmir.example	GET	/healthz		internal	f	2
+163	34	draupnir-api-gateway.svc.hvergelmir.example	GET	/metrics		internal	f	4
+164	34	draupnir-api-gateway.svc.hvergelmir.example	GET	/readyz		internal	f	2
+165	35	draupnir-auth.svc.hvergelmir.example	GET	/healthz		internal	f	2
+166	35	draupnir-auth.svc.hvergelmir.example	GET	/metrics		internal	f	4
+167	35	draupnir-auth.svc.hvergelmir.example	GET	/readyz		internal	f	2
+168	36	draupnir-accounts.svc.hvergelmir.example	GET	/healthz		internal	f	2
+169	36	draupnir-accounts.svc.hvergelmir.example	GET	/metrics		internal	f	4
+170	36	draupnir-accounts.svc.hvergelmir.example	GET	/readyz		internal	f	2
+171	37	draupnir-history.svc.hvergelmir.example	GET	/healthz		internal	f	2
+172	37	draupnir-history.svc.hvergelmir.example	GET	/metrics		internal	f	4
+173	37	draupnir-history.svc.hvergelmir.example	GET	/readyz		internal	f	2
+174	38	draupnir-cards.svc.hvergelmir.example	GET	/healthz		internal	f	2
+175	38	draupnir-cards.svc.hvergelmir.example	GET	/metrics		internal	f	4
+176	38	draupnir-cards.svc.hvergelmir.example	GET	/readyz		internal	f	2
+177	39	draupnir-transfers.svc.hvergelmir.example	GET	/healthz		internal	f	2
+178	39	draupnir-transfers.svc.hvergelmir.example	GET	/metrics		internal	f	4
+179	39	draupnir-transfers.svc.hvergelmir.example	GET	/readyz		internal	f	2
+180	40	draupnir-notifications.svc.hvergelmir.example	GET	/healthz		internal	f	2
+181	40	draupnir-notifications.svc.hvergelmir.example	GET	/metrics		internal	f	4
+182	40	draupnir-notifications.svc.hvergelmir.example	GET	/readyz		internal	f	2
+183	41	edge-gateway.svc.hvergelmir.example	GET	/healthz		internal	f	2
+184	41	edge-gateway.svc.hvergelmir.example	GET	/metrics		internal	f	4
+185	41	edge-gateway.svc.hvergelmir.example	GET	/readyz		internal	f	2
+186	42	edge-waf.svc.hvergelmir.example	GET	/healthz		internal	f	2
+187	42	edge-waf.svc.hvergelmir.example	GET	/metrics		internal	f	4
+188	42	edge-waf.svc.hvergelmir.example	GET	/readyz		internal	f	2
+189	43	cdn-edge.svc.hvergelmir.example	GET	/healthz		internal	f	2
+190	43	cdn-edge.svc.hvergelmir.example	GET	/metrics		internal	f	4
+191	43	cdn-edge.svc.hvergelmir.example	GET	/readyz		internal	f	2
+192	44	dns.svc.hvergelmir.example	GET	/healthz		internal	f	2
+193	44	dns.svc.hvergelmir.example	GET	/metrics		internal	f	4
+194	44	dns.svc.hvergelmir.example	GET	/readyz		internal	f	2
+195	45	logs-pipeline.svc.hvergelmir.example	GET	/healthz		internal	f	2
+196	45	logs-pipeline.svc.hvergelmir.example	GET	/metrics		internal	f	4
+197	45	logs-pipeline.svc.hvergelmir.example	GET	/readyz		internal	f	2
+198	46	metrics-store.svc.hvergelmir.example	GET	/healthz		internal	f	2
+199	46	metrics-store.svc.hvergelmir.example	GET	/metrics		internal	f	4
+200	46	metrics-store.svc.hvergelmir.example	GET	/readyz		internal	f	2
+201	47	alerting.svc.hvergelmir.example	GET	/healthz		internal	f	2
+202	47	alerting.svc.hvergelmir.example	GET	/metrics		internal	f	4
+203	47	alerting.svc.hvergelmir.example	GET	/readyz		internal	f	2
+204	48	ci-runner.svc.hvergelmir.example	GET	/healthz		internal	f	2
+205	48	ci-runner.svc.hvergelmir.example	GET	/metrics		internal	f	4
+206	48	ci-runner.svc.hvergelmir.example	GET	/readyz		internal	f	2
+207	49	image-registry.svc.hvergelmir.example	GET	/healthz		internal	f	2
+208	49	image-registry.svc.hvergelmir.example	GET	/metrics		internal	f	4
+209	49	image-registry.svc.hvergelmir.example	GET	/readyz		internal	f	2
+210	50	managed-db.svc.hvergelmir.example	GET	/healthz		internal	f	2
+211	50	managed-db.svc.hvergelmir.example	GET	/metrics		internal	f	4
+212	50	managed-db.svc.hvergelmir.example	GET	/readyz		internal	f	2
+213	51	managed-cache.svc.hvergelmir.example	GET	/healthz		internal	f	2
+214	51	managed-cache.svc.hvergelmir.example	GET	/metrics		internal	f	4
+215	51	managed-cache.svc.hvergelmir.example	GET	/readyz		internal	f	2
+216	52	queue.svc.hvergelmir.example	GET	/healthz		internal	f	2
+217	52	queue.svc.hvergelmir.example	GET	/metrics		internal	f	4
+218	52	queue.svc.hvergelmir.example	GET	/readyz		internal	f	2
+219	53	object-storage.svc.hvergelmir.example	GET	/healthz		internal	f	2
+220	53	object-storage.svc.hvergelmir.example	GET	/metrics		internal	f	4
+221	53	object-storage.svc.hvergelmir.example	GET	/readyz		internal	f	2
+222	54	k8s-control.svc.hvergelmir.example	GET	/healthz		internal	f	2
+223	54	k8s-control.svc.hvergelmir.example	GET	/metrics		internal	f	4
+224	54	k8s-control.svc.hvergelmir.example	GET	/readyz		internal	f	2
+225	55	bastion.svc.hvergelmir.example	GET	/healthz		internal	f	2
+226	55	bastion.svc.hvergelmir.example	GET	/metrics		internal	f	4
+227	55	bastion.svc.hvergelmir.example	GET	/readyz		internal	f	2
+228	48	ci.hvergelmir.example	POST	/api/pipelines		internal	f	300
+229	48	ci.hvergelmir.example	GET	/api/pipelines/{id}		internal	f	60
+230	49	registry.hvergelmir.example	GET	/v2/{id}/manifests		internal	f	40
+231	49	registry.hvergelmir.example	PUT	/v2/{id}/manifests		internal	f	120
+232	47	alerts.hvergelmir.example	POST	/api/alerts		internal	f	15
+233	45	logs.hvergelmir.example	POST	/ingest		internal	f	25
+234	46	metrics.hvergelmir.example	POST	/write		internal	f	20
+235	46	metrics.hvergelmir.example	GET	/query		internal	f	60
+236	53	objects.hvergelmir.example	GET	/{id}		internal	f	35
+237	53	objects.hvergelmir.example	PUT	/{id}		internal	f	60
+238	54	k8s.hvergelmir.example	GET	/api/v1/pods		internal	f	30

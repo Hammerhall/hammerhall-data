@@ -1,0 +1,2 @@
+id	purchase_id	receipt	checked_at	result	response
+1	3	MB-0D84E0E923E4BF06E5E6	1759396550	valid	{"receiptId":"MB-0D84E0E923E4BF06E5E6","productId":"vg.runes.100","purchaseTimeMillis":1759396533274,"orderId":"VGM.a9c35604a487","purchaseState":0,"consumptionState":0,"acknowledged":true}

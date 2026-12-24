@@ -1,6 +1,7 @@
 """Тесты tools/ci/inputs.sh — входы из выпусков через gh (подделка gh в PATH): список файлов выпуска читается целиком
 и один раз на выпуск, имя ищется не в трубе (запись gh в закрытую трубу не роняет шаг), за частями .001… шаг идёт,
-только если они в выпуске, gh release view не ответил — повторы через 5, 10, 20 с, потом стоп:
+только если они в выпуске, gh release view и download не ответили — повторы через 5, 10, 20 с, потом стоп; вход с
+верной суммой не качается снова; Python — тот, что запускается (py -3, python3, python), а не заглушка магазина Windows:
 python3 -X utf8 -I -m unittest discover -s tools -p 'test_*.py'"""
 import gzip
 import hashlib
@@ -48,11 +49,21 @@ if a[:2] == ["release", "view"]:
         os._exit(1)
     sys.exit(0)
 if a[:2] == ["release", "download"]:
+    n = Path(os.environ["FAKE_GH_LOG"] + ".downloads")
+    k = int(n.read_text()) + 1 if n.exists() else 1
+    n.write_text(str(k))
+    if k <= int(os.environ.get("FAKE_GH_DL_FAIL", "0")):
+        (Path(opt("--dir")) / opt("--pattern")).write_bytes(b"part")
+        print("read: connection reset by peer", file=sys.stderr)
+        sys.exit(1)
     got = [p for p in sorted((rels / a[2]).iterdir()) if fnmatch.fnmatchcase(p.name, opt("--pattern"))]
     if not got:
         print("no assets match the file pattern", file=sys.stderr)
         sys.exit(1)
     for p in got:
+        if (Path(opt("--dir")) / p.name).exists() and "--clobber" not in a:
+            print(p.name + " already exists (use `--clobber` to overwrite file)", file=sys.stderr)
+            sys.exit(1)
         shutil.copy(p, Path(opt("--dir")) / p.name)
     sys.exit(0)
 print("подделка gh: не знаю " + " ".join(a), file=sys.stderr)
@@ -142,6 +153,21 @@ class InputsTest(unittest.TestCase):
         self.assertIn("выпуск aaa-data-v1: нет ни d.tsv, ни его частей d.tsv.001", r.stdout)
         self.assertEqual([c for c in calls if c.startswith("release download")], [])
 
+    def test_world_passport(self):
+        # общая база мира: паспорт — world/world.properties (не dataset.properties); входы — файлы выпусков, сумма файла;
+        # одно имя файла у двух входов — в папки по имени входа
+        lines = ["code=world", "inputs=aaa bbb"]
+        for n, rel in (("aaa", "aaa-data-v1"), ("bbb", "bbb-data-v1")):
+            self.put(rel, "manifest.json", n.encode() * 3)
+            lines += [f"input.{n}.file=manifest.json", f"input.{n}.release={rel}", f"input.{n}.sha256={sha(n.encode() * 3)}"]
+        (self.repo / "world").mkdir()
+        (self.repo / "world" / "world.properties").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        r = subprocess.run([BASH, "-o", "pipefail", str(self.repo / "tools" / "ci" / "inputs.sh"), "world", str(self.work)],
+                           env=self.env, capture_output=True, text=True, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual((self.work / "bbb" / "manifest.json").read_bytes(), b"bbbbbbbbb")
+        self.assertIn("WORLD_AAA=", (Path(self.env["GITHUB_ENV"])).read_text(encoding="utf-8"))
+
     def test_view_retried(self):
         # gh release view дважды не ответил — повторы через 5 и 10 с, потом всё скачано
         r, calls, sleeps = self.run_inputs(FAKE_GH_VIEW_FAIL="2")
@@ -157,6 +183,45 @@ class InputsTest(unittest.TestCase):
         self.assertEqual(sleeps, ["5", "10", "20"])
         self.assertIn("выпуск aaa-data-v1: список файлов не прочитан — gh release view не ответил 4 раза", r.stdout)
         self.assertEqual([c for c in calls if c.startswith("release download")], [])
+
+    def test_download_retried(self):
+        # скачивание дважды оборвалось (остался обрывок) — повторы через 5 и 10 с, файл — целиком
+        r, calls, sleeps = self.run_inputs(FAKE_GH_DL_FAIL="2")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(sleeps, ["5", "10"])
+        self.assertEqual((self.work / "a.tsv").read_bytes(), self.a)
+        r, _, _ = self.run_inputs(FAKE_GH_DL_FAIL="99")
+        self.assertEqual(r.returncode, 0, "входы на месте — без сети: " + r.stdout)
+
+    def test_repeat_continues(self):
+        # повтор: входы с верной суммой не качаются, испорченный и обрезанный — заново
+        self.assertEqual(self.run_inputs()[0].returncode, 0)
+        self.log.unlink()
+        (self.work / "a.tsv").write_bytes(b"broken")
+        (self.work / "b.tsv.gz").write_bytes(self.b[:12])
+        r, calls, _ = self.run_inputs()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        got = [c.split("--pattern ")[1].split()[0] for c in calls if c.startswith("release download")]
+        self.assertEqual(got, ["a.tsv", "b.tsv.gz"])
+        self.assertEqual((self.work / "b.tsv.gz").read_bytes(), self.b)
+
+    def test_python_stub(self):
+        # python и python3 — заглушки магазина Windows (есть в PATH, не работают), py -3 — настоящий, пишет CRLF
+        for n in ("python", "python3"):
+            (self.bin / n).write_text('#!/bin/sh\necho "Python was not found; run without arguments to install" >&2\nexit 49\n',
+                                      encoding="utf-8")
+            (self.bin / n).chmod(0o755)
+        (self.bin / "py").write_text('#!/bin/sh\n[ "$1" = -3 ] || exit 3\nshift\n"' + sys.executable
+                                     + '" "$@" | sed "s/\\$/\\r/"\n', encoding="utf-8")
+        (self.bin / "py").chmod(0o755)
+        self.env.pop("PYTHON")
+        r, _, _ = self.run_inputs()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        (self.bin / "py").unlink()
+        shutil.rmtree(self.work)
+        r, _, _ = self.run_inputs()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("нет Python 3", r.stdout)
 
 
 if __name__ == "__main__":

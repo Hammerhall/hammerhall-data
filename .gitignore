@@ -33,6 +33,8 @@ air-build-*/
 !*/src/main/resources/**/*.tsv
 !*/schema/*.sql
 !*/pg-check.sql
+# общая база мира: SQL ключей между схемами — из описи world/links.csv (CI сверяет: tools/world_db.py sql --check)
+!world/world-links.sql
 # генератор авиа (air/gen — изменённая копия демобазы): его SQL и входы сети — исходники, не данные
 !air/gen/**/*.sql
 !air/gen/**/*.tsv
@@ -40,3 +42,11 @@ air-build-*/
 # сборка (build.sh — target/<код>/, Maven — <модуль>/target/) и рабочие прогоны (входы наборов — <код>/work/)
 target/
 work/
+
+# тестовый мир: выход генератора — не в git; мини-мир для тестов среза (TSV без gzip) — в git
+tools/testworld/out/
+tools/testworld/in/
+!world/slice/src/test/resources/world-mini/**/*.tsv
+
+# загрузчик общей базы мира (world/load-world.sh): скачанные выпуски и рабочие файлы прогона
+world-cache/

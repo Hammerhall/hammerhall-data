@@ -1,0 +1,2 @@
+invoice_id	line_no	lot_id	price	premium_schedule_id	premium	platform_fee	vat_rate	vat	line_total
+173	1	270	35000.00	1	8050.00	0.00	20	1610.00	44660.00

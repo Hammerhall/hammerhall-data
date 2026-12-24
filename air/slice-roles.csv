@@ -1,0 +1,11 @@
+table;role;person_key;owner_path;window;fallback;touch;rule;notes
+markets;ref;;;;;;;
+airports;ref;;;;;;;аэропорты мира целиком
+airplanes;ref;;;;;;;
+seats;ref;;;;;;;
+routes;world;;;;;;;версии маршрутов целиком
+flights;world;;;;;;;рейсы целиком — их читают кино, лига и холдинг
+bookings;root;book_ref;;;draw:air.small@20250901(book_ref);;;бронь — запись истины (первый пассажир — клиент «Драупнира») — жребием человека · прочие — жребием отбора профилей air (срез ⊂ air small)
+tickets;own;;book_ref>bookings;;;;;
+segments;own;;ticket_no>tickets;;;;;
+boarding_passes;own;;(ticket_no,flight_id)>segments;;;;;

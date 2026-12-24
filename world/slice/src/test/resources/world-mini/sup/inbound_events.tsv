@@ -1,0 +1,12 @@
+id	dataset	source_table	source_key	dedup_key	occurred_at	received_at	processed_at	outcome	ticket_id
+1	spt-data-v1	ticket_orders	5557680	spt-data-v1|ticket_orders|5557680|spt_order_declined	1759292536	1759292573	1759292598	ticket	212
+3	crp-data-v1	kyc_checks	2359	crp-data-v1|kyc_checks|2359|crp_kyc_rejected	1759390363	1759390371	1759390381	ticket	9699
+2026	gam-data-v1	reports	585	gam-data-v1|reports|585|gam_report	1769540168	1769540191	1769540200	ticket	612519
+4035	sto-data-v1	returns	577	sto-data-v1|returns|577|sto_return_rejected	1782214597	1782214614	1782214619	ticket	1477761
+4506	spt-data-v1	ticket_orders	85552	spt-data-v1|ticket_orders|85552|spt_order_refunded	1784644190	1784644311	1784644328	ticket	1633464
+6063	auc-data-v1	registrations	2732	auc-data-v1|registrations|2732|auc_registration_rejected	1793367533	1793367565	1793367582	ticket	2365114
+8135	crp-data-v1	withdrawals	9821	crp-data-v1|withdrawals|9821|crp_withdrawal_rejected	1800526359	1800526422	1800526450	ticket	3086270
+8319	auc-data-v1	settlements	6483	auc-data-v1|settlements|6483|auc_payout_late	1801468225	1801468269	1801468270	ticket	3181531
+8491	sto-data-v1	returns	577	sto-data-v1|returns|577|sto_return_how	1802464515	1802464549	1802464566	ticket	3254480
+10211	sto-data-v1	orders	17657	sto-data-v1|orders|17657|sto_late	1809716400	1809716402	1809716419	ticket	3982244
+10276	sto-data-v1	returns	577	sto-data-v1|returns|577|sto_return_how	1809995672	1809995710	1809995716	attached	3982244

@@ -1,0 +1,276 @@
+id	country_code	canonical	offset_jan	offset_jul	standard_offset	windows_zone
+Africa/Abidjan	CIV	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Africa/Accra	GHA	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Africa/Addis_Ababa	ETH	Africa/Nairobi	180	180	180	E. Africa Standard Time
+Africa/Algiers	DZA	Africa/Algiers	60	60	60	W. Central Africa Standard Time
+Africa/Asmara	ERI	Africa/Nairobi	180	180	180	E. Africa Standard Time
+Africa/Bamako	MLI	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Africa/Bangui	CAF	Africa/Lagos	60	60	60	W. Central Africa Standard Time
+Africa/Banjul	GMB	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Africa/Bissau	GNB	Africa/Bissau	0	0	0	Greenwich Standard Time
+Africa/Blantyre	MWI	Africa/Maputo	120	120	120	South Africa Standard Time
+Africa/Brazzaville	COG	Africa/Lagos	60	60	60	W. Central Africa Standard Time
+Africa/Bujumbura	BDI	Africa/Maputo	120	120	120	South Africa Standard Time
+Africa/Cairo	EGY	Africa/Cairo	120	180	120	Egypt Standard Time
+Africa/Casablanca	MAR	Africa/Casablanca	60	60	60	Morocco Standard Time
+Africa/Conakry	GIN	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Africa/Dakar	SEN	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Africa/Dar_es_Salaam	TZA	Africa/Nairobi	180	180	180	E. Africa Standard Time
+Africa/Djibouti	DJI	Africa/Nairobi	180	180	180	E. Africa Standard Time
+Africa/Douala	CMR	Africa/Lagos	60	60	60	W. Central Africa Standard Time
+Africa/Freetown	SLE	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Africa/Gaborone	BWA	Africa/Maputo	120	120	120	South Africa Standard Time
+Africa/Harare	ZWE	Africa/Maputo	120	120	120	South Africa Standard Time
+Africa/Johannesburg	ZAF	Africa/Johannesburg	120	120	120	South Africa Standard Time
+Africa/Juba	SSD	Africa/Juba	120	120	120	South Sudan Standard Time
+Africa/Kampala	UGA	Africa/Nairobi	180	180	180	E. Africa Standard Time
+Africa/Khartoum	SDN	Africa/Khartoum	120	120	120	Sudan Standard Time
+Africa/Kigali	RWA	Africa/Maputo	120	120	120	South Africa Standard Time
+Africa/Kinshasa	COD	Africa/Lagos	60	60	60	W. Central Africa Standard Time
+Africa/Lagos	NGA	Africa/Lagos	60	60	60	W. Central Africa Standard Time
+Africa/Libreville	GAB	Africa/Lagos	60	60	60	W. Central Africa Standard Time
+Africa/Lome	TGO	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Africa/Luanda	AGO	Africa/Lagos	60	60	60	W. Central Africa Standard Time
+Africa/Lusaka	ZMB	Africa/Maputo	120	120	120	South Africa Standard Time
+Africa/Malabo	GNQ	Africa/Lagos	60	60	60	W. Central Africa Standard Time
+Africa/Maputo	MOZ	Africa/Maputo	120	120	120	South Africa Standard Time
+Africa/Maseru	LSO	Africa/Johannesburg	120	120	120	South Africa Standard Time
+Africa/Mbabane	SWZ	Africa/Johannesburg	120	120	120	South Africa Standard Time
+Africa/Mogadishu	SOM	Africa/Nairobi	180	180	180	E. Africa Standard Time
+Africa/Monrovia	LBR	Africa/Monrovia	0	0	0	Greenwich Standard Time
+Africa/Nairobi	KEN	Africa/Nairobi	180	180	180	E. Africa Standard Time
+Africa/Ndjamena	TCD	Africa/Ndjamena	60	60	60	W. Central Africa Standard Time
+Africa/Niamey	NER	Africa/Lagos	60	60	60	W. Central Africa Standard Time
+Africa/Nouakchott	MRT	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Africa/Ouagadougou	BFA	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Africa/Porto-Novo	BEN	Africa/Lagos	60	60	60	W. Central Africa Standard Time
+Africa/Sao_Tome	STP	Africa/Sao_Tome	0	0	0	Sao Tome Standard Time
+Africa/Tripoli	LBY	Africa/Tripoli	120	120	120	Libya Standard Time
+Africa/Tunis	TUN	Africa/Tunis	60	60	60	W. Central Africa Standard Time
+Africa/Windhoek	NAM	Africa/Windhoek	120	120	120	Namibia Standard Time
+America/Anchorage	USA	America/Anchorage	-540	-480	-540	Alaskan Standard Time
+America/Anguilla	AIA	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Antigua	ATG	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Argentina/Buenos_Aires	ARG	America/Argentina/Buenos_Aires	-180	-180	-180	Argentina Standard Time
+America/Argentina/Cordoba	ARG	America/Argentina/Cordoba	-180	-180	-180	Argentina Standard Time
+America/Aruba	ABW	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Asuncion	PRY	America/Asuncion	-180	-180	-180	Paraguay Standard Time
+America/Barbados	BRB	America/Barbados	-240	-240	-240	SA Western Standard Time
+America/Belize	BLZ	America/Belize	-360	-360	-360	Central America Standard Time
+America/Bogota	COL	America/Bogota	-300	-300	-300	SA Pacific Standard Time
+America/Caracas	VEN	America/Caracas	-240	-240	-240	Venezuela Standard Time
+America/Cayenne	GUF	America/Cayenne	-180	-180	-180	SA Eastern Standard Time
+America/Cayman	CYM	America/Panama	-300	-300	-300	SA Pacific Standard Time
+America/Chicago	USA	America/Chicago	-360	-300	-360	Central Standard Time
+America/Costa_Rica	CRI	America/Costa_Rica	-360	-360	-360	Central America Standard Time
+America/Curacao	CUW	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Denver	USA	America/Denver	-420	-360	-420	Mountain Standard Time
+America/Detroit	USA	America/Detroit	-300	-240	-300	Eastern Standard Time
+America/Dominica	DMA	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/El_Salvador	SLV	America/El_Salvador	-360	-360	-360	Central America Standard Time
+America/Grand_Turk	TCA	America/Grand_Turk	-300	-240	-300	Turks And Caicos Standard Time
+America/Grenada	GRD	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Guadeloupe	GLP	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Guatemala	GTM	America/Guatemala	-360	-360	-360	Central America Standard Time
+America/Guayaquil	ECU	America/Guayaquil	-300	-300	-300	SA Pacific Standard Time
+America/Guyana	GUY	America/Guyana	-240	-240	-240	SA Western Standard Time
+America/Havana	CUB	America/Havana	-300	-240	-300	Cuba Standard Time
+America/Jamaica	JAM	America/Jamaica	-300	-300	-300	SA Pacific Standard Time
+America/La_Paz	BOL	America/La_Paz	-240	-240	-240	SA Western Standard Time
+America/Lima	PER	America/Lima	-300	-300	-300	SA Pacific Standard Time
+America/Los_Angeles	USA	America/Los_Angeles	-480	-420	-480	Pacific Standard Time
+America/Lower_Princes	SXM	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Managua	NIC	America/Managua	-360	-360	-360	Central America Standard Time
+America/Marigot	MAF	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Martinique	MTQ	America/Martinique	-240	-240	-240	SA Western Standard Time
+America/Mexico_City	MEX	America/Mexico_City	-360	-360	-360	Central Standard Time (Mexico)
+America/Miquelon	SPM	America/Miquelon	-180	-120	-180	Saint Pierre Standard Time
+America/Moncton	CAN	America/Moncton	-240	-180	-240	Atlantic Standard Time
+America/Montevideo	URY	America/Montevideo	-180	-180	-180	Montevideo Standard Time
+America/Montserrat	MSR	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Nassau	BHS	America/Toronto	-300	-240	-300	Eastern Standard Time
+America/New_York	USA	America/New_York	-300	-240	-300	Eastern Standard Time
+America/Nuuk	GRL	America/Nuuk	-120	-60	-120	Greenland Standard Time
+America/Panama	PAN	America/Panama	-300	-300	-300	SA Pacific Standard Time
+America/Paramaribo	SUR	America/Paramaribo	-180	-180	-180	SA Eastern Standard Time
+America/Phoenix	USA	America/Phoenix	-420	-420	-420	US Mountain Standard Time
+America/Port-au-Prince	HTI	America/Port-au-Prince	-300	-240	-300	Haiti Standard Time
+America/Port_of_Spain	TTO	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Puerto_Rico	PRI	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Santiago	CHL	America/Santiago	-180	-240	-240	Pacific SA Standard Time
+America/Santo_Domingo	DOM	America/Santo_Domingo	-240	-240	-240	SA Western Standard Time
+America/Sao_Paulo	BRA	America/Sao_Paulo	-180	-180	-180	E. South America Standard Time
+America/St_Barthelemy	BLM	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/St_Kitts	KNA	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/St_Lucia	LCA	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/St_Thomas	VIR	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/St_Vincent	VCT	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+America/Tegucigalpa	HND	America/Tegucigalpa	-360	-360	-360	Central America Standard Time
+America/Toronto	CAN	America/Toronto	-300	-240	-300	Eastern Standard Time
+America/Tortola	VGB	America/Puerto_Rico	-240	-240	-240	SA Western Standard Time
+Arctic/Longyearbyen	SJM	Europe/Berlin	60	120	60	W. Europe Standard Time
+Asia/Aden	YEM	Asia/Riyadh	180	180	180	Arab Standard Time
+Asia/Almaty	KAZ	Asia/Almaty	300	300	300	West Asia Standard Time
+Asia/Amman	JOR	Asia/Amman	180	180	180	Jordan Standard Time
+Asia/Anadyr	RUS	Asia/Anadyr	720	720	720	Russia Time Zone 11
+Asia/Ashgabat	TKM	Asia/Ashgabat	300	300	300	West Asia Standard Time
+Asia/Baghdad	IRQ	Asia/Baghdad	180	180	180	Arabic Standard Time
+Asia/Bahrain	BHR	Asia/Qatar	180	180	180	Arab Standard Time
+Asia/Baku	AZE	Asia/Baku	240	240	240	Azerbaijan Standard Time
+Asia/Bangkok	THA	Asia/Bangkok	420	420	420	SE Asia Standard Time
+Asia/Barnaul	RUS	Asia/Barnaul	420	420	420	Altai Standard Time
+Asia/Beirut	LBN	Asia/Beirut	120	180	120	Middle East Standard Time
+Asia/Bishkek	KGZ	Asia/Bishkek	360	360	360	Central Asia Standard Time
+Asia/Brunei	BRN	Asia/Kuching	480	480	480	Singapore Standard Time
+Asia/Chita	RUS	Asia/Chita	540	540	540	Transbaikal Standard Time
+Asia/Colombo	LKA	Asia/Colombo	330	330	330	Sri Lanka Standard Time
+Asia/Damascus	SYR	Asia/Damascus	180	180	180	Syria Standard Time
+Asia/Dhaka	BGD	Asia/Dhaka	360	360	360	Bangladesh Standard Time
+Asia/Dili	TLS	Asia/Dili	540	540	540	Tokyo Standard Time
+Asia/Dubai	ARE	Asia/Dubai	240	240	240	Arabian Standard Time
+Asia/Dushanbe	TJK	Asia/Dushanbe	300	300	300	West Asia Standard Time
+Asia/Hong_Kong	HKG	Asia/Hong_Kong	480	480	480	China Standard Time
+Asia/Irkutsk	RUS	Asia/Irkutsk	480	480	480	North Asia East Standard Time
+Asia/Jakarta	IDN	Asia/Jakarta	420	420	420	SE Asia Standard Time
+Asia/Jayapura	IDN	Asia/Jayapura	540	540	540	Tokyo Standard Time
+Asia/Jerusalem	ISR	Asia/Jerusalem	120	180	120	Israel Standard Time
+Asia/Kabul	AFG	Asia/Kabul	270	270	270	Afghanistan Standard Time
+Asia/Kamchatka	RUS	Asia/Kamchatka	720	720	720	Russia Time Zone 11
+Asia/Karachi	PAK	Asia/Karachi	300	300	300	Pakistan Standard Time
+Asia/Kathmandu	NPL	Asia/Kathmandu	345	345	345	Nepal Standard Time
+Asia/Kolkata	IND	Asia/Kolkata	330	330	330	India Standard Time
+Asia/Krasnoyarsk	RUS	Asia/Krasnoyarsk	420	420	420	North Asia Standard Time
+Asia/Kuala_Lumpur	MYS	Asia/Singapore	480	480	480	Singapore Standard Time
+Asia/Kuching	MYS	Asia/Kuching	480	480	480	Singapore Standard Time
+Asia/Kuwait	KWT	Asia/Riyadh	180	180	180	Arab Standard Time
+Asia/Macau	MAC	Asia/Macau	480	480	480	China Standard Time
+Asia/Magadan	RUS	Asia/Magadan	660	660	660	Magadan Standard Time
+Asia/Manila	PHL	Asia/Manila	480	480	480	Singapore Standard Time
+Asia/Muscat	OMN	Asia/Dubai	240	240	240	Arabian Standard Time
+Asia/Nicosia	CYP	Asia/Nicosia	120	180	120	GTB Standard Time
+Asia/Novokuznetsk	RUS	Asia/Novokuznetsk	420	420	420	North Asia Standard Time
+Asia/Novosibirsk	RUS	Asia/Novosibirsk	420	420	420	N. Central Asia Standard Time
+Asia/Omsk	RUS	Asia/Omsk	360	360	360	Omsk Standard Time
+Asia/Phnom_Penh	KHM	Asia/Bangkok	420	420	420	SE Asia Standard Time
+Asia/Pyongyang	PRK	Asia/Pyongyang	540	540	540	North Korea Standard Time
+Asia/Qatar	QAT	Asia/Qatar	180	180	180	Arab Standard Time
+Asia/Qyzylorda	KAZ	Asia/Qyzylorda	300	300	300	Qyzylorda Standard Time
+Asia/Riyadh	SAU	Asia/Riyadh	180	180	180	Arab Standard Time
+Asia/Sakhalin	RUS	Asia/Sakhalin	660	660	660	Sakhalin Standard Time
+Asia/Samarkand	UZB	Asia/Samarkand	300	300	300	West Asia Standard Time
+Asia/Seoul	KOR	Asia/Seoul	540	540	540	Korea Standard Time
+Asia/Shanghai	CHN	Asia/Shanghai	480	480	480	China Standard Time
+Asia/Singapore	SGP	Asia/Singapore	480	480	480	Singapore Standard Time
+Asia/Srednekolymsk	RUS	Asia/Srednekolymsk	660	660	660	Russia Time Zone 10
+Asia/Tashkent	UZB	Asia/Tashkent	300	300	300	West Asia Standard Time
+Asia/Tbilisi	GEO	Asia/Tbilisi	240	240	240	Georgian Standard Time
+Asia/Tehran	IRN	Asia/Tehran	210	210	210	Iran Standard Time
+Asia/Thimphu	BTN	Asia/Thimphu	360	360	360	Bangladesh Standard Time
+Asia/Tokyo	JPN	Asia/Tokyo	540	540	540	Tokyo Standard Time
+Asia/Tomsk	RUS	Asia/Tomsk	420	420	420	Tomsk Standard Time
+Asia/Ulaanbaatar	MNG	Asia/Ulaanbaatar	480	480	480	Ulaanbaatar Standard Time
+Asia/Vientiane	LAO	Asia/Bangkok	420	420	420	SE Asia Standard Time
+Asia/Vladivostok	RUS	Asia/Vladivostok	600	600	600	Vladivostok Standard Time
+Asia/Yakutsk	RUS	Asia/Yakutsk	540	540	540	Yakutsk Standard Time
+Asia/Yangon	MMR	Asia/Yangon	390	390	390	Myanmar Standard Time
+Asia/Yekaterinburg	RUS	Asia/Yekaterinburg	300	300	300	Ekaterinburg Standard Time
+Asia/Yerevan	ARM	Asia/Yerevan	240	240	240	Caucasus Standard Time
+Atlantic/Bermuda	BMU	Atlantic/Bermuda	-240	-180	-240	Atlantic Standard Time
+Atlantic/Cape_Verde	CPV	Atlantic/Cape_Verde	-60	-60	-60	Cape Verde Standard Time
+Atlantic/Faroe	FRO	Atlantic/Faroe	0	60	0	GMT Standard Time
+Atlantic/Reykjavik	ISL	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Atlantic/South_Georgia	SGS	Atlantic/South_Georgia	-120	-120	-120	UTC-02
+Atlantic/St_Helena	SHN	Africa/Abidjan	0	0	0	Greenwich Standard Time
+Australia/Brisbane	AUS	Australia/Brisbane	600	600	600	E. Australia Standard Time
+Australia/Hobart	AUS	Australia/Hobart	660	600	600	Tasmania Standard Time
+Australia/Perth	AUS	Australia/Perth	480	480	480	W. Australia Standard Time
+Australia/Sydney	AUS	Australia/Sydney	660	600	600	AUS Eastern Standard Time
+Europe/Amsterdam	NLD	Europe/Brussels	60	120	60	W. Europe Standard Time
+Europe/Andorra	AND	Europe/Andorra	60	120	60	W. Europe Standard Time
+Europe/Astrakhan	RUS	Europe/Astrakhan	240	240	240	Astrakhan Standard Time
+Europe/Athens	GRC	Europe/Athens	120	180	120	GTB Standard Time
+Europe/Belgrade	SRB	Europe/Belgrade	60	120	60	Central Europe Standard Time
+Europe/Berlin	DEU	Europe/Berlin	60	120	60	W. Europe Standard Time
+Europe/Bratislava	SVK	Europe/Prague	60	120	60	Central Europe Standard Time
+Europe/Brussels	BEL	Europe/Brussels	60	120	60	Romance Standard Time
+Europe/Bucharest	ROU	Europe/Bucharest	120	180	120	GTB Standard Time
+Europe/Budapest	HUN	Europe/Budapest	60	120	60	Central Europe Standard Time
+Europe/Chisinau	MDA	Europe/Chisinau	120	180	120	E. Europe Standard Time
+Europe/Copenhagen	DNK	Europe/Berlin	60	120	60	Romance Standard Time
+Europe/Dublin	IRL	Europe/Dublin	0	60	0	GMT Standard Time
+Europe/Guernsey	GGY	Europe/London	0	60	0	GMT Standard Time
+Europe/Helsinki	FIN	Europe/Helsinki	120	180	120	FLE Standard Time
+Europe/Isle_of_Man	IMN	Europe/London	0	60	0	GMT Standard Time
+Europe/Istanbul	TUR	Europe/Istanbul	180	180	180	Turkey Standard Time
+Europe/Jersey	JEY	Europe/London	0	60	0	GMT Standard Time
+Europe/Kaliningrad	RUS	Europe/Kaliningrad	120	120	120	Kaliningrad Standard Time
+Europe/Kirov	RUS	Europe/Kirov	180	180	180	Russian Standard Time
+Europe/Kyiv	UKR	Europe/Kyiv	120	180	120	FLE Standard Time
+Europe/Lisbon	PRT	Europe/Lisbon	0	60	0	GMT Standard Time
+Europe/Ljubljana	SVN	Europe/Belgrade	60	120	60	Central Europe Standard Time
+Europe/London	GBR	Europe/London	0	60	0	GMT Standard Time
+Europe/Luxembourg	LUX	Europe/Brussels	60	120	60	W. Europe Standard Time
+Europe/Madrid	ESP	Europe/Madrid	60	120	60	Romance Standard Time
+Europe/Malta	MLT	Europe/Malta	60	120	60	W. Europe Standard Time
+Europe/Mariehamn	ALA	Europe/Helsinki	120	180	120	FLE Standard Time
+Europe/Minsk	BLR	Europe/Minsk	180	180	180	Belarus Standard Time
+Europe/Monaco	MCO	Europe/Paris	60	120	60	W. Europe Standard Time
+Europe/Moscow	RUS	Europe/Moscow	180	180	180	Russian Standard Time
+Europe/Oslo	NOR	Europe/Berlin	60	120	60	W. Europe Standard Time
+Europe/Paris	FRA	Europe/Paris	60	120	60	Romance Standard Time
+Europe/Podgorica	MNE	Europe/Belgrade	60	120	60	Central Europe Standard Time
+Europe/Prague	CZE	Europe/Prague	60	120	60	Central Europe Standard Time
+Europe/Riga	LVA	Europe/Riga	120	180	120	FLE Standard Time
+Europe/Rome	ITA	Europe/Rome	60	120	60	W. Europe Standard Time
+Europe/Samara	RUS	Europe/Samara	240	240	240	Russia Time Zone 3
+Europe/San_Marino	SMR	Europe/Rome	60	120	60	W. Europe Standard Time
+Europe/Sarajevo	BIH	Europe/Belgrade	60	120	60	Central European Standard Time
+Europe/Saratov	RUS	Europe/Saratov	240	240	240	Saratov Standard Time
+Europe/Skopje	MKD	Europe/Belgrade	60	120	60	Central European Standard Time
+Europe/Sofia	BGR	Europe/Sofia	120	180	120	FLE Standard Time
+Europe/Stockholm	SWE	Europe/Berlin	60	120	60	W. Europe Standard Time
+Europe/Tallinn	EST	Europe/Tallinn	120	180	120	FLE Standard Time
+Europe/Tirane	ALB	Europe/Tirane	60	120	60	Central Europe Standard Time
+Europe/Ulyanovsk	RUS	Europe/Ulyanovsk	240	240	240	Astrakhan Standard Time
+Europe/Vaduz	LIE	Europe/Zurich	60	120	60	W. Europe Standard Time
+Europe/Vatican	VAT	Europe/Rome	60	120	60	W. Europe Standard Time
+Europe/Vienna	AUT	Europe/Vienna	60	120	60	W. Europe Standard Time
+Europe/Vilnius	LTU	Europe/Vilnius	120	180	120	FLE Standard Time
+Europe/Volgograd	RUS	Europe/Volgograd	180	180	180	Volgograd Standard Time
+Europe/Warsaw	POL	Europe/Warsaw	60	120	60	Central European Standard Time
+Europe/Zagreb	HRV	Europe/Belgrade	60	120	60	Central European Standard Time
+Europe/Zurich	CHE	Europe/Zurich	60	120	60	W. Europe Standard Time
+Indian/Antananarivo	MDG	Africa/Nairobi	180	180	180	E. Africa Standard Time
+Indian/Chagos	IOT	Indian/Chagos	360	360	360	Central Asia Standard Time
+Indian/Christmas	CXR	Asia/Bangkok	420	420	420	SE Asia Standard Time
+Indian/Cocos	CCK	Asia/Yangon	390	390	390	Myanmar Standard Time
+Indian/Comoro	COM	Africa/Nairobi	180	180	180	E. Africa Standard Time
+Indian/Kerguelen	ATF	Indian/Maldives	300	300	300	West Asia Standard Time
+Indian/Mahe	SYC	Asia/Dubai	240	240	240	Mauritius Standard Time
+Indian/Maldives	MDV	Indian/Maldives	300	300	300	West Asia Standard Time
+Indian/Mauritius	MUS	Indian/Mauritius	240	240	240	Mauritius Standard Time
+Indian/Mayotte	MYT	Africa/Nairobi	180	180	180	E. Africa Standard Time
+Indian/Reunion	REU	Asia/Dubai	240	240	240	Mauritius Standard Time
+Pacific/Apia	WSM	Pacific/Apia	780	780	780	Samoa Standard Time
+Pacific/Auckland	NZL	Pacific/Auckland	780	720	720	New Zealand Standard Time
+Pacific/Efate	VUT	Pacific/Efate	660	660	660	Central Pacific Standard Time
+Pacific/Fiji	FJI	Pacific/Fiji	720	720	720	Fiji Standard Time
+Pacific/Funafuti	TUV	Pacific/Tarawa	720	720	720	UTC+12
+Pacific/Guadalcanal	SLB	Pacific/Guadalcanal	660	660	660	Central Pacific Standard Time
+Pacific/Guam	GUM	Pacific/Guam	600	600	600	West Pacific Standard Time
+Pacific/Majuro	MHL	Pacific/Tarawa	720	720	720	UTC+12
+Pacific/Nauru	NRU	Pacific/Nauru	720	720	720	UTC+12
+Pacific/Niue	NIU	Pacific/Niue	-660	-660	-660	UTC-11
+Pacific/Norfolk	NFK	Pacific/Norfolk	720	660	660	Norfolk Standard Time
+Pacific/Noumea	NCL	Pacific/Noumea	660	660	660	Central Pacific Standard Time
+Pacific/Pago_Pago	ASM	Pacific/Pago_Pago	-660	-660	-660	UTC-11
+Pacific/Palau	PLW	Pacific/Palau	540	540	540	Tokyo Standard Time
+Pacific/Pitcairn	PCN	Pacific/Pitcairn	-480	-480	-480	UTC-08
+Pacific/Pohnpei	FSM	Pacific/Guadalcanal	660	660	660	Central Pacific Standard Time
+Pacific/Port_Moresby	PNG	Pacific/Port_Moresby	600	600	600	West Pacific Standard Time
+Pacific/Rarotonga	COK	Pacific/Rarotonga	-600	-600	-600	Hawaiian Standard Time
+Pacific/Saipan	MNP	Pacific/Guam	600	600	600	West Pacific Standard Time
+Pacific/Tahiti	PYF	Pacific/Tahiti	-600	-600	-600	Hawaiian Standard Time
+Pacific/Tarawa	KIR	Pacific/Tarawa	720	720	720	UTC+12
+Pacific/Tongatapu	TON	Pacific/Tongatapu	780	780	780	Tonga Standard Time
+Pacific/Wallis	WLF	Pacific/Tarawa	720	720	720	UTC+12

@@ -1,0 +1,47 @@
+table;role;person_key;owner_path;window;fallback;touch;rule;cross_links;parents;expected_small_rows;expected_medium_rows;notes
+regions;ref;;;;;;;→ gam.regions.city_id>wld.cities [touch];;10;10;
+servers;world;;;;;;;;regions;200;200;
+region_latency;world;;;;;;;→ gam.region_latency.city_id>wld.cities [touch];regions;277040;277040;город × регион — целиком
+heroes;ref;;;;;;;;;48;48;
+maps;ref;;;;;;;;;12;12;
+seasons;ref;;;;;;;;;13;13;
+patches;ref;;;;;;;;seasons;63;63;
+balance_changes;world;;;;;;;;patches · heroes;606;606;
+events;world;;;;;;;;;38;38;
+incidents;world;;;;;;;← sup.ticket_refs.source_key>gam.incidents [touch] · ← sup.inbound_events.source_key>gam.incidents [touch] · ← sup.ticket_truth.source_key>gam.incidents [touch];regions;25;25;компенсации (ledger compensation) — своё игроков
+players;root;id;;;;;;→ gam.players.city_id>wld.cities [touch] · → gam.players.country_code>wld.countries [touch] · → gam.players.city_id>mov.users~copy [none] · → gam.players.id>mov.users~truth [none] · → gam.players.language>wld.languages [touch] · ← bnk.clients.id>gam.players~rule [none] · ← sup.mdm_records.source_key>gam.players [touch] · ← sup.person_records.game_link>gam.players [none];players (inviter_id — цепочкой) · wld;71918;271443;запись истины: vigrid, gam-data-v1, players, source_key = id (id записи 4·10⁸ + id) · зерно ≈ s · 1,05 · касанием — друг, другая сторона жалобы, пригласивший, лидер и члены группы, глава клана · удалённые — как в full
+nickname_changes;own;;player_id>players;;;;;;players;947;3788;
+platforms;own;;player_id>players;;;;;→ gam.platforms.platform>mov.devices~rule [none];players;10598;42391;tv — у владельца приставки зрителя (смысловая связь, держится человеком целиком)
+account_links;own;;player_id>players;;;;;→ gam.account_links.movie_user_id>mov.users [touch];players · mov.users;619;2477;игрок и зритель — один человек (вес 4) · id зрителя — как в full (в small выпусков gam это номера full при зрителях small 1–1 712) · зритель не того же человека — касанием
+perk_claims;own;;player_id>players;;;;;→ gam.perk_claims.movie_subscription_id>mov.subscriptions [touch];players · mov.subscriptions (пусто — отказ);5068;20272;только у привязанных
+friendships;pair;player_id>players, friend_id>players;;;;;;;players другой стороны;36992;146795;пара — один раз (меньший id первым)
+clans;own;;leader_id>players;;;;;;players главы;1813;6634;своё главы · касанием — клан члена-зерна (clan_members, clan_messages) · размер клана в срезе ≠ full
+clan_members;own;;player_id>players;;;;;;clans → players главы;1868;7471;
+sessions;own;;player_id>players;;;;;→ gam.sessions.city_id>wld.cities [touch];players · regions · patches;211707;846828;
+party_members;own;;player_id>players;;;;;;players;39963;157236;своё члена · касанием — члены группы заявки среза (связь схемы tickets.party_id → party_members)
+tickets;pair;leader_id>players, party_id>party_members.party_id;;;;;;;players лидера · regions · matches · party_members группы;269042;1076170;заявка группы, где зерно — не лидер, — тоже его (лидер — член своей группы)
+matches;touched;;;;;;;;maps · servers → regions · patches · seasons;234649;902348;матч — со стороны зерна: касанием от participants, tickets, reports, detections, chat_messages, replay_* · прочие участия — нет
+participants;own;;player_id>players;;;;;;matches · tickets · heroes;237778;951111;player_id пусто — бот (29 % мест в full): не человек — не берётся
+season_ratings;own;;player_id>players;;;;;;players · seasons;7697;30787;
+items;ref;;;;;;;;heroes · seasons;3291;3291;
+offers;ref;;;;;;;;items · seasons;91;91;
+offer_prices;ref;;;;;;;→ gam.offer_prices.currency>wld.currencies [touch];offers;974;974;
+shop_rotations;world;;;;;;;;items;7788;7788;витрина по дням (и 7 дней после «сейчас») — целиком
+purchases;own;;player_id>players;;;;;→ gam.purchases.country_code>wld.countries [touch] · → gam.purchases.currency>wld.currencies [touch] · ← bnk.card_operations.reference>gam.purchases [touch] · ← bnk.transfers.reference>gam.purchases [touch] · ← sup.ticket_refs.source_key>gam.purchases [touch] · ← hld.documents.source_key>gam.purchases [touch] · ← hld.gl_lines.source_key>gam.purchases [touch] · ← sup.inbound_events.source_key>gam.purchases [touch] · ← sup.ticket_truth.source_key>gam.purchases [touch];players · offers;1662;6649;касание из bnk и sup — по number (уникален)
+ledger;own;;player_id>players;;;;;;players;128578;514313;ref_id — по reason, без ключа в схеме: не касается (подарок — у другой стороны своя строка) · остаток после — цепочка своего игрока
+inventory;own;;player_id>players;;;;;;items · ledger;47208;188831;
+saga_progress;own;;player_id>players;;;;;;players · seasons;7128;28513;
+reports;pair;reporter_id>players, target_id>players;;;;;;← sup.ticket_refs.source_key>gam.reports [touch] · ← sup.inbound_events.source_key>gam.reports [touch] · ← sup.ticket_truth.source_key>gam.reports [touch];players другой стороны · matches;18165;72083;жалобы на зерно и жалобы зерна · другая сторона — касанием
+detections;own;;player_id>players;;;;;;players · matches;879;3516;
+sanctions;own;;player_id>players;;;;;← sup.ticket_refs.source_key>gam.sanctions [touch] · ← sup.inbound_events.source_key>gam.sanctions [touch] · ← sup.ticket_truth.source_key>gam.sanctions [touch];players;1023;4094;
+replay_ticks;own;;match_id>participants.match_id;;;;;;matches;35926;141463;запись поединка зерна — целиком (владелец — участие зерна в матче)
+replay_inputs;own;;match_id>participants.match_id;;;;;;matches;36469;143600;как replay_ticks
+replay_snapshots;own;;match_id>participants.match_id;;;;;;matches;35922;141447;как replay_ticks
+replay_shots;own;;match_id>participants.match_id;;;;;;matches;1851;7289;как replay_ticks
+chat_messages;own;;player_id>players;;;;;→ gam.chat_messages.language>wld.languages [touch];matches · players;374068;1496271;реплики автора-зерна · реплики прочих в матче зерна — нет
+clan_messages;own;;player_id>players;;;;;→ gam.clan_messages.language>wld.languages [touch];clans · sessions · players;29360;117442;
+moderators;ref;;;;;;;→ gam.moderators.language>wld.languages [touch];;48;48;сотрудники — не люди истины
+moderation_cases;own;;player_id>players;;;;;;players · moderators · sanctions · moderation_cases (appeal_of);6495;25980;evidence (JSON) — ключи внутри текста (жалобы, матчи, строки чата, сигналы, покупки, сторона подарка) — как в full, не касаются
+case_reports;own;;case_id>moderation_cases;;;;;;moderation_cases · reports;9106;36425;
+moderation_actions;own;;case_id>moderation_cases;;;;;;moderation_cases · moderators · reports · sanctions;23929;95716;
+receipt_checks;own;;purchase_id>purchases;;;;;;purchases;622;2486;ответ платформы — JSON

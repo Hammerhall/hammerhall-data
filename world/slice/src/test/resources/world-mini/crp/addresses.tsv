@@ -1,0 +1,14 @@
+id	chain	address	owner	user_id	risk_label	created_at
+3	bitcoin	hh1a06chammerhall03fe8fc02fc8a8dcd62240	hot			1759276800
+6	ethereum	0xa2b0hammerhallae1129583c6fe889988a68a3c5	hot			1759276800
+45	bitcoin	hh1cb31hammerhallfe542443f0e583198bc3ec	user_deposit	15		1759287600
+46	bitcoin	hh19847hammerhall4e75b8808517fa626cccf1	external			1759287600
+47	ethereum	0x8a9ahammerhallfe78914fd843b61c7251f7e1e4	user_deposit	15		1759287600
+48	ethereum	0xf7achammerhall0aa4adf391a0bf2e642bb74d6e	external			1759287600
+553	ethereum	0x2f6ehammerhall821b8b7cc6697a867d73b3c003	user_deposit	326		1760857622
+554	ethereum	0xade7hammerhall05f93ac4dc947cb3816db81fe3	external			1760857622
+3223	ethereum	0x7ee6hammerhalla5f7f85bec3ee901e876661b01	external		high_risk_service	1797615481
+3224	ethereum	0x428chammerhall0c624753eb440f7a07bc716ad7	user_deposit	1748		1797615481
+3625	bitcoin	hh1a334hammerhallbc08a5ac89a56a5e8db5b5	user_deposit	1748		1800725564
+3626	bitcoin	hh1b305hammerhall5c32f73b4166535e4cad80	external			1800725564
+3944	ethereum	0xd53ehammerhall1709d87b810594d6c910eaf661	external			1803568760

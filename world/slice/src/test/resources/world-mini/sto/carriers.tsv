@@ -1,0 +1,9 @@
+id	name_ru	name_en	kind
+1	Кременъ Доставка	Kremen Delivery	own_courier
+2	Верстовой	Verstovoy	courier
+3	Северная ямская служба	Northern Yamskaya Service	courier
+4	Рысь Экспресс	Rys Express	express
+5	Полка рядом	Polka Ryadom	pickup_network
+6	Почтовый двор	Pochtovy Dvor	post
+7	Тягач Карго	Tyagach Cargo	freight
+8	Небесный обоз	Nebesny Oboz	air

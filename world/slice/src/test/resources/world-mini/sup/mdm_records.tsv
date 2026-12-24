@@ -1,0 +1,82 @@
+id	source	dataset	source_table	source_key	last_name	first_name	middle_name	display_name	sex	birth_year	birth_date	city_id	country_code	created_at	anonymized_at
+100000213	kremen	sto-data-v1	customers	213	Лебедева	Марина			f	1983		1488754		1613997421	
+100001389	kremen	sto-data-v1	customers	1389	Чернова	Валерия			f	1998		1502026		1693479910	
+100001908	kremen	sto-data-v1	customers	1908	Алексеева	Анна			f	1990		1501321		1706640557	
+100002039	kremen	sto-data-v1	customers	2039	Фирсова	Анастасия			f	1990		524901		1710231600	
+100002077	kremen	sto-data-v1	customers	2077	Иванов	Руслан			m	2005		2019951		1711120257	
+100005111	kremen	sto-data-v1	customers	5111	Агеева	Ульяна			f	1991		501175		1753978735	
+100005769	kremen	sto-data-v1	customers	5769	Баранов	Дмитрий			m	1996		579492		1758262328	
+100006041	kremen	sto-data-v1	customers	6041	Галкина	Татьяна			f	1995		524901		1759644929	
+100007564	kremen	sto-data-v1	customers	7564	Муравьёв	Владимир			m	1976		1496153		1765772555	
+100010364	kremen	sto-data-v1	customers	10364	Щербаков	Антон			m	1990		542420		1779964046	
+100011169	kremen	sto-data-v1	customers	11169	Костина	Анастасия			f	2008		524901		1783872211	
+100017619	kremen	sto-data-v1	customers	17619	Киселёв	Руслан			m	1988		498817		1811506247	
+200000004	draupnir	bnk-data-v1	clients	4	Кожевников	Аркадий	Александрович		m	1967	1967-05-15	524901		1399100400	
+200000005	draupnir	bnk-data-v1	clients	5	Медведев	Евгений	Иванович		m	1979	1979-12-20	524901		1401778800	
+200000476	draupnir	bnk-data-v1	clients	476	Чернова	Валерия	Леонидович		f	1998	1998-09-09	539069		1534748400	
+200000502	draupnir	bnk-data-v1	clients	502	Муравьёв	Владимир	Ильдарович		m	1976	1976-02-21	524901		1538463600	
+200001228	draupnir	bnk-data-v1	clients	1228	Кузьмина	Елена	Николаевна		f	1984	1984-04-10	498698		1608966000	
+200001884	draupnir	bnk-data-v1	clients	1884	Седов	Валерий	Тимурович		m	2004	2004-03-13	2026609		1656745200	
+200002127	draupnir	bnk-data-v1	clients	2127	Галиева	Ольга	Алексеевна		f	1996	1996-09-21	509987		1674975600	
+200002314	draupnir	bnk-data-v1	clients	2314	Власов	Пётр	Сергеевич		m	1972	1972-03-26	501175		1688713200	
+200002652	draupnir	bnk-data-v1	clients	2652	Галкина	Татьяна	Дмитриевна		f	1995	1995-03-21	479561		1712991600	
+200002907	draupnir	bnk-data-v1	clients	2907	Корнилова	Татьяна	Андреевна		f	2003	2003-07-21	580724		1729926000	
+200003008	draupnir	bnk-data-v1	clients	3008	Сухова	Валентина	Владимировна		f	2007	2007-01-14	472757		1736838000	
+200003026	draupnir	bnk-data-v1	clients	3026	Щербаков	Антон	Петрович		m	1990	1990-03-31	472757		1737874800	
+200003402	draupnir	bnk-data-v1	clients	3402	Агеева	Ульяна	Евгеньевич		f	1991	1991-06-05	1496747		1756882800	
+200003521	draupnir	bnk-data-v1	clients	3521	Соловьёв	Роман	Михайлович		m	1993	1993-04-19	580497		1762326000	
+200004067	draupnir	bnk-data-v1	clients	4067	Фёдорова	Мария	Юрьевна		f	1978	1978-03-14	1488754		1791097200	
+300000064	grotti	crp-data-v1	users	64	Беляев	Ринат	Александрович		m	1976	1976-05-01	1496153		1759433401	
+300000326	grotti	crp-data-v1	users	326	Моисеев	Андрей	Николаевич		m	1999	1999-07-09	577206		1760801779	
+300000402	grotti	crp-data-v1	users	402	Муравьёв	Владимир	Ильдарович		m	1976	1976-02-21	498817		1761868800	
+300001429	grotti	crp-data-v1	users	1429	Фёдорова	Мария	Юрьевна		f	1978	1978-03-14	551487		1789975114	
+300001748	grotti	crp-data-v1	users	1748	Симонова	Юлия	Владимировна		f	1984	1984-11-30	1510853		1797404385	
+400000068	vigrid	gam-data-v1	players	68				Royal_Potato		2008		1508291	RUS	1731409878	
+400005170	vigrid	gam-data-v1	players	5170				GhostComet66		2004		480685	RUS	1750262204	
+400005229	vigrid	gam-data-v1	players	5229				windotter		2007		468902	RUS	1750598908	
+400008987	vigrid	gam-data-v1	players	8987				SharpMole		1993		532288	RUS	1769457597	
+400008999	vigrid	gam-data-v1	players	8999				xStorkx9861		2002		1487086	RUS	1769525619	
+400009024	vigrid	gam-data-v1	players	9024				FrozenPine86		2008		563523	RUS	1769636304	
+400012235	vigrid	gam-data-v1	players	12235				Lazy_Rock		1993		563523	RUS	1785957325	
+400013766	vigrid	gam-data-v1	players	13766				LittleTusk4127		1985		463355	RUS	1794051012	
+400014240	vigrid	gam-data-v1	players	14240				BagelWhale1984		1995		498817	RUS	1796901301	
+400014730	vigrid	gam-data-v1	players	14730				xClawx7412		2012		523750	RUS	1799602722	
+400015491	vigrid	gam-data-v1	players	15491				toast367		1990		4671240	RUS	1803554999	
+400015656	vigrid	gam-data-v1	players	15656				ghostclaw99		2013		514734	RUS	1804515553	
+400015675	vigrid	gam-data-v1	players	15675				RoyalGiant		2002		539817	RUS	1804685513	
+500000107	odin	auc-data-v1	clients	107	Белов	Марк	Борисович		m	1952		524901		1350900442	
+500000475	odin	auc-data-v1	clients	475	Белова	Любовь			f	1980		479561		1425895017	
+500000620	odin	auc-data-v1	clients	620				Библиотека «Старый город»				498817		1449354933	
+500001136	odin	auc-data-v1	clients	1136				Галерея «Лавка древностей»				524901		1513256942	
+500001307	odin	auc-data-v1	clients	1307				Антикварная лавка «Изразец»				473249		1530109569	
+500001741	odin	auc-data-v1	clients	1741	Спиридонов	Руслан			m	1966		524901		1569390404	
+500001791	odin	auc-data-v1	clients	1791	Сафонов	Андрей	Семёнович		m	1968		524901		1573397760	
+500001899	odin	auc-data-v1	clients	1899	Елисеев	Ярослав	Борисович		m	1984		538560		1580987548	
+500002482	odin	auc-data-v1	clients	2482	Щукина	Надежда	Леонидовна		f	1963		526480		1619342761	
+500002828	odin	auc-data-v1	clients	2828	Симонова	Алла	Вячеславовна		f	1951		1502026		1639809203	
+500003116	odin	auc-data-v1	clients	3116	Малахова	Ева	Павловна		f	2000		524901		1656664254	
+500003637	odin	auc-data-v1	clients	3637	Щукин	Руслан	Кириллович		m	1954		524901		1682832654	
+500003781	odin	auc-data-v1	clients	3781	Спиридонов	Глеб	Вячеславович		m	1986		524901		1690745087	
+500004893	odin	auc-data-v1	clients	4893	Зуева	Светлана			f	1957		524901		1737828449	
+500005249	odin	auc-data-v1	clients	5249	Галкина	Ксения	Валерьевна		f	1980		524305		1751211978	
+500005411	odin	auc-data-v1	clients	5411	Цветков	Егор	Юрьевич		m	1996		524901		1757366326	
+500005447	odin	auc-data-v1	clients	5447	Степанов	Тимофей	Витальевич		m	1946		472757		1758523696	
+600263896	nine	spt-data-v1	fans	263896	Зайцев	Ярослав			m	1982		498817		1698742800	
+600822308	nine	spt-data-v1	fans	822308	Костина	Анастасия			f	2008		524901		1758445200	
+600998065	nine	spt-data-v1	fans	998065	Агеева	Ульяна			f	1991		2013348		1774774800	
+601268115	nine	spt-data-v1	fans	1268115	Фролова	Олеся			f	1979		511565		1798794000	
+700000086	svartalfheim	mov-data-v1	users	86		Наталья		Наталья К.	f	1988		498817		1586890186	
+700000184	svartalfheim	mov-data-v1	users	184		Ирина		Ирина К.	f	1981		482283		1620744924	
+700000611	svartalfheim	mov-data-v1	users	611		Злата		Злата П.	f	1985		463355		1718099467	
+700000691	svartalfheim	mov-data-v1	users	691				Странник	f	2001		532096		1732811488	
+700000702	svartalfheim	mov-data-v1	users	702		Ольга		Ольга Г.	f	1996		523405		1733755188	
+700000953	svartalfheim	mov-data-v1	users	953		Сергей		Сергей Ф.	m	1974		2013229		1766155080	
+700000974	svartalfheim	mov-data-v1	users	974		Антон		Антон Щ.	m	1990		4671240		1767238773	
+700001072	svartalfheim	mov-data-v1	users	1072		Марина		Марина Л.	f	1983		554840		1773414028	
+700001457	svartalfheim	mov-data-v1	users	1457		Татьяна		Татьяна Г.	f	1995		498817		1799838839	
+800000001	draupnir	air-data-v1	bookings	5MCGYR				Aleksandra Kirsanova						1773582224	
+900153770	support			153770		Даниил								1782273558	
+900190034	support			190034	Anderson	Emily								1786718769	
+900335626	support			335626		Елена								1802081650	
+900396993	support			396993	Александрова	Елена								1808149734	
+900399565	support			399565	Носов	Артём								1808299112	

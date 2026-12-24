@@ -1,0 +1,17 @@
+country_code	date	name	name_local	name_ru	observed	estimated	source
+ABW	2025-01-01	New Year's Day	Aña Nobo		f	f	holidays
+AZE	2026-11-08	Victory Day	Zəfər Günü		f	f	holidays
+BRA	2028-04-21	Tiradentes' Day	Tiradentes		f	f	holidays
+COM	2025-06-26	Islamic New Year (estimated)	Premier jour de l'an musulman (estimé)		f	t	holidays
+ERI	2029-06-20	Martyrs' Day	መዓልቲ ስውኣት		f	f	holidays
+GNQ	2025-01-01	New Year's Day	Año Nuevo		f	f	holidays
+IND	2029-04-14	Dr. B. R. Ambedkar's Birthday	Dr. B. R. Ambedkar's Jayanti		f	f	holidays
+KIR	2025-07-12	National Day - Independence Anniversary	National Day - Independence Anniversary		f	f	holidays
+MAC	2030-04-05	Tomb-Sweeping Day	清明節		f	f	holidays
+MOZ	2026-01-01	International Fraternalism Day	Dia da Fraternidade universal		f	f	holidays
+NPL	2026-05-28	Eid al-Adha	बकर ईद (ईद उल अजहा)		f	f	holidays
+PRT	2025-01-01	New Year's Day	Ano Novo		f	f	holidays
+SLV	2026-12-25	Christmas Day	Navidad		f	f	holidays
+TCD	2028-11-28	Republic Day	Anniversaire de la Proclamation de la République		f	f	holidays
+USA	2030-06-19	Juneteenth National Independence Day	Juneteenth National Independence Day		f	f	holidays
+ZWE	2030-04-19	Good Friday	Good Friday		f	f	holidays

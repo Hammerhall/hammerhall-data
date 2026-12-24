@@ -1,0 +1,28 @@
+id	kind	name_ru	name_en	event	discount_pct	discount_amount	buy_qty	free_qty	promo_code	min_order_amount	valid_from	valid_to	stackable
+1	bundle	Вместе дешевле: гирлянда + удлинитель, −12%	Better together: 12% off string lights and extension cord		12						1759352400	1761166800	f
+129	percent	Распродажа 11.11: скидки до 27%	11.11 sale: up to 27% off	eleven_eleven	27						1762635600	1762894800	f
+173	percent	Скидки недели: −26%	Deals of the week: 26% off		26						1763931600	1764450000	f
+257	percent	Новогодние подарки: −20% на датчики	New Year gifts: 20% off selected categories	new_year	20						1765314000	1767128400	f
+262	promocode	Промокод NEWYEAR25B: −500 ₽ к заказу от 10 000 ₽	Promo code NEWYEAR25B: 500 RUB off orders from 10 000 RUB	new_year		500.00			NEWYEAR25B	10000.00	1765314000	1767128400	t
+265	percent	Новогодние подарки: скидки до 39%	New Year gifts: up to 39% off	new_year	39						1765314000	1767128400	f
+266	percent	Новогодние подарки: скидки до 27%	New Year gifts: up to 27% off	new_year	27						1765314000	1767128400	f
+268	percent	Новогодние подарки: скидки до 38%	New Year gifts: up to 38% off	new_year	38						1765314000	1767128400	f
+358	percent	Скидки недели: −12%	Deals of the week: 12% off		12						1767560400	1768078800	f
+385	promocode	Промокод PRIVET2601B: −13% на автомобильные компрессоры	Promo code PRIVET2601B: 13% off tyre inflators		13				PRIVET2601B		1768424400	1769806800	f
+513	bundle	Вместе дешевле: электрическая зубная щётка + насадки для зубной щётки, −13%	Better together: 13% off electric toothbrush and toothbrush heads		13						1771621200	1774126800	f
+641	bundle	Вместе дешевле: смартфон + защитное стекло, −12%	Better together: 12% off smartphone and tempered glass		12						1774731600	1776286800	f
+769	percent	Скидки недели: −7%	Deals of the week: 7% off		7						1777842000	1778274000	f
+897	percent	Скидки недели: −12%	Deals of the week: 12% off		12						1781470800	1781816400	f
+1025	bundle	Вместе дешевле: лазерный принтер + картридж, −14%	Better together: 14% off laser printer and cartridge		14						1784754000	1787346000	f
+1153	percent	Скидки недели: −22%	Deals of the week: 22% off		22						1788123600	1788382800	f
+1281	promocode	Промокод BONUS2610P: −13% на ручной инструмент	Promo code BONUS2610P: 13% off hand tools		13				BONUS2610P		1791925200	1792875600	f
+1409	bundle	Вместе дешевле: смартфон + карта памяти, −13%	Better together: 13% off smartphone and memory card		13						1794949200	1797195600	f
+1537	bundle	Вместе дешевле: смартфон + внешний аккумулятор, −18%	Better together: 18% off smartphone and power bank		18						1797541200	1799355600	f
+1665	percent	Скидки недели: −16%	Deals of the week: 16% off		16						1800824400	1801083600	f
+1793	percent	8 марта: скидки до 20%	International Women's Day: up to 20% off	mar8	20						1803848400	1804539600	f
+1921	percent	Скидки недели: −15%	Deals of the week: 15% off		15						1807477200	1807822800	f
+2049	bundle	Вместе дешевле: телевизор + кабель HDMI, −16%	Better together: 16% off TV and HDMI cable		16						1810501200	1811710800	f
+2177	amount	Летняя распродажа: −5 000 ₽ на внешние SSD	Summer sale: 5 000 RUB off external SSDs	summer_sale		5000.00					1814389200	1817067600	f
+2305	percent	Снова в школу: −10% на караоке-системы	Back to school: 10% off selected categories	back_to_school	10						1817413200	1820350800	f
+2433	promocode	Промокод VMESTE2709J: −8% на электроинструмент	Promo code VMESTE2709J: 8% off power tools		8				VMESTE2709J		1820523600	1821474000	t
+2561	percent	Скидки недели: −10%	Deals of the week: 10% off		10						1824411600	1824843600	f

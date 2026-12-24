@@ -1,0 +1,174 @@
+airport_code	name_en	name_ru	city_en	city_ru	country_en	country_ru	longitude	latitude	timezone	country_code	market	city_id	city_km
+AAA	Anaa	Анаа	Anaa	Анаа	French Polynesia	Французская Полинезия	-145.51	-17.3526	Pacific/Tahiti	PYF	PAC		
+AAQ	Vityazevo	Витязево	Anapa	Анапа	Russia	Россия	37.3473	45.0021	Europe/Moscow	RUS	EUR	582182	12.2
+ABA	Abakan	Абакан	Abakan	Абакан	Russia	Россия	91.385	53.74	Asia/Krasnoyarsk	RUS	EUR	1512236	3.8
+ADH	Aldan	Алдан	Aldan	Алдан	Russia	Россия	125.409	58.6028	Asia/Yakutsk	RUS	EUR	2027968	1.2
+AER	Sochi	Сочи	Sochi	Сочи	Russia	Россия	39.9566	43.4499	Europe/Moscow	RUS	EUR	491422	24.8
+ALA	Almaty	Алматы	Almaty	Алматы	Kazakhstan	Казахстан	77.0405	43.3521	Asia/Qyzylorda	KAZ	ASI	1526384	15.2
+AMV	Amderma	Амдерма	Amderma	Амдерма	Russia	Россия	61.5564	69.7633	Europe/Moscow	RUS	EUR		
+ARH	Talagi	Талаги	Arkhangelsk	Архангельск	Russia	Россия	40.7167	64.6003	Europe/Moscow	RUS	EUR	581049	9.9
+ASF	Astrakhan	Астрахань	Astrakhan	Астрахань	Russia	Россия	48.0063	46.2833	Europe/Samara	RUS	EUR	580497	7.8
+BAX	Barnaul	Барнаул	Barnaul	Барнаул	Russia	Россия	83.5385	53.3638	Asia/Krasnoyarsk	RUS	EUR	1510853	12.6
+BLQ	Guglielmo Marconi	Гульельмо Маркони	Bologna	Болонья	Italy	Италия	11.2887	44.5354	Europe/Rome	ITA	EUR	3181928	6.1
+BOG	El Dorado	Эльдорадо	Bogotá	Богота	Colombia	Колумбия	-74.1469	4.7016	America/Bogota	COL	LAM	3688689	12.5
+BQJ	Batagay	Батагай	Batagay	Батагай	Russia	Россия	134.695	67.648	Asia/Vladivostok	RUS	EUR	2027044	2.5
+BQS	Ignatyevo	Игнатьево	Blagoveschensk	Благовещенск	Russia	Россия	127.412	50.4254	Asia/Yakutsk	RUS	EUR	2026609	18.5
+BRU	Brussels	Брюссель	Brussels	Брюссель	Belgium	Бельгия	4.4844	50.9014	Europe/Brussels	BEL	EUR	2800866	11.1
+BTK	Bratsk	Братск	Bratsk	Братск	Russia	Россия	101.698	56.3706	Asia/Irkutsk	RUS	EUR	2051523	27
+BWO	Balakovo	Балаково	Balakovo	Балаково	Russia	Россия	47.7456	51.8583	Europe/Moscow	RUS	EUR	579492	19
+BZK	Bryansk	Брянск	Bryansk	Брянск	Russia	Россия	34.1764	53.2142	Europe/Moscow	RUS	EUR	571476	11.5
+CEE	Cherepovets	Череповец	Cherepovets	Череповец	Russia	Россия	38.0158	59.2736	Europe/Moscow	RUS	EUR	569223	16.9
+CEK	Chelyabinsk	Челябинск	Chelyabinsk	Челябинск	Russia	Россия	61.5033	55.3058	Asia/Yekaterinburg	RUS	EUR	1508291	16.8
+CJC	El Loa	Эль-Лоа	Calama	Калама	Chile	Чили	-68.9036	-22.4982	America/Santiago	CHL	LAM	3897347	5.1
+CKH	Chokurdakh	Чокурдах	Chokurdah	Чокурдах	Russia	Россия	147.902	70.6231	Asia/Srednekolymsk	RUS	EUR	2126123	0.6
+CKL	Chkalovskiy	Чкаловский	Shchyolkovo	Щёлково	Russia	Россия	38.0617	55.8783	Europe/Moscow	RUS	EUR	495344	7.6
+CSH	Solovki	Соловки	Solovetsky Islands	Соловецкие острова	Russia	Россия	35.7333	65.03	Europe/Moscow	RUS	EUR	798536	45.3
+CSY	Cheboksary	Чебоксары	Cheboksary	Чебоксары	Russia	Россия	47.3473	56.0903	Europe/Moscow	RUS	EUR	569696	7.8
+CYX	Cherskiy	Черский	Cherskiy	Черский	Russia	Россия	161.338	68.7406	Asia/Srednekolymsk	RUS	EUR	2126199	1.4
+DKS	Dikson	Диксон	Dikson	Диксон	Russia	Россия	80.3797	73.5178	Asia/Krasnoyarsk	RUS	EUR	1507390	4.8
+DYR	Ugolny	Угольный	Anadyr	Анадырь	Russia	Россия	177.741	64.7349	Asia/Anadyr	RUS	EUR	2127202	10.9
+EGO	Belgorod	Белгород	Belgorod	Белгород	Russia	Россия	36.5901	50.6438	Europe/Moscow	RUS	EUR	578072	4.5
+EIE	Yeniseysk	Енисейск	Yeniseysk	Енисейск	Russia	Россия	92.1125	58.4742	Asia/Krasnoyarsk	RUS	EUR	1485997	4.4
+EIK	Yeysk	Ейск	Eysk	Ейск	Russia	Россия	38.21	46.68	Europe/Moscow	RUS	EUR	466885	5.5
+ERG	Yerbogachen	Ербогачен	Yerbogachen	Ербогачен	Russia	Россия	108.03	61.275	Asia/Irkutsk	RUS	EUR	2012956	1
+ESL	Elista	Элиста	Elista	Элиста	Russia	Россия	44.3309	46.3739	Europe/Moscow	RUS	EUR	563514	9.3
+EYK	Beloyarskiy	Белоярский	Beloyarsky	Белоярский	Russia	Россия	66.6986	63.6869	Asia/Yekaterinburg	RUS	EUR	1510450	3.1
+EZV	Berezovo	Березово	Berezovo	Березово	Russia	Россия	65.0305	63.921	Asia/Yekaterinburg	RUS	EUR	1510214	2
+GDX	Sokol	Сокол	Magadan	Магадан	Russia	Россия	150.72	59.911	Asia/Magadan	RUS	EUR	2123628	39
+GDZ	Gelendzhik	Геленджик	Gelendzhik	Геленджик	Russia	Россия	38.0125	44.5821	Europe/Moscow	RUS	EUR	561667	4.3
+GOJ	Strigino	Стригино	Nizhniy Novgorod	Нижний Новгород	Russia	Россия	43.784	56.2301	Europe/Moscow	RUS	EUR	520555	17.4
+GRV	Grozny	Грозный	Grozny	Грозный	Russia	Россия	45.7841	43.2981	Europe/Moscow	RUS	EUR	558418	7.9
+GST	Gustavus	Густавус	Gustavus	Густавус	United States	Соединенные Штаты	-135.707	58.4253	America/Anchorage	USA	NAM		
+HMA	Khanty-Mansiysk	Ханты-Мансийск	Khanty-Mansiysk	Ханты-Мансийск	Russia	Россия	69.0861	61.0285	Asia/Yekaterinburg	RUS	EUR	1503772	4.3
+HTA	Kadala	Кадала	Chita	Чита	Russia	Россия	113.306	52.0263	Asia/Chita	RUS	EUR	2025339	12.8
+HTG	Khatanga	Хатанга	Khatanga	Хатанга	Russia	Россия	102.491	71.9781	Asia/Krasnoyarsk	RUS	EUR	2022572	0.7
+IAA	Igarka	Игарка	Igarka	Игарка	Russia	Россия	86.6219	67.4372	Asia/Krasnoyarsk	RUS	EUR	1505991	3.3
+IAR	Tunoshna	Туношна	Yaroslavl	Ярославль	Russia	Россия	40.1574	57.5607	Europe/Moscow	RUS	EUR	468902	18.6
+IGT	Magas	Магас	Magas	Магас	Russia	Россия	45.0126	43.3223	Europe/Moscow	RUS	EUR	6313621	22.4
+IJK	Izhevsk	Ижевск	Izhevsk	Ижевск	Russia	Россия	53.4575	56.8281	Europe/Samara	RUS	EUR	554840	16
+IKS	Tiksi	Тикси	Tiksi	Тикси	Russia	Россия	128.903	71.6977	Asia/Yakutsk	RUS	EUR	2015306	1.5
+IKT	Irkutsk	Иркутск	Irkutsk	Иркутск	Russia	Россия	104.389	52.268	Asia/Irkutsk	RUS	EUR	2023469	7.4
+ISL	Atatürk	Ататюрк	Istanbul	Стамбул	Turkey	Турция	28.8146	40.9769	Europe/Istanbul	TUR	ASI	745044	12.1
+IWA	Ivanovo South	Иваново-Южный	Ivanovo	Иваново	Russia	Россия	40.9408	56.9394	Europe/Moscow	RUS	EUR	555312	7
+JOK	Yoshkar-Ola	Йошкар-Ола	Yoshkar-Ola	Йошкар-Ола	Russia	Россия	47.9047	56.7006	Europe/Moscow	RUS	EUR	466806	6.9
+JRB	Downtown-Manhattan	Даунтаун-Манхэттен	New York	Нью-Йорк	United States	Соединенные Штаты	-74.009	40.7012	America/New_York	USA	NAM	5128581	1.5
+KAX	Kalbarri	Калбарри	Kalbarri	Калбарри	Australia	Австралия	114.2592	-27.6928	Australia/Perth	AUS	PAC	2068835	9.5
+KCK	Kirensk	Киренск	Kirensk	Киренск	Russia	Россия	108.064	57.773	Asia/Irkutsk	RUS	EUR	2022083	3.1
+KDY	Typliy Klyuch	Тёплый Ключ	Khandyga	Хандыга	Russia	Россия	136.855	62.789	Asia/Yakutsk	RUS	EUR		
+KEJ	Kemerovo	Кемерово	Kemerovo	Кемерово	Russia	Россия	86.1072	55.2701	Asia/Novokuznetsk	RUS	EUR	1503901	9.3
+KGD	Khrabrovo	Храброво	Kaliningrad	Калининград	Russia	Россия	20.5926	54.89	Europe/Kaliningrad	RUS	EUR	554234	21.1
+KGP	Kogalym	Когалым	Kogalym	Когалым	Russia	Россия	74.5338	62.1904	Asia/Yekaterinburg	RUS	EUR	6695754	8.8
+KHV	Khabarovsk-Novy	Хабаровск-Новый	Khabarovsk	Хабаровск	Russia	Россия	135.188	48.528	Asia/Vladivostok	RUS	EUR	2022890	9.9
+KJA	Yemelyanovo	Емельяново	Krasnoyarsk	Красноярск	Russia	Россия	92.4933	56.1729	Asia/Krasnoyarsk	RUS	EUR	1502026	31.1
+KLD	Migalovo	Мигалово	Tver	Тверь	Russia	Россия	35.7577	56.8247	Europe/Moscow	RUS	EUR	480060	9.5
+KLF	Kaluga	Калуга	Kaluga	Калуга	Russia	Россия	36.3667	54.55	Europe/Moscow	RUS	EUR	553915	6.6
+KMW	Sokerkino	Сокеркино	Kostroma	Кострома	Russia	Россия	41.0194	57.7969	Europe/Moscow	RUS	EUR	543878	6.4
+KRO	Kurgan	Курган	Kurgan	Курган	Russia	Россия	65.4156	55.4753	Asia/Yekaterinburg	RUS	EUR	1501321	5.4
+KRR	Krasnodar	Краснодар	Krasnodar	Краснодар	Russia	Россия	39.1705	45.0347	Europe/Moscow	RUS	EUR	542420	14.9
+KSZ	Kotlas	Котлас	Kotlas	Котлас	Russia	Россия	46.6975	61.2358	Europe/Moscow	RUS	EUR	543704	3.3
+KUF	Kurumoch	Курумоч	Samara	Самара	Russia	Россия	50.1643	53.5049	Europe/Samara	RUS	EUR	499099	33.1
+KVK	Hibiny	Хибины	Apatity	Апатиты	Russia	Россия	33.5883	67.4633	Europe/Moscow	RUS	EUR	581357	15.2
+KVM	Markovo	Марково	Markovo	Марково	Russia	Россия	170.417	64.667	Asia/Anadyr	RUS	EUR		
+KVR	Kavalerovo	Кавалерово	Kavalerovo	Кавалерово	Russia	Россия	135.029	44.2726	Asia/Vladivostok	RUS	EUR	2023058	1.8
+KVX	Pobedilovo	Победилово	Kirov	Киров	Russia	Россия	49.3483	58.5033	Europe/Moscow	RUS	EUR	548408	20.8
+KXK	Khurba	Хурба	Komsomolsk-on-Amur	Комсомольск-на-Амуре	Russia	Россия	136.934	50.409	Asia/Vladivostok	RUS	EUR	2021851	16.6
+KYZ	Kyzyl	Кызыл	Kyzyl	Кызыл	Russia	Россия	94.4006	51.6694	Asia/Krasnoyarsk	RUS	EUR	1500973	5.3
+KZN	Kazan	Казань	Kazan	Казань	Russia	Россия	49.2787	55.6062	Europe/Moscow	RUS	EUR	551487	22.5
+LED	Pulkovo	Пулково	Saint Petersburg	Санкт-Петербург	Russia	Россия	30.2625	59.8003	Europe/Moscow	RUS	EUR	498817	15.6
+LPK	Lipetsk	Липецк	Lipetsk	Липецк	Russia	Россия	39.5378	52.7028	Europe/Moscow	RUS	EUR	535121	12.8
+LZR	Lizard Island	Остров Лизард	Lizard Island	Остров Лизард	Australia	Австралия	145.4546	-14.6733	Australia/Brisbane	AUS	PAC		
+MCX	Uytash	Уйташ	Makhachkala	Махачкала	Russia	Россия	47.6523	42.8168	Europe/Moscow	RUS	EUR	532096	21.8
+MDE	José María Córdova	Хосе Мария Кордова	Medellin	Медельин	Colombia	Колумбия	-75.4231	6.1645	America/Bogota	COL	LAM	3674962	18.7
+MJZ	Mirny	Мирный	Mirny	Мирный	Russia	Россия	114.039	62.5347	Asia/Yakutsk	RUS	EUR	2019951	4
+MMK	Murmansk	Мурманск	Murmansk	Мурманск	Russia	Россия	32.7508	68.7817	Europe/Moscow	RUS	EUR	524305	25
+MQF	Magnitogorsk	Магнитогорск	Magnetiogorsk	Магнитогорск	Russia	Россия	58.7557	53.3931	Asia/Yekaterinburg	RUS	EUR	532288	16.6
+MQJ	Moma	Мома	Honuu	Хонуу	Russia	Россия	143.2616	66.4509	Asia/Srednekolymsk	RUS	EUR		
+MRV	Mineralnye Vody	Минеральные Воды	Mineralnye Vody	Минеральные Воды	Russia	Россия	43.0819	44.2251	Europe/Moscow	RUS	EUR	526480	4.6
+MSQ	Minsk	Минск	Minsk	Минск	Belarus	Беларусь	28.0307	53.8825	Europe/Minsk	BLR	EUR	625144	30.5
+NAL	Nalchik	Нальчик	Nalchik	Нальчик	Russia	Россия	43.6366	43.5129	Europe/Moscow	RUS	EUR	523523	2.2
+NBC	Begishevo	Бегишево	Nizhnekamsk	Нижнекамск	Russia	Россия	52.0925	55.5647	Europe/Moscow	RUS	EUR	521118	19.2
+NER	Chulman	Чульман	Neryungri	Нерюнгри	Russia	Россия	124.914	56.9139	Asia/Yakutsk	RUS	EUR	2019309	30.7
+NFG	Nefteyugansk	Нефтеюганск	Nefteyugansk	Нефтеюганск	Russia	Россия	72.65	61.1083	Asia/Yekaterinburg	RUS	EUR	1497917	2.7
+NHD	Al Minhad	Аль-Минхад	Minhad	Минхад	United Arab Emirates	Объединенные Арабские Эмираты	55.3662	25.0268	Asia/Dubai	ARE	ASI	292223	8
+NJC	Nizhnevartovsk	Нижневартовск	Nizhnevartovsk	Нижневартовск	Russia	Россия	76.4836	60.9493	Asia/Yekaterinburg	RUS	EUR	1497543	4.1
+NNM	Naryan-Mar	Нарьян-Мар	Naryan-Mar	Нарьян-Мар	Russia	Россия	53.1219	67.64	Europe/Moscow	RUS	EUR	523392	5
+NOJ	Noyabrsk	Ноябрьск	Noyabrsk	Ноябрьск	Russia	Россия	75.27	63.1833	Asia/Yekaterinburg	RUS	EUR	1496503	8.5
+NOZ	Spichenkovo	Спиченково	Novokuznetsk	Новокузнецк	Russia	Россия	86.8772	53.8114	Asia/Novokuznetsk	RUS	EUR	1496990	18
+NSK	Norilsk	Норильск	Norilsk	Норильск	Russia	Россия	87.3322	69.3111	Asia/Krasnoyarsk	RUS	EUR	1497337	34.5
+NUX	Novy Urengoy	Новый Уренгой	Novy Urengoy	Новый Уренгой	Russia	Россия	76.5203	66.0694	Asia/Yekaterinburg	RUS	EUR	1496511	5.3
+NVS	Fourchambault	Фуршамбо	Nevers	Невер	France	Франция	3.1133	47.0026	Europe/Paris	FRA	EUR	2990474	3.8
+NYA	Nyagan	Нягань	Nyagan	Нягань	Russia	Россия	65.615	62.11	Asia/Yekaterinburg	RUS	EUR	1496476	12
+NYM	Nadym	Надым	Nadym	Надым	Russia	Россия	72.6989	65.4809	Asia/Yekaterinburg	RUS	EUR	1498087	10.2
+ODO	Bodaybo	Бодайбо	Bodaibo	Бодайбо	Russia	Россия	114.243	57.8661	Asia/Irkutsk	RUS	EUR	2026583	2.7
+OGZ	Beslan	Беслан	Vladikavkaz	Владикавказ	Russia	Россия	44.6066	43.2051	Europe/Moscow	RUS	EUR	473249	19
+OHO	Okhotsk	Охотск	Okhotsk	Охотск	Russia	Россия	143.0565	59.4101	Asia/Vladivostok	RUS	EUR	2122605	10.4
+OLZ	Olyokminsk	Олёкминск	Olekminsk	Олёкминск	Russia	Россия	120.471	60.3975	Asia/Yakutsk	RUS	EUR	2018571	3.8
+OMS	Omsk Central	Омск-Центральный	Omsk	Омск	Russia	Россия	73.3105	54.967	Asia/Omsk	RUS	EUR	1496153	4.7
+ONK	Olenyok	Оленёк	Olenyok	Оленёк	Russia	Россия	112.48	68.515	Asia/Yakutsk	RUS	EUR	2018567	1.7
+OSF	Ostafyevo	Остафьево	Moscow	Москва	Russia	Россия	37.5072	55.5117	Europe/Moscow	RUS	EUR	524901	27.6
+OSW	Orsk	Орск	Orsk	Орск	Russia	Россия	58.5956	51.0725	Asia/Yekaterinburg	RUS	EUR	514734	19.3
+OVB	Tolmachevo	Толмачёво	Novosibirsk	Новосибирск	Russia	Россия	82.6507	55.0126	Asia/Novosibirsk	RUS	EUR	1496747	18
+OVS	Sovetskiy	Советский	Sovetskiy	Советский	Russia	Россия	63.6019	61.3266	Asia/Yekaterinburg	RUS	EUR	1491230	4
+PEE	Bolshoye Savino	Большое Савино	Perm	Пермь	Russia	Россия	56.0212	57.9145	Asia/Yekaterinburg	RUS	EUR	511196	17.2
+PES	Besovets	Бесовец	Petrozavodsk	Петрозаводск	Russia	Россия	34.1547	61.8852	Europe/Moscow	RUS	EUR	509820	15
+PEX	Pechora	Печора	Pechora	Печора	Russia	Россия	57.1308	65.1211	Europe/Moscow	RUS	EUR	511794	5.2
+PEZ	Penza	Пенза	Penza	Пенза	Russia	Россия	45.0211	53.1106	Europe/Moscow	RUS	EUR	511565	9.5
+PKC	Yelizovo	Елизово	Petropavlovsk	Петропавловск-Камчатский	Russia	Россия	158.454	53.1679	Asia/Kamchatka	RUS	EUR	2122104	16.4
+PKV	Pskov	Псков	Pskov	Псков	Russia	Россия	28.3956	57.7839	Europe/Moscow	RUS	EUR	504341	5.5
+PVS	Provideniya Bay	Бухта Провидения	Provideniya	Провидения	Russia	Россия	-173.243	64.3781	Asia/Anadyr	RUS	EUR	4031574	5
+PYJ	Polyarny	Полярный	Udachny	Удачный	Russia	Россия	112.03	66.4004	Asia/Yakutsk	RUS	EUR	2014624	16.9
+RAP	Rapid City	Рапид-Сити	Rapid City	Рапид-Сити	United States	Соединенные Штаты	-103.057	44.0453	America/Denver	USA	NAM	5768233	14.4
+RAT	Raduzhny	Радужный	Raduzhnyi	Радужный	Russia	Россия	77.3289	62.1586	Asia/Yekaterinburg	RUS	EUR	1540356	10.3
+REN	Orenburg	Оренбург	Orenburg	Оренбург	Russia	Россия	55.4567	51.7958	Asia/Yekaterinburg	RUS	EUR	515003	24.8
+RGK	Gorno-Altaysk	Горно-Алтайск	Gorno-Altaysk	Горно-Алтайск	Russia	Россия	85.8333	51.9667	Asia/Krasnoyarsk	RUS	EUR	1506271	5.9
+ROV	Platov	Платов	Rostov-on-Don	Ростов-на-Дону	Russia	Россия	39.8181	47.2582	Europe/Moscow	RUS	EUR	501175	9.4
+RYB	Staroselye	Староселье	Rybinsk	Рыбинск	Russia	Россия	38.9294	58.1042	Europe/Moscow	RUS	EUR	500004	8.4
+SCL	Arturo Merino Benítez	Артуро Мерино Бенитес	Santiago	Сантьяго	Chile	Чили	-70.7858	-33.393	America/Santiago	CHL	LAM	3871336	14.6
+SCW	Syktyvkar	Сыктывкар	Syktyvkar	Сыктывкар	Russia	Россия	50.8451	61.647	Europe/Moscow	RUS	EUR	485239	2.4
+SEK	Srednekolymsk	Среднеколымск	Srednekolymsk	Среднеколымск	Russia	Россия	153.7364	67.4805	Asia/Srednekolymsk	RUS	EUR	2121025	3.1
+SGC	Surgut	Сургут	Surgut	Сургут	Russia	Россия	73.4018	61.3437	Asia/Yekaterinburg	RUS	EUR	1490624	9.6
+SKX	Saransk	Саранск	Saransk	Саранск	Russia	Россия	45.2123	54.1251	Europe/Moscow	RUS	EUR	498698	7.2
+SLY	Salekhard	Салехард	Salekhard	Салехард	Russia	Россия	66.611	66.5908	Asia/Yekaterinburg	RUS	EUR	1493197	6.3
+STW	Stavropol	Ставрополь	Stavropol	Ставрополь	Russia	Россия	42.1128	45.1092	Europe/Moscow	RUS	EUR	487846	14.3
+SUY	Suntar	Сунтар	Suntar	Сунтар	Russia	Россия	117.635	62.185	Asia/Yakutsk	RUS	EUR	2015913	2.9
+SVO	Sheremetyevo	Шереметьево	Moscow	Москва	Russia	Россия	37.4146	55.9726	Europe/Moscow	RUS	EUR	524901	27.6
+SVX	Koltsovo	Кольцово	Yekaterinburg	Екатеринбург	Russia	Россия	60.8027	56.7431	Asia/Yekaterinburg	RUS	EUR	1486209	17.1
+SWT	Strezhevoy	Стрежевой	Strezhevoy	Стрежевой	Russia	Россия	77.66	60.7094	Asia/Krasnoyarsk	RUS	EUR	1490796	4.7
+SYS	Saskylakh	Саскылах	Saskylakh	Саскылах	Russia	Россия	114.08	71.9279	Asia/Yakutsk	RUS	EUR	2017155	4
+SZZ	Goleniów	Голенюв	Szczecin	Щецин	Poland	Польша	14.9022	53.5847	Europe/Warsaw	POL	EUR	3083829	28.9
+TAS	Tashkent	Ташкент	Tashkent	Ташкент	Uzbekistan	Узбекистан	69.2812	41.2579	Asia/Samarkand	UZB	ASI	1512569	5.5
+TBW	Donskoye	Донское	Tambov	Тамбов	Russia	Россия	41.4828	52.8061	Europe/Moscow	RUS	EUR	484646	8.3
+TGK	Taganrog Yuzhny	Таганрог-Южный	Taganrog	Таганрог	Russia	Россия	38.8492	47.1983	Europe/Moscow	RUS	EUR	484907	6
+TGP	Podkamennaya Tunguska	Подкаменная Тунгуска	Bor	Бор	Russia	Россия	89.994	61.5897	Asia/Krasnoyarsk	RUS	EUR	1509008	1.8
+THF	Tempelhof	Темпельхоф	Berlin	Берлин	Germany	Германия	13.4039	52.473	Europe/Berlin	DEU	EUR	2950159	5.7
+THX	Turukhansk	Туруханск	Turukhansk	Туруханск	Russia	Россия	87.9353	65.7972	Asia/Krasnoyarsk	RUS	EUR	1488903	1.5
+TJM	Roshchino	Рощино	Tyumen	Тюмень	Russia	Россия	65.3243	57.1896	Asia/Yekaterinburg	RUS	EUR	1488754	12.9
+TLV	Ben Gurion	Бен Гурион	Tel-Aviv	Тель-Авив	Israel	Израиль	34.8867	32.0114	Asia/Jerusalem	ISR	ASI	293397	12.6
+TOF	Bogashevo	Богашёво	Tomsk	Томск	Russia	Россия	85.2083	56.3803	Asia/Krasnoyarsk	RUS	EUR	1489425	19.3
+UCT	Ukhta	Ухта	Ukhta	Ухта	Russia	Россия	53.8047	63.5669	Europe/Moscow	RUS	EUR	479411	5.6
+UFA	Ufa	Уфа	Ufa	Уфа	Russia	Россия	55.8744	54.5575	Asia/Yekaterinburg	RUS	EUR	479561	21.5
+UIK	Ust-Ilimsk	Усть-Илимск	Ust Ilimsk	Усть-Илимск	Russia	Россия	102.565	58.1361	Asia/Irkutsk	RUS	EUR	2013952	16.1
+UKX	Ust-Kut	Усть-Кут	Ust-Kut	Усть-Кут	Russia	Россия	105.73	56.8567	Asia/Irkutsk	RUS	EUR	2013923	7.4
+ULK	Lensk	Ленск	Lensk	Ленск	Russia	Россия	114.826	60.7206	Asia/Yakutsk	RUS	EUR	2020838	5.9
+ULV	Baratayevka	Баратаевка	Ulyanovsk	Ульяновск	Russia	Россия	48.2267	54.2683	Europe/Samara	RUS	EUR	479123	12.3
+UMS	Ust-Maya	Усть-Мая	Ust-Maya	Усть-Мая	Russia	Россия	134.435	60.357	Asia/Yakutsk	RUS	EUR	2013918	8.8
+URJ	Uray	Урай	Uray	Урай	Russia	Россия	64.8267	60.1033	Asia/Yekaterinburg	RUS	EUR	1488429	3.7
+URS	Kursk Vostochny	Курск-Восточный	Kursk	Курск	Russia	Россия	36.2956	51.7506	Europe/Moscow	RUS	EUR	538560	8.1
+USK	Usinsk	Усинск	Usinsk	Усинск	Russia	Россия	57.3672	66.0047	Europe/Moscow	RUS	EUR	863061	7.4
+USR	Ust-Nera	Усть-Нера	Ust-Nera	Усть-Нера	Russia	Россия	143.115	64.55	Asia/Vladivostok	RUS	EUR	2120048	6.2
+UTS	Ust-Tsylma	Усть-Цильма	Ust-Tsylma	Усть-Цильма	Russia	Россия	52.2003	65.4373	Europe/Moscow	RUS	EUR	477940	2.4
+UUA	Bugulma	Бугульма	Bugulma	Бугульма	Russia	Россия	52.8017	54.64	Europe/Moscow	RUS	EUR	571170	11.4
+UUD	Baykal	Байкал	Ulan-ude	Улан-Удэ	Russia	Россия	107.438	51.8078	Asia/Irkutsk	RUS	EUR	2014407	11.3
+UUS	Khomutovo	Хомутово	Yuzhno-Sakhalinsk	Южно-Сахалинск	Russia	Россия	142.718	46.8887	Asia/Sakhalin	RUS	EUR	2119441	7.4
+VGD	Vologda	Вологда	Vologda	Вологда	Russia	Россия	39.9444	59.2825	Europe/Moscow	RUS	EUR	472459	7.4
+VKT	Vorkuta	Воркута	Vorkuta	Воркута	Russia	Россия	63.9931	67.4886	Europe/Moscow	RUS	EUR	1486910	3.8
+VLU	Velikiye Luki	Великие Луки	Velikiye Luki	Великие Луки	Russia	Россия	30.6081	56.3811	Europe/Moscow	RUS	EUR	476077	6
+VOG	Gumrak	Гумрак	Volgograd	Волгоград	Russia	Россия	44.3455	48.7825	Europe/Volgograd	RUS	EUR	472757	13.5
+VOZ	Voronezh	Воронеж	Voronezh	Воронеж	Russia	Россия	39.2296	51.8142	Europe/Moscow	RUS	EUR	472045	16.4
+VUS	Velikiy Ustyug	Великий Устюг	Veliky Ustyug	Великий Устюг	Russia	Россия	46.26	60.7883	Europe/Moscow	RUS	EUR	476062	4.1
+VVO	Vladivostok	Владивосток	Vladivostok	Владивосток	Russia	Россия	132.148	43.399	Asia/Vladivostok	RUS	EUR	2013348	39.5
+WAR	Waris	Варис	Waris	Варис	Indonesia	Индонезия	140.994	-3.235	Asia/Jayapura	IDN	ASI		
+YKS	Yakutsk	Якутск	Yakutsk	Якутск	Russia	Россия	129.771	62.0933	Asia/Yakutsk	RUS	EUR	2013159	7.4
+ZIA	Zhukovsky	Жуковский	Zhukovsky	Жуковский	Russia	Россия	38.15	55.5533	Europe/Moscow	RUS	EUR	462755	5
+ZKP	Zyryanka	Зырянка	Zyryanka	Зырянка	Russia	Россия	150.8889	65.7485	Asia/Srednekolymsk	RUS	EUR	2119283	1.5
+ZYI	Xinzhou	Синьчжоу	Zunyi	Цзуньи	China	Китай	107.0007	27.5895	Asia/Shanghai	CHN	FEA	1783621	14.2

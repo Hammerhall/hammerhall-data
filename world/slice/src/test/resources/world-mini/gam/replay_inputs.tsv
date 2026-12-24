@@ -1,0 +1,4 @@
+match_id	arrival	seat	seq	client_tick	delivered_ms	applied_tick	outcome	move_x	move_y	aim_x	aim_y
+9	1	2	1	2	68	4	applied	1	1		
+48668	665	2	329	809	16208	811	applied	0	-1	-37	277
+113060	205	2	102	204	4098	205	applied	-1	0		

@@ -1,0 +1,3 @@
+id	loan_id	n	due_on	principal	interest	total	paid_at	transfer_id	overdue_days
+1	1	1	2026-03-24	8117.98	5250.00	13367.98	1774363507	483	0
+2	1	2	2026-04-24	8288.46	5079.52	13367.98	1777039089	488	0

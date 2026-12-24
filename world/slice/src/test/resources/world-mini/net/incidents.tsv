@@ -1,0 +1,9 @@
+id	severity	title	tenant_id	service_id	started_at	detected_at	detected_by	alert_id	acknowledged_at	mitigated_at	resolved_at	cause	deploy_id	change_id	commander_id	postmortem_at
+1	4	Нехватка ёмкости svart-api-gateway на пике	2	22	1759305865	1759307847	engineer		1759308057	1759308338	1759311413	capacity			83	
+3	3	Отказ узла под svart-api-gateway	2	22	1759367630	1759367880	alert	62	1759369364	1759372379	1759374159	hardware			83	1759680159
+8	2	Ошибки svart-accounts из-за внешней зависимости	2	28	1759633348	1759633920	alert	266	1759634331	1759638538	1759641650	dependency			83	1759854050
+372	2	Ошибки kremen-recommendations после выкатки 5.3.0	3	13	1779101614	1779101700	alert	14465	1779102528	1779102588	1779105806	deploy	4791		8	1779239006
+388	4	Ошибки kremen-static после выкатки 2.42.0	3	2	1780049935	1780050287	engineer		1780050666	1780051807	1780055698	deploy	5093		41	
+769	2	Потери пакетов на точке IKT	1	43	1798190868	1798192597	engineer		1798192990	1798197739	1798204779	network			114	1798330779
+775	4	Отказ узла под draupnir-api-gateway	4	34	1798707663	1798707960	alert	29641	1798708336	1798708396	1798712496	hardware			19	
+1162	3	Ошибки kremen-search после выкатки 17.13.0	3	6	1819707526	1819707960	alert	45145	1819708217	1819709000	1819710826	deploy	18712		12	

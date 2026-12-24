@@ -1,0 +1,378 @@
+# Общая база мира: двенадцать наборов в одной базе Postgres (схема на набор, ключи между наборами, мосты, единый клиент,
+# срез, каталог) и снимок среза мира, из которого строки её дампов. Паспорт — world/world.properties (двенадцать выпусков:
+# sha256 манифестов и sha256_tsv таблиц full; опись связей; снимок среза; версия инструмента), загрузчик —
+# world/load-world.sh, SQL базы — world/world-links.sql (из описи world/links.csv: tools/world_db.py sql).
+#
+#   тег world-slice-<ГГГГММДД>  → снимок среза. Файлы снимка (собран на своей машине: README базы, «Срез на ноутбуке»)
+#                                 уже лежат в черновике выпуска с этим тегом; проверка: SHA256SUMS, slice.json обоих
+#                                 профилей против паспорта (жребий, доли, входы — те же sha256_tsv full), архивы
+#                                 (каждая таблица пересчитана), small — загрузка строго, самопроверки, дамп и
+#                                 восстановление; выпуск снимка (черновик → опубликован) — после одобрения в окружении
+#                                 world-db-release
+#   тег world-db-vN             → выпуск базы: снимок — из паспорта (опубликован, slice.json = паспорту), small и medium
+#                                 строго с ожиданиями world/expected/<профиль>/; дампы, SQL, опись с числами, manifest.json,
+#                                 README, SHA256SUMS — в выпуск после одобрения в world-db-release
+#   запуск вручную              → снимок из поля «slice» (пусто — из паспорта), small и по желанию medium; без выпуска;
+#                                 ожидания — справкой, новые — в артефактах world-expected-<профиль>
+#
+# full — без дампа: только загрузчиком у себя. Тождество базы — паспорт (суммы входов и снимка); байты дампа от сборки к
+# сборке разные — CI восстанавливает каждый дамп в чистую базу и сверяет с загруженной (world/dump-world.sh).
+# Версии actions — те же, что в data.yml (Node 24): checkout v5, setup-python v6, upload-artifact v6, download-artifact v7.
+name: world
+
+on:
+  push:
+    tags: ['world-db-v*', 'world-slice-*']
+  workflow_dispatch:
+    inputs:
+      slice:
+        description: 'Снимок среза — тег world-slice-<ГГГГММДД> (пусто — из паспорта world/world.properties)'
+        type: string
+        default: ''
+      medium:
+        description: 'И medium (≈ 1 ч)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: world-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: '3.12'
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    name: Входы
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      version: ${{ steps.plan.outputs.version }}
+      slice: ${{ steps.plan.outputs.slice }}
+      environment: ${{ steps.plan.outputs.environment }}
+      medium: ${{ steps.plan.outputs.medium }}
+      profiles: ${{ steps.plan.outputs.profiles }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Что собираем — из тега или полей запуска; паспорт базы
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.ref_name }}
+          INPUT_SLICE: ${{ inputs.slice }}
+          INPUT_MEDIUM: ${{ inputs.medium }}
+        run: bash tools/ci/world.sh
+      - name: Тесты инструментов; граф входов — без кругов, база — лист, README — как граф
+        run: |
+          python -X utf8 -I -m unittest discover -s tools -p 'test_*.py'
+          python -X utf8 -I tools/graph.py
+      - name: Опись связей — на существующие столбцы; world-links.sql — как из описи, два раза тот же
+        run: |
+          python -X utf8 -I tools/world_db.py links
+          python -X utf8 -I tools/world_db.py sql --check
+          mkdir -p work
+          python -X utf8 -I tools/world_db.py sql --out work/links-a.sql
+          python -X utf8 -I tools/world_db.py sql --out work/links-b.sql
+          cmp work/links-a.sql work/links-b.sql
+      - name: Двенадцать выпусков опубликованы — их manifest.json = паспорту (sha256 файла и sha256_tsv таблиц full)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tools/ci/inputs.sh world work/manifests
+          python -X utf8 -I tools/world_passport.py --manifests work/manifests
+      - uses: actions/upload-artifact@v6
+        with:
+          name: manifests
+          path: work/manifests/
+          retention-days: 7
+          if-no-files-found: error
+
+  slice:
+    name: Снимок среза · файлы и slice.json
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    # Снимок до одобрения — черновик выпуска, а черновик GitHub показывает только тем, кто может писать в репозиторий:
+    # право записи здесь — только чтобы его прочитать. Задача ничего не пишет (в ней нет gh release create, upload и
+    # edit); пишет только «Выпуск снимка» — в окружении с одобрением.
+    permissions:
+      contents: write
+    env:
+      SLICE: ${{ needs.plan.outputs.slice }}
+      PROFILES: ${{ needs.plan.outputs.profiles }}
+      # у тега снимка снимок — черновик; у выпуска базы и ручного запуска — только опубликованный
+      PUBLISHED: ${{ needs.plan.outputs.mode != 'slice' && '--published' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Рабочая папка — на самом свободном диске (архивы обоих профилей и распакованные — ≈ 5 ГБ)
+        run: bash tools/ci/workdir.sh 7
+      - name: Файлы снимка (у тега снимка — черновик выпуска)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=(); for p in $PROFILES; do args+=(--profile "$p"); done
+          python -X utf8 -I tools/ci/world_slice.py fetch "$SLICE" work/slice "${args[@]}" ${PUBLISHED:+"$PUBLISHED"}
+      - name: Проверка — SHA256SUMS, slice.json (паспорт), архивы (каждая таблица пересчитана), члены среза
+        run: |
+          args=(); for p in $PROFILES; do args+=(--profile "$p"); done
+          python -X utf8 -I tools/ci/world_slice.py check work/slice --tag "$SLICE" "${args[@]}" --summary "$GITHUB_STEP_SUMMARY"
+      - name: Загрузчик — скачать и сверить, без базы (тот же путь, что у пользователя)
+        run: bash world/load-world.sh --slice work/slice/unpacked/world-small --cache work/cache --check-only
+      - uses: actions/upload-artifact@v6
+        with:
+          name: slice-small
+          path: work/slice/unpacked/world-small/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: slice-json
+          path: |
+            work/slice/SHA256SUMS
+            work/slice/world-*.slice.json
+          retention-days: 7
+          if-no-files-found: error
+
+  windows:
+    name: Загрузчик · Git Bash — скачать и сверить
+    needs: [plan, slice]
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v7
+        with:
+          name: slice-small
+          path: work/slice/world-small
+      - name: Переводы строк, среда
+        run: |
+          git config --get core.autocrlf || true
+          file world/load-world.sh 2>/dev/null || true
+          bash --version | sed -n 1p
+      - name: load-world.sh --check-only — входы, суммы, slice.json, как у пользователя на Windows
+        # psql здесь не нужен: --check-only базы не трогает
+        run: bash world/load-world.sh --slice work/slice/world-small --cache work/cache --check-only
+
+  small:
+    name: small · загрузка, проверки, дамп, восстановление
+    needs: [plan, slice]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      # ожидания world/expected/<профиль>/ обязательны только у выпуска базы (у нового снимка их ещё нет)
+      STRICT: ${{ needs.plan.outputs.mode == 'db' && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Рабочая папка — на самом свободном диске (снимок, база ≈ 8 ГБ, WAL, дамп; две базы рядом — ≈ 25 ГБ)
+        run: bash tools/ci/workdir.sh 18 27
+      - uses: actions/download-artifact@v7
+        with:
+          name: slice-small
+          path: work/slice/world-small
+      - name: Строго — загрузка → самопроверки → дамп → восстановление в чистую базу → сверка
+        run: bash tools/ci/world-load.sh small work/slice/world-small work/pg "work/dump/$VERSION-small.dump"
+      - name: Место на диске
+        if: always()
+        run: df -h
+      - uses: actions/upload-artifact@v6
+        with:
+          name: dump-small
+          path: work/dump/${{ needs.plan.outputs.version }}-small.dump
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: world-expected-small
+          path: work/pg/out/
+          retention-days: 30
+          if-no-files-found: error
+
+  medium:
+    name: medium · загрузка, проверки, дамп, восстановление
+    needs: [plan, slice]
+    if: needs.plan.outputs.medium == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      SLICE: ${{ needs.plan.outputs.slice }}
+      STRICT: ${{ needs.plan.outputs.mode == 'db' && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Рабочая папка — на самом свободном диске (снимок, база ≈ 17–19 ГБ, WAL, дамп; две базы рядом — ≈ 50 ГБ)
+        run: bash tools/ci/workdir.sh 32 52
+      - name: Файлы снимка medium и проверка (снимок опубликован)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -X utf8 -I tools/ci/world_slice.py fetch "$SLICE" work/slice --profile medium --published
+          python -X utf8 -I tools/ci/world_slice.py check work/slice --tag "$SLICE" --profile medium --summary "$GITHUB_STEP_SUMMARY"
+          rm -f work/slice/*-world-medium.tar
+          df -h work
+      - name: Строго — загрузка → самопроверки → дамп → восстановление → сверка (больше medium.single_copy_gb — по одной базе)
+        run: bash tools/ci/world-load.sh medium work/slice/unpacked/world-medium work/pg "work/dump/$VERSION-medium.dump"
+      - name: Место на диске
+        if: always()
+        run: df -h
+      - uses: actions/upload-artifact@v6
+        with:
+          name: dump-medium
+          path: work/dump/${{ needs.plan.outputs.version }}-medium.dump
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        with:
+          name: world-expected-medium
+          path: work/pg/out/
+          retention-days: 30
+          if-no-files-found: error
+
+  publish-slice:
+    name: Выпуск снимка среза
+    if: github.event_name == 'push' && needs.plan.outputs.mode == 'slice'
+    needs: [plan, slice, small, windows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Окружение world-db-release: правила тегов world-db-v* и world-slice-*, обязательное одобрение. Ключ — секрет
+    # окружения RELEASE_TOKEN (если GITHUB_TOKEN организации не может писать в Releases); секретов репозитория нет.
+    environment: ${{ needs.plan.outputs.environment }}
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools
+            world
+      - uses: actions/download-artifact@v7
+        with:
+          name: slice-json
+          path: work/slice
+      - name: Заметки к выпуску снимка
+        run: |
+          python3 -X utf8 -I tools/ci/world_release.py notes-slice "$TAG" work/slice > work/notes.md
+          cat work/notes.md
+      - name: Черновик → опубликован (файлы — те, что проверены)
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        run: |
+          want=$(sed 's/^[0-9a-f]* [ *]//' work/slice/SHA256SUMS | tr -d '\r' | sort)
+          have=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | sed 's/\.[0-9][0-9][0-9]$//' | grep -vx SHA256SUMS | sort -u)
+          [ "$want" = "$have" ] || { echo "::error::файлы выпуска $TAG — не те, что в SHA256SUMS"; diff <(echo "$want") <(echo "$have") || true; exit 1; }
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file work/notes.md --draft=false
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json name,isDraft,assets \
+            --jq '"выпуск «\(.name)»: черновик \(.isDraft), файлов \(.assets | length)"'
+
+  publish:
+    name: Выпуск базы
+    if: github.event_name == 'push' && needs.plan.outputs.mode == 'db'
+    needs: [plan, slice, windows, small, medium]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    # Окружение world-db-release (правила тегов world-db-v* и world-slice-*, обязательное одобрение); ключ — секрет
+    # окружения RELEASE_TOKEN, если GITHUB_TOKEN организации не может писать в Releases.
+    environment: ${{ needs.plan.outputs.environment }}
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Рабочая папка — на самом свободном диске (дампы и их части)
+        run: bash tools/ci/workdir.sh 7
+      - uses: actions/download-artifact@v7
+        with:
+          name: manifests
+          path: work/manifests
+      - uses: actions/download-artifact@v7
+        with:
+          name: slice-json
+          path: work/slice
+      - uses: actions/download-artifact@v7
+        with:
+          name: world-expected-small
+          path: work/out-small
+      - uses: actions/download-artifact@v7
+        with:
+          name: world-expected-medium
+          path: work/out-medium
+      - uses: actions/download-artifact@v7
+        with:
+          name: dump-small
+          path: work/release
+      - uses: actions/download-artifact@v7
+        with:
+          name: dump-medium
+          path: work/release
+      - name: Файлы выпуска — SQL, загрузчик, паспорт, опись с числами, manifest.json, README, SHA256SUMS
+        run: |
+          python -X utf8 -I tools/ci/world_release.py assemble "$TAG" work/release --manifests work/manifests \
+            --slice work/slice --out-small work/out-small --out-medium work/out-medium
+          ls -l work/release
+      - name: Файлы больше 1900 МиБ — частями .001, .002, … (предел GitHub — 2 ГиБ на файл выпуска)
+        # часть — кусок байт файла: склеенные по порядку, части дают тот самый файл (sha256 — в SHA256SUMS)
+        run: |
+          LIMIT=$((1900 * 1024 * 1024))
+          for f in work/release/*; do
+            [ -f "$f" ] || continue
+            size=$(stat -c %s "$f")
+            [ "$size" -gt "$LIMIT" ] || continue
+            n=$(( (size + LIMIT - 1) / LIMIT ))
+            split -n "$n" -a 3 --numeric-suffixes=1 "$f" "$f."
+            want=$(sha256sum < "$f" | cut -d' ' -f1)
+            have=$(cat "$f".[0-9][0-9][0-9] | sha256sum | cut -d' ' -f1)
+            [ "$want" = "$have" ] || { echo "::error::$f: части не склеиваются в тот же файл"; exit 1; }
+            rm "$f"
+            echo "$(basename "$f"): $size байт → частей $n, sha256 $want"
+          done
+      - name: Заметки к выпуску; внутренних имён в текстах выпуска нет
+        run: |
+          python -X utf8 -I tools/ci/world_release.py notes "$TAG" work/release > work/notes.md
+          python -X utf8 -I tools/ci/world_release.py names work/release work/notes.md
+          cat work/notes.md
+      - name: Создать выпуск и выложить файлы
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        # выпуск уже есть (каскад: набор переписан на месте — база на месте) — сначала файлы, потом название и заметки
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber work/release/*
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes-file work/notes.md
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --notes-file work/notes.md
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber work/release/*
+          fi
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json name,assets \
+            --jq '"выпуск «\(.name)»: файлов \(.assets | length)"'

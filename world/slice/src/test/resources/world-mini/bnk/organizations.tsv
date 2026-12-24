@@ -1,0 +1,21 @@
+id	name	country_code	city_id	industry
+1	АО «Аргон-Трейд Север»	RUS	554234	trade
+74	АО «Гранит-Пищепром Комплекс»	RUS	479561	food
+111	ПАО «Омега-Инжиниринг Комплекс»	RUS	498698	engineering
+176	ООО «Полюссервисплюс»	RUS	1499053	services
+296	ООО «Омегатех»	RUS	501175	technology
+1049	ООО «Яшмаэнергозапад»	RUS	1500997	energy
+1386	ООО «Гранит-Консалт Альянс»	RUS	1488754	consulting
+1758	ООО «Вега-Логистик Профи»	RUS	580724	logistics
+2169	АО «Байкал-Консалт Инвест»	RUS	472757	consulting
+2500	ООО «Светлица-Медиа»	RUS	1508811	media
+3254	АО «Прогресстрейдресурс»	RUS	1493423	trade
+4999	АО «Яшма-Логистик Центр»	RUS	1503901	logistics
+5183	ООО «Медвежий угол-Пром-2»	RUS	524901	manufacturing
+7498	ООО «Старт-Консалт Плюс»	RUS	470338	consulting
+8045	Frontier Trading Metro Co.	USA	4703384	trade
+9997	Apfelblick Technik Ost GmbH	DEU	2820217	technology
+12496	Engenharia Planalto S.A.	BRA	3451190	engineering
+14995	Debao Food Group Co., Ltd.	CHN	2037355	food
+17494	Royal Transport Pvt. Ltd.	IND	7302856	transport
+19993	Horizon General Trading Prime LLC	ARE	292968	trade

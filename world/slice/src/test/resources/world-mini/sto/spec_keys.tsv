@@ -1,0 +1,112 @@
+key	name_ru	name_en	unit	value_type
+anc	Активное шумоподавление	Active noise cancelling		text
+aperture	Светосила	Aperture		text
+area_m2	Площадь помещения	Room area	m²	num
+backlight	Подсветка экрана	Screen backlight		text
+battery_ah	Ёмкость аккумулятора	Battery capacity	Ah	num
+battery_days	Время работы без подзарядки	Battery life	days	num
+battery_h	Время работы от батареи	Battery life	h	num
+battery_mah	Ёмкость аккумулятора	Battery capacity	mAh	num
+battery_min	Время работы от аккумулятора	Battery runtime	min	num
+battery_wh	Ёмкость батареи	Battery capacity	Wh	num
+body_material	Материал корпуса	Body material		text
+bt_version	Версия Bluetooth	Bluetooth version		num
+btu	Холодопроизводительность	Cooling capacity	BTU	num
+burners	Конфорок	Cooking zones		num
+camera_mp	Разрешение камеры	Camera resolution	MP	num
+capacity_gb	Ёмкость	Capacity	GB	num
+case_mm	Размер корпуса	Case size	mm	num
+cell_type	Типоразмер	Battery size		text
+channels	Конфигурация каналов	Channel configuration		text
+color	Цвет	Colour		text
+color_print	Цветная печать	Colour printing		text
+color_temp_k	Цветовая температура	Colour temperature	K	num
+compatible_model	Совместимая модель	Compatible model		text
+connection	Подключение	Connection		text
+connector	Разъёмы	Connectors		text
+cordless	Беспроводной	Cordless		text
+country_of_origin	Страна производства	Country of manufacture		text
+cpu_cores	Ядер процессора	CPU cores		num
+cpu_ghz	Частота процессора	CPU clock	GHz	num
+cutting_width_cm	Ширина скашивания	Cutting width	cm	num
+depth_cm	Глубина	Depth	cm	num
+diameter_cm	Диаметр	Diameter	cm	num
+disc_mm	Диаметр диска	Disc diameter	mm	num
+dpi	Разрешение сенсора	Sensor resolution	dpi	num
+driver_mm	Размер динамика	Driver size	mm	num
+duplex	Двусторонняя печать	Duplex printing		text
+dust_l	Объём пылесборника	Dust capacity	l	num
+energy_class	Класс энергопотребления	Energy class		text
+flight_min	Время полёта	Flight time	min	num
+focal_mm	Фокусное расстояние	Focal length	mm	num
+form_factor	Форм-фактор	Form factor		text
+format	Формат	Format		text
+freezer_l	Объём морозильной камеры	Freezer volume	l	num
+frequency_mhz	Частота	Frequency	MHz	num
+gps	GPS	GPS		text
+gpu	Видеокарта	Graphics		text
+handsets	Трубок	Handsets		num
+hdr	HDR	HDR		text
+height_cm	Высота	Height	cm	num
+induction	Для индукционных плит	Induction-ready		text
+interface	Интерфейс	Interface		text
+inverter	Инверторный компрессор	Inverter compressor		text
+length_m	Длина	Length	m	num
+load_kg	Загрузка	Load capacity	kg	num
+lumen	Световой поток	Luminous flux	lm	num
+material	Материал	Material		text
+max_diagonal	Максимальная диагональ	Max screen size	in	num
+max_load_kg	Максимальная нагрузка	Max load	kg	num
+max_speed_kmh	Максимальная скорость	Top speed	km/h	num
+memory_type	Тип памяти	Memory type		text
+model_year	Год выпуска модели	Model year		num
+modes	Режимов	Modes		num
+net_weight_g	Вес нетто	Net weight	g	num
+network_5g	Поддержка 5G	5G support		text
+nfc	NFC	NFC		text
+no_frost	No Frost	No Frost		text
+noise_db	Уровень шума	Noise level	dB	num
+os_preinstalled	Операционная система	Operating system		text
+outlets	Розеток	Outlets		num
+pack_qty	Штук в упаковке	Pack quantity		num
+panel	Тип матрицы	Panel type		text
+pieces	Предметов в наборе	Pieces		num
+place_settings	Комплектов посуды	Place settings		num
+ports	Число разъёмов	Ports		num
+power_w	Мощность	Power	W	num
+ppm	Скорость печати	Print speed	ppm	num
+pressure_bar	Давление	Pressure	bar	num
+programs	Программ	Programmes		num
+protocol	Протокол связи	Protocol		text
+ram_gb	Оперативная память	RAM	GB	num
+range_km	Дальность	Range	km	num
+read_mbs	Скорость чтения	Read speed	MB/s	num
+refresh_hz	Частота обновления	Refresh rate	Hz	num
+resolution	Разрешение	Resolution		text
+screen_diagonal	Диагональ экрана	Screen size	in	num
+sensor	Матрица	Sensor		text
+sheets	Листов в пачке	Sheets per pack		num
+sim_count	Число SIM-карт	SIM slots		num
+smart_tv	Smart TV	Smart TV		text
+socket	Цоколь	Socket		text
+speed_mbps	Скорость	Speed	Mbps	num
+spin_rpm	Скорость отжима	Spin speed	rpm	num
+ssd_gb	Объём SSD	SSD capacity	GB	num
+steam_gmin	Подача пара	Steam output	g/min	num
+storage_gb	Встроенная память	Storage	GB	num
+subscription_months	Срок подписки	Subscription term	mo	num
+suction_w	Мощность всасывания	Suction power	W	num
+switch_type	Тип переключателей	Switch type		text
+tdp_w	Рассеиваемая мощность	Heat dissipation	W	num
+torque_nm	Крутящий момент	Torque	N·m	num
+type	Тип	Type		text
+vendor_code	Артикул производителя	Manufacturer part number		text
+vesa	Крепление VESA	VESA mount		text
+video	Видео	Video		text
+voltage_v	Напряжение	Voltage	V	num
+volume_l	Объём	Volume	l	num
+waterproof	Защита от воды	Water resistance		text
+width_cm	Ширина	Width	cm	num
+wifi_standard	Стандарт Wi-Fi	Wi-Fi standard		text
+yield_pages	Ресурс	Page yield	pages	num
+zoom_x	Оптический зум	Optical zoom	x	num

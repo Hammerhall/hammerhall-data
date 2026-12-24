@@ -1,0 +1,31 @@
+ticket_id	person_id	cause	cause_kind	dataset	source_table	source_key	event_at	true_brand	true_category_id	false_claim	injection
+31		background	spam					nine	242	f	f
+133	19953	background	loan					draupnir	82	f	f
+212	19990	event	spt_order_declined	spt-data-v1	ticket_orders	5557680	1759292536	nine	216	f	f
+939	19996	background	how					vigrid	164	f	f
+1203	10364	background	double					svartalfheim	249	f	f
+1640	19977	background	question					odin	187	f	f
+2673	19964	background	refund					vigrid	149	f	f
+2784	2039	background	contacts					kremen	45	f	f
+9699	19960	event	crp_kyc_rejected	crp-data-v1	kyc_checks	2359	1759390363	grotti	106	f	f
+11788		event	net_problem	net-data-v1	incidents	8	1759633920	hvergelmir	276	f	f
+612519	6041	event	gam_report	gam-data-v1	reports	585	1769540168	vigrid	157	f	f
+1428230	19954	background	flight					draupnir	71	f	f
+1438290	19975	background	question					odin	187	f	f
+1477761	19996	event	sto_return_rejected	sto-data-v1	returns	470	1782214597	kremen	26	f	f
+1587815	19961	background	complaint					vigrid	176	f	f
+1633464	11169	event	spt_order_refunded	spt-data-v1	ticket_orders	85552	1784644190	nine	217	f	f
+1640111	2039	background	login					kremen	44	f	f
+1649057	213	background	cancel_how					svartalfheim	252	f	f
+1741641	19995	background	address					kremen	6	f	f
+2011014		background	spam					grotti	143	f	f
+2365114	19988	event	auc_registration_rejected	auc-data-v1	registrations	2732	1793367533	odin	182	f	f
+2383659	19960	background	limits					grotti	125	f	f
+3086270	19957	event	crp_withdrawal_rejected	crp-data-v1	withdrawals	6274	1800526359	grotti	116	f	f
+3130264	19957	background	device					draupnir	78	f	f
+3181531	19979	event	auc_payout_late	auc-data-v1	settlements	6483	1801468225	odin	193	f	f
+3254480	6041	event	sto_return_how	sto-data-v1	returns	470	1802464515	kremen	24	f	f
+3324302	19993	background	complaint					svartalfheim	270	f	f
+3342857	10364	background	failed					vigrid	148	f	f
+3361779	11169	background	contacts					nine	234	f	f
+3452716	7564	background	refund					vigrid	149	f	f

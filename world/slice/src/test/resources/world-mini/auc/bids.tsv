@@ -1,0 +1,7 @@
+id	lot_id	seq	registration_id	channel	kind	bid_order_id	amount	placed_at	placed_ms	accepted	reject_reason	extended_close	request_key	clerk_id
+1	13	1	8	online	manual		5500.00	1759703379	724	t		f	e5169cb99b1b1da9a8ee98f632dd07e8	
+407	13	6	8	online	max	154	16000.00	1760247578	42	t		f		
+849	2	12	431	online	manual		13000.00	1760457407	964	t		f	d75604d2874b36c6ef2a6d27885059a4	
+2162	292	8	1528	online	auto	665	35000.00	1761095073	870	t		f		
+2226	270	22	1664	online	auto	725	35000.00	1761143725	283	t		f		
+2318	307	6	1706	online	manual		52500.00	1761149217	904	t		t	6c8f2cf28da42356816fe555d014f415	

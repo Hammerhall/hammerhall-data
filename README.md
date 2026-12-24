@@ -39,7 +39,9 @@
 
 **Связи наборов.** Набор берёт другой набор только как вход паспорта — выпуск и сумма содержимого (`sha256_tsv`); выше
 по цепочке о нижних не знают, кругов нет. Граф ниже рисует и проверяет `tools/graph.py` (по паспортам; CI — в задаче
-«Набор»): `--after <код>` — кого проверить и пересобрать после нового выпуска набора, по порядку.
+«Набор»): `--after <код>` — кого проверить и пересобрать после нового выпуска набора, по порядку. Лист графа — общая
+база мира `world-db-v1` (цилиндр внизу): двенадцать наборов в одной базе Postgres по одним и тем же людям — см.
+«Общая база мира».
 
 <!-- граф входов: python3 -X utf8 -I tools/graph.py --readme -->
 ```mermaid
@@ -102,6 +104,19 @@ flowchart LR
   crp -- "crp_assets, crp_custody_moves, crp_fiat_transfers, crp_index_prices, crp_markets, crp_trades, crp_withdrawals" --> hld
   net -- "net_engineers, net_hosts, net_incidents, net_oncall_shifts, net_playback_sessions, net_pop_metrics, net_service_metrics, net_services, net_sites, net_teams, net_tenants" --> hld
   sup -- "sup_agents, sup_brands, sup_shifts, sup_sites, sup_tickets" --> hld
+  world[("world · Мир в одной базе")]
+  wld -.-> world
+  air -.-> world
+  sto -.-> world
+  auc -.-> world
+  mov -.-> world
+  gam -.-> world
+  spt -.-> world
+  bnk -.-> world
+  crp -.-> world
+  net -.-> world
+  sup -.-> world
+  hld -.-> world
 ```
 <!-- /граф входов -->
 
@@ -117,8 +132,11 @@ flowchart LR
 | `tools/graph.py` | граф входов наборов по паспортам: проверка (без кругов, входы — выпуски наборов или свои снимки), порядок сборки, кого пересобрать после выпуска (`--after <код>`), граф в README (`--readme`) |
 | `tools/schema-svg.sh` | картинки схемы набора: `<код>/schema/*.dot` → `*.svg` (Graphviz; Linux, macOS, Git Bash) |
 | `tools/pg-check.sh` | загрузка выпуска во временный Postgres 16 и контрольные запросы (Linux); `DUMP=ФАЙЛ` — ещё готовая база: дамп, восстановление в чистую базу и сверка с загруженной; `PGCHECK_WORK` — где кластер |
-| `tools/ci/` | шаги CI, вынесенные в скрипты: выбор набора по паспорту, входы, заметки к выпуску |
+| `tools/ci/` | шаги CI, вынесенные в скрипты: выбор набора по паспорту, входы, заметки к выпуску; у общей базы — что собираем (`world.sh`), снимок среза (`world_slice.py`), база профиля в Postgres (`world-load.sh`), файлы и заметки выпуска (`world_release.py`) |
+| `world/` | общая база мира: паспорт `world.properties`, опись связей `links.csv`, SQL базы `world-links.sql`, загрузчик `load-world.sh`, ожидания `expected/<профиль>/`, README базы |
+| `tools/world_passport.py` | паспорт общей базы (`world/world.properties`): проверка по репозиторию, манифестам выпусков и `slice.json` снимка; запись (`--write`) |
 | `.github/workflows/data.yml` | один CI на все наборы: по тегу `<код>-data-v*` и вручную |
+| `.github/workflows/world.yml` | общая база мира: по тегу `world-db-v*` (выпуск базы), `world-slice-<ГГГГММДД>` (снимок среза) и вручную |
 | `.github/workflows/source.yml` | снимок источников набора: по тегу `<код>-source-<дата>` — загрузчик `<код>/source/fetch.py`, выпуск после одобрения |
 
 ### Набор — контракт
@@ -268,6 +286,16 @@ pg_restore -d auc --no-owner --exit-on-error -j 4 auc-data-v1-small.dump && psql
   `full` — `medium` в Postgres (кластер на `/mnt`) и `<версия>-medium.dump`; каждый дамп восстанавливается в чистую базу
   и сверяется с загруженной (`tools/pg-check.sh`, `DUMP=…`); артефакты `dump-small`, `dump-medium`, по тегу — в выпуск
   рядом с архивами (больше 1900 МиБ — тоже частями), в заметках к выпуску — размер, sha256 и команды.
+
+## Общая база мира (`.github/workflows/world.yml`)
+
+Выпуск `world-db-v1` — двенадцать наборов в одной базе Postgres 16: схема на набор (как выпуск набора), внешние ключи
+между схемами, мосты полиморфных ссылок (`bridge`), единый клиент (`mdm`), люди среза (`slice`), каталог и отчёт связей
+(`meta`). Строки дампов `small` и `medium` — срез мира: вырезка из `full` двенадцати выпусков по одним и тем же людям
+(снимок `world-slice-<ГГГГММДД>`: собирается на своей машине, CI проверяет и публикует после одобрения); `full` — только
+загрузчиком `world/load-world.sh` у себя. Паспорт — `world/world.properties`, окружение выпуска — `world-db-release`
+(правила тегов `world-db-v*` и `world-slice-*`). Восстановление, схемы, рецепты (двенадцать баз и `postgres_fdw`, срез
+на ноутбуке) — `world/README.md`.
 
 ## Лицензия
 

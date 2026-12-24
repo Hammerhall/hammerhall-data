@@ -1,0 +1,17 @@
+table;role;person_key;owner_path;window;fallback;touch;rule;notes
+countries;ref;;;;;;;«Мир» — full целиком в обоих размерах среза
+cities;ref;;;;;;;full: 138 355 городов (не порог small) — city_id всех соседей из full
+country_languages;ref;;;;;;;
+country_borders;ref;;;;;;;
+country_years;ref;;;;;;;
+languages;ref;;;;;;;
+country_details;ref;;;;;;;
+country_codes;ref;;;;;;;
+currencies;ref;;;;;;;
+country_currencies;ref;;;;;;;
+subdivisions;ref;;;;;;;
+federal_districts;ref;;;;;;;
+timezones;ref;;;;;;;
+timezone_transitions;ref;;;;;;;
+holidays;ref;;;;;;;
+work_calendar;ref;;;;;;;

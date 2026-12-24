@@ -1,0 +1,153 @@
+id	sku	ean13	brand_id	category_id	name_ru	name_en	model_line	generation	launched_on	discontinued_on	weight_g	length_mm	width_mm	height_mm	warranty_months	is_bundle
+14	KR35668427	6979169304417	94	567	Батарейка Naloron Ibex 5, 8 шт.	Naloron Ibex 5 battery, 8 pcs	Ibex	1	2020-02-25	2025-12-16	93	94	69	20	0	f
+81	KR38902584	4710164905733	126	435	Сушилка для овощей и фруктов Sorenra NV 690	Sorenra NV 690 food dehydrator	NV	1	2020-10-26	2025-10-25	4407	345	408	298	12	f
+94	KR39530107	6911290208356	43	590	Лазерный дальномер Gleendal Rhea 9	Gleendal Rhea 9 laser distance meter	Rhea	2	2020-11-24	2026-02-14	405	170	96	61	12	f
+113	KR40447256	6993508500216	101	590	Лазерный дальномер Orosen Robin 1	Orosen Robin 1 laser distance meter	Robin	1	2020-12-18	2026-02-03	379	181	99	61	12	f
+131	KR41316134	6906562208363	5	435	Сушилка для овощей и фруктов Bororvel Kite 2	Bororvel Kite 2 food dehydrator	Kite	1	2021-01-05	2026-01-21	4748	349	336	284	12	f
+133	KR41412676	6990627800838	106	548	Светодиодная лампа Pelovdal Falcon 5, 10 шт.	Pelovdal Falcon 5 LED bulb, 10 pcs	Falcon	2	2021-01-05	2025-11-21	50	114	49	52	24	f
+202	KR44743375	5032410503616	110	280	Объектив Pryalon Ingot 5	Pryalon Ingot 5 lens	Ingot	2	2021-03-02	2025-12-16	766	155	112	116	24	f
+298	KR49377391	4226891202583	80	494	Фильтр для воды Lyrarmor Flint 3	Lyrarmor Flint 3 water filter	Flint	1	2021-04-29	2026-02-23	2480	341	244	247	12	f
+306	KR49763559	5032410503678	110	280	Объектив Pryalon Sirocco 9	Pryalon Sirocco 9 lens	Sirocco	2	2021-05-04	2026-04-07	1050	147	114	108	24	f
+420	KR55266453	6925106709371	13	549	Светодиодная лампа Calania Hydra 2, 10 шт.	Calania Hydra 2 LED bulb, 10 pcs	Hydra	1	2021-06-24	2026-01-04	51	113	74	69	12	f
+429	KR55700892	4672391804657	149	608	Набор посуды Zalenvik QM 340	Zalenvik QM 340 cookware set	QM	1	2021-07-02	2025-11-09	6143	510	330	290	24	f
+600	KR63955233	6968056908609	70	563	Удлинитель Kraanmar JX 480, чёрный	Kraanmar JX 480 extension cord, black	JX	1	2021-09-13	2026-06-01	689	298	144	78	24	f
+665	KR67092848	4072206002528	130	608	Набор посуды Staorko CX 170	Staorko CX 170 cookware set	CX	1	2021-10-04	2025-11-15	4705	547	374	291	24	f
+715	KR69506398	6910385108571	24	125	Кронштейн для монитора Dalilo Vortex 10	Dalilo Vortex 10 monitor arm	Vortex	2	2021-10-18	2025-10-14	3462	477	211	126	12	f
+716	KR69554669	7329275009284	1	308	Игровой стол Arelno Fjord 8, белый	Arelno Fjord 8 gaming desk, white	Fjord	2	2021-10-19	2026-05-21	31794	1548	605	137	12	f
+721	KR69796024	4072206002566	130	612	Нож Staorko Juno 4	Staorko Juno 4 knife	Juno	2	2021-10-22	2027-03-26	276	323	90	26	24	f
+817	KR74430040	6987202301941	33	260	Акустическая система Dreeholm Joule Lite 2, орех	Dreeholm Joule Lite 2 loudspeakers, walnut	Joule Lite	1	2021-11-23	2026-12-27	14034	432	354	626	24	f
+818	KR74478311	6987202301958	33	260	Акустическая система Dreeholm Joule Lite 2, белый	Dreeholm Joule Lite 2 loudspeakers, white	Joule Lite	1	2021-11-23	2026-12-27	14087	432	354	626	24	f
+876	KR77278029	8283256208532	34	125	Кронштейн для монитора Dreiium Prism 6	Dreiium Prism 6 monitor arm	Prism	2	2021-12-11	2025-11-13	2548	527	196	134	24	f
+925	KR79643308	6964418306571	81	618	Контейнер для еды Lyronex SV 820	Lyronex SV 820 food container	SV	1	2021-12-27	2027-06-07	290	192	174	104	0	f
+940	KR80367373	4620853705387	109	63	Переходник Ploron QM 430, чёрный	Ploron QM 430 adapter, black	QM	2	2022-01-01	2025-12-29	54	109	64	21	6	f
+989	KR82732652	8685842401523	4	63	Переходник Beloquist Wren 10, серый	Beloquist Wren 10 adapter, grey	Wren	2	2022-01-17	2025-10-30	43	100	66	21	12	f
+1107	KR88428630	8808000505660	2	183	Коммутатор Belaka Iris 7	Belaka Iris 7 network switch	Iris	2	2022-02-21	2027-03-25	743	277	146	48	36	f
+1225	KR94124608	7329275009291	1	308	Игровой стол Arelno Albatross 2, белый	Arelno Albatross 2 gaming desk, white	Albatross	2	2022-04-01	2026-08-29	39515	1442	705	128	12	f
+1412	KR03151285	4687017806311	82	195	Картридж Lyrven Hard для Lyrven BX 590, чёрный	Lyrven Hard cartridge for Lyrven BX 590, black	Hard	1	2022-05-13	2026-05-06	334	200	80	80	6	f
+1612	KR12805485	6935664002098	58	373	Духовой шкаф Helven Merlin Lite 3, нержавеющая сталь	Helven Merlin Lite 3 built-in oven, stainless steel	Merlin Lite	3	2022-06-18	2026-01-10	35074	595	687	575	12	f
+1655	KR14881138	8808000505707	2	201	USB-флешка Belaka Mira 4, 32 ГБ	Belaka Mira 4 USB flash drive, 32 GB	Mira	3	2022-06-24	2025-10-21	41	126	65	16	60	f
+1841	KR23859544	6966039701629	140	608	Набор посуды Velenlon KR 330	Velenlon KR 330 cookware set	KR	2	2022-07-24	2026-05-09	5873	419	354	345	12	f
+1845	KR24052628	6911290209070	43	550	Настольная лампа Gleendal Ibex 4, чёрный	Gleendal Ibex 4 desk lamp, black	Ibex	2	2022-07-25	2026-06-10	1309	439	221	136	12	f
+2060	KR34430893	6959356510197	96	256	Музыкальный центр Noryx PX 410	Noryx PX 410 music system	PX	3	2022-08-25	2026-02-19	8277	551	345	339	12	f
+2078	KR35299771	6906562209254	5	399	Вафельница Bororvel DX 880	Bororvel DX 880 waffle maker	DX	2	2022-08-27	2025-12-03	2126	267	272	117	12	f
+2234	KR42830047	6996412204775	117	373	Духовой шкаф Ralovmar Falcon 7, нержавеющая сталь	Ralovmar Falcon 7 built-in oven, stainless steel	Falcon	3	2022-09-20	2026-01-11	32484	628	628	706	24	f
+2969	KR78309232	5015816806871	47	466	Сплит-система Gorenbel Harbor Pro 8, 12000 BTU	Gorenbel Harbor Pro 8 split air conditioner, 12000 BTU	Harbor Pro	2	2022-12-12	2025-10-18	45521	876	376	325	36	f
+3118	KR85501611	8680400500458	147	156	SSD-накопитель M.2 Yaruka Argon Neo 6, 1 ТБ	Yaruka Argon Neo 6 M.2 SSD, 1 TB	Argon Neo	1	2022-12-27	2025-10-13	84	146	86	20	36	f
+3296	KR94093849	6975585308053	134	193	Лазерное МФУ Toroven Canto Neo 8	Toroven Canto Neo 8 laser MFP	Canto Neo	2	2023-01-12	2026-05-16	13887	524	448	358	12	f
+3554	KR06547767	8688895008930	53	466	Сплит-система Gryesa Drift 9, 12000 BTU	Gryesa Drift 9 split air conditioner, 12000 BTU	Drift	3	2023-02-06	2025-11-26	43909	975	338	328	12	f
+3616	KR09540569	6955294904258	6	23	Графический планшет Braenvex Boreal 1	Braenvex Boreal 1 graphics tablet	Boreal	1	2023-02-11	2026-03-24	785	314	232	53	24	f
+3900	KR23249533	4620853705585	109	103	Блок питания для ноутбука Ploron Crane Start 7, 90 Вт	Ploron Crane Start 7 laptop power adapter, 90 W	Crane Start	3	2023-03-04	2026-06-08	322	157	109	48	12	f
+3937	KR25035560	6939239205549	61	231	Кабель HDMI Ilovmor Dash 8, 2 м	Ilovmor Dash 8 HDMI cable, 2 m	Dash	3	2023-03-07	2026-07-01	160	223	151	33	12	f
+4286	KR41882139	7329275009413	1	307	Игровое кресло Arelno Cora 11, красный	Arelno Cora 11 gaming chair, red	Cora	3	2023-03-27	2026-08-10	24919	949	718	344	24	f
+4880	KR70555113	6910385109405	24	71	Держатель для смартфона Dalilo Comet 11, серый	Dalilo Comet 11 phone holder, grey	Comet	3	2023-05-06	2026-08-27	144	169	103	59	6	f
+5383	KR94835426	6903881604685	142	625	Автомобильный пылесос Vinutra KR 750	Vinutra KR 750 car vacuum cleaner	KR	2	2023-06-16	2027-02-12	1666	393	157	125	12	f
+5484	KR99710797	0509233304423	28	457	Парогенератор Draenko Rhea Plus 5	Draenko Rhea Plus 5 steam generator iron	Rhea Plus	1	2023-06-22	2026-12-04	5690	413	272	274	24	f
+5748	KR12454341	8692078909365	57	176	Система охлаждения Helumor Comet 8	Helumor Comet 8 CPU cooler	Comet	2	2023-07-13	2026-11-17	755	192	182	144	24	f
+5868	KR18246861	5032410504613	110	291	Вспышка Pryalon Lumen Plus 5	Pryalon Lumen Plus 5 flash	Lumen Plus	2	2023-07-21		669	210	160	113	12	f
+6222	KR35334795	6979169305315	94	557	Гирлянда Naloron Marten 8, холодный белый	Naloron Marten 8 string lights, cool white	Marten	4	2023-08-14	2026-04-28	408	182	149	103	12	f
+6800	KR63235433	4616962108621	121	507	Триммер Salonia Plover 5	Salonia Plover 5 trimmer	Plover	2	2023-09-20	2026-08-26	348	209	106	59	12	f
+7652	KR04362325	6926453301515	102	532	Умная лампа Paloma Bison 9	Paloma Bison 9 smart bulb	Bison	3	2023-11-10	2026-12-13	92	121	70	71	12	f
+8109	KR26422172	4687017810318	82	193	Лазерное МФУ Lyrven Luna 8	Lyrven Luna 8 laser MFP	Luna	3	2023-12-08	2027-10-29	11820	527	396	462	12	f
+8123	KR27097966	4681716104525	62	202	USB-флешка Jarelvel QM 750, 64 ГБ	Jarelvel QM 750 USB flash drive, 64 GB	QM	3	2023-12-09	2027-02-02	45	151	56	14	12	f
+8133	KR27580676	6987202302344	33	253	Саундбар Dreeholm Photon 2023	Dreeholm Photon 2023 soundbar	Photon	3	2023-12-09	2025-10-07	4948	982	192	160	12	f
+8465	KR43606648	4942252706162	99	321	Двухкамерный холодильник Oroero NV 160, бежевый	Oroero NV 160 two-door refrigerator, beige	NV	2	2023-12-29	2027-07-24	59981	641	644	1921	36	f
+8846	KR61997899	6996412206052	117	329	Встраиваемый холодильник Ralovmar Kestrel 6	Ralovmar Kestrel 6 built-in refrigerator	Kestrel	1	2024-01-16	2027-08-09	62099	639	557	1751	24	f
+9165	KR77396348	6930891510422	136	226	Кронштейн для телевизора Treard LM 560	Treard LM 560 TV mount	LM	1	2024-01-31	2027-02-13	2196	424	347	73	12	f
+11197	KR75483020	4687017811285	82	193	Лазерное МФУ Lyrven Jasper 4	Lyrven Jasper 4 laser MFP	Jasper	3	2024-05-01		10882	500	507	399	12	f
+11709	KR00197772	4631677310275	144	248	Портативная колонка Voruholm Robin 6, бежевый	Voruholm Robin 6 portable speaker, beige	Robin	5	2024-05-20	2026-05-27	685	206	120	123	12	f
+11919	KR10334682	4668675505808	151	399	Вафельница Zalmar Falcon Lite 5	Zalmar Falcon Lite 5 waffle maker	Falcon Lite	3	2024-05-27		1607	295	287	121	12	f
+11960	KR12313793	6924795107086	10	267	Проектор Brunia ZT 910	Brunia ZT 910 projector	ZT	4	2024-05-29	2027-01-01	3590	382	340	184	12	f
+11989	KR13713652	4638028007433	40	559	Гирлянда Galimor Altair 9, разноцветная	Galimor Altair 9 string lights, multicolour	Altair	4	2024-05-30	2027-04-05	474	187	155	102	6	f
+12304	KR28919017	8808966005655	45	366	Индукционная варочная панель Gleornex Luna 11, чёрный	Gleornex Luna 11 induction hob, black	Luna	4	2024-06-13	2027-07-02	11747	668	582	168	24	f
+12347	KR30994670	8692078910019	57	201	USB-флешка Helumor Harbor 4, 32 ГБ	Helumor Harbor 4 USB flash drive, 32 GB	Harbor	3	2024-06-15	2027-04-11	44	116	67	17	60	f
+12705	KR48275688	6906562214722	5	443	Вертикальный пылесос Bororvel Sirocco 2024	Bororvel Sirocco 2024 stick vacuum cleaner	Sirocco	4	2024-06-30	2026-09-28	4977	730	277	240	12	f
+12840	KR54792273	6991312809778	54	29	Умные часы Gryiesk Tempo 9, 40 мм, серый	Gryiesk Tempo 9 smartwatch, 40 mm, grey	Tempo	1	2024-07-06	2026-03-19	315	120	93	74	12	f
+13009	KR62950072	4681716105706	62	86	Ноутбук Jarelvel Opal 8, 16 ГБ, 512 ГБ, чёрный	Jarelvel Opal 8 laptop, 16 GB, 512 GB, black	Opal	1	2024-07-13	2026-04-21	3160	390	357	76	12	f
+13300	KR76996933	6993508501299	101	574	Аккумуляторная дрель-шуруповёрт Orosen Linden 3, зелёный	Orosen Linden 3 cordless drill driver, green	Linden	3	2024-07-23	2027-06-03	2825	333	291	106	24	f
+13797	KR00987620	4308345106682	37	146	Компьютерная гарнитура Fenium Iris 6	Fenium Iris 6 PC headset	Iris	1	2024-08-10	2027-04-15	424	190	189	103	12	f
+14601	KR39797504	4226891203375	80	608	Набор посуды Lyrarmor Hearth 8	Lyrarmor Hearth 8 cookware set	Hearth	2	2024-09-07		5475	426	362	301	24	f
+15002	KR59154175	6483189907997	146	41	Чехол-накладка Yarorent Pure для Quova LM 300, зелёный	Yarorent Pure back cover for Quova LM 300, green	Pure	1	2024-09-22	2026-08-19	76	190	100	20	3	f
+15097	KR63739920	6910385111540	24	42	Чехол-накладка Dalilo Basic для Cleaent MX 200, красный	Dalilo Basic back cover for Cleaent MX 200, red	Basic	1	2024-09-25	2026-08-25	106	190	100	20	1	f
+15211	KR69242814	4620853707596	109	53	Сетевое зарядное устройство Ploron Wren Neo 2024, 25 Вт, белый	Ploron Wren Neo 2024 wall charger, 25 W, white	Wren Neo	2	2024-09-30	2026-04-29	116	110	69	40	6	f
+15363	KR76580006	6979885205548	38	273	Беззеркальная камера Fenka Merlin 6, корпус	Fenka Merlin 6 mirrorless camera, body	Merlin	4	2024-10-05	2027-02-18	1324	256	239	172	24	f
+15986	KR06652839	6911290210908	43	557	Гирлянда Gleendal Ridge 4, разноцветная	Gleendal Ridge 4 string lights, multicolour	Ridge	1	2024-10-26	2027-03-13	349	189	143	89	6	f
+16038	KR09162931	8808000508586	2	116	Монитор Belaka Frost 9, 23,8", белый	Belaka Frost 9 monitor, 23.8 in, white	Frost	6	2024-10-27	2026-08-04	5518	667	441	155	24	f
+16134	KR13796947	8801188007858	128	270	Домашний кинотеатр Staalix Ingot Max 2	Staalix Ingot Max 2 home theatre system	Ingot Max	1	2024-10-30		17796	749	567	479	24	f
+16191	KR16548394	5032410505535	110	288	Штатив Pryalon Terra 4	Pryalon Terra 4 tripod	Terra	2	2024-10-31		1175	655	111	128	24	f
+16234	KR18624047	4668918506197	131	629	Подарочная карта Svartalfheim Standard 3M	Svartalfheim Standard 3M Gift card	Standard 3M	1	2024-11-01		21	150	100	5	0	f
+16970	KR54151503	6996412207042	117	363	Газовая плита Ralovmar Elk 3, бежевый	Ralovmar Elk 3 gas cooker, beige	Elk	2	2024-11-24		35039	643	612	950	12	f
+17085	KR59702668	6990627802375	106	559	Гирлянда Pelovdal Lark 10, тёплый белый	Pelovdal Lark 10 string lights, warm white	Lark	2	2024-11-28	2027-03-04	460	212	162	95	12	f
+17309	KR70515372	8933149008588	21	116	Монитор Corelta Willow Lite 10, 23,8", белый	Corelta Willow Lite 10 monitor, 23.8 in, white	Willow Lite	6	2024-12-05	2026-11-14	6088	704	469	158	12	f
+17986	KR03194839	6968056909675	70	563	Удлинитель Kraanmar Falcon 6, белый	Kraanmar Falcon 6 extension cord, white	Falcon	2	2024-12-28		720	287	147	79	24	f
+18059	KR06718622	4638028007693	40	585	Электропила Galimor Quench 9	Galimor Quench 9 power saw	Quench	1	2024-12-30		2880	400	303	130	12	f
+18156	KR11400909	4631677311456	144	238	Накладные наушники Voruholm Sol Lite 7, белый	Voruholm Sol Lite 7 on-ear headphones, white	Sol Lite	6	2025-01-03	2026-12-21	314	186	194	86	12	f
+18330	KR19800063	4993998404645	138	149	Микрофон Trinia QM 250	Trinia QM 250 microphone	QM	3	2025-01-10		696	305	158	96	24	f
+18381	KR22261884	6996412207202	117	343	Узкая стиральная машина Ralovmar Altair 8	Ralovmar Altair 8 slim washing machine	Altair	2	2025-01-11		66238	637	389	827	24	f
+18529	KR29405992	6906562216412	5	371	Газовая варочная панель Bororvel RM 340	Bororvel RM 340 gas hob	RM	1	2025-01-17		12190	747	642	134	12	f
+18754	KR40266967	7329275009789	1	308	Игровой стол Arelno RM 320, белый	Arelno RM 320 gaming desk, white	RM	2	2025-01-26		33686	1205	656	149	12	f
+18775	KR41280658	6917523910331	76	441	Пылесос с мешком Loravel KR 430	Loravel KR 430 bagged vacuum cleaner	KR	2	2025-01-26		6321	479	282	322	12	f
+18818	KR43356311	4127072008843	67	590	Лазерный дальномер Korno QX 130	Korno QX 130 laser distance meter	QX	3	2025-01-28		402	170	100	59	12	f
+18966	KR50500419	2200000000019	15	5	Комплект: Смартфон Cleaent Iris Start 2024, 128 ГБ, белый + чехол-накладка + защитное стекло + сетевое зарядное устройство	Kit: Cleaent Iris Start 2024 smartphone, 128 GB, white + back cover + tempered glass + wall charger	Phone Kit	1	2025-02-03	2025-10-20	709	190	100	141	12	t
+19001	KR52189904	4635090105999	104	623	Видеорегистратор Pelinex Deneb 7	Pelinex Deneb 7 dash cam	Deneb	5	2025-02-04	2027-03-20	369	167	109	76	12	f
+19014	KR52817427	5032410505795	110	292	Аккумулятор для камеры Pryalon Nadir 9	Pryalon Nadir 9 camera battery	Nadir	2	2025-02-05		92	91	63	33	12	f
+19078	KR55906771	6911290211172	43	559	Гирлянда Gleendal Dash Go 7, тёплый белый	Gleendal Dash Go 7 string lights, warm white	Dash Go	2	2025-02-07		508	230	163	100	6	f
+19079	KR55955042	6911290211189	43	559	Гирлянда Gleendal Dash Go 7, разноцветная	Gleendal Dash Go 7 string lights, multicolour	Dash Go	2	2025-02-07		493	230	163	100	6	f
+19497	KR76132320	8801732602461	127	117	Монитор Soruza Opal 4, 27", белый	Soruza Opal 4 monitor, 27 in, white	Opal	4	2025-02-23	2027-05-02	6722	736	574	145	24	f
+19630	KR82552363	6963696008863	66	21	Планшет Kelxa Draco Start 2025, 64 ГБ, серый	Kelxa Draco Start 2025 tablet, 64 GB, grey	Draco Start	9	2025-02-28	2026-10-30	869	275	183	43	12	f
+19929	KR96985392	6906562216832	5	396	Аэрогриль Bororvel Faraday 2025, бежевый	Bororvel Faraday 2025 air fryer, beige	Faraday	7	2025-03-11	2027-04-13	5119	380	297	343	12	f
+21061	KR51628164	4631677312057	144	260	Акустическая система Voruholm VR 110, орех	Voruholm VR 110 loudspeakers, walnut	VR	2	2025-04-17		15195	461	329	559	24	f
+21121	KR54524424	6982613602441	75	5	Смартфон Loraent Taiga 2025, 64 ГБ, чёрный	Loraent Taiga 2025 smartphone, 64 GB, black	Taiga	6	2025-04-19	2026-11-28	312	165	95	53	12	f
+21239	KR60220402	6910385112837	24	47	Защитное стекло Dalilo Clear для Loraent Taiga 2025	Dalilo Clear tempered glass for Loraent Taiga 2025	Clear	1	2025-04-23	2027-07-07	61	190	100	15	1	f
+21797	KR87155620	6906562217433	5	445	Моющий пылесос Bororvel Merlin 8	Bororvel Merlin 8 washing vacuum cleaner	Merlin	3	2025-05-12	2027-06-03	9762	509	364	340	12	f
+21989	KR96423652	0776754801155	103	43	Чехол-книжка Pelenma Sleeve для Corsen Photon Go 3, розовый	Pelenma Sleeve folio case for Corsen Photon Go 3, pink	Sleeve	1	2025-05-20	2027-03-30	112	190	100	25	3	f
+22467	KR19497190	4681716107892	62	205	Внешний SSD Jarelvel TX 320, 4 ТБ	Jarelvel TX 320 external SSD, 4 TB	TX	5	2025-06-04		137	148	93	32	36	f
+22657	KR28668680	4620853709088	109	40	Чехол-накладка Ploron Frame для Helelza RS 230, зелёный	Ploron Frame back cover for Helelza RS 230, green	Frame	1	2025-06-10	2027-01-01	71	190	100	20	1	f
+22939	KR42281102	6959356515826	96	42	Чехол-накладка Noryx Basic для Cleequist MX 780, розовый	Noryx Basic back cover for Cleequist MX 780, pink	Basic	1	2025-06-20	2026-12-20	80	190	100	20	1	f
+23233	KR56472776	6911290211707	43	585	Электропила Gleendal Condor Start 7	Gleendal Condor Start 7 power saw	Condor Start	2	2025-06-30		2725	394	313	156	12	f
+23417	KR65354640	6483189910287	146	75	Карта памяти Yarorent SV 820, 128 ГБ	Yarorent SV 820 memory card, 128 GB	SV	4	2025-07-06		28	83	61	10	60	f
+23418	KR65402911	6483189910294	146	75	Карта памяти Yarorent SV 820, 256 ГБ	Yarorent SV 820 memory card, 256 GB	SV	4	2025-07-06		28	83	61	10	60	f
+23960	KR91565793	6988470003209	15	5	Смартфон Cleaent LT 790, 128 ГБ, графитовый	Cleaent LT 790 smartphone, 128 GB, graphite	LT	10	2025-07-23	2027-02-01	319	157	97	55	12	f
+24621	KR23472924	8808000510374	2	108	Системный блок Belaka Anchor 14, 8 ГБ, 512 ГБ	Belaka Anchor 14 desktop PC, 8 GB, 512 GB	Anchor	6	2025-08-10	2027-06-06	9405	464	536	223	24	f
+25360	KR59145193	6959356516489	96	283	Крепление для экшн-камеры Noryx Frost 3	Noryx Frost 3 action camera mount	Frost	3	2025-09-05		100	157	108	56	6	f
+25457	KR63827480	4681716108479	62	131	Механическая клавиатура Jarelvel Grove 2025, белый	Jarelvel Grove 2025 mechanical keyboard, white	Grove	1	2025-09-07	2027-08-02	1285	464	161	60	12	f
+25458	KR63875751	4681716108486	62	131	Механическая клавиатура Jarelvel Grove 2025, серый	Jarelvel Grove 2025 mechanical keyboard, grey	Grove	1	2025-09-07	2027-08-02	1272	464	161	60	12	f
+25588	KR70150981	6930891512723	136	63	Переходник Treard NV 420, белый	Treard NV 420 adapter, white	NV	4	2025-09-11		52	124	77	17	6	f
+26099	KR94817462	4812621608567	123	468	Мобильный кондиционер Selerix Otter 9	Selerix Otter 9 portable air conditioner	Otter	2	2025-09-29		35019	511	481	820	12	f
+26176	KR98534329	6911290211950	43	548	Светодиодная лампа Gleendal Nimbus 4, 10 шт.	Gleendal Nimbus 4 LED bulb, 10 pcs	Nimbus	3	2025-10-01		59	121	58	55	12	f
+26216	KR00465169	6975585312449	134	195	Картридж Toroven Soft для Lyrven Nimbus 1, голубой	Toroven Soft cartridge for Lyrven Nimbus 1, cyan	Soft	1	2025-10-02		302	200	80	80	6	f
+26217	KR00513440	6975585312456	134	195	Картридж Toroven Soft для Lyrven Nimbus 1, пурпурный	Toroven Soft cartridge for Lyrven Nimbus 1, magenta	Soft	1	2025-10-02		289	200	80	80	6	f
+26299	KR04471662	8933149010314	21	201	USB-флешка Corelta DX 310, 32 ГБ	Corelta DX 310 USB flash drive, 32 GB	DX	1	2025-10-04		39	134	61	16	12	f
+26771	KR27255574	6966039704385	140	602	Сковорода Velenlon Drift 10	Velenlon Drift 10 frying pan	Drift	3	2025-10-15		1129	487	304	85	12	f
+27158	KR45936451	6987202303754	33	264	Радиоприёмник Dreeholm Photon Neo 8	Dreeholm Photon Neo 8 radio	Photon Neo	2	2025-10-28		571	255	146	93	12	f
+27240	KR49894673	4616658905404	9	93	Ультрабук Briiven PX 680, 16 ГБ, 1 ТБ, серебристый	Briiven PX 680 ultrabook, 16 GB, 1 TB, silver	PX	2	2025-10-31	2027-07-09	1625	441	300	55	24	f
+27342	KR54818315	4668918506227	131	229	ТВ-приставка Svartalfheim Box Pro	Svartalfheim Box Pro TV box	Box Pro	1	2025-11-03		448	170	170	80	12	f
+27581	KR66355084	8022518606149	77	449	Робот-пылесос Lorenmor RS 750, белый	Lorenmor RS 750 robot vacuum, white	RS	2	2025-11-10	2027-05-23	5645	444	428	155	24	f
+27894	KR81463907	8933149010680	21	42	Чехол-накладка Corelta Bumper для Cleaent BX 800, бежевый	Corelta Bumper back cover for Cleaent BX 800, beige	Bumper	1	2025-11-19		73	190	100	20	1	f
+28110	KR91890443	8801732603390	127	182	Mesh-система Soruza Hearth 5	Soruza Hearth 5 mesh system	Hearth	2	2025-11-25		1264	265	205	166	24	f
+28492	KR10329965	8937649309145	44	512	Электрическая зубная щётка Gleodra Pampas 8, красный	Gleodra Pampas 8 electric toothbrush, red	Pampas	1	2025-12-07		383	241	97	55	12	f
+28583	KR14722626	6933733307112	50	6	Смартфон Gryarard PX 120, 256 ГБ, розовый	Gryarard PX 120 smartphone, 256 GB, pink	PX	1	2025-12-10	2027-03-31	422	165	101	52	12	f
+28628	KR16894821	6910385114619	24	47	Защитное стекло Dalilo Rugged для Gryarard PX 120	Dalilo Rugged tempered glass for Gryarard PX 120	Rugged	1	2025-12-12	2027-06-16	61	190	100	15	1	f
+28685	KR19646268	4682035604925	100	515	Насадки для зубной щётки Oroetis Mantle для Gleodra Pampas 8, 2 шт.	Oroetis Mantle toothbrush heads for Gleodra Pampas 8, 2 pcs	Mantle	1	2025-12-14		45	150	80	20	0	f
+28993	KR34513736	6968056910282	70	551	Светильник Kraanmar LR 320	Kraanmar LR 320 ceiling light	LR	3	2025-12-25		3925	511	533	145	24	f
+29658	KR66613951	8801118109089	74	22	Детский планшет Lananium Crane 7, 16 ГБ, синий	Lananium Crane 7 kids tablet, 16 GB, blue	Crane	7	2026-01-16		736	267	194	53	12	f
+30015	KR83846698	6959356517929	96	260	Акустическая система Noryx Sol 1, белый	Noryx Sol 1 loudspeakers, white	Sol	1	2026-01-27		14856	463	362	595	36	f
+30573	KR10781916	6963696009464	66	32	Фитнес-браслет Kelxa Altair 8, чёрный	Kelxa Altair 8 fitness band, black	Altair	3	2026-02-13		99	109	77	41	12	f
+30589	KR11554252	2200000009494	38	273	Комплект: Беззеркальная камера Fenka Merlin 6, корпус + объектив + сумка для фототехники + карта памяти	Kit: Fenka Merlin 6 mirrorless camera, body + lens + camera bag + memory card	Camera Kit	1	2026-02-14	2026-06-25	2880	346	254	497	24	t
+30704	KR17105417	4936166708046	39	452	Аксессуар для пылесоса Galano Lite для Bororvel Juno Start 6	Galano Lite vacuum accessory for Bororvel Juno Start 6	Lite	1	2026-02-17		271	200	150	80	3	f
+30841	KR23718544	8801732603857	127	87	Ноутбук Soruza Deneb 8, 32 ГБ, 1 ТБ, серый	Soruza Deneb 8 laptop, 32 GB, 1 TB, grey	Deneb	3	2026-02-22	2027-07-08	2371	475	287	83	12	f
+30848	KR24056441	6988470004473	15	30	Умные часы Cleaent Granit 8, 49 мм, белый	Cleaent Granit 8 smartwatch, 49 mm, white	Granit	3	2026-02-22	2027-03-31	224	120	86	80	12	f
+31686	KR64507539	8689564106025	69	213	Телевизор Korwyn QM 200, 55"	Korwyn QM 200 TV, 55 in	QM	1	2026-03-20	2027-09-17	13296	1279	994	164	12	f
+32823	KR19391666	6906562220594	5	323	Однокамерный холодильник Bororvel Sextant 9, бежевый	Bororvel Sextant 9 single-door refrigerator, beige	Sextant	2	2026-04-29		37926	655	579	1289	12	f
+33164	KR35852077	6959356518698	96	34	Ремешок для часов Noryx Finch 5, зелёный	Noryx Finch 5 watch strap, green	Finch	3	2026-05-09		56	122	60	21	6	f
+33391	KR46809594	4681716110069	62	23	Графический планшет Jarelvel VM 650	Jarelvel VM 650 graphics tablet	VM	2	2026-05-16		828	333	225	47	12	f
+33451	KR49705854	5032410507058	110	282	Экшн-камера Pryalon Crane 2026	Pryalon Crane 2026 action camera	Crane	3	2026-05-18	2027-10-29	454	167	114	86	12	f
+34430	KR96963163	6975585314023	134	195	Картридж Toroven Cover для Lyrven SV 490, пурпурный	Toroven Cover cartridge for Lyrven SV 490, magenta	Cover	1	2026-06-19		353	200	80	80	6	f
+36058	KR75548351	8801118109911	74	5	Смартфон Lananium Plover 3, 64 ГБ, золотистый	Lananium Plover 3 smartphone, 64 GB, gold	Plover	1	2026-08-07		351	164	89	62	12	f
+36392	KR91670865	4631328903672	27	43	Чехол-книжка Dorovmex Basic для Lananium Aspen 3, бежевый	Dorovmex Basic folio case for Lananium Aspen 3, beige	Basic	1	2026-08-17		124	190	100	25	1	f
+37015	KR21743698	4631677314723	144	236	Беспроводные наушники Voruholm VM 560, чёрный	Voruholm VM 560 true wireless earbuds, black	VM	4	2026-09-06		150	124	98	52	12	f
+37204	KR30866917	6988513205546	133	582	Угловая шлифмашина Torarlix VR 300	Torarlix VR 300 angle grinder	VR	4	2026-09-11		2758	395	156	163	24	f
+38595	KR98011878	8808000513320	2	113	Мини-компьютер Belaka KR 640, 16 ГБ, 256 ГБ	Belaka KR 640 mini PC, 16 GB, 256 GB	KR	1	2026-10-22		1063	200	167	94	24	f
+39468	KR40152461	8937649310028	44	512	Электрическая зубная щётка Gleodra Ingot 10, чёрный	Gleodra Ingot 10 electric toothbrush, black	Ingot	2	2026-11-18		340	229	105	60	12	f
+40237	KR77272860	6908876602400	68	311	Электросамокат Koroko Halley 3	Koroko Halley 3 e-scooter	Halley	3	2026-12-13		16066	1064	251	511	12	f
+40259	KR78334822	2200000018960	15	19	Комплект: Планшет Cleaent Maple 3, 32 ГБ, чёрный + чехол для планшета + беспроводные наушники	Kit: Cleaent Maple 3 tablet, 32 GB, black + tablet case + true wireless earbuds	School Kit	1	2026-12-14	2027-08-11	1167	290	210	136	12	t
+41002	KR14200175	4631328904198	27	53	Сетевое зарядное устройство Dorovmex Opal Start 14, 25 Вт, белый	Dorovmex Opal Start 14 wall charger, 25 W, white	Opal Start	7	2027-01-07		125	97	64	41	6	f

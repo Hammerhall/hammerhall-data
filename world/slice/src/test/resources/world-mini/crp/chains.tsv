@@ -1,0 +1,3 @@
+code	name	consensus	block_seconds	confirmations	first_height	first_block_at	address_format
+bitcoin	Bitcoin (сеть набора)	pow	600	3	917000	1759276800	hh1 + 4 hex + hammerhall + 22 hex — не настоящий адрес биткоина
+ethereum	Ethereum (сеть набора)	pos	12	12	23480000	1759276800	0x + 4 hex + hammerhall + 26 hex — не настоящий адрес эфира

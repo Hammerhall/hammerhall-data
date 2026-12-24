@@ -1,0 +1,5 @@
+id	record_a	record_b	block	f_name	f_birth	f_city	f_email	f_login	f_sex	score	decision	decided_at
+1	100001389	100002077	name_year	0.896	year	f	f		t	-12.55	no_match	1759363200
+5	100006041	200002127	name_year	1	year	t	f		t	5.02	review	1759363200
+4157	400014240	601268115	email	1	year	t	t		t	25.26	auto_merge	1777250874
+8313	100006041	200004067	name_year	1	year	t	t		t	21.69	auto_merge	1800835948

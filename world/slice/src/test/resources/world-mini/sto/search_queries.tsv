@@ -1,0 +1,23 @@
+id	at	visitor_id	customer_id	session_id	event_seq	platform	client	query_raw	query_norm	correction	refines_id	page	sort	filters	found	shown	took_ms	engine	ab_bucket
+139	1759346821	7374593355605994	213			app	app_ios	набор посуды	набор посуды	none		1	relevance	0	72	6	53	s-2025.08.3	a
+450	1759478665	256341162101745	2039			desktop	browser_desktop	sv 820	sv 820	none		1	relevance	0	3	3	28	s-2025.08.3	b
+4996	1762247673	256341162101745	2039			desktop	browser_desktop	kfpthyjt vae	лазерное мфу	layout		1	relevance	0	81	12	41	s-2025.08.3	b
+5494	1762529508	37815898816387	6041	2639	1	mobile_web	browser_mobile	soft	soft	none		1	relevance	0	147	6	42	s-2025.08.3	a
+10052	1764436947	8476085775422034	5769			app	app_android	jarelvel groev 2025	jarelvel grove 2025	typo		1	relevance	0	3	3	64	s-2025.11.1	a
+10090	1764440807	37815898816387	6041			mobile_web	browser_mobile	usb-флешка 32 гб	usb-флешка 32 гб	none		1	relevance	0	24	6	17	s-2025.11.1	a
+13246	1765545392	8552084705962573	1908			desktop	browser_desktop	гирлянда	гирлянда	none		1	relevance	0	91	12	52	s-2025.11.1	a
+13247	1765545405	8552084705962573	1908			desktop	browser_desktop	гирлянда	гирлянда	none	13246	2	relevance	0	91	12	44	s-2025.11.1	a
+18690	1767857463	5719688026915161	1389			app	app_android	pryalon lumen plus 5	pryalon lumen plus 5	none		1	relevance	0	1	1	43	s-2025.11.1	a
+20685	1768936185	8476085775422034	5769			app	app_android	vrouholm sol lite 7	voruholm sol lite 7	typo		1	relevance	0	1	1	45	s-2026.01.2	a
+25907	1772375986	1808323565752535	213			mobile_web	browser_mobile	photon neo 8	photon neo 8	none		1	relevance	0	1	1	21	s-2026.01.2	a
+34256	1777296410	8552084705962573	1908			desktop	browser_desktop	планшет серый	планшет серый	none		1	relevance	0	77	12	46	s-2026.03.1	a
+34257	1777296422	8552084705962573	1908			desktop	browser_desktop	планшет 64 гб	планшет 64 гб	none	34256	1	relevance	0	64	12	22	s-2026.03.1	a
+35335	1777962736	270648709619921	7564			desktop	browser_desktop	держатель для смартфона до 500	держатель для смартфона до 500	none		1	relevance	0	46	12	64	s-2026.03.1	a
+37462	1778970135	8259762629793244	1389			mobile_web	browser_mobile	проаодные наушники серый	проводные наушники серый	typo		1	relevance	0	29	6	65	s-2026.03.1	a
+47728	1784970613	7358974299932340	5111			app	app_android	электрропила	электропила	typo		1	relevance	0	87	6	46	s-2026.07.1	a
+52640	1787161748	6752402158105064	10364			mobile_web	browser_mobile	zalmar двухкамерный холодильник	zalmar двухкамерный холодильник	none		1	relevance	0	22	6	38	s-2026.07.1	a
+55699	1788893989	7358974299932340	5111			app	app_android	gryarard owl 9	gryarard owl 9	none		1	relevance	0	1	1	33	s-2026.07.1	a
+64852	1793294664	6289482614748971	10364			app	app_ios	galium хлебопечка	galium хлебопечка	none		1	relevance	0	5	5	42	s-2026.09.3	a
+70370	1795261497	686935534095688	11169			mobile_web	browser_mobile	звуковые зубные щётки	звуковые зубные щетки	none		1	relevance	0	60	6	27	s-2026.09.3	a
+118080	1816197236	686935534095688	11169			mobile_web	browser_mobile	компактная посудомоечная машина	компактная посудомоечная машина	none		1	relevance	0	43	6	17	s-2027.06.3	a
+121104	1817307522	270648709619921	7564			desktop	browser_desktop	картридж до 3000	картридж до 3000	none		1	relevance	0	1178	12	59	s-2027.06.3	a

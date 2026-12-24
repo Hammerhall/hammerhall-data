@@ -1,0 +1,15 @@
+id	code	name	country_code	currency	card_schemes	domestic_rail
+1	draupnir	Драупнир	RUS	RUB	mir	sbp
+2	gungnir	Gungnir Bank	USA	USD	visa,mastercard	ach
+3	andvari	Andvari Bank	GBR	GBP	visa,mastercard	faster_payments
+4	brisingamen	Brisingamen Bank	DEU	EUR	visa,mastercard	sepa_instant
+5	skidbladnir	Banque Skidbladnir	FRA	EUR	visa,mastercard	sepa_instant
+6	gjallar	Banca Gjallar	ITA	EUR	visa,mastercard	sepa_instant
+7	hringhorni	Banco Hringhorni	ESP	EUR	visa,mastercard	sepa_instant
+8	megingjord	Banco Megingjord	BRA	BRL	mastercard,visa	pix
+9	gullinbursti	Gullinbursti Bank	CHN	CNY	unionpay,visa,mastercard	ibps
+10	svalinn	Svalinn Bank	IND	INR	visa,mastercard	upi
+11	gleipnir	Gleipnir Bank	JPN	JPY	visa,mastercard	zengin
+12	hofund	Hofund Bank	KOR	KRW	visa,mastercard	kftc
+13	sessrumnir	Sessrumnir Bank	TUR	TRY	visa,mastercard	fast
+14	valaskjalf	Valaskjalf Bank	ARE	AED	visa,mastercard	aani

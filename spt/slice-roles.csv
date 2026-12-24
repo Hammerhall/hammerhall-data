@@ -1,0 +1,38 @@
+table;role;person_key;owner_path;window;cross_links;touch;fallback;rule;touch_note;expected_small_rows;expected_medium_rows;notes
+competitions;ref;;;;;;;;;5;5;лига целиком (= full)
+seasons;ref;;;;;;;;competitions;14;14;лига целиком
+stadiums;ref;;;;spt.stadiums.city_id>wld.cities · spt.stadiums.timezone>wld.timezones;;;;wld.cities · wld.timezones;37;37;лига целиком · вход hld (без ключа связи)
+stadium_sectors;ref;;;;;;;;stadiums;740;740;лига целиком · родитель билетов и абонементов
+clubs;ref;;;;spt.clubs.city_id>wld.cities · ← bnk.merchants.name>spt.clubs~copy · ← bnk.merchants.id>spt.clubs~rule · ← hld.documents.source_key>spt.clubs · ← hld.counterparties.source_key>spt.clubs;;;;stadiums · wld.cities;38;38;лига целиком · две точки клуба в bnk.merchants — по названию (verbatim)
+coaches;ref;;;;spt.coaches.country_code>wld.countries;;;;wld.countries;54;54;лига целиком · люди лиги — не люди sup
+coach_spells;world;;;;;;;;coaches · clubs;68;68;лига целиком
+referees;ref;;;;spt.referees.city_id>wld.cities · ← hld.employees.source_key>spt.referees;;;;wld.cities;60;60;лига целиком · судьи — сотрудники hld (ГПХ) · не люди sup
+players;ref;;;;spt.players.country_code>wld.countries;;;;wld.countries;1543;1543;лига целиком · футболисты — не люди sup
+contracts;world;;;;;;;;players · clubs;2061;2061;лига целиком
+transfers;world;;;;;;;;players · clubs;1177;1177;лига целиком (переходы игроков · не переводы банка)
+registrations;world;;;;;;;;players · clubs · seasons;3344;3344;лига целиком
+injuries;world;;;;;;;;players · matches;2184;2184;лига целиком
+suspensions;world;;;;;;;;players · matches;767;767;лига целиком
+suspension_matches;world;;;;;;;;suspensions · matches;772;772;лига целиком · заложен один дисквалифицированный в заявке (pg-check строка 16 — справка 1 как в full)
+rounds;ref;;;;;;;;seasons;180;180;лига целиком
+matches;ref;;;;;;;;rounds · clubs · stadiums · referees;1434;1434;лига целиком · ⚠️ attendance = Σ проходов ok всего мира (в full — равно) — сводка мира · в срезе проходов меньше · pg-check строка 22 проверяет ≤ и держится · равенство (StadiumChecks при full) — «не для среза»
+schedule_changes;world;;;;← sup.ticket_refs.source_key>spt.schedule_changes · ← sup.inbound_events.source_key>spt.schedule_changes · ← sup.ticket_truth.source_key>spt.schedule_changes;;;;matches;2286;2286;лига целиком — ссылки sup разрешимы всегда
+squads;world;;;;;;;;matches · players · clubs;52285;52285;лига целиком
+standings;world;;;;;;;;rounds · clubs;2458;2458;лига целиком · таблица = результаты (pg-check 4–8) держится
+sanctions;world;;;;;;;;clubs · seasons · matches;28;28;лига целиком
+team_trips;world;;;;spt.team_trips.from_city_id>wld.cities · spt.team_trips.to_city_id>wld.cities · spt.team_trips.flight_id>air.flights;;;;matches · clubs · air.flights · wld.cities;2623;2623;лига целиком · рейсы air в срезе целиком (роль air) · flight_id пуст у автобуса и поезда
+match_events;world;;;;;;;;matches · clubs · players;2494638;2494638;лига целиком
+shots;world;;;;;;;;match_events · players;29951;29951;лига целиком
+feed_messages;world;;;;;;;;matches · clubs · players;356408;356408;лига целиком · заложенные дубли и опоздания — как в full
+awards;world;;;;;;;;seasons · players · coaches · clubs;82;82;лига целиком
+scorer_standings;world;;;;;;;;rounds · players · clubs;2874;2874;лига целиком
+best_elevens;world;;;;;;;;seasons · rounds · players · clubs;1628;1628;лига целиком
+fans;root;id;;;spt.fans.city_id>wld.cities · spt.fans.id>sto.customers~truth (зерно) · spt.fans.id>sto.customers~rule · spt.fans.first_name>sto.customers~copy · ← sup.mdm_records.source_key>spt.fans · ← bnk.clients.id>spt.fans~rule;;;;clubs · wld.cities;19787;78439;человек — запись nine (sup.mdm_records: dataset spt-data-v1, source_table fans, source_key = id · id записи 6·10⁸ + id) · все болельщики — записи истины (fallback не нужен) · ≈ 9,6 % — сквозные (StoreFans → sto.customers, w = 4) · зёрен ≈ 9 620 / 39 360 + касаний ≈ 10 170 / 39 080 (стороны заказов зёрен: покупатель, держатели, входящие) · имя, пол, год — копия клиента sto со швом (verbatim) — строка как в full · id с дырами · строк — оценка
+ticket_orders;rule;;;;← bnk.card_operations.reference>spt.ticket_orders · ← bnk.transfers.reference>spt.ticket_orders · ← sup.ticket_refs.source_key>spt.ticket_orders · ← sup.inbound_events.source_key>spt.ticket_orders · ← sup.ticket_truth.source_key>spt.ticket_orders · ← hld.documents.source_key>spt.ticket_orders · ← hld.gl_lines.source_key>spt.ticket_orders;;;OrderUnit;fans (покупатель) · matches;58958;233696;🔑 заказ — событие компании: стороны — покупатель fan_id и через состав — держатели tickets.fan_id и season_tickets.fan_id и входящие entries.fan_id · свой, если зерно — хоть одна сторона · прочие стороны — касание (строка fans) · так заказ всегда целый (заказ = Σ билетов, pg-check 25) и зерно-спутник — со своими билетами и проходами · правило кода (SliceRules) · запас без кода — own fan_id>fans (зерно-спутник теряет ≈ 30 % своих проходов) · ссылки reference банка, sup и hld — на свои заказы того же человека, иначе касание (заказ без билетов) · ≈ 66 % — заказы зёрен-покупателей, ≈ 34 % — по другой стороне · строк — оценка
+season_tickets;own;;order_id>ticket_orders;;;;;;fans (держатель) · seasons · clubs · stadium_sectors;2355;9207;абонемент — состав заказа · держатель ≠ покупатель у 17 % — касание (строка fans) · строк — оценка
+match_prices;world;;;;;;;;matches;4576;4576;цены матчей — лига целиком
+tickets;own;;order_id>ticket_orders;;;;;;fans (держатель) · matches · stadium_sectors;118504;464786;билет — состав заказа · держатель из чужой компании (не зерно) — касание · держатель ≠ покупатель у 37 % билетов · заложенное (место продано дважды, pg-check 19 — справка) — только у заказов среза · строк — оценка
+entries;own;;ticket_id>tickets | season_ticket_id>season_tickets;;← sup.ticket_refs.source_key>spt.entries · ← sup.inbound_events.source_key>spt.entries · ← sup.ticket_truth.source_key>spt.entries;;;;fans (входящий) · matches;126270;491458;проход — по билету или абонементу заказа среза (у прохода всегда одно из двух) · входящий ≠ держатель только у заложенного «чужой именной билет» (входящий — сторона заказа) · проходы спутников зерна — «дети, пришедшие от зерна» (§6 п. 5) · сводка мира «посещаемость = проходы ok» — «не для среза» · строк — оценка
+broadcasts;ref;;;;← hld.documents.row>spt.broadcasts~ledger;;;;matches;561;561;эфиры — лига целиком
+broadcast_views;own;;user_id>mov.users;;spt.broadcast_views.user_id>mov.users (владелец) · spt.broadcast_views.device_id>mov.devices · spt.broadcast_views.user_id>mov.subscriptions~rule;;;;broadcasts · mov.devices (обычно своё того же зрителя);12346;49385;просмотр — своё зрителя «Свартальвхейма» (запись mov.users) · ≈ 30 % зрителей — сквозные (w = 4) · подписка (user_id + интервал) — держится, зритель берётся целиком · заложенное «потоков больше тарифа» — вместе с mov.views зрителя · строк — оценка (доля зрителей × 1,9 s)
+feed_payloads;world;;;;;;;;feed_messages · matches;356408;356408;сырые JSON этапа 3 — своё своей сущности (feed_messages · лига целиком) · 1 : 1 с лентой (pg-check 34–39 держатся)

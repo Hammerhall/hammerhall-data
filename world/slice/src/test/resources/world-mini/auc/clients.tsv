@@ -1,0 +1,18 @@
+id	kind	first_name	patronymic	last_name	company_name	gender	birth_year	city_id	email	language	is_dealer	registered_at	verified_at	enhanced_verified_at	marketing_consent	blocked_at	block_reason
+107	person	Марк	Борисович	Белов		m	1952	67	belov.m107@example.net	ru	f	1350900442	1350902074		t		
+475	person	Любовь		Белова		f	1980	122	belova.l475@example.net	ru	f	1425895017	1425922248		f		
+620	company				Библиотека «Старый город»			99	office.620@example.com	ru	f	1449354933	1449369341		t		
+1136	company				Галерея «Лавка древностей»			67	info.1136@example.net	ru	f	1513256942	1513279251		t	1773391752	non_payment
+1307	company				Антикварная лавка «Изразец»			135	info.1307@example.com	ru	t	1530109569	1530121386		t		
+1741	person	Руслан		Спиридонов		m	1966	67	spiridonov.r1741@example.com	ru	f	1569390404			t		
+1791	person	Андрей	Семёнович	Сафонов		m	1968	67	safonov.a1791@example.net	ru	f	1573397760	1573398631		t		
+1899	person	Ярослав	Борисович	Елисеев		m	1984	56	eliseev.i1899@example.com	ru	f	1580987548	1581026387		f		
+2482	person	Надежда	Леонидовна	Щукина		f	1963	65	shchukina.n2482@example.org	ru	t	1619342761	1619344048		t	1765181612	non_payment
+2828	person	Алла	Вячеславовна	Симонова		f	1951	54	simonova.a2828@example.org	ru	f	1639809203	1639823190		t		
+3116	person	Ева	Павловна	Малахова		f	2000	67	malakhova.e3116@example.org	ru	f	1656664254	1656720482		t		
+3637	person	Руслан	Кириллович	Щукин		m	1954	67	shchukin.r3637@example.com	ru	f	1682832654	1682842631		t		
+3781	person	Глеб	Вячеславович	Спиридонов		m	1986	67	spiridonov.g3781@example.net	ru	f	1690745087	1690758182		t		
+4893	person	Светлана		Зуева		f	1957	67	zueva.s4893@example.net	ru	f	1737828449			f		
+5249	person	Ксения	Валерьевна	Галкина		f	1980	68	galkina.k5249@example.com	ru	f	1751211978	1751239703		t		
+5411	person	Егор	Юрьевич	Цветков		m	1996	67	tsvetkov.e5411@example.org	ru	f	1757366326	1757380963		t		
+5447	person	Тимофей	Витальевич	Степанов		m	1946	137	stepanov.t5447@example.com	ru	f	1758523696	1758524208		t		

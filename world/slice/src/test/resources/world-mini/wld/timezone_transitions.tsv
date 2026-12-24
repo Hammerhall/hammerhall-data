@@ -1,0 +1,5 @@
+zone	at	offset_before	offset_after	dst	abbreviation
+Africa/Cairo	1745532000	120	180	t	EEST
+America/Moncton	1772949600	-240	-180	t	ADT
+Australia/Hobart	1869667200	660	600	f	AEST
+Pacific/Norfolk	1901718000	720	660	f	

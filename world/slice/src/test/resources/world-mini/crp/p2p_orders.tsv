@@ -1,0 +1,2 @@
+id	ad_id	merchant_id	taker_id	taker_side	asset	fiat	qty	price	amount	amount_rub	buyer_detail_id	seller_detail_id	created_at	paid_at	released_at	cancelled_at	cancel_reason	dispute_opened_at	dispute_result	status
+330	596	326	64	buy	USDT	RUB	365.4822335	78.80	28800.00	28800.00	221	1374	1764052570	1764053215	1764053896					released

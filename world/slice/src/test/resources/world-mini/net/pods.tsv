@@ -1,0 +1,11 @@
+id	name	service_id	deploy_id	host_id	started_at	ended_at	end_reason	restarts	last_restart_reason
+363	draupnir-api-gateway-n52qjddhf2-264lh	34	1	244	1759305895	1759314548	replaced	0	
+364	draupnir-api-gateway-n52qjddhf2-cwjjp	34	1	343	1759305987	1759314751	replaced	0	
+27395	kremen-search-qtm5889h2j-xcq2r	6	1877	159	1768305736	1768327233	scaled_down	0	
+27408	kremen-search-qtm5889h2j-45mzx	6	1877	374	1768305774	1768327442	scaled_down	0	
+51374	kremen-callcenter-8vq4p7kshx-cq22g	19	3753	10	1775120472	1775778300	evicted	0	
+51377	kremen-callcenter-8vq4p7kshx-9v9h4	19	3753	496	1775120687	1776333237	replaced	0	
+76246	draupnir-accounts-k8x8hrml2s-r2vkn	36	5629	489	1782121959	1782132301	replaced	0	
+76247	draupnir-accounts-k8x8hrml2s-b6f5c	36	5629	135	1782122105	1782132450	replaced	0	
+100412	kremen-analytics-lnnrqg27xt-cmdcm	20	7505	121	1788349388	1788349676	crash_loop	5	error
+126774	svart-web-k6rfmpb5kv-m86lq	21	9381	136	1794832564	1794833506	replaced	0	

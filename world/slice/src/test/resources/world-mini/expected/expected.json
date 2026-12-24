@@ -1,0 +1,2383 @@
+{
+ "version": "testworld-expected-v1",
+ "rule": {
+  "draw": "unit(20261207, \"sup.profile\", draw_key)",
+  "draw_key": "наименьший id записи человека ((источник + 1)·10⁸ + ключ); у клиента «Кременъ» без записи — 10⁸ + id",
+  "weight": "4 при записях в ≥ 2 брендах (бронь air — бренд draupnir), иначе 1",
+  "seed": "draw < s · weight",
+  "profiles": {
+   "world-small": 0.005,
+   "world-medium": 0.02
+  }
+ },
+ "persons": [
+  {
+   "person_id": 213,
+   "draw_key": 100000213,
+   "draw": "0.11605959221422046",
+   "brands": 2,
+   "weight": 4,
+   "template": "T8",
+   "records": [
+    {
+     "record_id": 100000213,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "213",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 700001072,
+     "source": "svartalfheim",
+     "dataset": "mov-data-v1",
+     "source_table": "users",
+     "source_key": "1072",
+     "evidence": "movie_code",
+     "evidence_key": "TTFZ-TETM-F64C-ACWK"
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 1389,
+   "draw_key": 100001389,
+   "draw": "0.6047565087517716",
+   "brands": 2,
+   "weight": 4,
+   "template": "T11",
+   "records": [
+    {
+     "record_id": 100001389,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "1389",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 200000476,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "476",
+     "evidence": "bank_store_attr",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 1908,
+   "draw_key": 100001908,
+   "draw": "0.0001358964691926534",
+   "brands": 1,
+   "weight": 1,
+   "template": "S1",
+   "records": [
+    {
+     "record_id": 100001908,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "1908",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": true,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 2039,
+   "draw_key": 100002039,
+   "draw": "0.0661288667721407",
+   "brands": 1,
+   "weight": 1,
+   "template": "prod",
+   "records": [
+    {
+     "record_id": 100002039,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "2039",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 2077,
+   "draw_key": 100002077,
+   "draw": "0.936506504328858",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 100002077,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "2077",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 5111,
+   "draw_key": 100005111,
+   "draw": "0.03708007352835374",
+   "brands": 3,
+   "weight": 4,
+   "template": "T2",
+   "records": [
+    {
+     "record_id": 100005111,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "5111",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 200003402,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "3402",
+     "evidence": "bank_store_ref",
+     "evidence_key": "3640"
+    },
+    {
+     "record_id": 600998065,
+     "source": "nine",
+     "dataset": "spt-data-v1",
+     "source_table": "fans",
+     "source_key": "998065",
+     "evidence": "sport_rule",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 5769,
+   "draw_key": 100005769,
+   "draw": "0.4205338330982692",
+   "brands": 1,
+   "weight": 1,
+   "template": "S2",
+   "records": [
+    {
+     "record_id": 100005769,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "5769",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 6041,
+   "draw_key": 100006041,
+   "draw": "0.007179606919949677",
+   "brands": 4,
+   "weight": 4,
+   "template": "T1,support",
+   "records": [
+    {
+     "record_id": 100006041,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "6041",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 200002652,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "2652",
+     "evidence": "bank_store_ref",
+     "evidence_key": "732"
+    },
+    {
+     "record_id": 400014240,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "14240",
+     "evidence": "game_link",
+     "evidence_key": "237"
+    },
+    {
+     "record_id": 700001457,
+     "source": "svartalfheim",
+     "dataset": "mov-data-v1",
+     "source_table": "users",
+     "source_key": "1457",
+     "evidence": "movie_code",
+     "evidence_key": "QUAT-5TW3-2JDD-LMCT"
+    },
+    {
+     "record_id": 900190034,
+     "source": "support",
+     "dataset": "",
+     "source_table": "",
+     "source_key": "190034",
+     "evidence": "support",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": true,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 7564,
+   "draw_key": 100007564,
+   "draw": "0.04889244684715932",
+   "brands": 3,
+   "weight": 4,
+   "template": "T6,support",
+   "records": [
+    {
+     "record_id": 100007564,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "7564",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 200000502,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "502",
+     "evidence": "bank_store_ref",
+     "evidence_key": "5488"
+    },
+    {
+     "record_id": 300000402,
+     "source": "grotti",
+     "dataset": "crp-data-v1",
+     "source_table": "users",
+     "source_key": "402",
+     "evidence": "crypto_rule",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 900399565,
+     "source": "support",
+     "dataset": "",
+     "source_table": "",
+     "source_key": "399565",
+     "evidence": "support",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 10364,
+   "draw_key": 100010364,
+   "draw": "0.6844201823423439",
+   "brands": 4,
+   "weight": 4,
+   "template": "T3",
+   "records": [
+    {
+     "record_id": 100010364,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "10364",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 200003026,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "3026",
+     "evidence": "bank_store_ref",
+     "evidence_key": "16299"
+    },
+    {
+     "record_id": 400015491,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "15491",
+     "evidence": "game_link",
+     "evidence_key": "288"
+    },
+    {
+     "record_id": 700000974,
+     "source": "svartalfheim",
+     "dataset": "mov-data-v1",
+     "source_table": "users",
+     "source_key": "974",
+     "evidence": "bank_movie_attr",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 11169,
+   "draw_key": 100011169,
+   "draw": "0.018142662281734556",
+   "brands": 2,
+   "weight": 4,
+   "template": "T10",
+   "records": [
+    {
+     "record_id": 100011169,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "11169",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 600822308,
+     "source": "nine",
+     "dataset": "spt-data-v1",
+     "source_table": "fans",
+     "source_key": "822308",
+     "evidence": "sport_rule",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": true,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 17619,
+   "draw_key": 100017619,
+   "draw": "0.8655245147075041",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 100017619,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "17619",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19947,
+   "draw_key": 100019947,
+   "draw": "0.01657180960081006",
+   "brands": 1,
+   "weight": 1,
+   "template": "late",
+   "records": [
+    {
+     "record_id": null,
+     "source": "kremen",
+     "dataset": "sto-data-v1",
+     "source_table": "customers",
+     "source_key": "19947",
+     "evidence": "no_record",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 19948,
+   "draw_key": 200000004,
+   "draw": "0.27900515898039635",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 200000004,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "4",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19949,
+   "draw_key": 200000005,
+   "draw": "0.5775940482625069",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 200000005,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "5",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19950,
+   "draw_key": 200001228,
+   "draw": "0.40794493505714613",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 200001228,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "1228",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19951,
+   "draw_key": 200001884,
+   "draw": "0.009926206211422817",
+   "brands": 1,
+   "weight": 1,
+   "template": "S1",
+   "records": [
+    {
+     "record_id": 200001884,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "1884",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 19952,
+   "draw_key": 200002127,
+   "draw": "0.5910235007283651",
+   "brands": 2,
+   "weight": 4,
+   "template": "T5",
+   "records": [
+    {
+     "record_id": 200002127,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "2127",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 700000702,
+     "source": "svartalfheim",
+     "dataset": "mov-data-v1",
+     "source_table": "users",
+     "source_key": "702",
+     "evidence": "bank_movie_ref",
+     "evidence_key": "404"
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19953,
+   "draw_key": 200002314,
+   "draw": "0.9352179957690702",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 200002314,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "2314",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19954,
+   "draw_key": 200002907,
+   "draw": "0.3929945300780886",
+   "brands": 1,
+   "weight": 1,
+   "template": "S2",
+   "records": [
+    {
+     "record_id": 200002907,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "2907",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19955,
+   "draw_key": 200003008,
+   "draw": "0.005094754906703747",
+   "brands": 1,
+   "weight": 1,
+   "template": "T4",
+   "records": [
+    {
+     "record_id": 200003008,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "3008",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 800000001,
+     "source": "draupnir",
+     "dataset": "air-data-v1",
+     "source_table": "bookings",
+     "source_key": "5MCGYR",
+     "evidence": "bank_air_ref",
+     "evidence_key": "5MCGYR"
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 19956,
+   "draw_key": 200003521,
+   "draw": "0.3703886683771437",
+   "brands": 1,
+   "weight": 1,
+   "template": "S3",
+   "records": [
+    {
+     "record_id": 200003521,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "3521",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19957,
+   "draw_key": 200004067,
+   "draw": "0.8053957292407591",
+   "brands": 2,
+   "weight": 4,
+   "template": "T7",
+   "records": [
+    {
+     "record_id": 200004067,
+     "source": "draupnir",
+     "dataset": "bnk-data-v1",
+     "source_table": "clients",
+     "source_key": "4067",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 300001429,
+     "source": "grotti",
+     "dataset": "crp-data-v1",
+     "source_table": "users",
+     "source_key": "1429",
+     "evidence": "crypto_rule",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19958,
+   "draw_key": 300000064,
+   "draw": "0.21610497148191843",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 300000064,
+     "source": "grotti",
+     "dataset": "crp-data-v1",
+     "source_table": "users",
+     "source_key": "64",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19959,
+   "draw_key": 300000326,
+   "draw": "0.12546958079907267",
+   "brands": 1,
+   "weight": 1,
+   "template": "M1",
+   "records": [
+    {
+     "record_id": 300000326,
+     "source": "grotti",
+     "dataset": "crp-data-v1",
+     "source_table": "users",
+     "source_key": "326",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19960,
+   "draw_key": 300001748,
+   "draw": "0.0020765215691309624",
+   "brands": 1,
+   "weight": 1,
+   "template": "S1",
+   "records": [
+    {
+     "record_id": 300001748,
+     "source": "grotti",
+     "dataset": "crp-data-v1",
+     "source_table": "users",
+     "source_key": "1748",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": true,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 19961,
+   "draw_key": 400000068,
+   "draw": "0.06075418977470648",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 400000068,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "68",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19962,
+   "draw_key": 400005170,
+   "draw": "0.06765211031767793",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 400005170,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "5170",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19963,
+   "draw_key": 400005229,
+   "draw": "0.5985206174889218",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 400005229,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "5229",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19964,
+   "draw_key": 400008987,
+   "draw": "0.34546587650882277",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 400008987,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "8987",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19965,
+   "draw_key": 400008999,
+   "draw": "0.5146397946007345",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 400008999,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "8999",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19966,
+   "draw_key": 400009024,
+   "draw": "0.3622263223393418",
+   "brands": 1,
+   "weight": 1,
+   "template": "S2",
+   "records": [
+    {
+     "record_id": 400009024,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "9024",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19967,
+   "draw_key": 400012235,
+   "draw": "0.9774413853691469",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 400012235,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "12235",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19968,
+   "draw_key": 400013766,
+   "draw": "0.1681180074662969",
+   "brands": 2,
+   "weight": 4,
+   "template": "T9",
+   "records": [
+    {
+     "record_id": 400013766,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "13766",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 700000611,
+     "source": "svartalfheim",
+     "dataset": "mov-data-v1",
+     "source_table": "users",
+     "source_key": "611",
+     "evidence": "game_link",
+     "evidence_key": "185"
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19969,
+   "draw_key": 400014730,
+   "draw": "0.36648233989746637",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 400014730,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "14730",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19970,
+   "draw_key": 400015656,
+   "draw": "0.08217668003071676",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 400015656,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "15656",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19971,
+   "draw_key": 400015675,
+   "draw": "0.0035852412170493952",
+   "brands": 1,
+   "weight": 1,
+   "template": "S1",
+   "records": [
+    {
+     "record_id": 400015675,
+     "source": "vigrid",
+     "dataset": "gam-data-v1",
+     "source_table": "players",
+     "source_key": "15675",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": true,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 19972,
+   "draw_key": 500000107,
+   "draw": "0.0018030187388111685",
+   "brands": 1,
+   "weight": 1,
+   "template": "S1,support",
+   "records": [
+    {
+     "record_id": 500000107,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "107",
+     "evidence": "own",
+     "evidence_key": ""
+    },
+    {
+     "record_id": 900396993,
+     "source": "support",
+     "dataset": "",
+     "source_table": "",
+     "source_key": "396993",
+     "evidence": "support",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": true,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 19973,
+   "draw_key": 500000475,
+   "draw": "0.5157987874177697",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500000475,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "475",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19974,
+   "draw_key": 500000620,
+   "draw": "0.5925994510910875",
+   "brands": 1,
+   "weight": 1,
+   "template": "CO",
+   "records": [
+    {
+     "record_id": 500000620,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "620",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19975,
+   "draw_key": 500001136,
+   "draw": "0.905769244084162",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500001136,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "1136",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19976,
+   "draw_key": 500001307,
+   "draw": "0.715298498557756",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500001307,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "1307",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19977,
+   "draw_key": 500001741,
+   "draw": "0.24187852264220677",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500001741,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "1741",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19978,
+   "draw_key": 500001791,
+   "draw": "0.7982313517861241",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500001791,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "1791",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19979,
+   "draw_key": 500001899,
+   "draw": "0.18440639118536517",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500001899,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "1899",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19980,
+   "draw_key": 500002482,
+   "draw": "0.6930099081903565",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500002482,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "2482",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19981,
+   "draw_key": 500002828,
+   "draw": "0.8230939735699977",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500002828,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "2828",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19982,
+   "draw_key": 500003116,
+   "draw": "0.5779227879264941",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500003116,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "3116",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19983,
+   "draw_key": 500003637,
+   "draw": "0.012104672027077545",
+   "brands": 1,
+   "weight": 1,
+   "template": "S2",
+   "records": [
+    {
+     "record_id": 500003637,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "3637",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 19984,
+   "draw_key": 500003781,
+   "draw": "0.2588385020859302",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500003781,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "3781",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19985,
+   "draw_key": 500004893,
+   "draw": "0.9124998952632534",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500004893,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "4893",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19986,
+   "draw_key": 500005249,
+   "draw": "0.47482839387419695",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500005249,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "5249",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19987,
+   "draw_key": 500005411,
+   "draw": "0.3520457619795314",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 500005411,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "5411",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19988,
+   "draw_key": 500005447,
+   "draw": "0.6797727171842696",
+   "brands": 1,
+   "weight": 1,
+   "template": "S3",
+   "records": [
+    {
+     "record_id": 500005447,
+     "source": "odin",
+     "dataset": "auc-data-v1",
+     "source_table": "clients",
+     "source_key": "5447",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19989,
+   "draw_key": 600263896,
+   "draw": "0.0964298021312906",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 600263896,
+     "source": "nine",
+     "dataset": "spt-data-v1",
+     "source_table": "fans",
+     "source_key": "263896",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19990,
+   "draw_key": 601268115,
+   "draw": "0.012621961094559597",
+   "brands": 1,
+   "weight": 1,
+   "template": "S1",
+   "records": [
+    {
+     "record_id": 601268115,
+     "source": "nine",
+     "dataset": "spt-data-v1",
+     "source_table": "fans",
+     "source_key": "1268115",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 19991,
+   "draw_key": 700000086,
+   "draw": "0.2671453030561457",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 700000086,
+     "source": "svartalfheim",
+     "dataset": "mov-data-v1",
+     "source_table": "users",
+     "source_key": "86",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19992,
+   "draw_key": 700000184,
+   "draw": "0.5834965351446015",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 700000184,
+     "source": "svartalfheim",
+     "dataset": "mov-data-v1",
+     "source_table": "users",
+     "source_key": "184",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19993,
+   "draw_key": 700000691,
+   "draw": "0.2579860655751498",
+   "brands": 1,
+   "weight": 1,
+   "template": "",
+   "records": [
+    {
+     "record_id": 700000691,
+     "source": "svartalfheim",
+     "dataset": "mov-data-v1",
+     "source_table": "users",
+     "source_key": "691",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  },
+  {
+   "person_id": 19994,
+   "draw_key": 700000953,
+   "draw": "0.004048782753131919",
+   "brands": 1,
+   "weight": 1,
+   "template": "S1",
+   "records": [
+    {
+     "record_id": 700000953,
+     "source": "svartalfheim",
+     "dataset": "mov-data-v1",
+     "source_table": "users",
+     "source_key": "953",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": true,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 19995,
+   "draw_key": 900153770,
+   "draw": "0.0019954016986628575",
+   "brands": 0,
+   "weight": 1,
+   "template": "support-only",
+   "records": [
+    {
+     "record_id": 900153770,
+     "source": "support",
+     "dataset": "",
+     "source_table": "",
+     "source_key": "153770",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": true,
+    "world-medium": true
+   }
+  },
+  {
+   "person_id": 19996,
+   "draw_key": 900335626,
+   "draw": "0.8032380109089353",
+   "brands": 0,
+   "weight": 1,
+   "template": "support-only",
+   "records": [
+    {
+     "record_id": 900335626,
+     "source": "support",
+     "dataset": "",
+     "source_table": "",
+     "source_key": "335626",
+     "evidence": "own",
+     "evidence_key": ""
+    }
+   ],
+   "seed": {
+    "world-small": false,
+    "world-medium": false
+   }
+  }
+ ],
+ "seeds": {
+  "0.005": [
+   1908,
+   6041,
+   11169,
+   19960,
+   19971,
+   19972,
+   19994,
+   19995
+  ],
+  "0.02": [
+   1908,
+   5111,
+   6041,
+   7564,
+   11169,
+   19947,
+   19951,
+   19955,
+   19960,
+   19971,
+   19972,
+   19983,
+   19990,
+   19994,
+   19995
+  ],
+  "0.05": [
+   213,
+   1908,
+   5111,
+   6041,
+   7564,
+   11169,
+   19947,
+   19951,
+   19955,
+   19960,
+   19968,
+   19971,
+   19972,
+   19983,
+   19990,
+   19994,
+   19995
+  ],
+  "0.1": [
+   213,
+   1908,
+   2039,
+   5111,
+   6041,
+   7564,
+   11169,
+   19947,
+   19951,
+   19955,
+   19960,
+   19961,
+   19962,
+   19968,
+   19970,
+   19971,
+   19972,
+   19983,
+   19989,
+   19990,
+   19994,
+   19995
+  ],
+  "0.25": [
+   213,
+   1389,
+   1908,
+   2039,
+   5111,
+   6041,
+   7564,
+   10364,
+   11169,
+   19947,
+   19951,
+   19952,
+   19955,
+   19957,
+   19958,
+   19959,
+   19960,
+   19961,
+   19962,
+   19968,
+   19970,
+   19971,
+   19972,
+   19977,
+   19979,
+   19983,
+   19989,
+   19990,
+   19994,
+   19995
+  ],
+  "0.5": [
+   213,
+   1389,
+   1908,
+   2039,
+   5111,
+   5769,
+   6041,
+   7564,
+   10364,
+   11169,
+   19947,
+   19948,
+   19950,
+   19951,
+   19952,
+   19954,
+   19955,
+   19956,
+   19957,
+   19958,
+   19959,
+   19960,
+   19961,
+   19962,
+   19964,
+   19966,
+   19968,
+   19969,
+   19970,
+   19971,
+   19972,
+   19977,
+   19979,
+   19983,
+   19984,
+   19986,
+   19987,
+   19989,
+   19990,
+   19991,
+   19993,
+   19994,
+   19995
+  ]
+ },
+ "outside_truth": {
+  "air.small": [
+   {
+    "book_ref": "G4553X",
+    "draw": "0.0004134111563636189",
+    "seed": 20250901
+   },
+   {
+    "book_ref": "UAS102",
+    "draw": "0.0023201961153815898",
+    "seed": 20250901
+   },
+   {
+    "book_ref": "V7TV0S",
+    "draw": "0.007394334733177188",
+    "seed": 20250901
+   }
+  ],
+  "slice.bnk.clients": [
+   {
+    "client_id": 752,
+    "draw": "0.8731599606394346"
+   },
+   {
+    "client_id": 3850,
+    "draw": "0.003343889522742116"
+   }
+  ],
+  "slice.sto.visitors": [
+   {
+    "session_id": 1,
+    "draw": "0.6440039155612975"
+   },
+   {
+    "session_id": 20150,
+    "draw": "0.008341133295544867"
+   },
+   {
+    "session_id": 40370,
+    "draw": "0.013301484932522811"
+   }
+  ]
+ },
+ "dangling": {
+  "planted": [
+   {
+    "link": "svyazi#92",
+    "desc": "bnk.card_operations.reference [merchant_id = 1] → sto.orders.id",
+    "dataset": "bnk",
+    "table": "card_operations",
+    "pk": {
+     "id": "121465"
+    },
+    "column": "reference",
+    "value": "7042895",
+    "was": "6194",
+    "why": "заказа нет в мире"
+   },
+   {
+    "link": "svyazi#129",
+    "desc": "net.http_requests.ref [routes.ref_kind = order] → sto.orders.id",
+    "dataset": "net",
+    "table": "http_requests",
+    "pk": {
+     "id": "435991"
+    },
+    "column": "ref",
+    "value": "7042896",
+    "was": "6194",
+    "why": "заказа нет в мире"
+   },
+   {
+    "link": "svyazi#257",
+    "desc": "hld.absences.flight_id → air.flights.flight_id",
+    "dataset": "hld",
+    "table": "absences",
+    "pk": {
+     "id": "2"
+    },
+    "column": "flight_id",
+    "value": "9540130",
+    "was": "212",
+    "why": "рейса нет в мире"
+   },
+   {
+    "link": "svyazi#196/ticket_refs",
+    "desc": "sup.ticket_refs (dataset, source_table, source_key) → ticket_orders",
+    "dataset": "sup",
+    "table": "ticket_refs",
+    "pk": {
+     "ticket_id": "212",
+     "seq": "1"
+    },
+    "column": "source_key",
+    "value": "999999999",
+    "was": "5557680",
+    "why": "строки источника нет в мире"
+   },
+   {
+    "link": "svyazi#219",
+    "desc": "hld.documents (dataset, source_table, source_key) → sto.orders.id",
+    "dataset": "hld",
+    "table": "documents",
+    "pk": {
+     "id": "619296"
+    },
+    "column": "source_key",
+    "value": "7042897",
+    "was": "19509",
+    "why": "заказа нет в мире"
+   }
+  ],
+  "inherited": [
+   {
+    "link": "svyazi#11",
+    "desc": "sto.brands.origin_country → wld.countries.code2",
+    "value": "TW",
+    "why": "нет и в выпуске"
+   },
+   {
+    "link": "svyazi#158",
+    "desc": "crp.assets.code → wld.currencies.code",
+    "value": "AAVE",
+    "why": "нет и в выпуске"
+   },
+   {
+    "link": "svyazi#158",
+    "desc": "crp.assets.code → wld.currencies.code",
+    "value": "BTC",
+    "why": "нет и в выпуске"
+   },
+   {
+    "link": "svyazi#158",
+    "desc": "crp.assets.code → wld.currencies.code",
+    "value": "ETH",
+    "why": "нет и в выпуске"
+   },
+   {
+    "link": "svyazi#158",
+    "desc": "crp.assets.code → wld.currencies.code",
+    "value": "LINK",
+    "why": "нет и в выпуске"
+   },
+   {
+    "link": "svyazi#158",
+    "desc": "crp.assets.code → wld.currencies.code",
+    "value": "MKR",
+    "why": "нет и в выпуске"
+   },
+   {
+    "link": "svyazi#158",
+    "desc": "crp.assets.code → wld.currencies.code",
+    "value": "SHIB",
+    "why": "нет и в выпуске"
+   },
+   {
+    "link": "svyazi#158",
+    "desc": "crp.assets.code → wld.currencies.code",
+    "value": "UNI",
+    "why": "нет и в выпуске"
+   },
+   {
+    "link": "svyazi#158",
+    "desc": "crp.assets.code → wld.currencies.code",
+    "value": "USDT",
+    "why": "нет и в выпуске"
+   }
+  ]
+ },
+ "links": {},
+ "notes": [
+  "бронь G4553X — без оплаты банка в мире (вне истины, поток air.small)",
+  "золотые записи: 700001072 → 100000213 слиты автоматически (тот же человек); 500005447 → 100005769 — ошибкой стюарда (разные люди: наблюдение ≠ истина)"
+ ],
+ "tables": {
+  "wld": {
+   "countries": 244,
+   "cities": 494,
+   "country_languages": 4,
+   "country_borders": 21,
+   "country_years": 13,
+   "languages": 10,
+   "country_details": 244,
+   "country_codes": 274,
+   "currencies": 285,
+   "country_currencies": 21,
+   "subdivisions": 348,
+   "federal_districts": 8,
+   "timezones": 275,
+   "timezone_transitions": 4,
+   "holidays": 16,
+   "work_calendar": 21
+  },
+  "air": {
+   "markets": 7,
+   "airports": 173,
+   "airplanes": 10,
+   "seats": 11,
+   "routes": 3,
+   "flights": 34,
+   "bookings": 4,
+   "tickets": 7,
+   "segments": 11,
+   "boarding_passes": 11
+  },
+  "sto": {
+   "categories": 246,
+   "spec_keys": 111,
+   "brands": 151,
+   "products": 152,
+   "product_specs": 15,
+   "bundle_items": 3,
+   "prices": 15,
+   "promotions": 27,
+   "promotion_targets": 10,
+   "cities": 149,
+   "warehouses": 58,
+   "storage_cells": 21,
+   "carriers": 8,
+   "delivery_zones": 15,
+   "suppliers": 300,
+   "purchase_orders": 22,
+   "batches": 32,
+   "stock_movements": 25,
+   "sellers": 36,
+   "offers": 28,
+   "customers": 13,
+   "addresses": 15,
+   "orders": 29,
+   "order_items": 22,
+   "order_status_log": 30,
+   "payments": 21,
+   "shipments": 20,
+   "returns": 2,
+   "activation_codes": 2,
+   "reviews": 20,
+   "sessions": 18,
+   "session_events": 20,
+   "search_queries": 22,
+   "search_impressions": 24,
+   "search_clicks": 6,
+   "review_submissions": 18,
+   "review_answers": 8,
+   "review_votes": 1,
+   "product_questions": 2,
+   "product_answers": 2,
+   "customer_versions": 20,
+   "cdc_events": 11,
+   "payment_webhooks": 1
+  },
+  "auc": {
+   "departments": 6,
+   "categories": 125,
+   "cities": 149,
+   "offices": 8,
+   "staff": 234,
+   "increment_bands": 14,
+   "fee_schedules": 11,
+   "fee_tiers": 10,
+   "makers": 17,
+   "items": 6,
+   "provenance": 1,
+   "consignments": 7,
+   "consignment_items": 1,
+   "clients": 17,
+   "sales": 129,
+   "sale_sessions": 111,
+   "lots": 5,
+   "registrations": 15,
+   "bid_orders": 4,
+   "bids": 6,
+   "lot_events": 1,
+   "item_status_log": 2,
+   "invoices": 2,
+   "invoice_lines": 1,
+   "payments": 5,
+   "settlements": 4,
+   "settlement_lines": 1,
+   "watchlist": 1,
+   "sessions": 6,
+   "session_events": 3,
+   "notifications": 4,
+   "revinfo": 31,
+   "clients_aud": 8,
+   "client_history_dwh": 6,
+   "outbox_events": 11
+  },
+  "mov": {
+   "genres": 24,
+   "movies": 54,
+   "actors": 9,
+   "directors": 3,
+   "roles": 10,
+   "movies_directors": 5,
+   "movies_genres": 20,
+   "directors_genres": 6,
+   "movies_countries": 16,
+   "movies_languages": 14,
+   "people": 32,
+   "people_countries": 12,
+   "movies_crew": 20,
+   "companies": 17,
+   "movies_companies": 20,
+   "series": 24,
+   "movies_series": 3,
+   "movies_sequels": 3,
+   "awards": 14,
+   "movies_awards": 8,
+   "movies_releases": 10,
+   "movies_titles": 10,
+   "movies_locations": 11,
+   "places": 59,
+   "movies_settings": 17,
+   "plans": 7,
+   "plan_prices": 19,
+   "promo_codes": 104,
+   "originals": 14,
+   "original_episodes": 65,
+   "crew": 22,
+   "shoot_blocks": 51,
+   "production_trips": 20,
+   "users": 9,
+   "devices": 8,
+   "subscriptions": 4,
+   "activations": 2,
+   "activation_attempts": 2,
+   "payments": 10,
+   "catalog": 3,
+   "purchases": 3,
+   "views": 8,
+   "ratings": 7,
+   "reviews": 1,
+   "review_votes": 1,
+   "watchlist": 4,
+   "follows": 1,
+   "collections": 3,
+   "collection_items": 6,
+   "tags": 200,
+   "movie_tags": 2,
+   "app_versions": 223,
+   "renditions": 13,
+   "cdn_edges": 30,
+   "device_apps": 10,
+   "player_sessions": 8,
+   "player_events": 16,
+   "player_heartbeats": 16,
+   "cdc_events": 11
+  },
+  "gam": {
+   "regions": 10,
+   "servers": 200,
+   "region_latency": 10,
+   "heroes": 48,
+   "maps": 12,
+   "seasons": 13,
+   "patches": 63,
+   "balance_changes": 21,
+   "events": 38,
+   "incidents": 25,
+   "players": 13,
+   "nickname_changes": 1,
+   "platforms": 7,
+   "account_links": 3,
+   "perk_claims": 6,
+   "friendships": 1,
+   "clans": 1,
+   "clan_members": 1,
+   "sessions": 11,
+   "party_members": 2,
+   "tickets": 9,
+   "matches": 25,
+   "participants": 9,
+   "season_ratings": 7,
+   "items": 55,
+   "offers": 91,
+   "offer_prices": 21,
+   "shop_rotations": 10,
+   "purchases": 3,
+   "ledger": 9,
+   "inventory": 10,
+   "saga_progress": 8,
+   "reports": 2,
+   "detections": 1,
+   "sanctions": 1,
+   "replay_ticks": 4,
+   "replay_inputs": 3,
+   "replay_snapshots": 4,
+   "replay_shots": 4,
+   "chat_messages": 9,
+   "clan_messages": 1,
+   "moderators": 8,
+   "moderation_cases": 3,
+   "case_reports": 1,
+   "moderation_actions": 4,
+   "receipt_checks": 1
+  },
+  "spt": {
+   "competitions": 5,
+   "seasons": 14,
+   "stadiums": 37,
+   "stadium_sectors": 16,
+   "clubs": 38,
+   "coaches": 54,
+   "coach_spells": 68,
+   "referees": 60,
+   "players": 81,
+   "contracts": 10,
+   "transfers": 7,
+   "registrations": 10,
+   "injuries": 8,
+   "suspensions": 4,
+   "suspension_matches": 3,
+   "rounds": 180,
+   "matches": 52,
+   "schedule_changes": 8,
+   "squads": 15,
+   "standings": 11,
+   "sanctions": 28,
+   "team_trips": 8,
+   "match_events": 30,
+   "shots": 10,
+   "feed_messages": 12,
+   "awards": 82,
+   "scorer_standings": 3,
+   "best_elevens": 6,
+   "fans": 4,
+   "ticket_orders": 6,
+   "season_tickets": 1,
+   "match_prices": 10,
+   "tickets": 5,
+   "entries": 5,
+   "broadcasts": 3,
+   "broadcast_views": 6,
+   "feed_payloads": 12
+  },
+  "bnk": {
+   "banks": 14,
+   "mcc": 70,
+   "merchants": 76,
+   "organizations": 20,
+   "fx_rates": 13,
+   "key_rates": 12,
+   "clients": 17,
+   "accounts": 27,
+   "cards": 20,
+   "card_operations": 75,
+   "transfers": 51,
+   "account_entries": 40,
+   "credit_cards": 2,
+   "card_statements": 3,
+   "loans": 1,
+   "loan_payments": 2,
+   "deposits": 2,
+   "cashback": 12,
+   "devices": 18,
+   "logins": 20,
+   "fraud_checks": 1,
+   "client_segments": 18,
+   "fraud_payloads": 1
+  },
+  "net": {
+   "tenants": 4,
+   "teams": 14,
+   "engineers": 155,
+   "sites": 36,
+   "isps": 32,
+   "subnets": 21,
+   "hosts": 25,
+   "services": 55,
+   "service_deps": 133,
+   "routes": 238,
+   "slos": 40,
+   "alert_rules": 215,
+   "certificates": 118,
+   "oncall_shifts": 13,
+   "deploys": 14,
+   "changes": 8,
+   "pods": 10,
+   "host_metrics": 3,
+   "host_metrics_1m": 3,
+   "service_metrics": 12,
+   "service_metrics_1m": 10,
+   "pop_metrics": 11,
+   "probes": 14,
+   "probe_hourly": 10,
+   "probe_attempts": 4,
+   "http_requests": 26,
+   "playback_sessions": 17,
+   "cdn_trace": 4,
+   "log_lines": 3,
+   "alerts": 17,
+   "notifications": 7,
+   "incidents": 8,
+   "incident_services": 7,
+   "incident_events": 8,
+   "action_items": 3,
+   "alert_webhooks": 8
+  },
+  "crp": {
+   "chains": 2,
+   "assets": 9,
+   "markets": 12,
+   "fee_schedule": 14,
+   "limits": 19,
+   "withdraw_fees": 11,
+   "index_prices": 16,
+   "users": 8,
+   "kyc_checks": 7,
+   "bank_details": 7,
+   "fee_tier_history": 5,
+   "aml_alerts": 3,
+   "orders": 8,
+   "trades": 1,
+   "book_snapshots": 25,
+   "candles": 13,
+   "p2p_ads": 2,
+   "p2p_orders": 1,
+   "fiat_transfers": 6,
+   "blocks": 13,
+   "block_seen": 10,
+   "addresses": 13,
+   "deposits": 5,
+   "withdrawals": 4,
+   "custody_moves": 8,
+   "ledger_entries": 8,
+   "reserves_daily": 11,
+   "chain_payloads": 5
+  },
+  "sup": {
+   "brands": 8,
+   "sites": 4,
+   "queues": 62,
+   "categories": 277,
+   "sla_policies": 186,
+   "calendars": 10,
+   "macros": 19,
+   "kb_articles": 38,
+   "agents": 90,
+   "agent_skills": 11,
+   "shifts": 13,
+   "agent_states": 11,
+   "queue_intervals": 12,
+   "mdm_records": 81,
+   "contacts": 12,
+   "consents": 12,
+   "match_candidates": 4,
+   "golden_customers": 81,
+   "golden_members": 83,
+   "steward_tasks": 1,
+   "persons": 62,
+   "person_records": 81,
+   "person_mailboxes": 62,
+   "ticket_truth": 30,
+   "tickets": 33,
+   "ticket_refs": 12,
+   "ticket_events": 30,
+   "messages": 30,
+   "ticket_tags": 30,
+   "sla_events": 30,
+   "satisfaction": 6,
+   "nps_responses": 12,
+   "calls": 6,
+   "chats": 7,
+   "bot_turns": 12,
+   "kb_searches": 36,
+   "kb_views": 30,
+   "qa_reviews": 1,
+   "inbound_events": 11,
+   "outbox": 30
+  },
+  "hld": {
+   "entities": 12,
+   "ownership": 12,
+   "bank_accounts": 16,
+   "org_units": 72,
+   "counterparties": 80,
+   "contracts": 81,
+   "gl_accounts": 115,
+   "report_lines": 97,
+   "account_mapping": 190,
+   "budget_items": 72,
+   "fx_rates": 12,
+   "tax_rates": 32,
+   "documents": 96,
+   "gl_lines": 40,
+   "document_events": 20,
+   "supplier_invoices": 9,
+   "supplier_invoice_lines": 12,
+   "customer_invoices": 6,
+   "customer_invoice_lines": 6,
+   "bank_statement_lines": 10,
+   "payment_allocations": 3,
+   "purchase_requests": 6,
+   "approvals": 3,
+   "positions": 167,
+   "employees": 78,
+   "employment_history": 12,
+   "timesheets": 9,
+   "courier_deliveries": 5,
+   "absences": 4,
+   "payroll_lines": 12,
+   "fixed_assets": 8,
+   "leases": 43,
+   "lease_schedule": 11,
+   "budget_versions": 9,
+   "budget_lines": 4,
+   "periods": 300,
+   "close_tasks": 23,
+   "reconciliation_acts": 7,
+   "consolidation_entries": 4,
+   "reported_figures": 6
+  }
+ }
+}

@@ -1,0 +1,33 @@
+id	asn	name	country_code	kind
+1	64496	Хвергельмир	RUS	provider
+2	64497	Волнорез Мобайл	RUS	mobile
+3	64498	Сурьма Мобайл	RUS	mobile
+4	64499	Слюда Мобайл	RUS	mobile
+5	64500	Огниво Связь	RUS	mobile
+6	64501	Северный Луч	RUS	broadband
+7	64502	Бересталинк	RUS	broadband
+8	64503	Ледоход Онлайн	RUS	broadband
+9	64504	Брусника Нет	RUS	broadband
+10	64505	Полынь Телеком	RUS	broadband
+11	64506	Кедровая Сеть	RUS	broadband
+12	64507	Пересвет Бизнес	RUS	business
+13	64508	Тальник Хост	RUS	hosting
+14	64509	Жернов Дата	RUS	hosting
+15	64510	Valtora Mobile	KAZ	mobile
+16	64511	Brenmark Net	DEU	broadband
+17	65536	Ostelin Telecom	BLR	mobile
+18	65537	Karuvo Link	USA	broadband
+19	65538	Meridal Online	UZB	mobile
+20	65539	Tessaro Mobile	ISR	broadband
+21	65540	Ulvenet	TUR	mobile
+22	65541	Quorvan Telecom	ARM	broadband
+23	65542	Seldara Net	ARE	mobile
+24	65543	Imbrel Mobile	GEO	broadband
+25	65544	Zentora Link	KGZ	mobile
+26	65545	Faleen Online	SRB	broadband
+27	65546	Grovik Telecom	CHN	mobile
+28	65547	Nessaro Mobile	FRA	broadband
+29	65548	Pellar Net	JPN	mobile
+30	65549	Yaskar Mobile	EGY	mobile
+31	65550	Dravon Hosting	ITA	mobile
+32	65551	Corvane Telecom	BLR	hosting

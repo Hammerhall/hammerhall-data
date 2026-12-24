@@ -1,0 +1,3 @@
+id	merchant_id	side	asset	fiat	price_kind	price	premium_pct	min_amount	max_amount	bank_detail_id	active_from	active_to
+595	326	buy	USDT	RUB	floating		-0.81	100.00	1000000.00	1374	1760804307	1766422708
+596	326	sell	USDT	RUB	floating		1.88	100.00	377000.00	1374	1760804325	1770916652

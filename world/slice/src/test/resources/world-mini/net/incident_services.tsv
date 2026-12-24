@@ -1,0 +1,8 @@
+incident_id	service_id	impact
+1	21	slow
+1	22	slow
+388	2	degraded
+775	33	degraded
+775	34	degraded
+1162	4	degraded
+1162	6	degraded

@@ -1,0 +1,15 @@
+id	competition_id	season	starts_on	ends_on	teams	rounds	points_win	points_draw	tiebreak	max_subs	sub_windows	extra_time	penalties	foreign_squad	foreign_field	promoted	relegated	playoff_places
+1	1	2025/26	2025-07-18	2026-05-24	16	30	3	1	h2h_points,h2h_wins,h2h_goal_diff,h2h_goals,wins,goal_diff,goals	5	3	f	f	13	8		2	2
+2	2	2025/26	2025-07-11	2026-05-24	18	34	3	1	h2h_points,h2h_wins,h2h_goal_diff,h2h_goals,wins,goal_diff,goals	5	3	f	f	13	8	2	2	2
+3	3	2025/26	2025-08-05	2026-05-30	34	6				5	3	t	t	13	8			
+4	4	2025/26	2025-07-12	2025-07-12	2	1				5	3	f	t	13	8			
+5	5	2025/26	2026-06-03	2026-06-07	4	2				5	3	t	t	13	8			
+6	1	2026/27	2026-07-24	2027-05-23	16	30	3	1	h2h_points,h2h_wins,h2h_goal_diff,h2h_goals,wins,goal_diff,goals	5	3	f	f	12	7		2	2
+7	2	2026/27	2026-07-17	2027-05-23	18	34	3	1	h2h_points,h2h_wins,h2h_goal_diff,h2h_goals,wins,goal_diff,goals	5	3	f	f	12	7	2	2	2
+8	3	2026/27	2026-08-11	2027-05-29	34	6				5	3	t	t	12	7			
+9	4	2026/27	2026-07-18	2026-07-18	2	1				5	3	f	t	12	7			
+10	5	2026/27	2027-06-02	2027-06-06	4	2				5	3	t	t	12	7			
+11	1	2027/28	2027-07-16	2028-05-21	16	30	3	1	h2h_points,h2h_wins,h2h_goal_diff,h2h_goals,wins,goal_diff,goals	5	3	f	f	12	7		2	2
+12	2	2027/28	2027-07-09	2028-05-21	18	34	3	1	h2h_points,h2h_wins,h2h_goal_diff,h2h_goals,wins,goal_diff,goals	5	3	f	f	12	7	2	2	2
+13	3	2027/28	2027-08-03	2028-05-27	34	6				5	3	t	t	12	7			
+14	4	2027/28	2027-07-10	2027-07-10	2	1				5	3	f	t	12	7			

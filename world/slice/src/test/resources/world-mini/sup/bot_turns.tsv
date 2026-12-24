@@ -1,0 +1,13 @@
+chat_id	seq	at	intent	confidence	outcome
+41	1	1759291355	greeting	0.742	clarify
+41	2	1759291383	accounts.loan	0.963	article
+235	1	1759309118	greeting	0.568	clarify
+235	2	1759309143	game.how	0.622	article
+608	1	1759353819	greeting	0.703	clarify
+608	2	1759353825	purchases.refund	0.672	article
+418338	1	1785742919	greeting	0.982	clarify
+418338	2	1785742925	delivery.address	0.576	handoff
+590512	1	1793634416	greeting	0.68	clarify
+590512	2	1793634426	rubles.limits	0.79	answer
+794127	1	1800545433	greeting	0.687	clarify
+794127	2	1800545463	withdrawals.rejected	0.475	handoff

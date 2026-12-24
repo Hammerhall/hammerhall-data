@@ -1,0 +1,11 @@
+id	code	name_ru	name_en	city_id	opened_on
+1	msk	Москва	Moscow	524901	2024-11-12
+2	nsk	Новосибирск	Novosibirsk	1496747	2024-11-12
+3	khv	Хабаровск	Khabarovsk	2022890	2025-03-05
+4	fra	Франкфурт-на-Майне	Frankfurt am Main	2925533	2024-11-12
+5	sth	Стокгольм	Stockholm	2673730	2024-11-12
+6	ist	Стамбул	Istanbul	745044	2024-11-12
+7	dxb	Дубай	Dubai	292223	2026-02-04
+8	sin	Сингапур	Singapore	1880252	2024-11-12
+9	sao	Сан-Паулу	Sao Paulo	3448439	2026-06-24
+10	nyc	Нью-Йорк	New York	5128581	2024-11-12

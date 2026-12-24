@@ -1,0 +1,22 @@
+country_code	date	kind	shortened	hours	basis	official
+RUS	2025-01-01	holiday	f	0	ТК РФ, ст. 112, ч. 1	t
+RUS	2025-04-20	weekend	f	0		t
+RUS	2025-08-07	working	f	8		t
+RUS	2025-11-24	working	f	8		t
+RUS	2026-03-13	working	f	8		t
+RUS	2026-06-30	working	f	8		t
+RUS	2026-10-17	weekend	f	0		t
+RUS	2027-02-03	working	f	8		t
+RUS	2027-05-23	weekend	f	0		t
+RUS	2027-09-09	working	f	8		t
+RUS	2027-12-27	working	f	8		t
+RUS	2028-04-14	working	f	8		f
+RUS	2028-08-01	working	f	8		f
+RUS	2028-11-18	weekend	f	0		f
+RUS	2029-03-07	working	t	7	ТК РФ, ст. 95	f
+RUS	2029-06-24	weekend	f	0		f
+RUS	2029-10-11	working	f	8		f
+RUS	2030-01-28	working	f	8		f
+RUS	2030-05-17	working	f	8		f
+RUS	2030-09-03	working	f	8		f
+RUS	2030-12-21	weekend	f	0		f

@@ -1,0 +1,278 @@
+id	brand_code	parent_id	code	name_ru	name_en	default_priority	queue_id
+1	kremen		delivery	Доставка	Delivery	normal	
+2	kremen	1	delivery.late	Опоздание доставки	Late delivery	normal	3
+3	kremen	1	delivery.where	Где заказ	Where is my order	normal	3
+4	kremen	1	delivery.lost	Посылка потеряна	Lost parcel	high	46
+5	kremen	1	delivery.returned	Посылка вернулась отправителю	Parcel returned to sender	normal	3
+6	kremen	1	delivery.address	Смена адреса доставки	Change delivery address	normal	3
+7	kremen	1	delivery.damaged	Товар повреждён при доставке	Damaged in transit	normal	46
+8	kremen	1	delivery.pickup	Пункт выдачи	Pickup point	low	3
+9	kremen	1	delivery.courier	Курьер не приехал	Courier did not come	normal	3
+10	kremen		payment	Оплата	Payment	normal	
+11	kremen	10	payment.failed	Оплата не прошла	Payment failed	normal	3
+12	kremen	10	payment.double	Двойное списание	Double charge	high	3
+13	kremen	10	payment.refund_wait	Возврат денег не пришёл	Refund not received	normal	46
+14	kremen	10	payment.installments	Рассрочка	Instalments	low	3
+15	kremen	10	payment.receipt	Чек	Receipt	low	3
+16	kremen	10	payment.promo	Промокод не сработал	Promo code	low	3
+17	kremen		orders	Заказ	Order	normal	
+18	kremen	17	orders.cancel	Отменить заказ	Cancel order	normal	3
+19	kremen	17	orders.cancelled	Заказ отменён магазином	Order cancelled by the store	normal	3
+20	kremen	17	orders.change	Изменить заказ	Change order	low	3
+21	kremen	17	orders.status	Статус заказа	Order status	low	3
+22	kremen	17	orders.seller	Вопрос продавцу маркетплейса	Marketplace seller	low	3
+23	kremen		returns	Возвраты	Returns	normal	
+24	kremen	23	returns.how	Как вернуть товар	How to return	low	3
+25	kremen	23	returns.not_refunded	Деньги за возврат не пришли	Return not refunded	normal	46
+26	kremen	23	returns.rejected	Возврат отклонён	Return rejected	normal	46
+27	kremen	23	returns.claim	Претензия	Formal claim	high	61
+28	kremen		warranty	Гарантия	Warranty	normal	
+29	kremen	28	warranty.repair	Ремонт	Repair	normal	3
+30	kremen	28	warranty.defect	Брак	Defect	normal	46
+31	kremen	28	warranty.service	Сервисный центр	Service centre	low	3
+32	kremen		codes	Коды подписки	Subscription codes	normal	
+33	kremen	32	codes.not_accepted	Код не принят	Code not accepted	normal	3
+34	kremen	32	codes.lost_code	Код потерян	Lost code	low	3
+35	kremen	32	codes.how	Как активировать код	How to activate	low	3
+36	kremen		product	Товары	Products	normal	
+37	kremen	36	product.question	Вопрос о товаре	Product question	low	3
+38	kremen	36	product.stock	Наличие	Availability	low	3
+39	kremen	36	product.price	Цена изменилась	Price changed	low	3
+40	kremen		site	Сайт и приложение	Website and app	normal	
+41	kremen	40	site.down	Сайт или приложение не работает	Site or app down	high	3
+42	kremen	40	site.slow	Сайт тормозит	Site is slow	normal	3
+43	kremen		account	Учётная запись	Account	normal	
+44	kremen	43	account.login	Не могу войти	Cannot sign in	normal	3
+45	kremen	43	account.contacts	Смена контактов	Change of contacts	low	3
+46	kremen	43	account.pd	Запрос по персональным данным	Personal data request	normal	54
+47	kremen	43	account.delete	Удаление данных	Data deletion	normal	54
+48	kremen	43	account.merge	Объединить учётные записи	Merge accounts	low	3
+49	kremen	43	account.security	Подозрительная активность	Suspicious activity	high	3
+50	kremen		other	Прочее	Other	normal	
+51	kremen	50	other.feedback	Отзыв о сервисе	Feedback	low	3
+52	kremen	50	other.complaint	Жалоба на оператора	Complaint about an agent	normal	3
+53	kremen	50	other.spam	Спам	Spam	low	3
+54	kremen	50	other.autoreply	Автоответ	Auto-reply	low	3
+55	kremen	50	other.thanks	Благодарность	Thanks	low	3
+56	kremen	50	other.partnership	Сотрудничество	Partnership	low	3
+57	draupnir		cards	Карты	Cards	normal	
+58	draupnir	57	cards.declined_fraud	Операция отклонена антифродом	Declined by fraud control	urgent	48
+59	draupnir	57	cards.blocked	Карта заблокирована	Card blocked	high	9
+60	draupnir	57	cards.limit	Превышен лимит	Limit exceeded	normal	9
+61	draupnir	57	cards.expired	Срок карты истёк	Card expired	normal	9
+62	draupnir	57	cards.funds	Недостаточно средств	Insufficient funds	low	9
+63	draupnir	57	cards.lost	Утеря или кража карты	Lost or stolen card	urgent	9
+64	draupnir	57	cards.reissue	Перевыпуск карты	Card reissue	low	9
+65	draupnir		fraud	Антифрод	Fraud control	normal	
+66	draupnir	65	fraud.suspend	Перевод приостановлен	Transfer suspended	urgent	48
+67	draupnir	65	fraud.refuse	Перевод отклонён антифродом	Transfer refused	high	48
+68	draupnir	65	fraud.unauthorized	Операция без согласия	Unauthorised operation	urgent	48
+69	draupnir	65	fraud.social	Звонили мошенники	Scam call	high	9
+70	draupnir		disputes	Споры	Disputes	normal	
+71	draupnir	70	disputes.flight	Рейс отменён или задержан — спор по оплате	Cancelled or delayed flight dispute	normal	47
+72	draupnir	70	disputes.not_delivered	Товар не доставлен — спор	Goods not delivered	normal	47
+73	draupnir	70	disputes.double	Двойное списание — спор	Double charge dispute	normal	47
+74	draupnir	70	disputes.late_refund	Поздний возврат — спор	Late refund dispute	normal	47
+75	draupnir		access	Вход	Sign-in	normal	
+76	draupnir	75	access.blocked	Вход заблокирован	Sign-in blocked	high	9
+77	draupnir	75	access.password	Пароль	Password	normal	9
+78	draupnir	75	access.device	Новое устройство	New device	normal	9
+79	draupnir		accounts	Счета и вклады	Accounts	normal	
+80	draupnir	79	accounts.statement	Выписка	Statement	low	9
+81	draupnir	79	accounts.deposit	Вклад	Deposit	low	9
+82	draupnir	79	accounts.loan	Кредит	Loan	normal	9
+83	draupnir	79	accounts.cashback	Кешбэк	Cashback	low	9
+84	draupnir	79	accounts.currency	Валюта	Currency	low	9
+85	draupnir		transfers	Переводы	Transfers	normal	
+86	draupnir	85	transfers.sbp	Перевод СБП	Fast payments	normal	9
+87	draupnir	85	transfers.abroad	Перевод за рубеж	Transfer abroad	normal	9
+88	draupnir	85	transfers.wrong	Ошибочный перевод	Wrong transfer	high	9
+89	draupnir		site	Приложение банка	Bank app	normal	
+90	draupnir	89	site.down	Приложение не работает	App down	high	9
+91	draupnir		account	Учётная запись	Account	normal	
+92	draupnir	91	account.login	Не могу войти	Cannot sign in	normal	9
+93	draupnir	91	account.contacts	Смена контактов	Change of contacts	low	9
+94	draupnir	91	account.pd	Запрос по персональным данным	Personal data request	normal	55
+95	draupnir	91	account.delete	Удаление данных	Data deletion	normal	55
+96	draupnir	91	account.merge	Объединить учётные записи	Merge accounts	low	9
+97	draupnir	91	account.security	Подозрительная активность	Suspicious activity	high	9
+98	draupnir		other	Прочее	Other	normal	
+99	draupnir	98	other.feedback	Отзыв о сервисе	Feedback	low	9
+100	draupnir	98	other.complaint	Жалоба на оператора	Complaint about an agent	normal	9
+101	draupnir	98	other.spam	Спам	Spam	low	9
+102	draupnir	98	other.autoreply	Автоответ	Auto-reply	low	9
+103	draupnir	98	other.thanks	Благодарность	Thanks	low	9
+104	draupnir	98	other.partnership	Сотрудничество	Partnership	low	9
+105	grotti		kyc	Проверка личности	Verification	normal	
+106	grotti	105	kyc.rejected	Проверка не пройдена	Verification failed	normal	50
+107	grotti	105	kyc.pending	Проверка затянулась	Verification pending	normal	50
+108	grotti	105	kyc.levels	Уровни проверки	Levels	low	15
+109	grotti		p2p	P2P	P2P	normal	
+110	grotti	109	p2p.dispute	Спор по сделке P2P	P2P dispute	high	49
+111	grotti	109	p2p.not_paid	Рубли не пришли	Fiat not received	high	49
+112	grotti	109	p2p.not_released	Монеты не отпущены	Coins not released	high	49
+113	grotti	109	p2p.merchant	Жалоба на мерчанта	Merchant complaint	normal	49
+114	grotti	109	p2p.fx	Доллары и евро в P2P	USD and EUR in P2P	low	15
+115	grotti		withdrawals	Выводы	Withdrawals	normal	
+116	grotti	115	withdrawals.rejected	Вывод отклонён	Withdrawal rejected	normal	15
+117	grotti	115	withdrawals.pending	Вывод ждёт	Withdrawal pending	normal	15
+118	grotti	115	withdrawals.fee	Комиссия вывода	Withdrawal fee	low	15
+119	grotti	115	withdrawals.address	Не тот адрес	Wrong address	high	15
+120	grotti		deposits	Депозиты	Deposits	normal	
+121	grotti	120	deposits.waiting	Депозит не зачислен	Deposit not credited	normal	15
+122	grotti	120	deposits.wrong_network	Не та сеть	Wrong network	high	15
+123	grotti		rubles	Рубли	Rubles	normal	
+124	grotti	123	rubles.rejected	Рублёвый перевод отклонён	Ruble transfer rejected	normal	15
+125	grotti	123	rubles.limits	Лимиты	Limits	low	15
+126	grotti	123	rubles.test	Тест на квалификацию	Qualification test	low	15
+127	grotti		aml	Блокировки	Blocks	normal	
+128	grotti	127	aml.blocked	Счёт заблокирован	Account blocked	high	50
+129	grotti	127	aml.source	Источник средств	Source of funds	normal	50
+130	grotti		trading	Торги	Trading	normal	
+131	grotti	130	trading.order	Заявка не исполнилась	Order not filled	normal	15
+132	grotti	130	trading.fee	Комиссия торгов	Trading fee	low	15
+133	grotti		account	Учётная запись	Account	normal	
+134	grotti	133	account.login	Не могу войти	Cannot sign in	normal	15
+135	grotti	133	account.contacts	Смена контактов	Change of contacts	low	15
+136	grotti	133	account.pd	Запрос по персональным данным	Personal data request	normal	56
+137	grotti	133	account.delete	Удаление данных	Data deletion	normal	56
+138	grotti	133	account.merge	Объединить учётные записи	Merge accounts	low	15
+139	grotti	133	account.security	Подозрительная активность	Suspicious activity	high	15
+140	grotti		other	Прочее	Other	normal	
+141	grotti	140	other.feedback	Отзыв о сервисе	Feedback	low	15
+142	grotti	140	other.complaint	Жалоба на оператора	Complaint about an agent	normal	15
+143	grotti	140	other.spam	Спам	Spam	low	15
+144	grotti	140	other.autoreply	Автоответ	Auto-reply	low	15
+145	grotti	140	other.thanks	Благодарность	Thanks	low	15
+146	grotti	140	other.partnership	Сотрудничество	Partnership	low	15
+147	vigrid		purchases	Покупки	Purchases	normal	
+148	vigrid	147	purchases.failed	Покупка не прошла	Purchase failed	normal	21
+149	vigrid	147	purchases.refund	Возврат покупки	Refund	normal	21
+150	vigrid	147	purchases.chargeback	Оспаривание платежа	Chargeback	high	21
+151	vigrid	147	purchases.missing	Руны не начислены	Runes not credited	normal	21
+152	vigrid		sanctions	Санкции	Sanctions	normal	
+153	vigrid	152	sanctions.appeal	Апелляция блокировки	Ban appeal	normal	51
+154	vigrid	152	sanctions.ban_question	Почему блокировка	Why banned	normal	21
+155	vigrid	152	sanctions.chat_mute	Блокировка чата	Chat mute	low	21
+156	vigrid		cheaters	Честная игра	Fair play	normal	
+157	vigrid	156	cheaters.report	Жалоба на читера	Cheater report	low	21
+158	vigrid	156	cheaters.toxic	Оскорбления	Abuse	low	21
+159	vigrid		tech	Техника	Technical	normal	
+160	vigrid	159	tech.outage	Сбой региона	Region outage	high	21
+161	vigrid	159	tech.lag	Задержки	Lag	normal	21
+162	vigrid	159	tech.crash	Вылеты	Crashes	normal	21
+163	vigrid		game	Игра	Game	normal	
+164	vigrid	163	game.how	Как играть	How to play	low	21
+165	vigrid	163	game.nick	Смена ника	Nickname change	low	21
+166	vigrid	163	game.link	Привязка «Свартальвхейма»	Cinema link	low	21
+167	vigrid		account	Учётная запись	Account	normal	
+168	vigrid	167	account.login	Не могу войти	Cannot sign in	normal	21
+169	vigrid	167	account.contacts	Смена контактов	Change of contacts	low	21
+170	vigrid	167	account.pd	Запрос по персональным данным	Personal data request	normal	57
+171	vigrid	167	account.delete	Удаление данных	Data deletion	normal	57
+172	vigrid	167	account.merge	Объединить учётные записи	Merge accounts	low	21
+173	vigrid	167	account.security	Подозрительная активность	Suspicious activity	high	21
+174	vigrid		other	Прочее	Other	normal	
+175	vigrid	174	other.feedback	Отзыв о сервисе	Feedback	low	21
+176	vigrid	174	other.complaint	Жалоба на оператора	Complaint about an agent	normal	21
+177	vigrid	174	other.spam	Спам	Spam	low	21
+178	vigrid	174	other.autoreply	Автоответ	Auto-reply	low	21
+179	vigrid	174	other.thanks	Благодарность	Thanks	low	21
+180	vigrid	174	other.partnership	Сотрудничество	Partnership	low	21
+181	odin		registration	Регистрация на торги	Sale registration	normal	
+182	odin	181	registration.rejected	Отказ в регистрации	Registration rejected	normal	30
+183	odin	181	registration.limit	Лимит ставок	Bid limit	low	30
+184	odin	181	registration.deposit	Депозит участника	Deposit	low	30
+185	odin		invoices	Счета	Invoices	normal	
+186	odin	185	invoices.overdue	Просрочен счёт	Overdue invoice	normal	52
+187	odin	185	invoices.question	Вопрос по счёту	Invoice question	low	30
+188	odin	185	invoices.premium	Премия покупателя	Buyer premium	low	30
+189	odin		payments	Платежи	Payments	normal	
+190	odin	189	payments.failed	Платёж не прошёл	Payment failed	normal	30
+191	odin	189	payments.refund	Возврат платежа	Refund	normal	30
+192	odin		settlements	Расчёты с комитентами	Consignor settlements	normal	
+193	odin	192	settlements.late	Выплата задерживается	Late payout	normal	52
+194	odin	192	settlements.report	Отчёт комитенту	Consignor report	low	52
+195	odin		consign	Оценка и приём вещей	Consignment	normal	
+196	odin	195	consign.valuation	Оценка вещи	Valuation	low	30
+197	odin	195	consign.consign	Сдать вещь на торги	Consign an item	low	30
+198	odin	195	consign.provenance	Происхождение вещи	Provenance	low	30
+199	odin		notifications	Уведомления	Notifications	normal	
+200	odin	199	notifications.not_delivered	Письмо не пришло	Message not delivered	low	30
+201	odin		account	Учётная запись	Account	normal	
+202	odin	201	account.login	Не могу войти	Cannot sign in	normal	30
+203	odin	201	account.contacts	Смена контактов	Change of contacts	low	30
+204	odin	201	account.pd	Запрос по персональным данным	Personal data request	normal	58
+205	odin	201	account.delete	Удаление данных	Data deletion	normal	58
+206	odin	201	account.merge	Объединить учётные записи	Merge accounts	low	30
+207	odin	201	account.security	Подозрительная активность	Suspicious activity	high	30
+208	odin		other	Прочее	Other	normal	
+209	odin	208	other.feedback	Отзыв о сервисе	Feedback	low	30
+210	odin	208	other.complaint	Жалоба на оператора	Complaint about an agent	normal	30
+211	odin	208	other.spam	Спам	Spam	low	30
+212	odin	208	other.autoreply	Автоответ	Auto-reply	low	30
+213	odin	208	other.thanks	Благодарность	Thanks	low	30
+214	odin	208	other.partnership	Сотрудничество	Partnership	low	30
+215	nine		tickets	Билеты	Tickets	normal	
+216	nine	215	tickets.declined	Оплата билета отклонена	Ticket payment declined	normal	36
+217	nine	215	tickets.refund	Возврат билета	Ticket refund	normal	36
+218	nine	215	tickets.how	Как купить билет	How to buy	low	36
+219	nine	215	tickets.season	Абонемент	Season ticket	low	36
+220	nine		schedule	Календарь	Fixtures	normal	
+221	nine	220	schedule.postponed	Матч перенесён	Match postponed	normal	36
+222	nine	220	schedule.weather	Погода и перенос	Weather	normal	36
+223	nine		entry	Вход на стадион	Stadium entry	normal	
+224	nine	223	entry.invalid	Билет не прошёл	Ticket invalid	high	36
+225	nine	223	entry.wrong_match	Не тот матч	Wrong match	high	36
+226	nine	223	entry.duplicate	Повторный проход	Duplicate entry	high	36
+227	nine		broadcast	Трансляции	Broadcasts	normal	
+228	nine	227	broadcast.not_playing	Эфир не идёт	Stream not playing	high	36
+229	nine	227	broadcast.quality	Качество эфира	Stream quality	normal	36
+230	nine		fancard	Карта болельщика	Fan card	normal	
+231	nine	230	fancard.card	Карта болельщика	Fan card	low	36
+232	nine		account	Учётная запись	Account	normal	
+233	nine	232	account.login	Не могу войти	Cannot sign in	normal	36
+234	nine	232	account.contacts	Смена контактов	Change of contacts	low	36
+235	nine	232	account.pd	Запрос по персональным данным	Personal data request	normal	59
+236	nine	232	account.delete	Удаление данных	Data deletion	normal	59
+237	nine	232	account.merge	Объединить учётные записи	Merge accounts	low	36
+238	nine	232	account.security	Подозрительная активность	Suspicious activity	high	36
+239	nine		other	Прочее	Other	normal	
+240	nine	239	other.feedback	Отзыв о сервисе	Feedback	low	36
+241	nine	239	other.complaint	Жалоба на оператора	Complaint about an agent	normal	36
+242	nine	239	other.spam	Спам	Spam	low	36
+243	nine	239	other.autoreply	Автоответ	Auto-reply	low	36
+244	nine	239	other.thanks	Благодарность	Thanks	low	36
+245	nine	239	other.partnership	Сотрудничество	Partnership	low	36
+246	svartalfheim		payments	Оплата	Payments	normal	
+247	svartalfheim	246	payments.failed	Оплата не прошла	Payment failed	normal	42
+248	svartalfheim	246	payments.refund	Возврат	Refund	normal	42
+249	svartalfheim	246	payments.double	Двойное списание	Double charge	high	42
+250	svartalfheim		subscription	Подписка	Subscription	normal	
+251	svartalfheim	250	subscription.cancelled	Подписка отменилась	Subscription cancelled	normal	42
+252	svartalfheim	250	subscription.cancel_how	Как отменить подписку	How to cancel	low	42
+253	svartalfheim	250	subscription.plan	Тариф	Plan	low	42
+254	svartalfheim		codes	Коды	Codes	normal	
+255	svartalfheim	254	codes.not_accepted	Код не принят	Code not accepted	normal	42
+256	svartalfheim	254	codes.expired	Код просрочен	Code expired	normal	42
+257	svartalfheim		playback	Воспроизведение	Playback	normal	
+258	svartalfheim	257	playback.not_playing	Не воспроизводится	Not playing	high	42
+259	svartalfheim	257	playback.quality	Качество видео	Video quality	normal	42
+260	svartalfheim	257	playback.devices	Устройства	Devices	low	42
+261	svartalfheim		account	Учётная запись	Account	normal	
+262	svartalfheim	261	account.login	Не могу войти	Cannot sign in	normal	42
+263	svartalfheim	261	account.contacts	Смена контактов	Change of contacts	low	42
+264	svartalfheim	261	account.pd	Запрос по персональным данным	Personal data request	normal	60
+265	svartalfheim	261	account.delete	Удаление данных	Data deletion	normal	60
+266	svartalfheim	261	account.merge	Объединить учётные записи	Merge accounts	low	42
+267	svartalfheim	261	account.security	Подозрительная активность	Suspicious activity	high	42
+268	svartalfheim		other	Прочее	Other	normal	
+269	svartalfheim	268	other.feedback	Отзыв о сервисе	Feedback	low	42
+270	svartalfheim	268	other.complaint	Жалоба на оператора	Complaint about an agent	normal	42
+271	svartalfheim	268	other.spam	Спам	Spam	low	42
+272	svartalfheim	268	other.autoreply	Автоответ	Auto-reply	low	42
+273	svartalfheim	268	other.thanks	Благодарность	Thanks	low	42
+274	svartalfheim	268	other.partnership	Сотрудничество	Partnership	low	42
+275	hvergelmir		incident	Инцидент партнёра	Partner incident	normal	
+276	hvergelmir	275	incident.problem	Проблема: массовый сбой	Problem: mass outage	urgent	53
+277	hvergelmir	275	incident.edge	Ошибки на краю сети	Edge errors	high	53

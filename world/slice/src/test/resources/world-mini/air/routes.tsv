@@ -1,0 +1,4 @@
+route_no	valid_from	valid_to	departure_airport	arrival_airport	airplane_code	days_of_week	scheduled_time	duration_min
+PG0001	1759276800	1761955200	CJC	SCL	E70	1,2,3,4,5,6,7	17:00:00	130
+PG0704	1759276800	1761955200	BOG	MDE	77W	1,2,3,4,5,6,7	19:25:00	45
+PG0704	1761955200	1764547200	BOG	MDE	77W	1,2,3,4,5,6,7	19:25:00	45

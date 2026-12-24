@@ -1,0 +1,7 @@
+id	fan_id	kind	match_id	ordered_at	channel	amount	service_fee	method	status	refunded_at	refund_amount
+3	263896	season		1748757676	site	24100.00	482.00	card	paid		
+85552	822308	match	208	1759347154	app	1200.00	72.00	card	paid		
+107241	822308	match	249	1759422349	site	1300.00	78.00	sbp	paid		
+3743371	998065	match	907	1795965174	site	900.00	54.00	card	paid		
+4166749	998065	match	1013	1805469001	app	2500.00	150.00	sbp	paid		
+5557680	1268115	match	1256	1817473589	app	1700.00	102.00	card	paid		

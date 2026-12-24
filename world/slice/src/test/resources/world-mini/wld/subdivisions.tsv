@@ -1,0 +1,349 @@
+country_code	name	code	name_ascii	geonameid	name_ru	iso_code	federal_district
+AFG	Kabul	AF.13	Kabul	1138957			
+AGO	Luanda	AO.20	Luanda	2240444			
+AIA	The Valley	AI.11205396	The Valley	11205396			
+ALA	Mariehamn	AX.211	Mariehamn	9611689			
+ALB	Tirana	AL.50	Tirana	3344951			
+AND	Andorra la Vella	AD.07	Andorra la Vella	3041566			
+ARE	Abu Dhabi	AE.01	Abu Dhabi	292969			
+ARE	Dubai	AE.03	Dubai	292224			
+ARG	Buenos Aires F.D.	AR.07	Buenos Aires F.D.	3433955			
+ARG	Misiones	AR.14	Misiones	3430657			
+ARM	Yerevan	AM.11	Yerevan	616051			
+ASM	Eastern District	AS.010	Eastern District	5881219			
+ATF	Kerguelen	TF.03	Kerguelen	1546558			
+ATG	Saint John Parish	AG.04	Saint John Parish	3576023			
+AUS	Australian Capital Territory	AU.01	Australian Capital Territory	2177478			
+AUS	Western Australia	AU.08	Western Australia	2058645			
+AUT	Vienna	AT.09	Vienna	2761367			
+AZE	Baki	AZ.09	Baki	587081			
+BDI	Gitega	BI.13	Gitega	426271			
+BEL	Brussels Capital	BE.BRU	Brussels Capital	2800867			
+BEN	Ouémé	BJ.16	Oueme	2392325			
+BFA	Centre	BF.03	Centre	6930704			
+BGD	Dhaka Division	BD.81	Dhaka Division	1337179			
+BGR	Sofia-Capital	BG.42	Sofia-Capital	731061			
+BHR	Manama	BH.16	Manama	7090954			
+BHS	New Providence	BS.23	New Providence	3571815			
+BIH	Federation of B&H	BA.01	Federation of B&H	3229999			
+BLR	Minsk City	BY.04	Minsk City	625143			
+BLZ	Cayo District	BZ.02	Cayo District	3582429			
+BMU	Hamilton city	BM.03	Hamilton city	3573198			
+BOL	Chuquisaca Department	BO.01	Chuquisaca Department	3920177			
+BRA	Federal District	BR.07	Federal District	3463504			
+BRA	Paraná	BR.18	Parana	3455077			
+BRA	Rio de Janeiro	BR.21	Rio de Janeiro	3451189			
+BRA	São Paulo	BR.27	Sao Paulo	3448433			
+BRB	Saint Michael	BB.08	Saint Michael	3373557			
+BRN	Brunei-Muara District	BN.02	Brunei-Muara District	1820818			
+BTN	Thimphu District	BT.20	Thimphu District	1337293			
+BWA	Gaborone	BW.14	Gaborone	11778169			
+CAF	Bangui	CF.18	Bangui	2596686			
+CAN	Ontario	CA.08	Ontario	6093943			
+CHE	Basel-City	CH.BS	Basel-City	2661602			
+CHE	Bern	CH.BE	Bern	2661551			
+CHE	Jura	CH.JU	Jura	2660207			
+CHL	Antofagasta	CL.03	Antofagasta	3899537			
+CHL	Biobio	CL.06	Biobio	3898380			
+CHL	Santiago Metropolitan	CL.12	Santiago Metropolitan	3873544			
+CHN	Beijing	CN.22	Beijing	2038349			
+CHN	Guizhou	CN.18	Guizhou	1809445			
+CHN	Hebei	CN.10	Hebei	1808773			
+CHN	Liaoning	CN.19	Liaoning	2036115			
+CIV	Lacs District	CI.81	Lacs District	11153056			
+CIV	Savanes District	CI.87	Savanes District	11153060			
+CMR	Centre	CM.11	Centre	2233376			
+COD	Kinshasa	CD.06	Kinshasa	2314300			
+COG	Brazzaville	CG.12	Brazzaville	2572183			
+COK	Rarotonga	CK.11695425	Rarotonga	11695425			
+COL	Antioquia	CO.02	Antioquia	3689815			
+COL	Bogota D.C.	CO.34	Bogota D.C.	3688685			
+COM	Grande Comore	KM.02	Grande Comore	921882			
+CPV	Praia	CV.14	Praia	3374332			
+CRI	San José	CR.08	San Jose	3621837			
+CUB	Guantánamo Province	CU.10	Guantanamo Province	3557685			
+CUB	Havana	CU.02	Havana	3564073			
+CYM	George Town	KY.10346796	George Town	10346796			
+CYP	Nicosia	CY.04	Nicosia	146267			
+CZE	Prague	CZ.52	Prague	3067695			
+DEU	Hesse	DE.05	Hesse	2905330			
+DEU	State of Berlin	DE.16	State of Berlin	2950157			
+DJI	Djibouti	DJ.07	Djibouti	223818			
+DMA	Saint George Parish	DM.04	Saint George Parish	3575628			
+DNK	Capital Region	DK.17	Capital Region	6418538			
+DOM	Nacional	DO.34	Nacional	3496024			
+DZA	Algiers	DZ.01	Algiers	2507475			
+ECU	Pichincha	EC.18	Pichincha	3653224			
+EGY	Cairo	EG.11	Cairo	360631			
+ERI	Maekel	ER.05	Maekel	448501			
+ESP	Madrid	ES.29	Madrid	3117732			
+EST	Harjumaa	EE.01	Harjumaa	592170			
+ETH	Addis Ababa	ET.44	Addis Ababa	444178			
+FIN	Uusimaa	FI.01	Uusimaa	830709			
+FJI	Central	FJ.01	Central	2205272			
+FRA	Bourgogne-Franche-Comté	FR.27	Bourgogne-Franche-Comte	11071619			
+FRA	Hauts-de-France	FR.32	Hauts-de-France	11071624			
+FRA	Normandy	FR.28	Normandy	11071621			
+FRA	Île-de-France	FR.11	Ile-de-France	3012874			
+FRO	Streymoy	FO.ST	Streymoy	2612225			
+FSM	Pohnpei State	FM.02	Pohnpei State	2081550			
+GAB	Estuaire	GA.01	Estuaire	2400682			
+GBR	England	GB.ENG	England	6269131			
+GBR	Scotland	GB.SCT	Scotland	2638360			
+GBR	Wales	GB.WLS	Wales	2634895			
+GEO	Tbilisi	GE.51	Tbilisi	611716			
+GGY	St Peter Port	GG.6417228	St Peter Port	6417228			
+GHA	Greater Accra	GH.01	Greater Accra	2300569			
+GIN	Conakry	GN.04	Conakry	2422464			
+GLP	Guadeloupe	GP.GP	Guadeloupe	6690363			
+GMB	Banjul	GM.01	Banjul	2413875			
+GNB	Bissau	GW.11	Bissau	2374776			
+GNQ	Djibloho	GQ.10	Djibloho	12168385			
+GRC	Attica	GR.ESYE31	Attica	6692632			
+GRD	Saint George Parish	GD.03	Saint George Parish	3579926			
+GRL	Sermersooq	GL.07	Sermersooq	7602007			
+GTM	Guatemala	GT.07	Guatemala	3595530			
+GUF	Guyane	GF.GF	Guyane	6690605			
+GUM	Hagatna	GU.AN	Hagatna	4044019			
+GUY	Demerara-Mahaica	GY.12	Demerara-Mahaica	3378950			
+HND	Francisco Morazán Department	HN.08	Francisco Morazan Department	3609672			
+HRV	Zagreb	HR.21	Zagreb	3337532			
+HTI	Ouest	HT.11	Ouest	3719432			
+HUN	Budapest	HU.05	Budapest	3054638			
+IDN	Jakarta	ID.04	Jakarta	1642907			
+IMN	Douglas	IM.9782170	Douglas	9782170			
+IND	Delhi	IN.07	Delhi	1273293			
+IND	Gujarat	IN.09	Gujarat	1270770			
+IND	Punjab	IN.23	Punjab	1259223			
+IND	Telangana	IN.40	Telangana	1254788			
+IND	West Bengal	IN.28	West Bengal	1252881			
+IRL	Leinster	IE.L	Leinster	7521314			
+IRN	Tehran	IR.26	Tehran	110791			
+IRQ	Baghdad	IQ.07	Baghdad	98180			
+ISL	Capital Region	IS.39	Capital Region	3426182			
+ISR	Jerusalem	IL.06	Jerusalem	293198			
+ISR	Tel Aviv	IL.05	Tel Aviv	293396			
+ITA	Campania	IT.04	Campania	3181042			
+ITA	Emilia-Romagna	IT.05	Emilia-Romagna	3177401			
+ITA	Lazio	IT.07	Lazio	3174976			
+ITA	Piedmont	IT.12	Piedmont	3170831			
+ITA	Sicily	IT.15	Sicily	2523119			
+ITA	The Marches	IT.10	The Marches	3174004			
+JAM	Kingston	JM.17	Kingston	3489853			
+JAM	Saint Catherine Parish	JM.10	Saint Catherine Parish	3488711			
+JEY	St Helier	JE.3237864	St Helier	3237864			
+JOR	Amman	JO.16	Amman	250439			
+JPN	Tokyo	JP.40	Tokyo	1850144			
+JPN	Toyama	JP.42	Toyama	1849872			
+KAZ	Almaty	KZ.02	Almaty	1526395			
+KAZ	Astana	KZ.05	Astana	1538317			
+KEN	Nairobi County	KE.05	Nairobi County	184742			
+KGZ	Bishkek	KG.01	Bishkek	1528334			
+KHM	Phnom Penh	KH.22	Phnom Penh	1830103			
+KIR	Gilbert Islands	KI.01	Gilbert Islands	2110215			
+KNA	Saint George Basseterre	KN.03	Saint George Basseterre	3575180			
+KOR	Seoul	KR.11	Seoul	1835847			
+KWT	Al Asimah	KW.02	Al Asimah	285788			
+LAO	Vientiane Prefecture	LA.24	Vientiane Prefecture	1904618			
+LBN	Beirut	LB.04	Beirut	276780			
+LBR	Montserrado County	LR.14	Montserrado County	2274890			
+LBY	Tripoli	LY.77	Tripoli	2210245			
+LCA	Castries	LC.03	Castries	3576810			
+LIE	Vaduz	LI.11	Vaduz	3042031			
+LKA	Western Province	LK.36	Western Province	1223421			
+LSO	Maseru District	LS.14	Maseru District	932506			
+LTU	Vilnius	LT.65	Vilnius	864485			
+LUX	Luxembourg	LU.LU	Luxembourg	2960315			
+LVA	Riga	LV.25	Riga	456173			
+MAR	Rabat-Salé-Kénitra	MA.04	Rabat-Sale-Kenitra	11281877			
+MCO	Municipality of Monaco	MC.00	Municipality of Monaco	3319178			
+MDA	Chișinău Municipality	MD.57	Chisinau Municipality	618069			
+MDG	Analamanga	MG.11	Analamanga	7670856			
+MDV	Kaafu Atoll	MV.38	Kaafu Atoll	1282208			
+MEX	Jalisco	MX.14	Jalisco	4004156			
+MEX	Mexico City	MX.09	Mexico City	3527646			
+MHL	Majuro Atoll	MH.190	Majuro Atoll	7303505			
+MKD	Grad Skopje	MK.F6	Grad Skopje	11398357			
+MLI	Bamako	ML.01	Bamako	2460594			
+MLT	Valletta	MT.60	Valletta	8334638			
+MMR	Nay Pyi Taw	MM.18	Nay Pyi Taw	8239588			
+MNE	Podgorica	ME.16	Podgorica	3189077			
+MNG	Ulaanbaatar	MN.20	Ulaanbaatar	2028461			
+MNP	Saipan	MP.110	Saipan	4041552			
+MOZ	Maputo City	MZ.11	Maputo City	1105845			
+MSR	Saint Anthony	MS.01	Saint Anthony	3578045			
+MTQ	Martinique	MQ.MQ	Martinique	6690603			
+MUS	Port Louis	MU.18	Port Louis	934153			
+MWI	Central Region	MW.C	Central Region	931597			
+MYS	Kuala Lumpur	MY.14	Kuala Lumpur	1733046			
+MYS	Penang	MY.09	Penang	1733047			
+MYT	Mamoudzou	YT.97611	Mamoudzou	7521431			
+NAM	Khomas Region	NA.21	Khomas Region	3352137			
+NCL	South Province	NC.02	South Province	2140464			
+NER	Niamey	NE.08	Niamey	2595294			
+NGA	FCT	NG.11	FCT	2352776			
+NIC	Managua Department	NI.10	Managua Department	3617762			
+NLD	North Holland	NL.07	North Holland	2749879			
+NOR	Oslo	NO.12	Oslo	3143242			
+NPL	Bagmati Province	NP.3	Bagmati Province	12095449			
+NRU	Yaren District	NR.14	Yaren District	2110418			
+NZL	Wellington Region	NZ.G2	Wellington Region	2179538			
+OMN	Muscat	OM.06	Muscat	411740			
+PAK	Islamabad	PK.08	Islamabad	1162015			
+PAK	Khyber Pakhtunkhwa	PK.03	Khyber Pakhtunkhwa	1168873			
+PAN	Panamá	PA.08	Panama	3703433			
+PER	Lima Province	PE.LMA	Lima Province	3936451			
+PHL	National Capital Region	PH.NCR	National Capital Region	7521311			
+PLW	Melekeok	PW.07	Melekeok	4037930			
+PNG	National Capital	PG.20	National Capital	2089856			
+POL	Mazovia	PL.78	Mazovia	858787			
+POL	Pomerania	PL.82	Pomerania	3337496			
+POL	West Pomerania	PL.87	West Pomerania	3337499			
+PRI	San Juan	PR.127	San Juan	4568138			
+PRK	Pyongyang	KP.12	Pyongyang	1871856			
+PRT	Lisbon	PT.14	Lisbon	2267056			
+PRY	Asuncion	PY.22	Asuncion	3474570			
+PYF	Îles du Vent	PF.01	Iles du Vent	4034365			
+QAT	Baladiyat ad Dawhah	QA.01	Baladiyat ad Dawhah	389470			
+REU	Reunion	RE.RE	Reunion	6690283			
+ROU	Bucharest	RO.10	Bucharest	683504			
+RUS	Altai	RU.03	Altai	1506272	Республика Алтай	RU-AL	siberia
+RUS	Altai Krai	RU.04	Altai Krai	1511732	Алтайский край	RU-ALT	siberia
+RUS	Amur Oblast	RU.05	Amur Oblast	2027748	Амурская область	RU-AMU	far_east
+RUS	Arkhangelskaya	RU.06	Arkhangelskaya	581043	Архангельская область	RU-ARK	northwest
+RUS	Astrakhan Oblast	RU.07	Astrakhan Oblast	580491	Астраханская область	RU-AST	south
+RUS	Bashkortostan Republic	RU.08	Bashkortostan Republic	578853	Республика Башкортостан	RU-BA	volga
+RUS	Belgorod Oblast	RU.09	Belgorod Oblast	578071	Белгородская область	RU-BEL	central
+RUS	Bryansk Oblast	RU.10	Bryansk Oblast	571473	Брянская область	RU-BRY	central
+RUS	Buryatiya Republic	RU.11	Buryatiya Republic	2050915	Республика Бурятия	RU-BU	far_east
+RUS	Chechnya	RU.12	Chechnya	569665	Чеченская Республика	RU-CE	north_caucasus
+RUS	Chelyabinsk	RU.13	Chelyabinsk	1508290	Челябинская область	RU-CHE	ural
+RUS	Chukotka	RU.15	Chukotka	2126099	Чукотский автономный округ	RU-CHU	far_east
+RUS	Chuvash Republic	RU.16	Chuvash Republic	567395	Чувашская Республика	RU-CU	volga
+RUS	Dagestan	RU.17	Dagestan	567293	Республика Дагестан	RU-DA	north_caucasus
+RUS	Ingushetiya Republic	RU.19	Ingushetiya Republic	556349	Республика Ингушетия	RU-IN	north_caucasus
+RUS	Irkutsk Oblast	RU.20	Irkutsk Oblast	2023468	Иркутская область	RU-IRK	siberia
+RUS	Ivanovo Oblast	RU.21	Ivanovo Oblast	555235	Ивановская область	RU-IVA	central
+RUS	Kabardino-Balkariya Republic	RU.22	Kabardino-Balkariya Republic	554667	Кабардино-Балкарская Республика	RU-KB	north_caucasus
+RUS	Kaliningrad Oblast	RU.23	Kaliningrad Oblast	554230	Калининградская область	RU-KGD	northwest
+RUS	Kalmykiya Republic	RU.24	Kalmykiya Republic	553972	Республика Калмыкия	RU-KL	south
+RUS	Kaluga Oblast	RU.25	Kaluga Oblast	553899	Калужская область	RU-KLU	central
+RUS	Kamchatka	RU.92	Kamchatka	2125072	Камчатский край	RU-KAM	far_east
+RUS	Karelia	RU.28	Karelia	552548	Республика Карелия	RU-KR	northwest
+RUS	Khabarovsk	RU.30	Khabarovsk	2022888	Хабаровский край	RU-KHA	far_east
+RUS	Khakasiya Republic	RU.31	Khakasiya Republic	1503834	Республика Хакасия	RU-KK	siberia
+RUS	Khanty-Mansia	RU.32	Khanty-Mansia	1503773	Ханты-Мансийский автономный округ — Югра	RU-KHM	ural
+RUS	Kirov Oblast	RU.33	Kirov Oblast	548389	Кировская область	RU-KIR	volga
+RUS	Komi	RU.34	Komi	545854	Республика Коми	RU-KO	northwest
+RUS	Kostroma Oblast	RU.37	Kostroma Oblast	543871	Костромская область	RU-KOS	central
+RUS	Krasnodar Krai	RU.38	Krasnodar Krai	542415	Краснодарский край	RU-KDA	south
+RUS	Krasnoyarsk Krai	RU.91	Krasnoyarsk Krai	1502020	Красноярский край	RU-KYA	siberia
+RUS	Kurgan Oblast	RU.40	Kurgan Oblast	1501312	Курганская область	RU-KGN	ural
+RUS	Kursk Oblast	RU.41	Kursk Oblast	538555	Курская область	RU-KRS	central
+RUS	Kuzbass	RU.29	Kuzbass	1503900	Кемеровская область — Кузбасс	RU-KEM	siberia
+RUS	Leningradskaya Oblast'	RU.42	Leningradskaya Oblast'	536199	Ленинградская область	RU-LEN	northwest
+RUS	Lipetsk Oblast	RU.43	Lipetsk Oblast	535120	Липецкая область	RU-LIP	central
+RUS	Magadan Oblast	RU.44	Magadan Oblast	2123627	Магаданская область	RU-MAG	far_east
+RUS	Mariy-El Republic	RU.45	Mariy-El Republic	529352	Республика Марий Эл	RU-ME	volga
+RUS	Mordoviya Republic	RU.46	Mordoviya Republic	525369	Республика Мордовия	RU-MO	volga
+RUS	Moscow	RU.48	Moscow	524894	Москва	RU-MOW	central
+RUS	Moscow Oblast	RU.47	Moscow Oblast	524925	Московская область	RU-MOS	central
+RUS	Murmansk	RU.49	Murmansk	524304	Мурманская область	RU-MUR	northwest
+RUS	Nenets	RU.50	Nenets	522652	Ненецкий автономный округ	RU-NEN	northwest
+RUS	Nizhny Novgorod Oblast	RU.51	Nizhny Novgorod Oblast	559838	Нижегородская область	RU-NIZ	volga
+RUS	North Ossetia–Alania	RU.68	North Ossetia-Alania	519969	Республика Северная Осетия — Алания	RU-SE	north_caucasus
+RUS	Novosibirsk Oblast	RU.53	Novosibirsk Oblast	1496745	Новосибирская область	RU-NVS	siberia
+RUS	Omsk Oblast	RU.54	Omsk Oblast	1496152	Омская область	RU-OMS	siberia
+RUS	Orenburg Oblast	RU.55	Orenburg Oblast	515001	Оренбургская область	RU-ORE	volga
+RUS	Penza Oblast	RU.57	Penza Oblast	511555	Пензенская область	RU-PNZ	volga
+RUS	Perm Krai	RU.90	Perm Krai	511180	Пермский край	RU-PER	volga
+RUS	Primorye	RU.59	Primorye	2017623	Приморский край	RU-PRI	far_east
+RUS	Pskov Oblast	RU.60	Pskov Oblast	504338	Псковская область	RU-PSK	northwest
+RUS	Republic of Tyva	RU.79	Republic of Tyva	1488873	Республика Тыва	RU-TY	siberia
+RUS	Rostov	RU.61	Rostov	501165	Ростовская область	RU-ROS	south
+RUS	Sakha	RU.63	Sakha	2013162	Республика Саха (Якутия)	RU-SA	far_east
+RUS	Sakhalin Oblast	RU.64	Sakhalin Oblast	2121529	Сахалинская область	RU-SAK	far_east
+RUS	Samara Oblast	RU.65	Samara Oblast	499068	Самарская область	RU-SAM	volga
+RUS	Saratov Oblast	RU.67	Saratov Oblast	498671	Саратовская область	RU-SAR	volga
+RUS	Smolensk Oblast	RU.69	Smolensk Oblast	491684	Смоленская область	RU-SMO	central
+RUS	St. Petersburg	RU.66	St. Petersburg	536203	Санкт-Петербург	RU-SPE	northwest
+RUS	Stavropol Kray	RU.70	Stavropol Kray	487839	Ставропольский край	RU-STA	north_caucasus
+RUS	Sverdlovsk Oblast	RU.71	Sverdlovsk Oblast	1490542	Свердловская область	RU-SVE	ural
+RUS	Tambov Oblast	RU.72	Tambov Oblast	484638	Тамбовская область	RU-TAM	central
+RUS	Tatarstan Republic	RU.73	Tatarstan Republic	484048	Республика Татарстан	RU-TA	volga
+RUS	Tomsk Oblast	RU.75	Tomsk Oblast	1489421	Томская область	RU-TOM	siberia
+RUS	Tver Oblast	RU.77	Tver Oblast	480041	Тверская область	RU-TVE	central
+RUS	Tyumen Oblast	RU.78	Tyumen Oblast	1488747	Тюменская область	RU-TYU	ural
+RUS	Udmurtiya Republic	RU.80	Udmurtiya Republic	479613	Удмуртская Республика	RU-UD	volga
+RUS	Ulyanovsk	RU.81	Ulyanovsk	479119	Ульяновская область	RU-ULY	volga
+RUS	Volgograd Oblast	RU.84	Volgograd Oblast	472755	Волгоградская область	RU-VGG	south
+RUS	Vologda Oblast	RU.85	Vologda Oblast	472454	Вологодская область	RU-VLG	northwest
+RUS	Voronezh Oblast	RU.86	Voronezh Oblast	472039	Воронежская область	RU-VOR	central
+RUS	Yamalo-Nenets	RU.87	Yamalo-Nenets	1486462	Ямало-Ненецкий автономный округ	RU-YAN	ural
+RUS	Yaroslavl Oblast	RU.88	Yaroslavl Oblast	468898	Ярославская область	RU-YAR	central
+RUS	Zabaykalskiy (Transbaikal) Kray	RU.93	Zabaykalskiy (Transbaikal) Kray	7779061	Забайкальский край	RU-ZAB	far_east
+RWA	Kigali	RW.12	Kigali	6413338			
+SAU	Riyadh Region	SA.10	Riyadh Region	108411			
+SDN	Khartoum	SD.29	Khartoum	379253			
+SEN	Dakar	SN.01	Dakar	2253350			
+SHN	Saint Helena	SH.02	Saint Helena	6930057			
+SJM	Svalbard	SJ.21	Svalbard	7521757			
+SLB	Honiara	SB.14	Honiara	9259067			
+SLE	Western Area	SL.04	Western Area	2403068			
+SLV	San Salvador Department	SV.10	San Salvador Department	3583360			
+SMR	San Marino	SM.07	San Marino	3345302			
+SOM	Banaadir	SO.02	Banaadir	64833			
+SPM	Saint-Pierre	PM.97502	Saint-Pierre	3424935			
+SRB	Central Serbia	RS.SE	Central Serbia	785958			
+SSD	Central Equatoria	SS.01	Central Equatoria	408655			
+STP	São Tomé Island	ST.02	Sao Tome Island	2410764			
+SUR	Paramaribo District	SR.16	Paramaribo District	3383329			
+SVK	Bratislava Region	SK.02	Bratislava Region	3343955			
+SVN	Ljubljana	SI.61	Ljubljana	3239318			
+SWE	Stockholm	SE.26	Stockholm	2673722			
+SWZ	Hhohho Region	SZ.01	Hhohho Region	935085			
+SYC	La Rivière Anglaise	SC.26	La Riviere Anglaise	241302			
+SYR	Damascus Governorate	SY.13	Damascus Governorate	167541			
+TCD	N’Djaména	TD.21	N'Djamena	7603254			
+TGO	Maritime	TG.24	Maritime	2365173			
+THA	Bangkok	TH.40	Bangkok	1609348			
+TJK	Dushanbe	TJ.04	Dushanbe	7280679			
+TKM	Ashgabat	TM.S	Ashgabat	162182			
+TLS	Dili Municipality	TL.DI	Dili Municipality	1645456			
+TON	Tongatapu	TO.02	Tongatapu	4032279			
+TTO	Port of Spain	TT.05	Port of Spain	3573891			
+TUN	Tunis Governorate	TN.36	Tunis Governorate	2464464			
+TUR	Ankara	TR.68	Ankara	323784			
+TUR	Hakkâri	TR.70	Hakkari	312888			
+TUR	Istanbul	TR.34	Istanbul	745042			
+TUV	Funafuti	TV.FUN	Funafuti	2110384			
+TZA	Dodoma	TZ.03	Dodoma	160192			
+UGA	Central Region	UG.C	Central Region	234594			
+UKR	Kyiv City	UA.12	Kyiv City	703447			
+URY	Montevideo Department	UY.10	Montevideo Department	3441572			
+USA	Arizona	US.AZ	Arizona	5551752			
+USA	California	US.CA	California	5332921			
+USA	District of Columbia	US.DC	District of Columbia	4138106			
+USA	Florida	US.FL	Florida	4155751			
+USA	Illinois	US.IL	Illinois	4896861			
+USA	Kentucky	US.KY	Kentucky	6254925			
+USA	Michigan	US.MI	Michigan	5001836			
+USA	Missouri	US.MO	Missouri	4398678			
+USA	New York	US.NY	New York	5128638			
+USA	Oklahoma	US.OK	Oklahoma	4544379			
+USA	Oregon	US.OR	Oregon	5744337			
+USA	South Dakota	US.SD	South Dakota	5769223			
+USA	Texas	US.TX	Texas	4736286			
+USA	Virginia	US.VA	Virginia	6254928			
+UZB	Tashkent	UZ.13	Tashkent	1484839			
+VCT	Saint George Parish	VC.04	Saint George Parish	3577819			
+VEN	Distrito Federal	VE.25	Distrito Federal	3640847			
+VIR	Saint Thomas Island	VI.030	Saint Thomas Island	7267904			
+VNM	Hanoi	VN.01	Hanoi	1581129			
+VUT	Shefa	VU.18	Shefa	2208267			
+WLF	Uvea	WF.98613	Uvea	4034759			
+WSM	Tuamasaga	WS.10	Tuamasaga	4034977			
+YEM	Amanat Alasimah	YE.26	Amanat Alasimah	6940571			
+ZAF	Gauteng	ZA.06	Gauteng	1085594			
+ZMB	Lusaka Province	ZM.09	Lusaka Province	909129			
+ZWE	Harare	ZW.10	Harare	1105844			

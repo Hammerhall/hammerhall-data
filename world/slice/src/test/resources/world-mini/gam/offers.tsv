@@ -1,0 +1,92 @@
+id	kind	name_ru	name_en	runes	bonus_runes	first_time_only	item_id	price_runes	season_id	starts_at	ends_at
+1	runes	Горсть рун	Handful of Runes	100	0	f				1731405600	
+2	runes	Мешочек рун	Pouch of Runes	300	10	f				1731405600	
+3	runes	Ларец рун	Casket of Runes	600	50	f				1731405600	
+4	runes	Сундук рун	Chest of Runes	1500	200	f				1731405600	
+5	runes	Клад рун	Hoard of Runes	3000	600	f				1731405600	
+6	runes	Сокровищница рун	Treasury of Runes	6000	1500	f				1731405600	
+7	runes	Горсть рун — первая покупка вдвое	Handful of Runes — First Purchase Double	100	100	t				1731405600	
+8	runes	Мешочек рун — первая покупка вдвое	Pouch of Runes — First Purchase Double	300	320	t				1731405600	
+9	runes	Ларец рун — первая покупка вдвое	Casket of Runes — First Purchase Double	600	700	t				1731405600	
+10	runes	Сундук рун — первая покупка вдвое	Chest of Runes — First Purchase Double	1500	1900	t				1731405600	
+11	runes	Клад рун — первая покупка вдвое	Hoard of Runes — First Purchase Double	3000	4200	t				1731405600	
+12	runes	Сокровищница рун — первая покупка вдвое	Treasury of Runes — First Purchase Double	6000	9000	t				1731405600	
+13	saga	«Сага» сезона 1	Saga, Season 1	0	0	f		950	1	1731405600	1737522000
+14	saga	«Сага» сезона 2	Saga, Season 2	0	0	f		950	2	1737522000	1744779600
+15	saga	«Сага» сезона 3	Saga, Season 3	0	0	f		950	3	1744779600	1752037200
+16	saga	«Сага» сезона 4	Saga, Season 4	0	0	f		950	4	1752037200	1759294800
+17	saga	«Сага» сезона 5	Saga, Season 5	0	0	f		950	5	1759294800	1768971600
+18	saga	«Сага» сезона 6	Saga, Season 6	0	0	f		950	6	1768971600	1776229200
+19	saga	«Сага» сезона 7	Saga, Season 7	0	0	f		950	7	1776229200	1783486800
+20	saga	«Сага» сезона 8	Saga, Season 8	0	0	f		950	8	1783486800	1790744400
+21	saga	«Сага» сезона 9	Saga, Season 9	0	0	f		950	9	1790744400	1800421200
+22	saga	«Сага» сезона 10	Saga, Season 10	0	0	f		950	10	1800421200	1807678800
+23	saga	«Сага» сезона 11	Saga, Season 11	0	0	f		950	11	1807678800	1814936400
+24	saga	«Сага» сезона 12	Saga, Season 12	0	0	f		950	12	1814936400	1822194000
+25	saga	«Сага» сезона 13	Saga, Season 13	0	0	f		950	13	1822194000	1831870800
+26	bundle	Набор месяца 10.2025	Monthly Bundle 10.2025	200	0	f	3250			1759276800	1761955200
+27	bundle	Набор месяца 11.2025	Monthly Bundle 11.2025	200	0	f	3251			1761955200	1764547200
+28	bundle	Набор месяца 12.2025	Monthly Bundle 12.2025	200	0	f	3252			1764547200	1767225600
+29	bundle	Набор месяца 1.2026	Monthly Bundle 1.2026	200	0	f	3253			1767225600	1769904000
+30	bundle	Набор месяца 2.2026	Monthly Bundle 2.2026	200	0	f	3254			1769904000	1772323200
+31	bundle	Набор месяца 3.2026	Monthly Bundle 3.2026	200	0	f	3255			1772323200	1775001600
+32	bundle	Набор месяца 4.2026	Monthly Bundle 4.2026	200	0	f	3256			1775001600	1777593600
+33	bundle	Набор месяца 5.2026	Monthly Bundle 5.2026	200	0	f	3257			1777593600	1780272000
+34	bundle	Набор месяца 6.2026	Monthly Bundle 6.2026	200	0	f	3258			1780272000	1782864000
+35	bundle	Набор месяца 7.2026	Monthly Bundle 7.2026	200	0	f	3259			1782864000	1785542400
+36	bundle	Набор месяца 8.2026	Monthly Bundle 8.2026	200	0	f	3260			1785542400	1788220800
+37	bundle	Набор месяца 9.2026	Monthly Bundle 9.2026	200	0	f	3261			1788220800	1790812800
+38	bundle	Набор месяца 10.2026	Monthly Bundle 10.2026	200	0	f	3262			1790812800	1793491200
+39	bundle	Набор месяца 11.2026	Monthly Bundle 11.2026	200	0	f	3263			1793491200	1796083200
+40	bundle	Набор месяца 12.2026	Monthly Bundle 12.2026	200	0	f	3264			1796083200	1798761600
+41	bundle	Набор месяца 1.2027	Monthly Bundle 1.2027	200	0	f	3265			1798761600	1801440000
+42	bundle	Набор месяца 2.2027	Monthly Bundle 2.2027	200	0	f	3266			1801440000	1803859200
+43	bundle	Набор месяца 3.2027	Monthly Bundle 3.2027	200	0	f	3267			1803859200	1806537600
+44	bundle	Набор месяца 4.2027	Monthly Bundle 4.2027	200	0	f	3268			1806537600	1809129600
+45	bundle	Набор месяца 5.2027	Monthly Bundle 5.2027	200	0	f	3269			1809129600	1811808000
+46	bundle	Набор месяца 6.2027	Monthly Bundle 6.2027	200	0	f	3270			1811808000	1814400000
+47	bundle	Набор месяца 7.2027	Monthly Bundle 7.2027	200	0	f	3271			1814400000	1817078400
+48	bundle	Набор месяца 8.2027	Monthly Bundle 8.2027	200	0	f	3272			1817078400	1819756800
+49	bundle	Набор месяца 9.2027	Monthly Bundle 9.2027	200	0	f	3273			1819756800	1822348800
+50	bundle	Набор месяца 10.2027	Monthly Bundle 10.2027	200	0	f	3274			1822348800	1825027200
+51	bundle	Набор героя: Лучница	Hero Bundle: Archeress	500	0	f	3275			1762923600	1765342800
+52	bundle	Набор героя: Сновидица	Hero Bundle: Dreamer	500	0	f	3276			1771390800	1773810000
+53	bundle	Набор героя: Тан	Hero Bundle: Thane	500	0	f	3277			1778648400	1781067600
+54	bundle	Набор героя: Мститель	Hero Bundle: Avenger	500	0	f	3278			1787115600	1789534800
+55	bundle	Набор героя: Пророчица	Hero Bundle: Seeress	500	0	f	3279			1794373200	1796792400
+56	bundle	Набор героя: Хранитель	Hero Bundle: Keeper	500	0	f	3280			1802840400	1805259600
+57	bundle	Набор героя: Ночница	Hero Bundle: Nightstalker	500	0	f	3281			1811307600	1813726800
+58	bundle	Набор героя: Странница	Hero Bundle: Pilgrim	500	0	f	3282			1818565200	1820984400
+59	bundle	Набор праздника: Зимние ночи 2025	Holiday Bundle: Winter Nights 2025	300	0	f	3283			1760572800	1761436800
+60	bundle	Набор праздника: Йоль 2025	Holiday Bundle: Yule 2025	300	0	f	3284			1766188800	1768089600
+61	bundle	Набор праздника: Остара 2026	Holiday Bundle: Ostara 2026	300	0	f	3285			1773964800	1774828800
+62	bundle	Набор праздника: Мидсоммар 2026	Holiday Bundle: Midsummer 2026	300	0	f	3286			1781827200	1782691200
+63	bundle	Набор праздника: Зимние ночи 2026	Holiday Bundle: Winter Nights 2026	300	0	f	3287			1792108800	1792972800
+64	bundle	Набор праздника: Йоль 2026	Holiday Bundle: Yule 2026	300	0	f	3288			1797724800	1799625600
+65	bundle	Набор праздника: Остара 2027	Holiday Bundle: Ostara 2027	300	0	f	3289			1805500800	1806364800
+66	bundle	Набор праздника: Мидсоммар 2027	Holiday Bundle: Midsummer 2027	300	0	f	3290			1813363200	1814227200
+67	bundle	Набор праздника: Зимние ночи 2027	Holiday Bundle: Winter Nights 2027	300	0	f	3291			1823644800	1824508800
+68	runes	Горсть рун — 11.11 2025	Handful of Runes — 11.11 2025	100	50	f				1762819200	1762905600
+69	runes	Мешочек рун — 11.11 2025	Pouch of Runes — 11.11 2025	300	160	f				1762819200	1762905600
+70	runes	Ларец рун — 11.11 2025	Casket of Runes — 11.11 2025	600	350	f				1762819200	1762905600
+71	runes	Сундук рун — 11.11 2025	Chest of Runes — 11.11 2025	1500	950	f				1762819200	1762905600
+72	runes	Клад рун — 11.11 2025	Hoard of Runes — 11.11 2025	3000	2100	f				1762819200	1762905600
+73	runes	Сокровищница рун — 11.11 2025	Treasury of Runes — 11.11 2025	6000	4500	f				1762819200	1762905600
+74	runes	Горсть рун — Чёрная пятница 2025	Handful of Runes — Black Friday 2025	100	50	f				1764288000	1764633600
+75	runes	Мешочек рун — Чёрная пятница 2025	Pouch of Runes — Black Friday 2025	300	160	f				1764288000	1764633600
+76	runes	Ларец рун — Чёрная пятница 2025	Casket of Runes — Black Friday 2025	600	350	f				1764288000	1764633600
+77	runes	Сундук рун — Чёрная пятница 2025	Chest of Runes — Black Friday 2025	1500	950	f				1764288000	1764633600
+78	runes	Клад рун — Чёрная пятница 2025	Hoard of Runes — Black Friday 2025	3000	2100	f				1764288000	1764633600
+79	runes	Сокровищница рун — Чёрная пятница 2025	Treasury of Runes — Black Friday 2025	6000	4500	f				1764288000	1764633600
+80	runes	Горсть рун — 11.11 2026	Handful of Runes — 11.11 2026	100	50	f				1794355200	1794441600
+81	runes	Мешочек рун — 11.11 2026	Pouch of Runes — 11.11 2026	300	160	f				1794355200	1794441600
+82	runes	Ларец рун — 11.11 2026	Casket of Runes — 11.11 2026	600	350	f				1794355200	1794441600
+83	runes	Сундук рун — 11.11 2026	Chest of Runes — 11.11 2026	1500	950	f				1794355200	1794441600
+84	runes	Клад рун — 11.11 2026	Hoard of Runes — 11.11 2026	3000	2100	f				1794355200	1794441600
+85	runes	Сокровищница рун — 11.11 2026	Treasury of Runes — 11.11 2026	6000	4500	f				1794355200	1794441600
+86	runes	Горсть рун — Чёрная пятница 2026	Handful of Runes — Black Friday 2026	100	50	f				1795737600	1796083200
+87	runes	Мешочек рун — Чёрная пятница 2026	Pouch of Runes — Black Friday 2026	300	160	f				1795737600	1796083200
+88	runes	Ларец рун — Чёрная пятница 2026	Casket of Runes — Black Friday 2026	600	350	f				1795737600	1796083200
+89	runes	Сундук рун — Чёрная пятница 2026	Chest of Runes — Black Friday 2026	1500	950	f				1795737600	1796083200
+90	runes	Клад рун — Чёрная пятница 2026	Hoard of Runes — Black Friday 2026	3000	2100	f				1795737600	1796083200
+91	runes	Сокровищница рун — Чёрная пятница 2026	Treasury of Runes — Black Friday 2026	6000	4500	f				1795737600	1796083200

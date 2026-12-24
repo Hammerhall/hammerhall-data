@@ -1,0 +1,60 @@
+table;role;person_key;owner_path;window;fallback;touch;rule;cross_links;parents;expected_small_rows;expected_medium_rows;notes
+genres;ref;;;;;;;;;24;24;словарь 24 жанров
+movies;rule;;;;;;CatalogMovies;← net.http_requests.ref>mov.movies [touch] · ← net.cdn_trace.object>mov.movies [touch];—;79008;82637;своя — фильм каталога (DISTINCT catalog.movie_id: ≈ 17 % фильмов) · касанием — сосед продолжения и фильм вне каталога под строкой зерна (оценки, подборки): только строка, без строк Wikidata · id — номер Wikidata
+actors;touched;;;;;;;;people;62157;62157;касанием от roles фильмов каталога · подтип people
+directors;touched;;;;;;;;people;24749;24749;касанием от movies_directors · подтип people
+roles;own;;movie_id>movies;;;;;;actors → people → places · movies;259797;259797;строка Wikidata фильма каталога
+movies_directors;own;;movie_id>movies;;;;;;directors → people · movies;57616;57616;строка Wikidata фильма каталога
+movies_genres;own;;movie_id>movies;;;;;;genres · movies;76424;76424;строка Wikidata фильма каталога
+directors_genres;own;;director_id>movies_directors.director_id;;;;;;directors · genres;71290;71290;своя — режиссёр фильма каталога (владелец — movies_directors по director_id) · prob — по всем фильмам full, как в full
+movies_countries;own;;movie_id>movies;;;;;→ mov.movies_countries.country_code>wld.countries~rule [none] · → mov.movies_countries.country_code>wld.country_codes [touch];movies;65290;65290;строка Wikidata фильма каталога
+movies_languages;own;;movie_id>movies;;;;;→ mov.movies_languages.language_code>wld.languages [touch];movies;46773;46773;строка Wikidata фильма каталога
+people;touched;;;;;;;→ mov.people.birth_city_id>wld.cities [touch];places (birth_place_id);103952;103952;касанием от roles, movies_directors, movies_crew каталога · люди Wikidata — не люди истины
+people_countries;rule;;;;;;CatalogPeople;→ mov.people_countries.country_code>wld.countries~rule [none] · → mov.people_countries.country_code>wld.country_codes [touch];people;83759;83759;своя — человек фильма каталога: roles.actor_id, movies_directors.director_id, movies_crew.person_id своих строк
+movies_crew;own;;movie_id>movies;;;;;;people · movies;104508;104508;строка Wikidata фильма каталога
+companies;touched;;;;;;;→ mov.companies.hq_city_id>wld.cities [touch] · → mov.companies.country_code>wld.countries~rule [none] · → mov.companies.country_code>wld.country_codes [touch];places (hq_place_id);3848;3848;касанием от movies_companies
+movies_companies;own;;movie_id>movies;;;;;;companies · movies;34431;34431;строка Wikidata фильма каталога
+series;touched;;;;;;;;—;997;997;касанием от movies_series
+movies_series;own;;movie_id>movies;;;;;;series · movies;4923;4923;строка Wikidata фильма каталога
+movies_sequels;pair;movie_id>movies, next_movie_id>movies;;;;;;;movies обеих сторон;2152;2152;строка Wikidata фильма каталога · хоть одна сторона в каталоге · другая — касанием строки фильма
+awards;touched;;;;;;;;—;1983;1983;касанием от movies_awards
+movies_awards;own;;movie_id>movies;;;;;;awards · movies;14139;14139;строка Wikidata фильма каталога
+movies_releases;own;;movie_id>movies;;;;;→ mov.movies_releases.country_code>wld.countries~rule [none] · → mov.movies_releases.country_code>wld.country_codes [touch];movies;19398;19398;строка Wikidata фильма каталога · бывших стран (SUN, DDR…) нет в wld.countries — как в full
+movies_titles;own;;movie_id>movies;;;;;→ mov.movies_titles.lang>wld.languages [touch];movies;167984;167984;строка Wikidata фильма каталога
+movies_locations;own;;movie_id>movies;;;;;→ mov.movies_locations.city_id>wld.cities [touch];places · movies;9222;9222;строка Wikidata фильма каталога
+places;touched;;;;;;;→ mov.places.city_id>wld.cities [touch] · → mov.places.country_code>wld.countries~rule [none] · → mov.places.country_code>wld.country_codes [touch];—;18134;18134;касанием от movies_locations, movies_settings, people, companies
+movies_settings;own;;movie_id>movies;;;;;→ mov.movies_settings.city_id>wld.cities [touch];places · movies;10597;10597;строка Wikidata фильма каталога
+plans;ref;;;;;;;← sto.activation_codes.plan_code>mov.plans~rule [none];;7;7;тарифы целиком
+plan_prices;ref;;;;;;;;plans;19;19;
+promo_codes;ref;;;;;;;;;104;104;max_uses — про весь мир, применения в срезе — часть
+originals;world;;;;;;;← net.http_requests.ref>mov.originals [touch] · ← hld.fixed_assets.source_key>mov.originals [touch];genres;14;14;своё кино целиком
+original_episodes;world;;;;;;;← net.cdn_trace.object>mov.original_episodes [touch];originals;65;65;
+crew;world;;;;;;;→ mov.crew.city_id>wld.cities [touch] · ← hld.employees.source_key>mov.crew [touch];originals;626;626;съёмочная группа — выдуманные люди, не люди истины
+shoot_blocks;world;;;;;;;→ mov.shoot_blocks.city_id>wld.cities [touch] · ← sto.orders.customer_id>mov.shoot_blocks~rule [none];originals;51;51;
+production_trips;world;;;;;;;→ mov.production_trips.flight_id>air.flights [touch];shoot_blocks · crew · air.flights (рейсы — целиком);570;570;
+users;root;id;;;;;;→ mov.users.city_id>wld.cities [touch] · → mov.users.id>sto.customers~rule [none] · → mov.users.gender>sto.customers~copy [none] · → mov.users.id>sto.customers~truth [none] · ← gam.account_links.movie_user_id>mov.users [touch] · ← gam.players.city_id>mov.users~copy [none] · ← gam.players.id>mov.users~truth [none] · ← spt.broadcast_views.user_id>mov.users [touch] · ← bnk.clients.id>mov.users~rule [none] · ← bnk.clients.id>mov.users~truth [none] · ← sup.mdm_records.source_key>mov.users [touch] · ← sup.person_records.movie_code>mov.users [none];users (referrer_id — цепочкой) · promo_codes · wld.cities;15359;53814;запись истины: svartalfheim, mov-data-v1, users, source_key = id (id записи 7·10⁸ + id) · зерно ≈ s · 1,9 · касанием — другая сторона follows, автор рецензии под голосом зерна, голосующий за рецензию зерна, пригласивший · удалённые (deleted_at) — как в full · id с дырами
+devices;own;;user_id>users;;;;;← sto.order_items.product_id>mov.devices~rule [none] · ← gam.platforms.platform>mov.devices~rule [none] · ← spt.broadcast_views.device_id>mov.devices [touch] · ← net.http_requests.user_agent>mov.devices~rule [none];users;2629;10514;
+subscriptions;own;;user_id>users;;;;;← gam.perk_claims.movie_subscription_id>mov.subscriptions [touch] · ← spt.broadcast_views.user_id>mov.subscriptions~rule [none] · ← sup.ticket_refs.source_key>mov.subscriptions [touch] · ← sup.inbound_events.source_key>mov.subscriptions [touch] · ← sup.ticket_truth.source_key>mov.subscriptions [touch];users · plans;1387;5549;касание из чужого набора (gam.perk_claims, sup.ticket_refs, bnk через payments) — без журнала cdc_events
+activations;own;;user_id>users;;;;;→ mov.activations.code>sto.activation_codes [touch];users · subscriptions · devices · sto.activation_codes;378;1511;≈ 62 % активаций — покупатель кода сам (человек двух брендов) · подарок — код чужого клиента sto касанием
+activation_attempts;own;;user_id>users;;;;;→ mov.activation_attempts.code>sto.activation_codes [touch] · ← sup.ticket_refs.source_key>mov.activation_attempts [touch] · ← sup.inbound_events.source_key>mov.activation_attempts [touch] · ← sup.ticket_truth.source_key>mov.activation_attempts [touch];users · sto.activation_codes (опечатки и чужие коды висят, как в full);406;1622;касание из sup — по code (не первичный ключ, не уникален)
+payments;own;;user_id>users;;;;;← bnk.card_operations.reference>mov.payments [touch] · ← bnk.transfers.reference>mov.payments [touch] · ← sup.ticket_refs.source_key>mov.payments [touch] · ← hld.documents.source_key>mov.payments [touch] · ← hld.gl_lines.source_key>mov.payments [touch] · ← sup.inbound_events.source_key>mov.payments [touch] · ← sup.ticket_truth.source_key>mov.payments [touch];users · subscriptions или purchases;8123;32492;касание из bnk, sup, hld тянет подписку или покупку и зрителя
+catalog;world;;;;;;;;movies;85817;85817;окна прав целиком — откуда фильмы среза
+purchases;own;;user_id>users;;;;;;users · movies;791;3165;
+views;own;;user_id>users;;;;;← net.http_requests.ref>mov.views [touch] · ← net.playback_sessions.view_id>mov.views [touch];users · devices · movies или originals;14496;57984;
+ratings;own;;user_id>users;;;;;;users · movies (вне каталога — касанием) или originals;5394;21576;
+reviews;own;;user_id>users;;;;;;users · movies или originals;4826;15727;своё автора · касанием — рецензия под голосом зерна (и её автор)
+review_votes;pair;user_id>users, review_id>reviews;;;;;;;users · reviews (→ автор);9648;38038;голос за рецензию: зерно — голосующий или автор рецензии · другая сторона — касанием
+watchlist;own;;user_id>users;;;;;;users · movies или originals;5060;20241;
+follows;pair;follower_id>users, followee_id>users;;;;;;;users другой стороны;4791;18892;
+collections;own;;user_id>users;;;;;;users;168;673;
+collection_items;own;;collection_id>collections;;;;;;collections · movies (вне каталога — касанием);2209;8838;
+tags;ref;;;;;;;;;200;200;
+movie_tags;own;;user_id>users;;;;;;users · movies · tags;2041;8166;
+app_versions;world;;;;;;;;;223;223;версии приложения целиком
+renditions;ref;;;;;;;;;13;13;
+cdn_edges;world;;;;;;;→ mov.cdn_edges.city_id>wld.cities [touch] · → mov.cdn_edges.country_code>wld.countries [touch] · → mov.cdn_edges.code>air.airports~copy [none] · ← net.sites.city_id>mov.cdn_edges~rule [none];;30;30;код точки — ИАТА аэропорта (копия значения, проверка)
+device_apps;own;;device_id>devices;;;;;;devices · app_versions;16234;64936;
+player_sessions;own;;user_id>users;;;;;← net.playback_sessions.view_id>mov.player_sessions~rule [none];views · devices · app_versions · cdn_edges · movies или originals;15866;63464;user_id = views.user_id = devices.user_id
+player_events;own;;session_id>player_sessions;;;;;;player_sessions · renditions;332406;1329626;
+player_heartbeats;own;;session_id>player_sessions;;;;;;player_sessions · renditions;1237994;4951978;самая большая таблица набора · копии (тот же session_id, seq) — как в full
+cdc_events;rule;;;;;;CdcOwner;;—;16593;66373;журнал изменений — своё своей строки: topic → таблица, key (JSON) → subscriptions.id, ratings.id, collection_items → collections · удаления (op = d) и надгробия (op пусто) — строки в collection_items нет, владелец — по ключу · смещения — как в full, с дырами

@@ -1,0 +1,9 @@
+id	entity_id	inventory_no	kind	name	dataset	source_table	source_key	gl_account	org_unit_id	placed_on	cost	useful_life_months	disposed_on
+1	10	ХВГ-ОС-00001	server	Узел cache-svo1-0701	net-data-v1	hosts	1	01.01	224	2021-01-04	758400.00	60	
+289	10	ХВГ-ОС-00289	server	Узел edge-led-0108	net-data-v1	hosts	289	01.01	109	2023-11-08	1653600.00	60	
+577	4	ДРП-ОС-00001	atm	Банкомат (Москва)	bnk-data-v1	merchants	17394	01.01	51	2023-08-27	1502199.00	84	
+911	4	ДРП-ОС-00335	atm	Банкомат (Братск)	bnk-data-v1	merchants	17728	01.01	51	2021-06-29	1886036.00	84	
+1245	6	СВП-НМА-00001	film	Фильм «Кедровый лог»	mov-data-v1	originals	1	04.01	71	2025-10-02	197333333.00	24	
+1252	6	СВП-НМА-00008	film	Фильм «Шёпот мерзлоты»	mov-data-v1	originals	8	04.01	71	2027-03-11	381608813.00	24	
+1259	1	БСК-ОС-00001	office_equipment	Оргтехника: Генеральная дирекция				01.01	2	2024-07-20	425331.00	36	
+1456	2	КРМ-ОС-00084	warehouse_equipment	Стеллажи: Склад Владивосток				01.01	157	2023-08-02	2685732.00	96	

@@ -1,0 +1,6 @@
+id	client_id	kind	method	invoice_id	registration_id	settlement_id	amount	at	status	failure_reason	provider_ref
+179	107	invoice	card	173			79112.00	1761574299	succeeded		card-e75b59db017d5c5f
+350	5447	invoice	sbp	351			3190.00	1762533120	succeeded		sbp-6fb029ab5d71a759
+536	620	payout	bank_transfer			84	13918.00	1763542952	succeeded		
+755	620	payout	bank_transfer			179	28321.50	1764158925	succeeded		
+13745	107	payout	bank_transfer			8332	27938.25	1807094210	succeeded		

@@ -1,0 +1,15 @@
+record_id	dataset	source_table	source_key	person_id	role
+100001908	sto-data-v1	customers	1908	1908	seed
+100006041	sto-data-v1	customers	6041	6041	seed
+100011169	sto-data-v1	customers	11169	11169	seed
+200002652	bnk-data-v1	clients	2652	6041	seed
+300001748	crp-data-v1	users	1748	19960	seed
+400014240	gam-data-v1	players	14240	6041	seed
+400015675	gam-data-v1	players	15675	19971	seed
+500000107	auc-data-v1	clients	107	19972	seed
+600822308	spt-data-v1	fans	822308	11169	seed
+700000953	mov-data-v1	users	953	19994	seed
+700001457	mov-data-v1	users	1457	6041	seed
+900153770			153770	19995	seed
+900190034			190034	6041	seed
+900396993			396993	19972	seed

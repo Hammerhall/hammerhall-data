@@ -1,0 +1,5 @@
+id	user_id	plan_id	started_at	trial_ends_at	ends_at	status	auto_renew	cancelled_at	cancel_reason
+28	702	5	1733758788		1828366788	cancelled	f	1808538883	pause
+291	974	3	1767243590	1767848390	1815022790	cancelled	f	1814364532	technical
+431	1072	3	1773414474	1781363274	1820848074	active	t		
+1067	1457	3	1799839496	1807615496	1820834696	active	t		

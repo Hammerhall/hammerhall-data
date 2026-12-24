@@ -1,0 +1,5 @@
+id	client_id	kind	channel	event_key	sale_id	lot_id	invoice_id	created_at	sent_at	delivered_at	attempts	status
+949	107	registration_decided	email	registration_decided:10:107	10			1760307348	1760307360	1760307399	1	delivered
+2426	620	settlement_ready	email	settlement_ready:84	10			1760610816	1760610843	1760610927	1	delivered
+8216	5447	registration_decided	email	registration_decided:42:5447	42			1762090289	1762090297	1762090377	1	delivered
+19767	3637	registration_decided	email	registration_decided:83:3637	83			1764721561	1764721596	1764721646	1	delivered

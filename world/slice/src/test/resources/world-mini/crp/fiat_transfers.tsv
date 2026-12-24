@@ -1,0 +1,7 @@
+id	user_id	direction	rail	amount	fee	bank_detail_id	created_at	completed_at	status	reason
+6	15	deposit	bank_transfer	50000000.00	0.00	15	1796079600	1796182718	completed	
+7	15	deposit	bank_transfer	24168563.00	0.00	15	1796079600	1796183486	completed	
+624	402	deposit	sbp	70044.00	0.00	1685	1799568228	1799568304	completed	
+1269	402	deposit	sbp	70057.00	0.00	1685	1802243133	1802243137	completed	
+2644	1748	deposit	sbp	6700.00	0.00	4672	1807930859	1807930884	completed	
+3605	1748	deposit	sbp	27300.00	0.00	4672	1810903126	1810903145	completed	

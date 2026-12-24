@@ -1,0 +1,5 @@
+id	code	name	city_id	timezone	lines
+1	msk	Москва	524901	Europe/Moscow	1,2
+2	kzn	Казань	551487	Europe/Moscow	1
+3	nsk	Новосибирск	1496747	Asia/Novosibirsk	1,2
+4	remote	Удалённые		Europe/Moscow	1

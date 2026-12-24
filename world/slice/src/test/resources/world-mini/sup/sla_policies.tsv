@@ -1,0 +1,187 @@
+id	brand_code	applies_to	priority	metric	target_min	calendar	pauses	valid_from	valid_to
+1	kremen	all	urgent	first_reply	15			2025-10-01	
+2	kremen	all	urgent	next_reply	30			2025-10-01	
+3	kremen	all	urgent	requester_wait	4320			2025-10-01	
+4	kremen	all	urgent	agent_work	240		pending+on_hold	2025-10-01	
+5	kremen	all	urgent	resolution	240		pending	2025-10-01	
+6	kremen	all	high	first_reply	60			2025-10-01	
+7	kremen	all	high	next_reply	120			2025-10-01	
+8	kremen	all	high	requester_wait	4320			2025-10-01	
+9	kremen	all	high	agent_work	1440		pending+on_hold	2025-10-01	
+10	kremen	all	high	resolution	1440		pending	2025-10-01	
+11	kremen	all	normal	first_reply	480	msk_8_22		2025-10-01	2027-03-01
+12	kremen	all	normal	first_reply	360	msk_8_22		2027-03-01	
+13	kremen	all	normal	next_reply	960	msk_8_22		2025-10-01	
+14	kremen	all	normal	requester_wait	4320			2025-10-01	
+15	kremen	all	normal	agent_work	2520	msk_8_22	pending+on_hold	2025-10-01	
+16	kremen	all	normal	resolution	2520	msk_8_22	pending	2025-10-01	
+17	kremen	all	low	first_reply	2520	msk_8_22		2025-10-01	2027-03-01
+18	kremen	all	low	first_reply	1890	msk_8_22		2027-03-01	
+19	kremen	all	low	next_reply	3360	msk_8_22		2025-10-01	
+20	kremen	all	low	requester_wait	10080			2025-10-01	
+21	kremen	all	low	agent_work	4200	msk_8_22	pending+on_hold	2025-10-01	
+22	kremen	all	low	resolution	4200	msk_8_22	pending	2025-10-01	
+23	draupnir	all	urgent	first_reply	15			2025-10-01	
+24	draupnir	all	urgent	next_reply	30			2025-10-01	
+25	draupnir	all	urgent	requester_wait	4320			2025-10-01	
+26	draupnir	all	urgent	agent_work	240		pending+on_hold	2025-10-01	
+27	draupnir	all	urgent	resolution	240		pending	2025-10-01	
+28	draupnir	all	high	first_reply	60			2025-10-01	
+29	draupnir	all	high	next_reply	120			2025-10-01	
+30	draupnir	all	high	requester_wait	4320			2025-10-01	
+31	draupnir	all	high	agent_work	1440		pending+on_hold	2025-10-01	
+32	draupnir	all	high	resolution	1440		pending	2025-10-01	
+33	draupnir	all	normal	first_reply	480	msk_8_22		2025-10-01	2027-03-01
+34	draupnir	all	normal	first_reply	360	msk_8_22		2027-03-01	
+35	draupnir	all	normal	next_reply	960	msk_8_22		2025-10-01	
+36	draupnir	all	normal	requester_wait	4320			2025-10-01	
+37	draupnir	all	normal	agent_work	2520	msk_8_22	pending+on_hold	2025-10-01	
+38	draupnir	all	normal	resolution	2520	msk_8_22	pending	2025-10-01	
+39	draupnir	all	low	first_reply	2520	msk_8_22		2025-10-01	2027-03-01
+40	draupnir	all	low	first_reply	1890	msk_8_22		2027-03-01	
+41	draupnir	all	low	next_reply	3360	msk_8_22		2025-10-01	
+42	draupnir	all	low	requester_wait	10080			2025-10-01	
+43	draupnir	all	low	agent_work	4200	msk_8_22	pending+on_hold	2025-10-01	
+44	draupnir	all	low	resolution	4200	msk_8_22	pending	2025-10-01	
+45	grotti	all	urgent	first_reply	15			2025-10-01	
+46	grotti	all	urgent	next_reply	30			2025-10-01	
+47	grotti	all	urgent	requester_wait	4320			2025-10-01	
+48	grotti	all	urgent	agent_work	240		pending+on_hold	2025-10-01	
+49	grotti	all	urgent	resolution	240		pending	2025-10-01	
+50	grotti	all	high	first_reply	60			2025-10-01	
+51	grotti	all	high	next_reply	120			2025-10-01	
+52	grotti	all	high	requester_wait	4320			2025-10-01	
+53	grotti	all	high	agent_work	1440		pending+on_hold	2025-10-01	
+54	grotti	all	high	resolution	1440		pending	2025-10-01	
+55	grotti	all	normal	first_reply	480	msk_8_22		2025-10-01	2027-03-01
+56	grotti	all	normal	first_reply	360	msk_8_22		2027-03-01	
+57	grotti	all	normal	next_reply	960	msk_8_22		2025-10-01	
+58	grotti	all	normal	requester_wait	4320			2025-10-01	
+59	grotti	all	normal	agent_work	2520	msk_8_22	pending+on_hold	2025-10-01	
+60	grotti	all	normal	resolution	2520	msk_8_22	pending	2025-10-01	
+61	grotti	all	low	first_reply	2520	msk_8_22		2025-10-01	2027-03-01
+62	grotti	all	low	first_reply	1890	msk_8_22		2027-03-01	
+63	grotti	all	low	next_reply	3360	msk_8_22		2025-10-01	
+64	grotti	all	low	requester_wait	10080			2025-10-01	
+65	grotti	all	low	agent_work	4200	msk_8_22	pending+on_hold	2025-10-01	
+66	grotti	all	low	resolution	4200	msk_8_22	pending	2025-10-01	
+67	vigrid	all	urgent	first_reply	15			2025-10-01	
+68	vigrid	all	urgent	next_reply	30			2025-10-01	
+69	vigrid	all	urgent	requester_wait	4320			2025-10-01	
+70	vigrid	all	urgent	agent_work	240		pending+on_hold	2025-10-01	
+71	vigrid	all	urgent	resolution	240		pending	2025-10-01	
+72	vigrid	all	high	first_reply	60			2025-10-01	
+73	vigrid	all	high	next_reply	120			2025-10-01	
+74	vigrid	all	high	requester_wait	4320			2025-10-01	
+75	vigrid	all	high	agent_work	1440		pending+on_hold	2025-10-01	
+76	vigrid	all	high	resolution	1440		pending	2025-10-01	
+77	vigrid	all	normal	first_reply	480	msk_8_22		2025-10-01	2027-03-01
+78	vigrid	all	normal	first_reply	360	msk_8_22		2027-03-01	
+79	vigrid	all	normal	next_reply	960	msk_8_22		2025-10-01	
+80	vigrid	all	normal	requester_wait	4320			2025-10-01	
+81	vigrid	all	normal	agent_work	2520	msk_8_22	pending+on_hold	2025-10-01	
+82	vigrid	all	normal	resolution	2520	msk_8_22	pending	2025-10-01	
+83	vigrid	all	low	first_reply	2520	msk_8_22		2025-10-01	2027-03-01
+84	vigrid	all	low	first_reply	1890	msk_8_22		2027-03-01	
+85	vigrid	all	low	next_reply	3360	msk_8_22		2025-10-01	
+86	vigrid	all	low	requester_wait	10080			2025-10-01	
+87	vigrid	all	low	agent_work	4200	msk_8_22	pending+on_hold	2025-10-01	
+88	vigrid	all	low	resolution	4200	msk_8_22	pending	2025-10-01	
+89	odin	all	urgent	first_reply	15			2025-10-01	
+90	odin	all	urgent	next_reply	30			2025-10-01	
+91	odin	all	urgent	requester_wait	4320			2025-10-01	
+92	odin	all	urgent	agent_work	240		pending+on_hold	2025-10-01	
+93	odin	all	urgent	resolution	240		pending	2025-10-01	
+94	odin	all	high	first_reply	60			2025-10-01	
+95	odin	all	high	next_reply	120			2025-10-01	
+96	odin	all	high	requester_wait	4320			2025-10-01	
+97	odin	all	high	agent_work	1440		pending+on_hold	2025-10-01	
+98	odin	all	high	resolution	1440		pending	2025-10-01	
+99	odin	all	normal	first_reply	480	msk_8_22		2025-10-01	2027-03-01
+100	odin	all	normal	first_reply	360	msk_8_22		2027-03-01	
+101	odin	all	normal	next_reply	960	msk_8_22		2025-10-01	
+102	odin	all	normal	requester_wait	4320			2025-10-01	
+103	odin	all	normal	agent_work	2520	msk_8_22	pending+on_hold	2025-10-01	
+104	odin	all	normal	resolution	2520	msk_8_22	pending	2025-10-01	
+105	odin	all	low	first_reply	2520	msk_8_22		2025-10-01	2027-03-01
+106	odin	all	low	first_reply	1890	msk_8_22		2027-03-01	
+107	odin	all	low	next_reply	3360	msk_8_22		2025-10-01	
+108	odin	all	low	requester_wait	10080			2025-10-01	
+109	odin	all	low	agent_work	4200	msk_8_22	pending+on_hold	2025-10-01	
+110	odin	all	low	resolution	4200	msk_8_22	pending	2025-10-01	
+111	nine	all	urgent	first_reply	15			2025-10-01	
+112	nine	all	urgent	next_reply	30			2025-10-01	
+113	nine	all	urgent	requester_wait	4320			2025-10-01	
+114	nine	all	urgent	agent_work	240		pending+on_hold	2025-10-01	
+115	nine	all	urgent	resolution	240		pending	2025-10-01	
+116	nine	all	high	first_reply	60			2025-10-01	
+117	nine	all	high	next_reply	120			2025-10-01	
+118	nine	all	high	requester_wait	4320			2025-10-01	
+119	nine	all	high	agent_work	1440		pending+on_hold	2025-10-01	
+120	nine	all	high	resolution	1440		pending	2025-10-01	
+121	nine	all	normal	first_reply	480	msk_8_22		2025-10-01	2027-03-01
+122	nine	all	normal	first_reply	360	msk_8_22		2027-03-01	
+123	nine	all	normal	next_reply	960	msk_8_22		2025-10-01	
+124	nine	all	normal	requester_wait	4320			2025-10-01	
+125	nine	all	normal	agent_work	2520	msk_8_22	pending+on_hold	2025-10-01	
+126	nine	all	normal	resolution	2520	msk_8_22	pending	2025-10-01	
+127	nine	all	low	first_reply	2520	msk_8_22		2025-10-01	2027-03-01
+128	nine	all	low	first_reply	1890	msk_8_22		2027-03-01	
+129	nine	all	low	next_reply	3360	msk_8_22		2025-10-01	
+130	nine	all	low	requester_wait	10080			2025-10-01	
+131	nine	all	low	agent_work	4200	msk_8_22	pending+on_hold	2025-10-01	
+132	nine	all	low	resolution	4200	msk_8_22	pending	2025-10-01	
+133	svartalfheim	all	urgent	first_reply	15			2025-10-01	
+134	svartalfheim	all	urgent	next_reply	30			2025-10-01	
+135	svartalfheim	all	urgent	requester_wait	4320			2025-10-01	
+136	svartalfheim	all	urgent	agent_work	240		pending+on_hold	2025-10-01	
+137	svartalfheim	all	urgent	resolution	240		pending	2025-10-01	
+138	svartalfheim	all	high	first_reply	60			2025-10-01	
+139	svartalfheim	all	high	next_reply	120			2025-10-01	
+140	svartalfheim	all	high	requester_wait	4320			2025-10-01	
+141	svartalfheim	all	high	agent_work	1440		pending+on_hold	2025-10-01	
+142	svartalfheim	all	high	resolution	1440		pending	2025-10-01	
+143	svartalfheim	all	normal	first_reply	480	msk_8_22		2025-10-01	2027-03-01
+144	svartalfheim	all	normal	first_reply	360	msk_8_22		2027-03-01	
+145	svartalfheim	all	normal	next_reply	960	msk_8_22		2025-10-01	
+146	svartalfheim	all	normal	requester_wait	4320			2025-10-01	
+147	svartalfheim	all	normal	agent_work	2520	msk_8_22	pending+on_hold	2025-10-01	
+148	svartalfheim	all	normal	resolution	2520	msk_8_22	pending	2025-10-01	
+149	svartalfheim	all	low	first_reply	2520	msk_8_22		2025-10-01	2027-03-01
+150	svartalfheim	all	low	first_reply	1890	msk_8_22		2027-03-01	
+151	svartalfheim	all	low	next_reply	3360	msk_8_22		2025-10-01	
+152	svartalfheim	all	low	requester_wait	10080			2025-10-01	
+153	svartalfheim	all	low	agent_work	4200	msk_8_22	pending+on_hold	2025-10-01	
+154	svartalfheim	all	low	resolution	4200	msk_8_22	pending	2025-10-01	
+155	hvergelmir	all	urgent	first_reply	15			2025-10-01	
+156	hvergelmir	all	urgent	next_reply	30			2025-10-01	
+157	hvergelmir	all	urgent	requester_wait	4320			2025-10-01	
+158	hvergelmir	all	urgent	agent_work	240		pending+on_hold	2025-10-01	
+159	hvergelmir	all	urgent	resolution	240		pending	2025-10-01	
+160	hvergelmir	all	high	first_reply	60			2025-10-01	
+161	hvergelmir	all	high	next_reply	120			2025-10-01	
+162	hvergelmir	all	high	requester_wait	4320			2025-10-01	
+163	hvergelmir	all	high	agent_work	1440		pending+on_hold	2025-10-01	
+164	hvergelmir	all	high	resolution	1440		pending	2025-10-01	
+165	hvergelmir	all	normal	first_reply	480	msk_8_22		2025-10-01	
+166	hvergelmir	all	normal	next_reply	960	msk_8_22		2025-10-01	
+167	hvergelmir	all	normal	requester_wait	4320			2025-10-01	
+168	hvergelmir	all	normal	agent_work	2520	msk_8_22	pending+on_hold	2025-10-01	
+169	hvergelmir	all	normal	resolution	2520	msk_8_22	pending	2025-10-01	
+170	hvergelmir	all	low	first_reply	2520	msk_8_22		2025-10-01	
+171	hvergelmir	all	low	next_reply	3360	msk_8_22		2025-10-01	
+172	hvergelmir	all	low	requester_wait	10080			2025-10-01	
+173	hvergelmir	all	low	agent_work	4200	msk_8_22	pending+on_hold	2025-10-01	
+174	hvergelmir	all	low	resolution	4200	msk_8_22	pending	2025-10-01	
+175	draupnir	fraud	urgent	first_reply	5			2025-10-01	
+176	draupnir	fraud	high	first_reply	15			2025-10-01	
+177	draupnir	dispute	high	resolution	43200		pending	2025-10-01	
+178	draupnir	dispute	normal	resolution	43200		pending	2025-10-01	
+179	draupnir	dispute	low	resolution	43200		pending	2025-10-01	
+180	kremen	pd_request	normal	resolution	5400	msk_9_18		2025-10-01	
+181	draupnir	pd_request	normal	resolution	5400	msk_9_18		2025-10-01	
+182	grotti	pd_request	normal	resolution	5400	msk_9_18		2025-10-01	
+183	vigrid	pd_request	normal	resolution	5400	msk_9_18		2025-10-01	
+184	odin	pd_request	normal	resolution	5400	msk_9_18		2025-10-01	
+185	nine	pd_request	normal	resolution	5400	msk_9_18		2025-10-01	
+186	svartalfheim	pd_request	normal	resolution	5400	msk_9_18		2025-10-01	

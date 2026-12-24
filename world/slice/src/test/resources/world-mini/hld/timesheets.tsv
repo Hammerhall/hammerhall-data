@@ -1,0 +1,10 @@
+employee_id	day	code	hours	night_hours	oncall_hours	dataset	source_table	source_key
+1	2025-10-01	Я	8	0	0			
+114	2025-10-02	Я	10	0	0	sto-data-v1	shipments	
+696	2025-10-13	Я	8	0	14	net-data-v1	oncall_shifts	62
+758	2025-10-13	Н	10.5	8	0	sup-data-v1	shifts	2750
+1085	2026-06-19	Я	8	0	0			
+1393	2026-04-16	Я	8	0	24	net-data-v1	oncall_shifts	794
+2480	2026-05-08	ОТ	0	0	0			
+3724	2026-08-07	Н	7	5.3	0	sup-data-v1	shifts	95659
+5031	2027-06-22	Я	10	0	0	sto-data-v1	shipments	

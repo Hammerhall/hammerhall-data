@@ -1,0 +1,71 @@
+code	name_ru	name_en	category
+0742	Ветеринарные услуги	Veterinary services	pets
+4111	Пригородный и городской транспорт	Local and suburban commuter transport	transport
+4112	Железнодорожные перевозки	Passenger railways	travel
+4121	Такси	Taxicabs and limousines	transport
+4131	Автобусные линии	Bus lines	transport
+4511	Авиакомпании	Airlines	travel
+4722	Турагентства	Travel agencies and tour operators	travel
+4784	Платные дороги	Tolls and bridge fees	transport
+4814	Услуги связи	Telecommunication services	telecom
+4816	Интернет и информационные услуги	Computer network and information services	digital
+4899	Кабельное и платное ТВ, стриминг	Cable, satellite and pay TV, streaming	digital
+4900	Коммунальные услуги	Utilities	utilities
+5045	Компьютеры и оргтехника	Computers and peripherals	electronics
+5200	Товары для дома и ремонта (гипермаркеты)	Home supply warehouse stores	home
+5211	Строительные материалы	Lumber and building materials	home
+5251	Хозяйственные товары	Hardware stores	home
+5311	Универмаги	Department stores	other
+5331	Магазины низких цен	Variety stores	other
+5411	Супермаркеты и продуктовые магазины	Grocery stores, supermarkets	groceries
+5441	Кондитерские	Candy, nut and confectionery stores	groceries
+5462	Пекарни	Bakeries	groceries
+5499	Продукты у дома и деликатесы	Miscellaneous food stores, convenience	groceries
+5533	Автозапчасти	Automotive parts and accessories	auto
+5541	АЗС	Service stations	fuel
+5542	Автоматические АЗС	Automated fuel dispensers	fuel
+5621	Женская одежда	Women's ready-to-wear stores	clothes
+5641	Детская одежда	Children's and infants' wear	clothes
+5651	Одежда для всей семьи	Family clothing stores	clothes
+5661	Обувь	Shoe stores	clothes
+5691	Одежда для мужчин и женщин	Men's and women's clothing stores	clothes
+5712	Мебель	Furniture stores	home
+5719	Товары для интерьера	Miscellaneous home furnishing stores	home
+5722	Бытовая техника	Household appliance stores	electronics
+5732	Электроника	Electronics stores	electronics
+5812	Рестораны	Eating places, restaurants	cafe
+5813	Бары	Drinking places, bars	cafe
+5814	Фастфуд и кофейни	Fast food restaurants	cafe
+5815	Цифровые товары: книги, музыка, фильмы	Digital goods media	digital
+5816	Цифровые товары: игры	Digital goods games	digital
+5817	Цифровые товары: приложения	Digital goods applications	digital
+5912	Аптеки	Drug stores and pharmacies	pharmacy
+5941	Спортивные товары	Sporting goods stores	sport
+5942	Книжные магазины	Book stores	books
+5944	Ювелирные магазины	Jewelry stores	jewelry
+5945	Игрушки и хобби	Hobby, toy and game shops	kids
+5947	Сувениры и подарки	Gift, card, novelty and souvenir shops	gifts
+5969	Посылочная и телеторговля	Direct marketing — other	other
+5977	Косметика	Cosmetic stores	beauty
+5992	Цветы	Florists	gifts
+5995	Зоотовары	Pet shops, pet food and supplies	pets
+5999	Прочие магазины	Miscellaneous and specialty retail	other
+6011	Снятие наличных в банкомате	Automated cash disbursements	cash
+7011	Отели	Hotels and lodging	travel
+7230	Парикмахерские и салоны красоты	Beauty and barber shops	beauty
+7298	Спа и массаж	Health and beauty spas	beauty
+7512	Аренда автомобилей	Automobile rental agency	travel
+7523	Парковки	Parking lots and garages	transport
+7538	Автосервис	Automotive service shops	auto
+7542	Автомойки	Car washes	auto
+7832	Кинотеатры	Motion picture theaters	entertainment
+7922	Театры и билеты	Theatrical producers, ticket agencies	entertainment
+7941	Спортивные клубы	Commercial sports, athletic fields	sport
+7997	Фитнес и клубы по интересам	Membership clubs, fitness	sport
+8011	Врачи	Doctors	health
+8021	Стоматологии	Dentists and orthodontists	health
+8062	Больницы	Hospitals	health
+8099	Медицинские услуги	Medical services and health practitioners	health
+8220	Вузы и колледжи	Colleges, universities	education
+8299	Курсы и обучение	Schools and educational services	education
+8398	Благотворительные организации	Charitable and social service organizations	charity

@@ -1,0 +1,7 @@
+id	player_id	kind	claimed_at	result	movie_subscription_id
+989	13766	monthly	1802857503	ok	1067
+990	13766	saga	1802857503	ok	1067
+1397	14240	monthly	1811605897	no_subscription	
+1398	14240	saga	1811605897	no_subscription	
+1731	15491	monthly	1816942882	no_subscription	
+1732	15491	saga	1816942882	no_subscription	

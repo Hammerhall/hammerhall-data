@@ -1,0 +1,495 @@
+id	name	name_ru	country_code	district	population	latitude	longitude	timezone
+53654	Mogadishu	Могадишо	SOM	Banaadir	2587183	2.03711	45.34375	Africa/Mogadishu
+71137	Sanaa	Сана	YEM	Amanat Alasimah	1937451	15.35452	44.20646	Asia/Aden
+97473	Çey		TUR	Hakkâri	13000	37.2621	44.04086	Asia/Baghdad
+98182	Baghdad	Багдад	IRQ	Baghdad	7216000	33.34058	44.40088	Asia/Baghdad
+108410	Riyadh	Эр-Рияд	SAU	Riyadh Region	4205961	24.68773	46.72185	Asia/Riyadh
+112931	Tehran	Тегеран	IRN	Tehran	7153309	35.69439	51.42151	Asia/Tehran
+146268	Nicosia	Никосия	CYP	Nicosia	200452	35.17284	33.35397	Asia/Nicosia
+160196	Dodoma	Додома	TZA	Dodoma	765179	-6.17221	35.73947	Africa/Dar_es_Salaam
+162183	Ashgabat	Ашхабад	TKM	Ashgabat	1030063	37.95	58.38333	Asia/Ashgabat
+170654	Damascus	Дамаск	SYR	Damascus Governorate	1569394	33.5102	36.29128	Asia/Damascus
+184745	Nairobi	Найроби	KEN	Nairobi County	4397073	-1.28333	36.81667	Africa/Nairobi
+202061	Kigali	Кигали	RWA	Kigali	1132686	-1.94995	30.05885	Africa/Kigali
+223817	Djibouti	Джибути	DJI	Djibouti	626512	11.58901	43.14503	Africa/Djibouti
+232422	Kampala	Кампала	UGA	Central Region	1680600	0.31628	32.58219	Africa/Kampala
+241131	Victoria	Виктория	SYC	La Rivière Anglaise	22881	-4.62001	55.45501	Indian/Mahe
+250441	Amman	Амман	JOR	Amman	1275857	31.95522	35.94503	Asia/Amman
+264371	Athens	Афины	GRC	Attica	664046	37.98376	23.72784	Europe/Athens
+276781	Beirut	Бейрут	LBN	Beirut	1916100	33.89332	35.50157	Asia/Beirut
+281184	Jerusalem	Иерусалим	ISR	Jerusalem	971800	31.76904	35.21633	Asia/Jerusalem
+285787	Kuwait City	Эль-Кувейт	KWT	Al Asimah	60064	29.367	47.97429	Asia/Kuwait
+287286	Muscat	Маскат	OMN	Muscat	797000	23.58413	58.40778	Asia/Muscat
+290030	Doha	Доха	QAT	Baladiyat ad Dawhah	344939	25.28545	51.53096	Asia/Qatar
+290340	Manama	Манама	BHR	Manama	147074	26.22787	50.58565	Asia/Bahrain
+292223	Dubai	Дубай	ARE	Dubai	3790000	25.07725	55.30927	Asia/Dubai
+292968	Abu Dhabi	Абу-Даби	ARE	Abu Dhabi	1807000	24.45118	54.39696	Asia/Dubai
+293397	Tel Aviv	Тель-Авив	ISR	Tel Aviv	432892	32.08088	34.78057	Asia/Jerusalem
+323786	Ankara	Анкара	TUR	Ankara	3517182	39.91987	32.85427	Europe/Istanbul
+343300	Asmara	Асмэра	ERI	Maekel	563930	15.33805	38.93184	Africa/Asmara
+344979	Addis Ababa	Аддис-Абеба	ETH	Addis Ababa	3860000	9.02497	38.74689	Africa/Addis_Ababa
+360630	Cairo	Каир	EGY	Cairo	9606916	30.06263	31.24967	Africa/Cairo
+373303	Juba	Джуба	SSD	Central Equatoria	450000	4.85165	31.58247	Africa/Juba
+379252	Khartoum	Хартум	SDN	Khartoum	1974647	15.55177	32.53241	Africa/Khartoum
+426272	Gitega	Гитега	BDI	Gitega	64904	-3.42708	29.92463	Africa/Bujumbura
+456172	Riga	Рига	LVA	Riga	742572	56.946	24.10589	Europe/Riga
+462755	Zhukovsky	Жуковский	RUS	Moscow Oblast	97200	55.59528	38.12028	Europe/Moscow
+463355	Zheleznodorozhnyy	Железнодорожный	RUS	Moscow Oblast	141648	55.744	38.01684	Europe/Moscow
+466258	Yur’yevets	Юрьевецкое городское поселение	RUS	Ivanovo Oblast	11488	57.31213	43.10395	Europe/Moscow
+466806	Yoshkar-Ola	Йошкар-Ола	RUS	Mariy-El Republic	268272	56.63877	47.89078	Europe/Moscow
+466885	Yeysk	Ейск	RUS	Krasnodar Krai	87814	46.69263	38.27907	Europe/Moscow
+468250	Yegor’yevsk	Егорьевск	RUS	Moscow Oblast	85200	55.37952	39.04122	Europe/Moscow
+468902	Yaroslavl	Ярославль	RUS	Yaroslavl Oblast	608722	57.62987	39.87368	Europe/Moscow
+470338	Vyselki	Выселки	RUS	Krasnodar Krai	18746	45.58058	39.65741	Europe/Moscow
+470546	Vyborg	Выборг	RUS	Leningradskaya Oblast'	78633	60.70763	28.75283	Europe/Moscow
+472045	Voronezh	Воронеж	RUS	Voronezh Oblast	1047549	51.66833	39.19204	Europe/Moscow
+472459	Vologda	Вологда	RUS	Vologda Oblast	312420	59.2239	39.88398	Europe/Moscow
+472757	Volgograd	Волгоград	RUS	Volgograd Oblast	1013533	48.71378	44.4976	Europe/Volgograd
+473249	Vladikavkaz	Владикавказ	RUS	North Ossetia–Alania	306258	43.04101	44.66986	Europe/Moscow
+476062	Velikiy Ustyug	Великий Устюг	RUS	Vologda Oblast	32642	60.76186	46.31352	Europe/Moscow
+476077	Velikiye Luki	городской округ Великие Луки	RUS	Pskov Oblast	103149	56.34063	30.54377	Europe/Moscow
+477940	Ust-Tsilma	Усть-Цильма	RUS	Komi	5100	65.44104	52.14978	Europe/Moscow
+478044	Ust’-Labinsk	Усть-Лабинск	RUS	Krasnodar Krai	44088	45.21439	39.6884	Europe/Moscow
+479123	Ulyanovsk	Ульяновск	RUS	Ulyanovsk	626540	54.32824	48.38657	Europe/Ulyanovsk
+479411	Ukhta	Ухта	RUS	Komi	102187	63.56904	53.69141	Europe/Moscow
+479561	Ufa	Уфа	RUS	Bashkortostan Republic	1120547	54.74306	55.96779	Asia/Yekaterinburg
+480060	Tver	Тверь	RUS	Tver Oblast	420065	56.85836	35.90057	Europe/Moscow
+480685	Tuchkovo	Тучково	RUS	Moscow Oblast	16826	55.60111	36.46806	Europe/Moscow
+482283	Tolyatti	Тольятти	RUS	Samara Oblast	702879	53.5303	49.3461	Europe/Samara
+484017	Tatsinskaya	Тацинская	RUS	Rostov	11258	48.19448	41.27972	Europe/Moscow
+484646	Tambov	Тамбов	RUS	Tambov Oblast	293661	52.73632	41.44102	Europe/Moscow
+484907	Taganrog	Таганрог	RUS	Rostov	279056	47.23627	38.9053	Europe/Moscow
+485239	Syktyvkar	Сыктывкар	RUS	Komi	245083	61.66393	50.8163	Europe/Moscow
+487846	Stavropol	Ставрополь	RUS	Stavropol Kray	433931	45.03442	41.9642	Europe/Moscow
+487928	Staryy Oskol	Старый Оскол	RUS	Belgorod Oblast	226977	51.3025	37.84613	Europe/Moscow
+491422	Sochi	Сочи	RUS	Krasnodar Krai	327608	43.59699	39.72477	Europe/Moscow
+495344	Shchyolkovo	Щёлково	RUS	Moscow Oblast	113000	55.92497	37.97218	Europe/Moscow
+496015	Shakhty	Шахты	RUS	Rostov	221312	47.71916	40.21603	Europe/Moscow
+498698	Saransk	Саранск	RUS	Mordoviya Republic	318841	54.18485	45.17166	Europe/Moscow
+498817	Saint Petersburg	Санкт-Петербург	RUS	St. Petersburg	5351935	59.93863	30.31413	Europe/Moscow
+499099	Samara	Самара	RUS	Samara Oblast	1163399	53.20767	50.13553	Europe/Samara
+500004	Rybinsk	Рыбинск	RUS	Yaroslavl Oblast	216724	58.04562	38.83811	Europe/Moscow
+501175	Rostov-on-Don	Ростов-на-Дону	RUS	Rostov	1130305	47.21997	39.70769	Europe/Moscow
+504341	Pskov	Псков	RUS	Pskov Oblast	210501	57.81922	28.33181	Europe/Moscow
+509820	Petrozavodsk	Петрозаводск	RUS	Karelia	279190	61.78491	34.34691	Europe/Moscow
+509987	Petrovsk	Петровск	RUS	Saratov Oblast	33622	52.30881	45.38992	Europe/Saratov
+511196	Perm	Пермь	RUS	Perm Krai	982419	58.01046	56.25017	Asia/Yekaterinburg
+511565	Penza	Пенза	RUS	Penza Oblast	523553	53.19568	45.01075	Europe/Moscow
+511794	Pechora	Печора	RUS	Komi	46113	65.14717	57.22439	Europe/Moscow
+514734	Orsk	Орск	RUS	Orenburg Oblast	246836	51.23206	58.48802	Asia/Yekaterinburg
+515003	Orenburg	Оренбург	RUS	Orenburg Oblast	564773	51.76712	55.09883	Asia/Yekaterinburg
+516716	Nurlat	Нурлат	RUS	Tatarstan Republic	34451	54.42903	50.80598	Europe/Moscow
+520555	Nizhniy Novgorod	Нижний Новгород	RUS	Nizhny Novgorod Oblast	1259013	56.32867	44.00205	Europe/Moscow
+521118	Nizhnekamsk	Нижнекамск	RUS	Tatarstan Republic	234297	55.63794	51.81502	Europe/Moscow
+523392	Nar'yan-Mar	Нарьян-Мар	RUS	Nenets	18041	67.63869	53.00371	Europe/Moscow
+523405	Nartkala	Нарткала	RUS	Kabardino-Balkariya Republic	33390	43.5544	43.85499	Europe/Moscow
+523523	Nalchik	Нальчик	RUS	Kabardino-Balkariya Republic	239300	43.49806	43.61889	Europe/Moscow
+523750	Naberezhnyye Chelny	Набережные Челны	RUS	Tatarstan Republic	509870	55.73718	52.41961	Europe/Moscow
+524305	Murmansk	Мурманск	RUS	Murmansk	295374	68.96778	33.09922	Europe/Moscow
+524901	Moscow	Москва	RUS	Moscow	10381222	55.75204	37.61781	Europe/Moscow
+526480	Mineralnye Vody	Минеральные Воды	RUS	Stavropol Kray	76280	44.21028	43.13528	Europe/Moscow
+532096	Makhachkala	Махачкала	RUS	Dagestan	596356	42.97782	47.50027	Europe/Moscow
+532288	Magnitogorsk	Магнитогорск	RUS	Chelyabinsk	413351	53.39808	59.0066	Asia/Yekaterinburg
+535121	Lipetsk	Липецк	RUS	Lipetsk Oblast	509735	52.5876	39.55151	Europe/Moscow
+535334	L’govskiy	Льгов	RUS	Kursk Oblast	23500	51.63069	35.2775	Europe/Moscow
+538560	Kursk	Курск	RUS	Kursk Oblast	448733	51.72689	36.18457	Europe/Moscow
+539069	Kupavna	Купавна	RUS	Moscow Oblast	11000	55.74576	38.13136	Europe/Moscow
+539817	Kudymkar	Кудымкар	RUS	Perm Krai	31596	59.01516	54.65319	Asia/Yekaterinburg
+542420	Krasnodar	Краснодар	RUS	Krasnodar Krai	899541	45.04534	38.98178	Europe/Moscow
+543704	Kotlas	Котлас	RUS	Arkhangelskaya	59180	61.25663	46.6537	Europe/Moscow
+543878	Kostroma	Кострома	RUS	Kostroma Oblast	277280	57.76638	40.92828	Europe/Moscow
+548408	Kirov	Киров	RUS	Kirov Oblast	507155	58.59809	49.65783	Europe/Kirov
+551487	Kazan	Казань	RUS	Tatarstan Republic	1243500	55.78874	49.12214	Europe/Moscow
+553915	Kaluga	Калуга	RUS	Kaluga Oblast	340851	54.53063	36.27	Europe/Moscow
+554234	Kaliningrad	Калининград	RUS	Kaliningrad Oblast	475056	54.70639	20.51102	Europe/Kaliningrad
+554840	Izhevsk	Ижевск	RUS	Udmurtiya Republic	648213	56.85225	53.19862	Europe/Samara
+555312	Ivanovo	Иваново	RUS	Ivanovo Oblast	406113	56.99988	40.97257	Europe/Moscow
+558418	Grozny	Грозный	RUS	Chechnya	297137	43.31195	45.68895	Europe/Moscow
+560756	Golitsyno	Голицыно	RUS	Moscow Oblast	16056	55.60928	36.98212	Europe/Moscow
+561627	Georgiyevsk	Георгиевск	RUS	Stavropol Kray	72649	44.1494	43.47019	Europe/Moscow
+561667	Gelendzhik	Геленджик	RUS	Krasnodar Krai	50715	44.58014	38.06646	Europe/Moscow
+563514	Elista	Элиста	RUS	Kalmykiya Republic	106971	46.30794	44.25537	Europe/Moscow
+563523	Elektrostal’	Электросталь	RUS	Moscow Oblast	144387	55.78647	38.45713	Europe/Moscow
+564821	Duba-Yurt	Дуба-Юрт	RUS	Chechnya	5751	43.03534	45.73046	Europe/Moscow
+566384	Desnogorsk	Десногорск	RUS	Smolensk Oblast	32451	54.15077	33.28151	Europe/Moscow
+569223	Cherepovets	Череповец	RUS	Vologda Oblast	315738	59.13333	37.9	Europe/Moscow
+569696	Cheboksary	Чебоксары	RUS	Chuvash Republic	492331	56.13218	47.246	Europe/Moscow
+571170	Bugulma	Бугульма	RUS	Tatarstan Republic	91900	54.5378	52.7985	Europe/Moscow
+571476	Bryansk	Брянск	RUS	Bryansk Oblast	427236	53.27096	34.32143	Europe/Moscow
+577206	Berezniki	Березники	RUS	Perm Krai	167748	59.4091	56.8204	Asia/Yekaterinburg
+578072	Belgorod	Белгород	RUS	Belgorod Oblast	345289	50.60343	36.58091	Europe/Moscow
+579492	Balakovo	Балаково	RUS	Saratov Oblast	199572	52.02639	47.79671	Europe/Saratov
+580497	Astrakhan	Астрахань	RUS	Astrakhan Oblast	533925	46.34968	48.04076	Europe/Astrakhan
+580724	Arzamas	Арзамас	RUS	Nizhny Novgorod Oblast	109479	55.39563	43.8381	Europe/Moscow
+580922	Armavir	Армавир	RUS	Krasnodar Krai	199548	44.99849	41.11472	Europe/Moscow
+581049	Arkhangel’sk	Архангельск	RUS	Arkhangelskaya	349742	64.5461	40.55183	Europe/Moscow
+581357	Apatity	Апатиты	RUS	Murmansk	61186	67.58267	33.41339	Europe/Moscow
+582182	Anapa	Анапа	RUS	Krasnodar Krai	53600	44.89497	37.31623	Europe/Moscow
+587084	Baku		AZE	Baki	2351300	40.37767	49.89201	Asia/Baku
+588409	Tallinn	Таллин	EST	Harjumaa	394024	59.43696	24.75353	Europe/Tallinn
+593116	Vilnius	Вильнюс	LTU	Vilnius	542366	54.68916	25.2798	Europe/Vilnius
+611717	Tbilisi	Тбилиси	GEO	Tbilisi	1049498	41.69143	44.83412	Asia/Tbilisi
+616052	Yerevan		ARM	Yerevan	1144700	40.17765	44.5126	Asia/Yerevan
+618426	Chisinau	Кишинёв	MDA	Chișinău Municipality	635994	47.00902	28.85938	Europe/Chisinau
+625144	Minsk	Минск	BLR	Minsk City	1742124	53.90019	27.56653	Europe/Minsk
+658225	Helsinki	Хельсинки	FIN	Uusimaa	658864	60.16952	24.93545	Europe/Helsinki
+683506	Bucharest	Бухарест	ROU	Bucharest	1877155	44.43225	26.10626	Europe/Bucharest
+703448	Kyiv	Киев	UKR	Kyiv City	2952301	50.45466	30.5238	Europe/Kyiv
+727011	Sofia	София	BGR	Sofia-Capital	1152556	42.69751	23.32415	Europe/Sofia
+745044	Istanbul	Стамбул	TUR	Istanbul	15701602	41.01384	28.94966	Europe/Istanbul
+756135	Warsaw	Варшава	POL	Mazovia	1702139	52.22977	21.01178	Europe/Warsaw
+785842	Skopje	Скопье	MKD	Grad Skopje	474889	41.99646	21.43141	Europe/Skopje
+792680	Belgrade	Белград	SRB	Central Serbia	1273651	44.80401	20.46513	Europe/Belgrade
+798536	Rabocheostrovsk	Рабочеостровск	RUS	Karelia	2900	64.98507	34.77587	Europe/Moscow
+863061	Usinsk	Усинск	RUS	Komi	44078	66.00866	57.53054	Europe/Moscow
+890299	Harare	Хараре	ZWE	Harare	1542813	-17.82772	31.05337	Africa/Harare
+909137	Lusaka	Лусака	ZMB	Lusaka Province	2212301	-15.40669	28.28713	Africa/Lusaka
+921772	Moroni	Морони	COM	Grande Comore	74749	-11.70216	43.25506	Indian/Comoro
+921815	Mamoudzou	Мамуцу	MYT	Mamoudzou	54831	-12.78234	45.22878	Indian/Mayotte
+927967	Lilongwe	Лилонгве	MWI	Central Region	1115815	-13.96692	33.78725	Africa/Blantyre
+932505	Maseru	Масеру	LSO	Maseru District	359753	-29.31667	27.48333	Africa/Maseru
+933773	Gaborone	Габороне	BWA	Gaborone	246325	-24.65451	25.90859	Africa/Gaborone
+934154	Port Louis	Порт-Луи	MUS	Port Louis	155226	-20.16194	57.49889	Indian/Mauritius
+934985	Mbabane	Мбабане	SWZ	Hhohho Region	76218	-26.31667	31.13333	Africa/Mbabane
+935264	Saint-Denis	Сен-Дени	REU	Reunion	154765	-20.88231	55.4504	Indian/Reunion
+964137	Pretoria	Претория	ZAF	Gauteng	2112693	-25.74486	28.18783	Africa/Johannesburg
+1040652	Maputo	Мапуту	MOZ	Maputo City	1254837	-25.96553	32.58322	Africa/Maputo
+1070940	Antananarivo	Антананариву	MDG	Analamanga	1349501	-18.91368	47.53613	Indian/Antananarivo
+1138958	Kabul	Кабул	AFG	Kabul	4434550	34.52813	69.17233	Asia/Kabul
+1168197	Peshawar	Пешавар	PAK	Khyber Pakhtunkhwa	4758762	34.008	71.57849	Asia/Karachi
+1176615	Islamabad	Исламабад	PAK	Islamabad	601600	33.72148	73.04329	Asia/Karachi
+1185241	Dhaka	Дакка	BGD	Dhaka Division	10356500	23.7104	90.40744	Asia/Dhaka
+1221874	Dushanbe		TJK	Dushanbe	679400	38.53575	68.77905	Asia/Dushanbe
+1248991	Colombo	Коломбо	LKA	Western Province	648034	6.93548	79.84868	Asia/Colombo
+1252416	Thimphu	Тхимпху	BTN	Thimphu District	98676	27.46609	89.64191	Asia/Thimphu
+1253422	Vanthli		IND	Gujarat	14554	21.4774	70.33115	Asia/Kolkata
+1261481	New Delhi	Нью-Дели	IND	Delhi	317797	28.62137	77.2148	Asia/Kolkata
+1276070	Bathinda		IND	Punjab	285788	30.20747	74.93893	Asia/Kolkata
+1278314	Āsansol	Асансол	IND	West Bengal	504271	23.68333	86.98333	Asia/Kolkata
+1282027	Male	Мале	MDV	Kaafu Atoll	103693	4.17521	73.50916	Indian/Maldives
+1283240	Kathmandu	Катманду	NPL	Bagmati Province	1442271	27.70169	85.3206	Asia/Kathmandu
+1485997	Yeniseysk	Енисейск	RUS	Krasnoyarsk Krai	19920	58.45073	92.17243	Asia/Krasnoyarsk
+1486209	Yekaterinburg	Екатеринбург	RUS	Sverdlovsk Oblast	1495066	56.85733	60.61529	Asia/Yekaterinburg
+1486910	Vorkuta	Воркута	RUS	Komi	80039	67.50867	64.0667	Europe/Moscow
+1487086	Vinzili	Винзили	RUS	Tyumen Oblast	11219	56.95938	65.7708	Asia/Yekaterinburg
+1488429	Uray	Урай	RUS	Khanty-Mansia	39878	60.13044	64.78896	Asia/Yekaterinburg
+1488754	Tyumen	Тюмень	RUS	Tyumen Oblast	768358	57.15222	65.52722	Asia/Yekaterinburg
+1488903	Turukhansk	Туруханск	RUS	Krasnoyarsk Krai	4774	65.7968	87.96766	Asia/Krasnoyarsk
+1489425	Tomsk	Томск	RUS	Tomsk Oblast	574002	56.50049	84.98216	Asia/Tomsk
+1490624	Surgut	Сургут	RUS	Khanty-Mansia	300367	61.25757	73.41775	Asia/Yekaterinburg
+1490796	Strezhevoy	Стрежевой	RUS	Tomsk Oblast	44784	60.7333	77.5889	Asia/Tomsk
+1491230	Sovetskiy	Советский	RUS	Khanty-Mansia	23685	61.36139	63.58417	Asia/Yekaterinburg
+1493162	Salym	Салым	RUS	Khanty-Mansia	5605	60.0625	71.47889	Asia/Yekaterinburg
+1493197	Salekhard	Салехард	RUS	Yamalo-Nenets	49214	66.53373	66.60955	Asia/Yekaterinburg
+1493423	Russkaya Polyana	Русская Поляна	RUS	Omsk Oblast	6454	53.77999	73.88384	Asia/Omsk
+1496153	Omsk	Омск	RUS	Omsk Oblast	1172070	54.99244	73.36859	Asia/Omsk
+1496476	Nyagan	Нягань	RUS	Khanty-Mansia	52137	62.14056	65.39361	Asia/Yekaterinburg
+1496503	Noyabrsk	Ноябрьск	RUS	Yamalo-Nenets	110000	63.19309	75.43728	Asia/Yekaterinburg
+1496511	Novyy Urengoy	Новый Уренгой	RUS	Yamalo-Nenets	94212	66.08333	76.63333	Asia/Yekaterinburg
+1496747	Novosibirsk	Новосибирск	RUS	Novosibirsk Oblast	1612833	55.02259	82.93175	Asia/Novosibirsk
+1496990	Novokuznetsk	Новокузнецк	RUS	Kuzbass	539616	53.75752	87.13599	Asia/Novokuznetsk
+1497337	Norilsk	Норильск	RUS	Krasnoyarsk Krai	140800	69.3535	88.2027	Asia/Krasnoyarsk
+1497543	Nizhnevartovsk	Нижневартовск	RUS	Khanty-Mansia	244937	60.9344	76.5531	Asia/Yekaterinburg
+1497917	Nefteyugansk	Нефтеюганск	RUS	Khanty-Mansia	112632	61.09979	72.60349	Asia/Yekaterinburg
+1498087	Nadym	Надым	RUS	Yamalo-Nenets	46339	65.53333	72.51667	Asia/Yekaterinburg
+1499053	Megion	Мегион	RUS	Khanty-Mansia	48691	61.03429	76.10683	Asia/Yekaterinburg
+1500973	Kyzyl	Кызыл	RUS	Republic of Tyva	116983	51.71108	94.43776	Asia/Krasnoyarsk
+1500997	Kyshtym	Кыштым	RUS	Chelyabinsk	41625	55.7163	60.551	Asia/Yekaterinburg
+1501321	Kurgan	Курган	RUS	Kurgan Oblast	309285	55.44905	65.34344	Asia/Yekaterinburg
+1502026	Krasnoyarsk	Красноярск	RUS	Krasnoyarsk Krai	1090811	56.03742	92.93136	Asia/Krasnoyarsk
+1503772	Khanty-Mansiysk	Ханты-Мансийск	RUS	Khanty-Mansia	101466	61.00187	69.02728	Asia/Yekaterinburg
+1503901	Kemerovo	Кемерово	RUS	Kuzbass	558973	55.35417	86.10435	Asia/Novokuznetsk
+1505991	Igarka	Игарка	RUS	Krasnoyarsk Krai	7470	67.4655	86.6027	Asia/Krasnoyarsk
+1506271	Gorno-Altaysk	Горно-Алтайск	RUS	Altai	63214	51.96056	85.91892	Asia/Barnaul
+1507390	Dikson	Диксон	RUS	Krasnoyarsk Krai	1113	73.50819	80.52918	Asia/Krasnoyarsk
+1508291	Chelyabinsk	Челябинск	RUS	Chelyabinsk	1202371	55.1611	61.42877	Asia/Yekaterinburg
+1508811	Bredy	Бреды	RUS	Chelyabinsk	10450	52.41986	60.33684	Asia/Yekaterinburg
+1509008	Bor	Подкаменная Тунгуска	RUS	Krasnoyarsk Krai	2300	61.60111	90.01806	Asia/Krasnoyarsk
+1510214	Berëzovo	городское поселение Берёзово	RUS	Khanty-Mansia	7034	63.93806	65.04194	Asia/Yekaterinburg
+1510450	Beloyarskiy	Белоярский	RUS	Khanty-Mansia	20087	63.71194	66.67222	Asia/Yekaterinburg
+1510853	Barnaul	Барнаул	RUS	Altai Krai	632372	53.36199	83.72786	Asia/Barnaul
+1512236	Abakan	Абакан	RUS	Khakasiya Republic	184168	53.7154	91.42593	Asia/Krasnoyarsk
+1512569	Tashkent	Ташкент	UZB	Tashkent	1978028	41.26465	69.21627	Asia/Tashkent
+1526273	Astana	Астана	KAZ	Astana	1544142	51.1801	71.44598	Asia/Almaty
+1526384	Almaty	Алма-Ата	KAZ	Almaty	1977011	43.25249	76.9115	Asia/Almaty
+1528675	Bishkek		KGZ	Bishkek	900000	42.87	74.59	Asia/Bishkek
+1540356	Raduzhny	Радужный	RUS	Khanty-Mansia	47679	62.09611	77.475	Asia/Yekaterinburg
+1546102	Port-aux-Français	Порт-о-Франсэ	ATF	Kerguelen	45	-49.34916	70.21937	Indian/Kerguelen
+1581130	Hanoi	Ханой	VNM	Hanoi	8053663	21.0245	105.84117	Asia/Bangkok
+1609350	Bangkok	Бангкок	THA	Bangkok	5104476	13.75398	100.50144	Asia/Bangkok
+1642911	Jakarta	Джакарта	IDN	Jakarta	8540121	-6.21462	106.84513	Asia/Jakarta
+1645457	Dili	Дили	TLS	Dili Municipality	150000	-8.55861	125.57361	Asia/Dili
+1651944	Vientiane	Вьентьян	LAO	Vientiane Prefecture	840940	17.96667	102.6	Asia/Vientiane
+1701668	Manila	Манила	PHL	National Capital Region	1600000	14.6042	120.9822	Asia/Manila
+1735161	Kuala Lumpur	Куала-Лумпур	MYS	Kuala Lumpur	1453975	3.1412	101.68653	Asia/Kuala_Lumpur
+1740836	Telaga Batu		MYS	Penang	10000	5.46667	100.23333	Asia/Kuala_Lumpur
+1783621	Zunyi	Цзуньи	CHN	Guizhou	2037775	27.68667	106.90722	Asia/Shanghai
+1793346	Tangshan		CHN	Hebei	3372102	39.64381	118.18319	Asia/Shanghai
+1816670	Beijing	Пекин	CHN	Beijing	18960744	39.9075	116.39723	Asia/Shanghai
+1819729	Hong Kong		HKG		7396076	22.27832	114.17469	Asia/Hong_Kong
+1820906	Bandar Seri Begawan	Бандар-Сери-Бегаван	BRN	Brunei-Muara District	64409	4.89035	114.94006	Asia/Brunei
+1821274	Macau	Макао	MAC		649335	22.20056	113.54611	Asia/Macau
+1821306	Phnom Penh	Пномпень	KHM	Phnom Penh	1573544	11.56245	104.91601	Asia/Phnom_Penh
+1835848	Seoul	Сеул	KOR	Seoul	10349312	37.566	126.9784	Asia/Seoul
+1850147	Tokyo	Токио	JPN	Tokyo	9733276	35.6895	139.69171	Asia/Tokyo
+1863029	Hatchōbori		JPN	Tokyo	3515	35.67533	139.77529	Asia/Tokyo
+1871859	Pyongyang		PRK	Pyongyang	3222000	39.03385	125.75432	Asia/Pyongyang
+1880252	Singapore		SGP		5638700	1.28967	103.85007	Asia/Singapore
+2012956	Yerbogachen	Ербогачён	RUS	Irkutsk Oblast	2019	61.28016	108.01535	Asia/Irkutsk
+2013159	Yakutsk	Якутск	RUS	Sakha	235600	62.03114	129.72288	Asia/Yakutsk
+2013229	Vyazemskiy	Вяземский	RUS	Khabarovsk	15247	47.53342	134.75785	Asia/Vladivostok
+2013348	Vladivostok	Владивосток	RUS	Primorye	604901	43.10562	131.87353	Asia/Vladivostok
+2013918	Ust-Maya	Усть-Мая	RUS	Sakha	3062	60.41553	134.54405	Asia/Vladivostok
+2013923	Ust’-Kut	Усть-Кут	RUS	Irkutsk Oblast	48202	56.7979	105.78657	Asia/Irkutsk
+2013952	Ust’-Ilimsk	Усть-Илимск	RUS	Irkutsk Oblast	100271	58.00056	102.66194	Asia/Irkutsk
+2014407	Ulan-Ude		RUS	Buryatiya Republic	360278	51.82648	107.59979	Asia/Irkutsk
+2014624	Udachny	Удачный	RUS	Sakha	15266	66.42989	112.4021	Asia/Yakutsk
+2015306	Tiksi	Тикси	RUS	Sakha	5700	71.69075	128.86524	Asia/Yakutsk
+2015913	Suntar	Сунтар	RUS	Sakha	8639	62.16083	117.65547	Asia/Yakutsk
+2017155	Saskylakh	Саскылах	RUS	Sakha	1920	71.96347	114.09199	Asia/Yakutsk
+2018567	Olenyok	Оленёк	RUS	Sakha	2265	68.50472	112.4485	Asia/Yakutsk
+2018571	Olyokminsk	Олёкминск	RUS	Sakha	8813	60.3743	120.4203	Asia/Yakutsk
+2019309	Neryungri	Нерюнгри	RUS	Sakha	66320	56.65836	124.72499	Asia/Yakutsk
+2019951	Mirny	Мирный	RUS	Sakha	40308	62.53528	113.96111	Asia/Yakutsk
+2020221	Markha	Марха (Якутск)	RUS	Sakha	11648	62.11454	129.74403	Asia/Yakutsk
+2020838	Lensk	Ленск	RUS	Sakha	23694	60.72383	114.93447	Asia/Yakutsk
+2021851	Komsomolsk-on-Amur	Комсомольск-на-Амуре	RUS	Khabarovsk	275908	50.55034	137.00995	Asia/Vladivostok
+2022083	Kirensk	Киренск	RUS	Irkutsk Oblast	13308	57.7756	108.11535	Asia/Irkutsk
+2022572	Khatanga	Хатанга	RUS	Krasnoyarsk Krai	3205	71.98002	102.47111	Asia/Krasnoyarsk
+2022890	Khabarovsk	Хабаровск	RUS	Khabarovsk	618150	48.46204	135.0971	Asia/Vladivostok
+2023058	Kavalerovo	Кавалерово	RUS	Primorye	16945	44.27163	135.05145	Asia/Vladivostok
+2023469	Irkutsk	Иркутск	RUS	Irkutsk Oblast	623869	52.29566	104.29076	Asia/Irkutsk
+2025339	Chita	Чита	RUS	Zabaykalskiy (Transbaikal) Kray	349005	52.04311	113.49171	Asia/Chita
+2026583	Bodaybo	Бодайбо	RUS	Irkutsk Oblast	15933	57.85345	114.20407	Asia/Irkutsk
+2026609	Blagoveshchensk	Благовещенск	RUS	Amur Oblast	225091	50.27593	127.52637	Asia/Yakutsk
+2027044	Batagay	Батагай	RUS	Sakha	4266	67.65501	134.63821	Asia/Vladivostok
+2027968	Aldan	Алдан	RUS	Sakha	24426	58.61232	125.40002	Asia/Yakutsk
+2028462	Ulan Bator	Улан-Батор	MNG	Ulaanbaatar	844818	47.90771	106.88324	Asia/Ulaanbaatar
+2037355	Fushun	Фушунь	CHN	Liaoning	1400646	41.88669	123.94363	Asia/Shanghai
+2051523	Bratsk	Братск	RUS	Irkutsk Oblast	256600	56.1325	101.61417	Asia/Irkutsk
+2068835	Kalbarri		AUS	Western Australia	2602	-27.7105	114.16505	Australia/Perth
+2078127	Flying Fish Cove	Флайинг-Фиш-Коув	CXR		1355	-10.42172	105.67912	Indian/Christmas
+2081986	Palikir	Паликир	FSM	Pohnpei State	6942	6.92477	158.16109	Pacific/Pohnpei
+2088122	Port Moresby	Порт-Морсби	PNG	National Capital	283733	-9.47723	147.15089	Pacific/Port_Moresby
+2108502	Honiara	Хониара	SLB	Honiara	56298	-9.43333	159.95	Pacific/Guadalcanal
+2110257	Tarawa		KIR	Gilbert Islands	40311	1.3278	172.97696	Pacific/Tarawa
+2110394	Funafuti	Фунафути	TUV	Funafuti	6320	-8.52425	179.19417	Pacific/Funafuti
+2113779	Majuro	Маджуро	MHL	Majuro Atoll	25400	7.08971	171.38027	Pacific/Majuro
+2119283	Zyryanka	Зырянка	RUS	Sakha	3627	65.73539	150.89387	Asia/Magadan
+2119441	Yuzhno-Sakhalinsk	Южно-Сахалинск	RUS	Sakhalin Oblast	198973	46.9543	142.73559	Asia/Sakhalin
+2120048	Ust-Nera	Усть-Нера	RUS	Sakha	9148	64.56968	143.237	Asia/Magadan
+2121025	Srednekolymsk	Среднеколымск	RUS	Sakha	3459	67.45588	153.70399	Asia/Magadan
+2122104	Petropavlovsk-Kamchatsky	Петропавловск-Камчатский	RUS	Kamchatka	181216	53.06393	158.62751	Asia/Kamchatka
+2122605	Okhotsk	Охотск	RUS	Khabarovsk	5570	59.362	143.21468	Asia/Vladivostok
+2123628	Magadan	Магадан	RUS	Magadan Oblast	92782	59.56274	150.80211	Asia/Magadan
+2126123	Chokurdakh	Чокурдах	RUS	Sakha	2506	70.61828	147.89693	Asia/Magadan
+2126199	Cherskiy	Черский	RUS	Sakha	3707	68.75322	161.33099	Asia/Magadan
+2127202	Anadyr	Анадырь	RUS	Chukotka	15604	64.73424	177.5103	Asia/Anadyr
+2135171	Port-Vila	Порт-Вила	VUT	Shefa	35901	-17.73648	168.31366	Pacific/Efate
+2139521	Nouméa	Нумеа	NCL	South Province	93060	-22.27407	166.44884	Pacific/Noumea
+2161314	Kingston	Кингстон	NFK		880	-29.05459	167.96628	Pacific/Norfolk
+2172517	Canberra	Канберра	AUS	Australian Capital Territory	367752	-35.28346	149.12807	Australia/Sydney
+2179537	Wellington	Веллингтон	NZL	Wellington Region	381900	-41.28664	174.77557	Pacific/Auckland
+2198148	Suva	Сува	FJI	Central	77366	-18.13683	178.42531	Pacific/Fiji
+2210247	Tripoli	Триполи	LBY	Tripoli	1302947	32.88743	13.18733	Africa/Tripoli
+2220957	Yaoundé	Яунде	CMR	Centre	1299369	3.86667	11.51667	Africa/Douala
+2240449	Luanda	Луанда	AGO	Luanda	2776168	-8.83682	13.23432	Africa/Luanda
+2253354	Dakar	Дакар	SEN	Dakar	2646503	14.6937	-17.44406	Africa/Dakar
+2260535	Brazzaville	Браззавиль	COG	Brazzaville	1982000	-4.26613	15.28318	Africa/Brazzaville
+2267057	Lisbon	Лиссабон	PRT	Lisbon	517802	38.72509	-9.1498	Europe/Lisbon
+2274895	Monrovia	Монровия	LBR	Montserrado County	1542549	6.30054	-10.7969	Africa/Monrovia
+2279755	Yamoussoukro	Ямусукро	CIV	Lacs District	275686	6.82055	-5.27674	Africa/Abidjan
+2283379	Niofoin		CIV	Savanes District	1123	9.615	-6.07778	Africa/Abidjan
+2306104	Accra	Аккра	GHA	Greater Accra	1963264	5.55602	-0.1969	Africa/Accra
+2314302	Kinshasa	Киншаса	COD	Kinshasa	16000000	-4.32758	15.31357	Africa/Kinshasa
+2352778	Abuja	Абуджа	NGA	FCT	2690000	9.05785	7.49508	Africa/Lagos
+2357048	Ouagadougou	Уагадугу	BFA	Centre	2415266	12.36566	-1.53388	Africa/Ouagadougou
+2365267	Lomé	Ломе	TGO	Maritime	2188376	6.12874	1.22154	Africa/Lome
+2374775	Bissau	Бисау	GNB	Bissau	439704	11.86357	-15.59767	Africa/Bissau
+2377450	Nouakchott	Нуакшот	MRT		1184530	18.08581	-15.9785	Africa/Nouakchott
+2389853	Bangui	Банги	CAF	Bangui	812407	4.36122	18.55496	Africa/Bangui
+2392087	Porto-Novo	Порто-Ново	BEN	Ouémé	264320	6.49646	2.60359	Africa/Porto-Novo
+2399697	Libreville	Либревиль	GAB	Estuaire	846090	0.39241	9.45356	Africa/Libreville
+2409306	Freetown	Фритаун	SLE	Western Area	802639	8.48714	-13.2356	Africa/Freetown
+2410763	São Tomé	Сан-Томе	STP	São Tomé Island	53300	0.33756	6.7299	Africa/Sao_Tome
+2413876	Banjul	Банжул	GMB	Banjul	37274	13.45274	-16.57803	Africa/Banjul
+2422465	Conakry	Конакри	GIN	Conakry	1928389	9.53795	-13.67729	Africa/Conakry
+2427123	N'Djamena	Нджамена	TCD	N’Djaména	1359526	12.10672	15.0444	Africa/Ndjamena
+2440485	Niamey	Ниамей	NER	Niamey	1323691	13.51366	2.1098	Africa/Niamey
+2460596	Bamako		MLI	Bamako	4227569	12.60915	-7.97522	Africa/Bamako
+2464470	Tunis	Тунис	TUN	Tunis Governorate	693210	36.81897	10.16579	Africa/Tunis
+2507480	Algiers	Алжир	DZA	Algiers	2364230	36.73225	3.08746	Africa/Algiers
+2525552	Bisacquino		ITA	Sicily	4557	37.70352	13.26051	Europe/Rome
+2538475	Rabat	Рабат	MAR	Rabat-Salé-Kénitra	1655753	34.01325	-6.83255	Africa/Casablanca
+2562305	Valletta		MLT	Valletta	6794	35.89968	14.5148	Europe/Malta
+2611396	Tórshavn	Торсхавн	FRO	Streymoy	13200	62.00973	-6.77164	Atlantic/Faroe
+2618425	Copenhagen	Копенгаген	DNK	Capital Region	1153615	55.67594	12.56553	Europe/Copenhagen
+2633352	York	Йорк	GBR	England	156135	53.95763	-1.08271	Europe/London
+2639074	Rothwell	Ротвелл	GBR	England	7694	52.41667	-0.8	Europe/London
+2639470	Rhayader	Райадер	GBR	Wales	1824	52.30154	-3.51146	Europe/London
+2643743	London	Лондон	GBR	England	8961989	51.50853	-0.12574	Europe/London
+2648997	Fulham	Фулем	GBR	England	87161	51.48026	-0.1993	Europe/London
+2654710	Brighton	Брайтон	GBR	England	283870	50.82838	-0.13947	Europe/London
+2659171	Porrentruy		CHE	Jura	6675	47.41728	7.07573	Europe/Zurich
+2661552	Bern		CHE	Bern	121631	46.94809	7.44744	Europe/Zurich
+2661604	Basel		CHE	Basel-City	177595	47.55839	7.57327	Europe/Zurich
+2673730	Stockholm	Стокгольм	SWE	Stockholm	1515017	59.32938	18.06871	Europe/Stockholm
+2729907	Longyearbyen	Лонгйир	SJM	Svalbard	2368	78.22334	15.64689	Arctic/Longyearbyen
+2759794	Amsterdam	Амстердам	NLD	North Holland	741636	52.37403	4.88969	Europe/Amsterdam
+2761369	Vienna	Вена	AUT	Vienna	1691468	48.20849	16.37208	Europe/Vienna
+2800866	Brussels	Брюссель	BEL	Brussels Capital	1019022	50.85045	4.34878	Europe/Brussels
+2820217	Ulrichstein		DEU	Hesse	3258	50.5755	9.19272	Europe/Berlin
+2925533	Frankfurt am Main	Франкфурт-на-Майне	DEU	Hesse	650000	50.11552	8.68417	Europe/Berlin
+2950159	Berlin	Берлин	DEU	State of Berlin	3426354	52.52437	13.41053	Europe/Berlin
+2960316	Luxembourg	Люксембург	LUX	Luxembourg	76684	49.60982	6.13268	Europe/Luxembourg
+2964574	Dublin	Дублин	IRL	Leinster	1024027	53.33306	-6.24889	Europe/Dublin
+2973675	Suresnes	Сюрен	FRA	Île-de-France	44697	48.87143	2.22929	Europe/Paris
+2988507	Paris	Париж	FRA	Île-de-France	2138551	48.85341	2.3488	Europe/Paris
+2990474	Nevers	Невер	FRA	Bourgogne-Franche-Comté	43988	46.98956	3.159	Europe/Paris
+2993458	Monaco		MCO	Municipality of Monaco	32965	43.73718	7.42145	Europe/Monaco
+2994294	Merville-Franceville-Plage	Мервиль-Франсвиль-Плаж	FRA	Normandy	1592	49.27218	-0.19616	Europe/Paris
+3011988	Juvisy-sur-Orge	Жювизи-сюр-Орж	FRA	Île-de-France	12376	48.68333	2.38333	Europe/Paris
+3013131	Paris 04 Hôtel-de-Ville	площадь Отель-де-Виль	FRA	Île-de-France	27332	48.8601	2.3507	Europe/Paris
+3024643	Clermont		FRA	Hauts-de-France	11025	49.37897	2.41258	Europe/Paris
+3031137	Boulogne-Billancourt		FRA	Île-de-France	108782	48.83545	2.24128	Europe/Paris
+3041563	Andorra la Vella	Андорра-ла-Велья	AND	Andorra la Vella	20430	42.50779	1.52109	Europe/Andorra
+3041732	Mariehamn		ALA	Mariehamn	10682	60.09726	19.93481	Europe/Mariehamn
+3042030	Vaduz	Вадуц	LIE	Vaduz	5197	47.14151	9.52154	Europe/Vaduz
+3042091	Saint Helier	Сент-Хелиер	JEY	St Helier	28000	49.18804	-2.10491	Europe/Jersey
+3042237	Douglas	Дуглас	IMN	Douglas	26218	54.15	-4.48333	Europe/Isle_of_Man
+3042287	Saint Peter Port	Сент-Питер-Порт	GGY	St Peter Port	16488	49.45981	-2.53527	Europe/Guernsey
+3054643	Budapest	Будапешт	HUN	Budapest	1741041	47.49835	19.04045	Europe/Budapest
+3060972	Bratislava	Братислава	SVK	Bratislava Region	423737	48.14816	17.10674	Europe/Bratislava
+3067696	Prague	Прага	CZE	Prague	1165581	50.08804	14.42076	Europe/Prague
+3083829	Szczecin	Щецин	POL	West Pomerania	395513	53.42894	14.55302	Europe/Warsaw
+3099434	Gdańsk	Гданьск	POL	Pomerania	487371	54.35227	18.64912	Europe/Warsaw
+3117735	Madrid	Мадрид-сити	ESP	Madrid	3255944	40.4165	-3.70256	Europe/Madrid
+3143244	Oslo	Осло	NOR	Oslo	1082575	59.91273	10.74609	Europe/Oslo
+3165524	Turin		ITA	Piedmont	847287	45.07049	7.68682	Europe/Rome
+3168070	San Marino	Сан-Марино	SMR	San Marino	4500	43.93667	12.44639	Europe/San_Marino
+3169070	Rome	Рим	ITA	Lazio	2318895	41.89193	12.51133	Europe/Rome
+3172394	Naples		ITA	Campania	909048	40.85216	14.26811	Europe/Rome
+3181928	Bologna		ITA	Emilia-Romagna	394843	44.49381	11.33875	Europe/Rome
+3182749	Ascoli Piceno		ITA	The Marches	41741	42.85351	13.57395	Europe/Rome
+3183875	Tirana	Тирана	ALB	Tirana	418495	41.32744	19.81866	Europe/Tirane
+3186886	Zagreb	Загреб	HRV	Zagreb	663592	45.81444	15.97798	Europe/Zagreb
+3191281	Sarajevo	Сараево	BIH	Federation of B&H	696731	43.84864	18.35644	Europe/Sarajevo
+3193044	Podgorica	Подгорица	MNE	Podgorica	236852	42.44124	19.26309	Europe/Podgorica
+3196359	Ljubljana	Любляна	SVN	Ljubljana	272220	46.05108	14.50513	Europe/Ljubljana
+3352136	Windhoek	Виндхук	NAM	Khomas Region	386219	-22.55941	17.08323	Africa/Windhoek
+3370903	Jamestown	Джеймстаун	SHN	Saint Helena	637	-15.92488	-5.71816	Atlantic/St_Helena
+3374036	Bridgetown	Бриджтаун	BRB	Saint Michael	98511	13.10732	-59.62021	America/Barbados
+3374333	Praia	Прая	CPV	Praia	137868	14.93152	-23.51254	Atlantic/Cape_Verde
+3378644	Georgetown	Джорджтаун	GUY	Demerara-Mahaica	235017	6.80448	-58.15527	America/Guyana
+3382160	Cayenne	Кайенна	GUF	Guyane	61550	4.9381	-52.33455	America/Cayenne
+3383330	Paramaribo	Парамарибо	SUR	Paramaribo District	223757	5.86638	-55.16682	America/Paramaribo
+3413829	Reykjavík	Рейкьявик	ISL	Capital Region	118918	64.13548	-21.89541	Atlantic/Reykjavik
+3421319	Nuuk	Нуук	GRL	Sermersooq	14798	64.18347	-51.72157	America/Nuuk
+3424934	Saint-Pierre	Сен-Пьер	SPM	Saint-Pierre	6200	46.77914	-56.1773	America/Miquelon
+3426466	Grytviken	Грютвикен	SGS		2	-54.28111	-36.5092	Atlantic/South_Georgia
+3429777	Puerto Iguazú	Пуэрто-Игуасу	ARG	Misiones	32038	-25.59912	-54.57355	America/Argentina/Cordoba
+3435910	Buenos Aires	Буэнос-Айрес	ARG	Buenos Aires F.D.	2891082	-34.61315	-58.37723	America/Argentina/Buenos_Aires
+3439389	Asunción	Асунсьон	PRY	Asuncion	1482200	-25.28646	-57.647	America/Asuncion
+3441575	Montevideo	Монтевидео	URY	Montevideo Department	1270737	-34.90328	-56.18816	America/Montevideo
+3448439	São Paulo		BRA	São Paulo	12400232	-23.5475	-46.63611	America/Sao_Paulo
+3451190	Rio de Janeiro		BRA	Rio de Janeiro	6747815	-22.90642	-43.18223	America/Sao_Paulo
+3466936	Carlópolis		BRA	Paraná	14356	-23.425	-49.72083	America/Sao_Paulo
+3469058	Brasília	Бразилиа	BRA	Federal District	2207718	-15.77972	-47.92972	America/Sao_Paulo
+3488981	Portmore	Портмор	JAM	Saint Catherine Parish	102861	17.97102	-76.88691	America/Jamaica
+3489854	Kingston	Кингстон	JAM	Kingston	937700	17.99702	-76.79358	America/Jamaica
+3492908	Santo Domingo	Санто-Доминго	DOM	Nacional	2201941	18.47186	-69.89232	America/Santo_Domingo
+3513090	Willemstad	Виллемстад	CUW		125000	12.12246	-68.88641	America/Curacao
+3513392	Philipsburg	Филипсбург	SXM		1400	18.026	-63.04582	America/Lower_Princes
+3530597	Mexico City	Мехико	MEX	Mexico City	12294193	19.42847	-99.12766	America/Mexico_City
+3553478	Havana	Гавана	CUB	Havana	2163824	23.13302	-82.38304	America/Havana
+3557689	Guantánamo		CUB	Guantánamo Province	272801	20.14444	-75.20917	America/Havana
+3570675	Fort-de-France	Фор-де-Франс	MTQ	Martinique	89995	14.60365	-61.07418	America/Martinique
+3571824	Nassau	Нассау	BHS	New Providence	227940	25.05823	-77.34306	America/Nassau
+3573197	Hamilton	Гамильтон	BMU	Hamilton city	902	32.2949	-64.78303	Atlantic/Bermuda
+3573374	The Valley	Валли	AIA	The Valley	2035	18.21704	-63.05783	America/Anguilla
+3573890	Port of Spain	Порт-оф-Спейн	TTO	Port of Spain	49031	10.66668	-61.51889	America/Port_of_Spain
+3575551	Basseterre	Бастер	KNA	Saint George Basseterre	12920	17.2955	-62.72499	America/St_Kitts
+3575635	Roseau	Розо	DMA	Saint George Parish	16571	15.30174	-61.38808	America/Dominica
+3576022	Saint John’s	Сент-Джонс	ATG	Saint John Parish	51737	17.12096	-61.84329	America/Antigua
+3576812	Castries	Кастри	LCA	Castries	20000	13.9957	-61.00614	America/St_Lucia
+3576994	Cockburn Town	Коберн-Таун	TCA		3720	21.46122	-71.14188	America/Grand_Turk
+3577154	Oranjestad	Ораньестад	ABW		29998	12.52398	-70.02703	America/Aruba
+3577430	Road Town	Род-Таун	VGB		8449	18.42693	-64.62079	America/Tortola
+3577887	Kingstown	Кингстаун	VCT	Saint George Parish	24518	13.15527	-61.22742	America/St_Vincent
+3578069	Plymouth	Плимут	MSR	Saint Anthony	0	16.70555	-62.21292	America/Montserrat
+3578851	Marigot	Мариго	MAF		5700	18.06819	-63.08302	America/Marigot
+3579132	Gustavia	Густавия	BLM		5988	17.89618	-62.84978	America/St_Barthelemy
+3579732	Basse-Terre	Бас-Тер	GLP	Guadeloupe	11472	15.99714	-61.73214	America/Guadeloupe
+3579925	Saint George's	Сент-Джорджес	GRD	Saint George Parish	7500	12.05288	-61.75226	America/Grenada
+3580661	George Town	Джорджтаун	CYM	George Town	29370	19.2866	-81.37436	America/Cayman
+3582672	Belmopan	Бельмопан	BLZ	Cayo District	13381	17.25376	-88.76401	America/Belize
+3583361	San Salvador	Сан-Сальвадор	SLV	San Salvador Department	525990	13.68935	-89.18718	America/El_Salvador
+3598132	Guatemala City		GTM	Guatemala	994938	14.64072	-90.51327	America/Guatemala
+3600949	Tegucigalpa	Тегусигальпа	HND	Francisco Morazán Department	850848	14.0818	-87.20681	America/Tegucigalpa
+3617763	Managua	Манагуа	NIC	Managua Department	973087	12.13282	-86.2504	America/Managua
+3621849	San José	Сан-Хосе	CRI	San José	335007	9.93388	-84.08489	America/Costa_Rica
+3646738	Caracas	Каракас	VEN	Distrito Federal	3000000	10.48801	-66.87919	America/Caracas
+3652462	Quito	Кито	ECU	Pichincha	2781641	-0.22985	-78.52495	America/Guayaquil
+3674962	Medellín		COL	Antioquia	1999979	6.245	-75.57151	America/Bogota
+3688689	Bogotá	Богота	COL	Bogota D.C.	7674366	4.60971	-74.08175	America/Bogota
+3703443	Panama City	Панама	PAN	Panamá	408168	8.9936	-79.51973	America/Panama
+3718426	Port-au-Prince		HTI	Ouest	1234742	18.54349	-72.33881	America/Port-au-Prince
+3870282	Talcahuano	Талькауано	CHL	Biobio	150499	-36.72494	-73.11684	America/Santiago
+3871336	Santiago	Сантьяго	CHL	Santiago Metropolitan	4837295	-33.45694	-70.64827	America/Santiago
+3897347	Calama	Калама	CHL	Antofagasta	166334	-22.45667	-68.92371	America/Santiago
+3903987	Sucre	Сукре	BOL	Chuquisaca Department	224838	-19.03332	-65.26274	America/La_Paz
+3936456	Lima	Лима	PER	Lima Province	7737002	-12.04318	-77.02824	America/Lima
+3994489	Ocotlán	Окотлан	MEX	Jalisco	83769	20.35116	-102.76832	America/Mexico_City
+4030723	Adamstown	Адамстаун	PCN		46	-25.06597	-130.10147	Pacific/Pitcairn
+4031574	Provideniya	Провидения	RUS	Chukotka	2536	64.42289	-173.22641	Asia/Anadyr
+4032402	Nuku‘alofa	Нукуалофа	TON	Tongatapu	22400	-21.13683	-175.20114	Pacific/Tongatapu
+4033936	Papeete	Папеэте	PYF	Îles du Vent	26357	-17.5347	-149.56843	Pacific/Tahiti
+4034821	Mata-Utu	Мата-Уту	WLF	Uvea	1200	-13.28163	-176.17453	Pacific/Wallis
+4035413	Apia	Апиа	WSM	Tuamasaga	40407	-13.83333	-171.76666	Pacific/Apia
+4035715	Avarua	Аваруа	COK	Rarotonga	13373	-21.2075	-159.77546	Pacific/Rarotonga
+4036284	Alofi	Алофи	NIU		624	-19.05294	-169.91957	Pacific/Niue
+4044012	Hagåtña	Хагатна	GUM	Hagatna	1051	13.47567	144.74886	Pacific/Guam
+4140963	Washington	Вашингтон	USA	District of Columbia	689545	38.89511	-77.03637	America/New_York
+4166673	Ocala	Окала	USA	Florida	58218	29.1872	-82.14009	America/New_York
+4167499	Palm Bay	Палм-Бей	USA	Florida	119760	28.03446	-80.58866	America/New_York
+4288809	Covington	Ковингтон	USA	Kentucky	40997	39.08367	-84.50855	America/New_York
+4393217	Kansas City	Канзас-Сити	USA	Missouri	475378	39.09973	-94.57857	America/Chicago
+4535961	Enid	Инид	USA	Oklahoma	51776	36.39559	-97.87839	America/Chicago
+4568127	San Juan	Сан-Хуан	PRI	San Juan	418140	18.46633	-66.10572	America/Puerto_Rico
+4671240	Arlington	Арлингтон	USA	Texas	388125	32.73569	-97.10807	America/Chicago
+4703384	Kingsville	Кингсвилл	USA	Texas	26225	27.51587	-97.85611	America/Chicago
+4795467	Charlotte Amalie	Шарлотта-Амалия	VIR	Saint Thomas Island	20000	18.3419	-64.9307	America/St_Thomas
+4887398	Chicago	Чикаго	USA	Illinois	2664452	41.85003	-87.65005	America/Chicago
+4987482	Burton		USA	Michigan	28788	42.99947	-83.61634	America/Detroit
+5110266	The Bronx	Бронкс	USA	New York	1385108	40.84985	-73.86641	America/New_York
+5110302	Brooklyn	Бруклин	USA	New York	2736074	40.6501	-73.94958	America/New_York
+5127233	Mohawk		USA	New York	2628	43.01146	-75.00404	America/New_York
+5128581	New York City	Нью-Йорк	USA	New York	8804190	40.71427	-74.00597	America/New_York
+5133273	Queens	Куинс	USA	New York	2316841	40.68149	-73.83652	America/New_York
+5308938	Pine		USA	Arizona	1963	34.38447	-111.45514	America/Phoenix
+5331835	Burbank	Бербанк	USA	California	105319	34.18084	-118.30897	America/Los_Angeles
+5359488	Inglewood	Инглвуд	USA	California	111666	33.96168	-118.35313	America/Los_Angeles
+5381276	Parksdale		USA	California	2621	36.94717	-120.02294	America/Los_Angeles
+5393212	Santa Monica	Санта-Моника	USA	California	93220	34.01949	-118.49138	America/Los_Angeles
+5406222	Victorville	Викторвилл	USA	California	122225	34.53611	-117.29116	America/Los_Angeles
+5740900	Milwaukie	Милуоки	USA	Oregon	20830	45.44623	-122.63926	America/Los_Angeles
+5746545	Portland	Портленд	USA	Oregon	652503	45.52345	-122.67621	America/Los_Angeles
+5756304	The Dalles	Те-Далс	USA	Oregon	15340	45.59456	-121.17868	America/Los_Angeles
+5768233	Rapid City	Рапид-Сити	USA	South Dakota	73569	44.08054	-103.23101	America/Denver
+5881576	Pago Pago	Паго-Паго	ASM	Eastern District	11500	-14.27806	-170.7025	Pacific/Pago_Pago
+6094817	Ottawa	Оттава	CAN	Ontario	1017449	45.41117	-75.69812	America/Toronto
+6269280	Caol	Кэол	GBR	Scotland	3220	56.83721	-5.10062	Europe/London
+6313621	Magas	Магас	RUS	Ingushetiya Republic	8771	43.22257	44.77261	Europe/Moscow
+6611854	Nay Pyi Taw	Нейпьидо	MMR	Nay Pyi Taw	925000	19.745	96.12972	Asia/Yangon
+6691831	Vatican City		VAT		829	41.90268	12.45414	Europe/Vatican
+6695754	Kogalym	Когалым	RUS	Khanty-Mansia	57800	62.26537	74.47906	Asia/Yekaterinburg
+6822124	Oyabe	Оябэ	JPN	Toyama	28983	36.66667	136.85	Asia/Tokyo
+7302856	Serilingampalle		IND	Telangana	150525	17.49313	78.30196	Asia/Kolkata
+7304591	West Island		CCK		120	-12.15681	96.82251	Indian/Cocos
+7315398	Kings Park West		USA	Virginia	13390	38.81443	-77.29582	America/New_York
+7503195	Downtown		IOT		3000	-7.26229	72.37676	Indian/Chagos
+7626461	Yaren		NRU	Yaren District	1100	-0.55085	166.9252	Pacific/Nauru
+7828758	Saipan		MNP	Saipan	48220	15.21233	145.7545	Pacific/Saipan
+8063361	Ngerulmud	Нгерулмуд	PLW	Melekeok	0	7.50077	134.6238	Pacific/Palau
+8576482	Ebara		JPN	Tokyo	21232	35.61298	139.70315	Asia/Tokyo
+12226438	Ciudad de la Paz		GNQ	Djibloho	2000	1.5925	10.82361	Africa/Malabo

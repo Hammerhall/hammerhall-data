@@ -1,0 +1,56 @@
+id	kind	name_ru	name_en	hero_id	rarity	price_runes	price_silver	season_id	released_on
+1	emote	Поклон: Утренний туман	Bow: Morning Mist		common				2024-11-12
+2	banner	Знамя: Первый поход	Banner: First Raid		common				2024-11-12
+275	skin	Годи: Волчий час	Godi: Wolf Hour	8	rare	800			2024-11-12
+549	skin	Знаменосец: Тёмный лёд	Bannerman: Dark Ice	16	rare	800			2025-07-23
+823	skin	Сказитель: Тлеющие угли	Storyteller: Embers	24	common	400			2024-11-12
+1097	skin	Ловчий: Бронзовый век	Huntsman: Bronze Age	32	epic	1200			2026-07-08
+1371	skin	Стенолом: Ветер странствий	Wallbreaker: Wanderwind	40	epic	1200			2026-08-05
+1645	skin	Ночница: Пёстрый парус	Nightstalker: Striped Sail	47	common	400			2027-05-26
+1919	emote	Песня: Девять миров	Song: Nine Worlds		rare		6000		2025-10-01
+2193	emote	Метание камня: Кровавая луна	Stone Throw: Blood Moon		common		2500		2026-08-05
+2467	banner	Вымпел: Чертог героев	Pennant: Hall of Heroes		common		1500		2024-11-12
+2741	frame	Рамка: Зимний сон (сезон 2)	Frame: Winter Sleep (Season 2)		rare			2	2025-01-22
+3015	banner	Знамя: Пёстрый парус (сезон 9)	Banner: Striped Sail (Season 9)		common			9	2026-09-30
+3250	skin	Набор месяца: Охота на кабана	Monthly Bundle: Boar Hunt	31	legendary				2025-10-01
+3251	skin	Набор месяца: Янтарный берег	Monthly Bundle: Amber Coast	32	legendary				2025-11-01
+3252	skin	Набор месяца: Утренний туман	Monthly Bundle: Morning Mist	33	legendary				2025-12-01
+3253	skin	Набор месяца: Кованый узор	Monthly Bundle: Forged Pattern	34	legendary				2026-01-01
+3254	skin	Набор месяца: Железная зима	Monthly Bundle: Iron Winter	35	legendary				2026-02-01
+3255	skin	Набор месяца: Морская пена	Monthly Bundle: Sea Foam	36	legendary				2026-03-01
+3256	skin	Набор месяца: Тёмный лёд	Monthly Bundle: Dark Ice	37	legendary				2026-04-01
+3257	skin	Набор месяца: Звёздный путь	Monthly Bundle: Star Road	38	legendary				2026-05-01
+3258	skin	Набор месяца: Тихий фьорд	Monthly Bundle: Quiet Fjord	39	legendary				2026-06-01
+3259	skin	Набор месяца: Морской змей	Monthly Bundle: Sea Serpent	40	legendary				2026-07-01
+3260	skin	Набор месяца: Колесо года	Monthly Bundle: Wheel of the Year	1	legendary				2026-08-01
+3261	skin	Набор месяца: Глубокий снег	Monthly Bundle: Deep Snow	2	legendary				2026-09-01
+3262	skin	Набор месяца: Пламя кузни	Monthly Bundle: Forge Flame	3	legendary				2026-10-01
+3263	skin	Набор месяца: Медвежий след	Monthly Bundle: Bear Track	4	legendary				2026-11-01
+3264	skin	Набор месяца: Летний зной	Monthly Bundle: Summer Heat	5	legendary				2026-12-01
+3265	skin	Набор месяца: Серебряный иней	Monthly Bundle: Silver Frost	6	legendary				2027-01-01
+3266	skin	Набор месяца: Серая чайка	Monthly Bundle: Grey Gull	7	legendary				2027-02-01
+3267	skin	Набор месяца: Туманная гавань	Monthly Bundle: Misty Harbor	8	legendary				2027-03-01
+3268	skin	Набор месяца: Рунный камень	Monthly Bundle: Runestone	9	legendary				2027-04-01
+3269	skin	Набор месяца: Горный ручей	Monthly Bundle: Mountain Stream	10	legendary				2027-05-01
+3270	skin	Набор месяца: Острый лёд	Monthly Bundle: Sharp Ice	11	legendary				2027-06-01
+3271	skin	Набор месяца: Лунный серп	Monthly Bundle: Crescent Moon	12	legendary				2027-07-01
+3272	skin	Набор месяца: Пёстрый парус	Monthly Bundle: Striped Sail	13	legendary				2027-08-01
+3273	skin	Набор месяца: Весенний лёд	Monthly Bundle: Spring Ice	14	legendary				2027-09-01
+3274	skin	Набор месяца: Девять миров	Monthly Bundle: Nine Worlds	15	legendary				2027-10-01
+3275	skin	Лучница: Первый поход	Archeress: First Raid	41	legendary				2025-11-12
+3276	skin	Сновидица: Первый поход	Dreamer: First Raid	42	legendary				2026-02-18
+3277	skin	Тан: Первый поход	Thane: First Raid	43	legendary				2026-05-13
+3278	skin	Мститель: Первый поход	Avenger: First Raid	44	legendary				2026-08-19
+3279	skin	Пророчица: Первый поход	Seeress: First Raid	45	legendary				2026-11-11
+3280	skin	Хранитель: Первый поход	Keeper: First Raid	46	legendary				2027-02-17
+3281	skin	Ночница: Первый поход	Nightstalker: First Raid	47	legendary				2027-05-26
+3282	skin	Странница: Первый поход	Pilgrim: First Raid	48	legendary				2027-08-18
+3283	skin	Облик праздника: Зимние ночи 2025	Holiday Skin: Winter Nights 2025	27	legendary				2025-10-16
+3284	skin	Облик праздника: Йоль 2025	Holiday Skin: Yule 2025	12	legendary				2025-12-20
+3285	skin	Облик праздника: Остара 2026	Holiday Skin: Ostara 2026	24	legendary				2026-03-20
+3286	skin	Облик праздника: Мидсоммар 2026	Holiday Skin: Midsummer 2026	36	legendary				2026-06-19
+3287	skin	Облик праздника: Зимние ночи 2026	Holiday Skin: Winter Nights 2026	21	legendary				2026-10-16
+3288	skin	Облик праздника: Йоль 2026	Holiday Skin: Yule 2026	6	legendary				2026-12-20
+3289	skin	Облик праздника: Остара 2027	Holiday Skin: Ostara 2027	18	legendary				2027-03-20
+3290	skin	Облик праздника: Мидсоммар 2027	Holiday Skin: Midsummer 2027	30	legendary				2027-06-19
+3291	skin	Облик праздника: Зимние ночи 2027	Holiday Skin: Winter Nights 2027	15	legendary				2027-10-16

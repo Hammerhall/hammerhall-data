@@ -1,0 +1,7 @@
+bank_store	1	0
+bank_movie	0	0
+sport_rule	1	1
+movie_code	1	0
+crypto_rule	0	0
+game_link	1	0
+store_to_bank	2	1

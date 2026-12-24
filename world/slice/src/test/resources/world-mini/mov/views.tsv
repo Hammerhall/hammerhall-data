@@ -1,0 +1,9 @@
+id	user_id	device_id	movie_id	original_id	episode_no	started_at	watched_min	completed	quality	source
+73	702	1123	852963			1759939832	96	t	HD	subscription
+215	702	1123	1781285			1760906261	93	t	HD	subscription
+1241	953	1504	190086			1767371089	112	t	SD	free
+1257	974	1535	63026			1767406858	156	t	HD	subscription
+1288	974	1535	159063			1767464986	120	t	HD	subscription
+1763	953	1504	23016644			1769310653	111	t	SD	free
+3642	1072	1723		4	1	1777570804	28	f	FHD	subscription
+4557	1072	1723	738526			1781949952	88	t	FHD	subscription

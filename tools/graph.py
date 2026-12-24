@@ -12,6 +12,10 @@
   * свой снимок источников: <код>-source-<ГГГГММДД>, сумма — input.<имя>.sha256 (файл как есть);
   * ссылка: input.<имя>.url, сумма — любая из двух.
 Кругов нет: набор не берёт свой выпуск ни прямо, ни через другие наборы. Код 0 — всё в порядке, 1 — есть замечания.
+
+Лист графа — общая база мира (паспорт world/world.properties, версия world-db-vN): её входы — выпуски наборов
+(manifest.json, сумма файла — input.<имя>.sha256) и свой снимок среза world-slice-<ГГГГММДД>; сама она ничей не вход.
+--after <код> называет и её: после нового выпуска набора паспорт базы и снимок среза сверяются заново.
 """
 import heapq
 import re
@@ -20,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BEGIN = "<!-- граф входов: python3 -X utf8 -I tools/graph.py --readme -->"
+LEAF = "world"  # общая база мира — лист графа: паспорт world/world.properties
 END = "<!-- /граф входов -->"
 
 
@@ -71,13 +76,25 @@ def load(root=ROOT):
     return datasets, problems
 
 
-class Graph:
-    """Рёбра «набор-вход → набор» с именами входов; свои снимки и ссылки — внешние входы, не рёбра."""
+def load_leaf(root=ROOT):
+    """Общая база мира — лист графа (world/world.properties) или None, если её паспорта нет; плюс замечания чтения."""
+    p = root / LEAF / f"{LEAF}.properties"
+    if not p.is_file():
+        return None, []
+    props, problems = read_passport(p)
+    return Dataset(LEAF, props), problems
 
-    def __init__(self, datasets):
+
+class Graph:
+    """Рёбра «набор-вход → набор» с именами входов; свои снимки и ссылки — внешние входы, не рёбра. Лист (общая база
+    мира, если есть) — отдельно: его рёбра — leaf_edges, в порядок он идёт последним."""
+
+    def __init__(self, datasets, leaf=None):
         self.datasets = {d.code: d for d in datasets}
+        self.leaf = leaf
         self.problems = []
         self.edges = {}  # (откуда, куда) → [вход, …]
+        self.leaf_edges = {}  # набор → [вход листа, …]
         by_version = {}
         for d in datasets:
             where = f"{d.folder}/dataset.properties"
@@ -101,6 +118,10 @@ class Graph:
                     if not (i.sha256 or i.sha256_tsv):
                         self.problems.append(f"{what}: нет суммы (input.{i.name}.sha256_tsv или .sha256)")
                     continue
+                if re.fullmatch(r"world-(db-v[0-9]+|slice-[0-9]{8})", i.release):
+                    self.problems.append(f"{what}: выпуск {i.release} — общей базы мира: она лист графа, входом набора "
+                                         f"не бывает")
+                    continue
                 if i.release in by_version:
                     src = by_version[i.release]
                     if not i.sha256_tsv or i.sha256:
@@ -117,6 +138,36 @@ class Graph:
         cycle = self.cycle()
         if cycle:
             self.problems.append("круг входов: " + " → ".join(cycle) + " (набор не может зависеть от себя)")
+        if leaf is not None:
+            self.check_leaf(leaf, by_version)
+
+    def check_leaf(self, leaf, by_version):
+        """Лист: код world, версия world-db-vN; входы — выпуски наборов (сумма файла manifest.json) или свой снимок среза
+        world-slice-<ГГГГММДД> (сумма файла)."""
+        where = f"{LEAF}/{LEAF}.properties"
+        if leaf.code != LEAF:
+            self.problems.append(f"{where}: code={leaf.code} — нужно {LEAF}")
+        if not re.fullmatch(r"world-db-v[1-9][0-9]*", leaf.version):
+            self.problems.append(f"{where}: version={leaf.version} — нужно world-db-v<N>")
+        if leaf.version in by_version:
+            self.problems.append(f"{where}: version={leaf.version} — та же, что у {by_version[leaf.version]}")
+        if not leaf.inputs:
+            self.problems.append(f"{where}: входов нет (inputs=) — у базы входы — выпуски наборов")
+        for i in leaf.inputs:
+            what = f"{where}: вход {i.name}"
+            if not re.fullmatch(r"[A-Za-z0-9._-]+", i.file):
+                self.problems.append(f"{what}: input.{i.name}.file=«{i.file}» — нужно имя файла")
+            if i.url or not i.release:
+                self.problems.append(f"{what}: нужен input.{i.name}.release — выпуск набора или снимок среза (ссылок у "
+                                     f"базы нет)")
+                continue
+            if not i.sha256 or i.sha256_tsv:
+                self.problems.append(f"{what}: сумма файла как есть — input.{i.name}.sha256 (и без .sha256_tsv)")
+            if i.release in by_version:
+                self.leaf_edges.setdefault(by_version[i.release], []).append(i.name)
+            elif not re.fullmatch(r"world-slice-[0-9]{8}", i.release):
+                self.problems.append(f"{what}: выпуск {i.release} — ни выпуск набора из этого репозитория, ни снимок "
+                                     f"среза world-slice-<ГГГГММДД>")
 
     def consumers(self, code):
         return sorted({b for (a, b) in self.edges if a == code})
@@ -163,14 +214,18 @@ class Graph:
         return out if len(out) == len(self.datasets) else None
 
     def after(self, code):
-        """Наборы, которые берут выпуск code прямо или через другие, — в порядке сборки."""
+        """Наборы, которые берут выпуск code прямо или через другие, — в порядке сборки; последним — лист (общая база),
+        если он берёт code или кого-то из них."""
         seen, todo = set(), [code]
         while todo:
             for b in self.consumers(todo.pop()):
                 if b not in seen:
                     seen.add(b)
                     todo.append(b)
-        return [c for c in (self.order() or []) if c in seen]
+        out = [c for c in (self.order() or []) if c in seen]
+        if self.leaf is not None and ({code} | seen) & set(self.leaf_edges):
+            out.append(LEAF)
+        return out
 
     def mermaid(self):
         order = self.order() or sorted(self.datasets)
@@ -181,6 +236,13 @@ class Graph:
         for (a, b) in sorted(self.edges, key=lambda e: (order.index(e[1]), order.index(e[0]))):
             names = ", ".join(sorted(self.edges[(a, b)]))
             lines.append(f'  {a} -- "{names}" --> {b}')
+        if self.leaf is not None and self.leaf_edges:
+            # лист — общая база мира: цилиндр, рёбра пунктиром (вход — manifest.json выпуска, без подписи)
+            title = self.leaf.title.replace('"', "'")
+            lines.append(f'  {LEAF}[("{LEAF} · {title}")]')
+            for c in order:
+                if c in self.leaf_edges:
+                    lines.append(f"  {c} -.-> {LEAF}")
         lines.append("```")
         return "\n".join(lines) + "\n"
 
@@ -207,7 +269,9 @@ def with_readme_block(text, block):
 
 def main(argv, root=ROOT, out=sys.stdout):
     datasets, problems = load(root)
-    g = Graph(datasets)
+    leaf, lp = load_leaf(root)
+    problems += lp
+    g = Graph(datasets, leaf)
     problems += g.problems
     readme = root / "README.md"
     if argv[:1] == ["--mermaid"] and len(argv) == 1:
@@ -227,6 +291,9 @@ def main(argv, root=ROOT, out=sys.stdout):
         return 0
     if argv[:1] == ["--after"] and len(argv) == 2:
         code = argv[1]
+        if code == LEAF and leaf is not None:
+            print(f"выпуск {leaf.version} — общая база мира, лист графа: ничей не вход", file=out)
+            return 0
         if code not in g.datasets:
             print(f"⛔ нет набора {code}", file=out)
             return 1
@@ -241,6 +308,13 @@ def main(argv, root=ROOT, out=sys.stdout):
         print(f"после нового выпуска {g.datasets[code].version} — по порядку; набор пересобрать, если сумма "
               f"его входа изменилась (иначе он и всё после него через него — как были):", file=out)
         for n, c in enumerate(todo, 1):
+            if c == LEAF:
+                mine = {code, *todo[:n - 1]}
+                ins = [i for p in g.order() if p in mine for i in g.leaf_edges.get(p, [])]
+                print(f"  {n}. {LEAF} — общая база мира {leaf.version}: входы {', '.join(ins)} (manifest.json выпусков) — "
+                      f"паспорт {LEAF}/{LEAF}.properties (tools/world_passport.py --write) и снимок среза "
+                      f"world-slice-<ГГГГММДД> собрать и сверить заново", file=out)
+                continue
             via = []
             for p in g.producers(c):
                 d = g.datasets[p]
@@ -263,14 +337,20 @@ def main(argv, root=ROOT, out=sys.stdout):
             print("⛔ " + p, file=out)
         return 1
     order = g.order()
+    tail = ""
+    if leaf is not None:
+        tail = (f"; лист — общая база мира {leaf.version} "
+                f"({plural(len(leaf.inputs), 'вход', 'входа', 'входов')} из выпусков наборов)")
     print(f"✅ граф входов: {plural(len(datasets), 'набор', 'набора', 'наборов')}, "
-          f"{plural(len(g.edges), 'связь', 'связи', 'связей')}, кругов нет; README — как граф", file=out)
-    print("порядок сборки: " + " → ".join(order), file=out)
+          f"{plural(len(g.edges), 'связь', 'связи', 'связей')}, кругов нет{tail}; README — как граф", file=out)
+    print("порядок сборки: " + " → ".join(order + ([LEAF] if leaf is not None else [])), file=out)
     for c in order:
         ins = []
         for i in g.datasets[c].inputs:
             ins.append(f"{i.name} ← {i.release or 'ссылка'}")
         print(f"  {c}: " + ("; ".join(ins) if ins else "без входов"), file=out)
+    if leaf is not None:
+        print(f"  {LEAF}: " + (", ".join(i.release for i in leaf.inputs) or "без входов"), file=out)
     return 0
 
 

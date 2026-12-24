@@ -1,0 +1,9 @@
+id	rev	revtype	revend	kind	first_name	patronymic	last_name	company_name	gender	birth_year	city_id	language	is_dealer	registered_at	verified_at	enhanced_verified_at	marketing_consent	blocked_at	block_reason
+107	202	0	203	person	Марк	Борисович	Белов		m	1952	67	ru	f	1350900442			t		
+107	203	1		person	Марк	Борисович	Белов		m	1952	67	ru	f	1350900442	1350902074		t		
+620	1203	0	1204	company				Библиотека «Старый город»			99	ru	f	1449354933			t		
+620	1204	1		company				Библиотека «Старый город»			99	ru	f	1449354933	1449369341		t		
+3637	7641	0	7643	person	Руслан	Кириллович	Щукин		m	1954	42	ru	f	1682832654			t		
+3637	7643	1	9596	person	Руслан	Кириллович	Щукин		m	1954	42	ru	f	1682832654	1682842631		t		
+5447	12053	0	12054	person	Тимофей	Витальевич	Степанов		m	1946	137	ru	f	1758523696			t		
+5447	12054	1	12092	person	Тимофей	Витальевич	Степанов		m	1946	137	ru	f	1758523696	1758524208		t		

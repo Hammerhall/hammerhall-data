@@ -1,0 +1,18 @@
+id	kind	department_id	is_person	name_ru	name_en	first_name	patronymic	last_name	active_from	active_to	country	city_ru	school_ru	specialty_ru	mark_ru	tier
+1	artist	1	t	Конрад Гольдаммер	Konrad Goldammer	Конрад		Гольдаммер	1886	1946	DE	Дрезден	экспрессионизм	мастер городского пейзажа	КГ	C
+421	artist	1	t	Владимир Фёдорович Лыков	Vladimir Fyodorovich Lykov	Владимир	Фёдорович	Лыков	1968		RU	Москва	неоэкспрессионизм	портретист	В. Лыков	C
+841	artist	1	t	Герард Брамсен	Gerard Bramsen	Герард		Брамсен	1946	2010	NL	Харлем	фигуративная живопись	пейзажист	ГБ	C
+1261	artist	1	t	Хенрик Мачеевский	Henryk Maciejewski	Хенрик		Мачеевский	1886	1948	PL	Познань	кубизм	анималист	ХМ	D
+1681	artist	1	t	Габриэль Кутюрье	Gabriel Couturier	Габриэль		Кутюрье	1761	1847	FR	Париж	классицизм	мастер интерьера	ГК	A
+2101	jeweler	2	t	Георгий Филиппович Мокеев	Georgy Filippovich Mokeyev	Георгий	Филиппович	Мокеев	1718	1795	RU	Владимир		ювелир	ГМ	B
+2170	jeweler	2	t	Андрей Михайлович Снегирёв	Andrei Mikhaylovich Snegiryov	Андрей	Михайлович	Снегирёв	1832	1926	RU	Саратов		ювелир-гравёр	АС	D
+2215	jeweler	2	t	Жан Рамбер	Jean Rambert	Жан		Рамбер	1730	1789	FR	Руан		мастер филиграни	ЖР	C
+2297	jeweler	2	f	Ювелирная фабрика братьев Юшковых	Yushkov Brothers Jewellery Factory				1856	1900	RU	Москва		эмаль и филигрань	Бр. Юшковы	D
+2467	watchmaker	2	f	Часовая фабрика «Кортни и сыновья»	Courtney & Sons Watch Factory				1799	1827	GB	Манчестер		карманные часы	ФК	C
+2521	issuer	3	f	Казначейство Розенфельда	Treasury of Rosenfeld				1768	1842	DE			бумажные деньги	дубовый лист	D
+2941	author	4	t	Арсений Михайлович Лисицын	Arseny Mikhaylovich Lisitsyn	Арсений	Михайлович	Лисицын	1949	2019	RU	Калуга		путешественник	АЛ	D
+3024	author	4	t	Алексей Тимофеевич Чудинов	Alexei Timofeyevich Chudinov	Алексей	Тимофеевич	Чудинов	1885	1957	RU	Новосибирск		путешественник	АЧ	C
+3052	author	4	t	Платон Григорьевич Ребров	Platon Grigoryevich Rebrov	Платон	Григорьевич	Ребров	1747	1817	RU	Тула		краевед	ПР	C
+3361	printer	4	f	Типо-литография Р. Р. Седых	R. R. Sedykh Printing and Lithographic Works				1826	1865	RU	Москва		литография	РС	D
+3781	furniture	5	f	Мастерская братьев Леднёвых	Lednyov Brothers Workshop				2008	2015	RU	Псков		мебель с маркетри	Бр. Леднёвы	B
+4201	toymaker	6	f	Фабрика игрушек «Меланрин»	Melanrin Toy Factory				1873		BE	Брюссель		деревянные игрушки	Меланрин	C

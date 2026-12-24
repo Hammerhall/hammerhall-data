@@ -1,0 +1,126 @@
+id	department_id	parent_id	level	code	name_ru	name_en
+1	1		1	painting	Живопись	Paintings
+2	1	1	2	painting.landscape	Пейзаж	Landscapes
+3	1	1	2	painting.portrait	Портрет	Portraits
+4	1	1	2	painting.still_life	Натюрморт	Still Lifes
+5	1	1	2	painting.genre	Жанровая живопись	Genre Scenes
+6	1	1	2	painting.marine	Марина	Marine Paintings
+7	1	1	2	painting.city	Городской пейзаж	Cityscapes
+8	1	1	2	painting.animal	Анималистика	Animal Paintings
+9	1	1	2	painting.interior	Интерьер	Interiors
+10	1	1	2	painting.abstract	Абстрактная живопись	Abstract Paintings
+11	1		1	paper	Графика	Works on Paper
+12	1	11	2	paper.watercolour	Акварель и гуашь	Watercolours and Gouaches
+13	1	11	2	paper.drawing	Рисунок	Drawings
+14	1	11	2	paper.pastel	Пастель	Pastels
+15	1	11	2	paper.theatre	Театрально-декорационная графика	Theatre Designs
+16	1	11	2	paper.illustration	Книжная иллюстрация	Book Illustrations
+17	1		1	prints	Эстамп	Prints
+18	1	17	2	prints.etching	Офорт и гравюра на металле	Etchings and Engravings
+19	1	17	2	prints.lithograph	Литография	Lithographs
+20	1	17	2	prints.woodcut	Ксилография и линогравюра	Woodcuts and Linocuts
+21	1	17	2	prints.screenprint	Шелкография	Screenprints
+22	1		1	sculpture	Малая скульптура	Small Sculpture
+23	1		1	photography	Фотография	Photography
+24	2		1	jewellery	Украшения	Jewellery
+25	2	24	2	jewellery.rings	Кольца	Rings
+26	2	24	2	jewellery.earrings	Серьги	Earrings
+27	2	24	2	jewellery.brooches	Броши	Brooches
+28	2	24	2	jewellery.pendants	Кулоны и подвески	Pendants
+29	2	24	2	jewellery.necklaces	Колье, ожерелья, бусы	Necklaces
+30	2	24	2	jewellery.bracelets	Браслеты	Bracelets
+31	2	24	2	jewellery.cufflinks	Запонки и булавки	Cufflinks and Tie Pins
+32	2	24	2	jewellery.parures	Гарнитуры	Parures
+33	2		1	watches	Часы	Watches
+34	2	33	2	watches.wrist	Наручные часы	Wristwatches
+35	2	33	2	watches.pocket	Карманные часы	Pocket Watches
+36	2	33	2	watches.pendant	Часы-кулоны	Pendant Watches
+37	2		1	gemstones	Камни	Gemstones
+38	3		1	coins	Монеты	Coins
+39	3	38	2	coins.gold	Золотые монеты	Gold Coins
+40	3	38	2	coins.silver	Серебряные монеты	Silver Coins
+41	3	38	2	coins.copper	Медные монеты	Copper Coins
+42	3	38	2	coins.sets	Наборы и лоты монет	Coin Sets and Lots
+43	3		1	medals	Медали и жетоны	Medals and Tokens
+44	3	43	2	medals.commemorative	Памятные медали	Commemorative Medals
+45	3	43	2	medals.table	Настольные медали и плакеты	Table Medals and Plaquettes
+46	3	43	2	medals.exhibition	Наградные медали выставок	Exhibition Medals
+47	3	43	2	medals.tokens	Жетоны	Tokens
+48	3		1	banknotes	Боны	Banknotes
+49	4		1	books	Книги	Books
+50	4	49	2	books.early	Старопечатные книги	Early Printed Books
+51	4	49	2	books.travel	Путешествия	Travel
+52	4	49	2	books.prose	Художественная литература	Literature
+53	4	49	2	books.poetry	Поэзия	Poetry
+54	4	49	2	books.science	Наука и естествознание	Science and Natural History
+55	4	49	2	books.art	Искусство и архитектура	Art and Architecture
+56	4	49	2	books.children	Детская книга	Children's Books
+57	4	49	2	books.household	Домоводство и садоводство	Household and Gardening
+58	4	49	2	books.music	Ноты	Sheet Music
+59	4	49	2	books.periodicals	Периодика	Periodicals
+60	4		1	manuscripts	Рукописи и автографы	Manuscripts and Autographs
+61	4	60	2	manuscripts.diaries	Дневники и записные книжки	Diaries and Notebooks
+62	4	60	2	manuscripts.letters	Письма и переписка	Letters and Correspondence
+63	4	60	2	manuscripts.albums	Альбомы	Albums
+64	4	60	2	manuscripts.literary	Рукописи сочинений	Literary Manuscripts
+65	4	60	2	manuscripts.records	Хозяйственные и научные записи	Household and Scientific Records
+66	4		1	maps	Карты и атласы	Maps and Atlases
+67	4	66	2	maps.world	Карты мира и частей света	World and Continental Maps
+68	4	66	2	maps.sea	Морские карты и лоции	Sea Charts
+69	4	66	2	maps.city	Планы городов	Town Plans
+70	4	66	2	maps.atlas	Атласы	Atlases
+71	4	66	2	maps.celestial	Карты звёздного неба	Celestial Maps
+72	4	66	2	maps.globe	Глобусы	Globes
+73	4		1	book_plates	Гравюры из книг	Book Plates and Engravings
+74	5		1	porcelain	Фарфор и фаянс	Porcelain and Faience
+75	5	74	2	porcelain.tea	Чайные и кофейные сервизы	Tea and Coffee Services
+76	5	74	2	porcelain.dinner	Столовые сервизы	Dinner Services
+77	5	74	2	porcelain.cups	Чашки и пары	Cups and Saucers
+78	5	74	2	porcelain.plates	Тарелки и блюда	Plates and Dishes
+79	5	74	2	porcelain.figures	Статуэтки	Figurines
+80	5	74	2	porcelain.vases	Вазы	Vases
+81	5	74	2	porcelain.tableware	Предметы сервировки	Tableware
+82	5		1	silver	Серебро	Silver
+83	5	82	2	silver.tea	Чайное и кофейное серебро	Tea and Coffee Silver
+84	5	82	2	silver.flatware	Столовые приборы	Flatware
+85	5	82	2	silver.boxes	Портсигары, шкатулки, табакерки	Cases and Boxes
+86	5	82	2	silver.candlesticks	Подсвечники	Candlesticks
+87	5	82	2	silver.table	Предметы сервировки	Table Silver
+88	5		1	furniture	Мебель	Furniture
+89	5	88	2	furniture.case	Корпусная мебель	Case Furniture
+90	5	88	2	furniture.tables	Столы	Tables
+91	5	88	2	furniture.seating	Мебель для сидения	Seating
+92	5	88	2	furniture.mirrors	Зеркала	Mirrors
+93	5	88	2	furniture.other	Ширмы, этажерки, сундуки	Screens, Étagères and Chests
+94	5		1	glass	Стекло и хрусталь	Glass and Crystal
+95	5	94	2	glass.art	Художественное стекло	Art Glass
+96	5	94	2	glass.crystal	Хрусталь	Crystal
+97	5		1	bronze	Бронза и литьё	Bronze and Cast Metal
+98	5	97	2	bronze.animal	Анималистическая бронза	Animal Bronzes
+99	5	97	2	bronze.figural	Жанровая скульптура	Figural Bronzes
+100	5	97	2	bronze.lighting	Светильники и подсвечники	Lighting
+101	5	97	2	bronze.desk	Письменные приборы	Desk Objects
+102	5		1	clocks	Каминные и настольные часы	Mantel and Table Clocks
+103	5		1	carpets	Ковры и текстиль	Carpets and Textiles
+104	6		1	stamps	Марки и почтовая история	Stamps and Postal History
+105	6	104	2	stamps.single	Марки	Stamps
+106	6	104	2	stamps.sets	Серии и блоки	Sets and Souvenir Sheets
+107	6	104	2	stamps.covers	Конверты и почтовая история	Covers and Postal History
+108	6	104	2	stamps.collections	Коллекции марок	Stamp Collections
+109	6		1	postcards	Открытки	Postcards
+110	6		1	toys	Игрушки и модели	Toys and Models
+111	6	110	2	toys.tin	Жестяные и заводные игрушки	Tinplate and Clockwork Toys
+112	6	110	2	toys.dolls	Куклы	Dolls
+113	6	110	2	toys.soft	Мягкие игрушки	Soft Toys
+114	6	110	2	toys.wooden	Деревянные игрушки	Wooden Toys
+115	6	110	2	toys.trains	Железные дороги и модели	Trains and Models
+116	6	110	2	toys.games	Настольные игры	Board Games
+117	6	110	2	toys.festive	Ёлочные игрушки	Festive Decorations
+118	6		1	memorabilia	Памятные вещи	Memorabilia
+119	6	118	2	memorabilia.theatre	Театр и музыка	Theatre and Music
+120	6	118	2	memorabilia.cinema	Кино	Cinema
+121	6	118	2	memorabilia.sport	Спорт	Sport
+122	6	118	2	memorabilia.travel	Путешествия	Travel
+123	6	118	2	memorabilia.photos	Фотографии и альбомы	Photographs and Albums
+124	6	118	2	memorabilia.tech	Техника и приборы	Technology and Instruments
+125	6	118	2	memorabilia.ephemera	Предметы быта	Ephemera

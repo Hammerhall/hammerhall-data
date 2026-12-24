@@ -1,0 +1,56 @@
+id	code	tenant_id	team_id	tier	kind	public_host	min_instances	max_instances	latency_slo_ms
+1	kremen-web	3	1	1	web	kremen.example	6	40	800
+2	kremen-static	3	1	2	edge	static.kremen.example	2	8	300
+3	kremen-images	3	1	2	api	img.kremen.example	4	24	400
+4	kremen-api-gateway	3	3	1	api	api.kremen.example	6	40	500
+5	kremen-catalog	3	3	1	api		6	40	300
+6	kremen-search	3	3	1	api		4	30	600
+7	kremen-prices	3	3	1	api		4	24	200
+8	kremen-stock	3	3	1	api		4	24	200
+9	kremen-cart	3	2	1	api		4	24	300
+10	kremen-orders	3	2	1	api		4	30	800
+11	kremen-payments	3	2	1	api		4	24	1500
+12	kremen-promo	3	2	2	api		2	12	300
+13	kremen-recommendations	3	1	2	api		4	24	500
+14	kremen-reviews	3	1	2	api		2	12	400
+15	kremen-accounts	3	3	1	api		4	20	400
+16	kremen-delivery	3	3	2	api		2	12	500
+17	kremen-notifications	3	3	3	worker		2	8	2000
+18	kremen-backoffice	3	2	2	api	backoffice.kremen.example	2	6	1000
+19	kremen-callcenter	3	2	2	web	callcenter.kremen.example	2	6	1000
+20	kremen-analytics	3	1	3	worker		2	8	2000
+21	svart-web	2	5	1	web	svartalfheim.example	4	24	800
+22	svart-api-gateway	2	5	1	api	api.svartalfheim.example	4	30	500
+23	svart-catalog	2	5	1	api		4	24	300
+24	svart-search	2	5	2	api		2	16	600
+25	svart-recommendations	2	5	2	api		4	24	500
+26	svart-playback	2	4	1	api		4	30	800
+27	svart-license	2	4	1	api		4	24	600
+28	svart-accounts	2	5	1	api		2	16	400
+29	svart-billing	2	5	2	api		2	12	1000
+30	svart-ratings	2	5	3	api		2	8	400
+31	svart-media-origin	2	4	1	data		4	16	1500
+32	svart-transcoder	2	4	3	worker		2	12	60000
+33	draupnir-web	4	6	1	web	draupnir.example	4	16	800
+34	draupnir-api-gateway	4	6	1	api	api.draupnir.example	4	20	500
+35	draupnir-auth	4	6	1	api		4	16	1000
+36	draupnir-accounts	4	6	1	api		4	16	500
+37	draupnir-history	4	6	1	api		4	16	800
+38	draupnir-cards	4	6	2	api		2	12	500
+39	draupnir-transfers	4	6	1	api		2	12	1000
+40	draupnir-notifications	4	6	3	worker		2	8	2000
+41	edge-gateway	1	7	1	edge		12	48	300
+42	edge-waf	1	8	1	edge		6	24	100
+43	cdn-edge	1	7	1	edge	video.svartalfheim.example	30	200	200
+44	dns	1	9	1	infra		4	8	50
+45	logs-pipeline	1	12	2	data		4	16	5000
+46	metrics-store	1	12	2	data		4	12	2000
+47	alerting	1	12	2	infra		2	4	1000
+48	ci-runner	1	13	3	worker		4	32	600000
+49	image-registry	1	13	2	infra		2	6	2000
+50	managed-db	1	11	1	data		6	18	100
+51	managed-cache	1	11	1	data		6	18	20
+52	queue	1	11	1	data		3	9	200
+53	object-storage	1	11	2	data		4	12	1000
+54	k8s-control	1	10	1	infra		3	5	1000
+55	bastion	1	14	2	infra	bastion.hvergelmir.example	2	4	1000

@@ -1,0 +1,15 @@
+id	title	title_en	kind	genre_id	genre2_id	episodes	runtime_min	budget_rub	age_rating	greenlit_on	shoot_from	shoot_to	premiere_at	exclusive_until	status
+1	Кедровый лог	Cedar Hollow	series	9	17	8	46	240000000.00	16+	2024-04-17	2024-10-07	2025-01-30	1759352400	2027-10-02	released
+2	Ночной диспетчер	The Night Dispatcher	series	7	22	8	55	200000000.00	18+	2024-07-02	2024-12-02	2025-03-31	1761166800	2027-10-23	released
+3	Сад на крыше	The Rooftop Garden	film	6	18	1	118	269000000.00	12+	2024-09-24	2025-02-10	2025-04-07	1764190800	2027-11-27	released
+4	Глухая протока	Silent Backwater	series	9	17	8	47	208000000.00	18+	2024-11-03	2025-04-14	2025-07-29	1776286800	2028-04-16	released
+5	Вторая смена	Second Shift	series	6	9	8	49	184000000.00	16+	2025-06-01	2025-10-13	2026-01-27	1784754000	2028-07-23	released
+6	Тёплый фронт	Warm Front	film	9		1	100	279000000.00	16+	2025-05-28	2025-11-17	2026-02-05	1791406800	2028-10-08	released
+7	Дом у переправы	The House by the Crossing	series	9	18	8	51	176000000.00	16+	2025-10-05	2026-02-02	2026-05-12	1793826000	2028-11-05	released
+8	Шёпот мерзлоты	Permafrost Whispers	series	19	22	8	56	272000000.00	18+	2025-09-26	2026-03-16	2026-07-02	1804712400	2029-03-11	released
+9	Синица в небе	A Bird in the Sky	film	6	10	1	125	246000000.00	6+	2026-01-12	2026-05-18	2026-07-16	1807131600	2029-04-08	released
+10	Бригада с Заречной	The Zarechnaya Crew	series	6	7	8	55	216000000.00	16+	2026-01-02	2026-07-06	2026-10-20	1809550800	2029-05-06	released
+11	Дело стекольщика	The Glazier Case	series	7	17	8	49	248000000.00	16+	2026-02-08	2026-08-24	2026-12-10	1818622800	2029-08-19	released
+12	Дальний перегон	The Far Stretch	series	9	13	8	44	224000000.00	16+	2026-04-29	2026-09-28	2027-01-13	1816808400	2029-07-29	released
+13	Ледяная переправа	Ice Crossing	film	3	9	1	116	285000000.00	12+	2026-11-15	2027-04-05	2027-06-18			post_production
+14	Лето без связи	Summer Without Signal	series	6	18	8	55	280000000.00	12+	2027-03-11	2027-07-12				shooting

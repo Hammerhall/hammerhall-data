@@ -1,0 +1,5 @@
+id	lot_id	registration_id	kind	revision	replaces_id	max_amount	placed_at	placed_ms	via	revision_reason	status	ended_at	phone_outcome	clerk_id
+1	2	17	auto	1		12000.00	1759720481	471	app		outbid	1760457407		
+154	13	8	auto	1		16000.00	1760247578	42	site		won	1760457720		
+665	292	1528	auto	1		35000.00	1761024492	692	app		won	1761149040		
+725	270	1664	auto	1		42500.00	1761117138	761	app		won	1761148800		

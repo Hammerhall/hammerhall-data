@@ -1,0 +1,52 @@
+id	kind	rail	sender_account_id	recipient_account_id	organization_id	merchant_id	external_bank	external_name	amount	currency	recipient_amount	recipient_currency	fee	status	created_at	completed_at	reference
+363	p2p	sbp	8				банк получателя	Алексей Д.	33309.00	RUB			0.00	completed	1766578630	1766751430	
+483	loan_payment	internal	10	11					13367.98	RUB			0.00	completed	1774363507	1774363507	LN-11
+488	loan_payment	internal	10	11					13367.98	RUB			0.00	completed	1777039089	1777039089	LN-11
+43081	salary	payroll		826	5183				107100.00	RUB			0.00	completed	1759466658	1759466658	
+43082	p2p	sbp	826				Банк «Улль»	Евгений В.	6400.00	RUB			0.00	completed	1760109709	1760109709	
+43083	self	internal	826	827					71602.80	RUB			0.00	completed	1760803747	1760803747	
+43088	self	internal	827	826					381964.45	RUB			0.00	completed	1763117587	1763117587	
+43124	self	internal	827	826					310620.55	RUB			0.00	completed	1778852153	1778852153	
+45746	interest	internal		878					101.06	RUB			0.00	completed	1761944160	1761944160	
+45748	p2p	sbp	877				Банк «Улль»	Ирина Ш.	210.00	RUB			0.00	completed	1763134673	1763134673	
+45749	c2b	sbp	877			5573			550.82	RUB			0.00	completed	1763198343	1763198343	
+45754	cashback	internal		877					153.70	RUB			0.00	completed	1764548510	1764548510	
+45782	self	internal	878	877					4750.00	RUB			0.00	completed	1779616533	1779616533	
+45798	self	internal	878	877					8692.44	RUB			0.00	completed	1786206503	1786206503	
+69827	self	internal	1305	1306					8550.00	USD			0.00	completed	1759881054	1759881054	
+69829	self	internal	1305	1306					2758.07	USD			0.00	completed	1761090904	1761090904	
+69921	self	internal	1306	1305					59196.47	USD			0.00	completed	1801154624	1801154624	
+180418	self	internal	3306	3308					3086.81	RUB			0.00	completed	1759748116	1759748116	
+180422	self	internal	3306	3308					31469.48	RUB			0.00	completed	1762424356	1762424356	
+204250	salary	payroll		3740	3254				58296.00	RUB			0.00	completed	1759464265	1759464265	
+204251	self	internal	3740	3741					6008.67	RUB			0.00	completed	1760714479	1760714479	
+204254	c2b	sbp	3740			2964			5715.36	RUB			0.00	completed	1762013383	1762013383	
+204287	self	internal	3741	3740					580969.50	RUB			0.00	completed	1774764052	1774764052	
+204306	self	internal	3741	3740					531102.96	RUB			0.00	completed	1781592514	1781592514	
+222273	p2p	internal	4075	5348					6700.00	RUB			0.00	completed	1759318401	1759318401	
+256669	self	internal	4673	4674					28612.73	RUB			0.00	completed	1759762066	1759762066	
+256673	self	internal	4673	4674					32930.01	RUB			0.00	completed	1762439036	1762439036	
+256712	self	internal	4674	4673					379441.59	RUB			0.00	completed	1779183391	1779183391	
+256759	self	internal	4674	4673					829151.01	RUB			0.00	completed	1801037670	1801037670	
+283449	salary	payroll		5144	1758				55998.00	RUB			0.00	completed	1759479381	1759479381	
+283453	p2p	sbp	5144				Банк «Хугин»	Алексей З.	1250.00	RUB			0.00	completed	1764154885	1764154885	
+283455	self	sbp	5144				Банк «Фенрир»	Татьяна К.	147000.00	RUB			0.00	completed	1765135779	1765135779	
+283461	deposit	internal	5144	5145					239861.45	RUB			0.00	completed	1770537756	1770537756	D-136
+283462	deposit	sbp		5145				Татьяна К.	196138.55	RUB			0.00	completed	1770537756	1770537756	D-136
+283487	withdrawal	internal	5145	5144					436000.00	RUB			0.00	completed	1786172833	1786172833	D-136
+293215	salary	payroll		5320	2169				38190.00	RUB			0.00	completed	1759477224	1759477224	
+293216	p2p	internal	5320				Драупнир	Максим З.	2800.00	RUB			0.00	completed	1760185583	1760185583	
+293217	p2p	sbp	5320				Банк «Видар»	Елена У.	4300.00	RUB			0.00	completed	1760605383	1760605383	
+293239	cashback	internal		5320					75.78	RUB			0.00	completed	1772326039	1772326039	
+294855	c2b	sbp	5348			12546			1247.97	RUB			0.00	completed	1759386207	1759386207	
+294859	p2p	internal	5348	2151					300.00	RUB			0.00	completed	1760373404	1760373404	
+294870	cashback	internal		5348					64.53	RUB			0.00	completed	1769907439	1769907439	
+294881	deposit	internal	5348	5349					32557.80	RUB			0.00	completed	1773753069	1773753069	D-142
+294882	deposit	sbp		5349				Евгений С.	106442.20	RUB			0.00	completed	1773753069	1773753069	D-142
+294889	withdrawal	internal	5349	5348					139000.00	RUB			0.00	completed	1781681888	1781681888	D-142
+331030	p2p	sbp	6038				Банк «Улль»	Андрей Л.	1750.00	RUB			0.00	completed	1760086440	1760086440	
+331042	cashback	internal		6038					284.31	RUB			0.00	completed	1764533680	1764533680	
+342200	salary	payroll		6247	176				62586.00	RUB			0.00	completed	1762326037	1762326037	
+342201	self	sbp		6247			Банк «Хугин»	Роман С.	46400.00	RUB			0.00	completed	1762358146	1762358146	
+342223	cashback	internal		6247					416.65	RUB			0.00	completed	1775001120	1775001120	
+379668	cashback	internal		7213					194.18	RUB			0.00	completed	1806532224	1806532224	

@@ -1,0 +1,247 @@
+id	parent_id	level	name_ru	name_en
+1		1	Все товары	All products
+2	1	2	Смартфоны и гаджеты	Phones and gadgets
+3	2	3	Смартфоны и телефоны	Smartphones and phones
+4	3	4	Смартфоны	Smartphones
+5	4	5	Смартфоны до 128 ГБ	Smartphones up to 128 GB
+6	4	5	Смартфоны 256 ГБ	Smartphones with 256 GB
+17	2	3	Планшеты и электронные книги	Tablets and e-readers
+18	17	4	Планшеты	Tablets
+19	18	5	Планшеты до 9 дюймов	Tablets up to 9 inches
+21	18	5	Планшеты от 12 дюймов	Tablets 12 inches and larger
+22	17	4	Детские планшеты	Kids tablets
+23	17	4	Графические планшеты	Graphics tablets
+27	2	3	Умные часы и браслеты	Smartwatches and fitness bands
+28	27	4	Умные часы	Smartwatches
+29	28	5	Умные часы с GPS	Smartwatches with GPS
+30	28	5	Умные часы без GPS	Smartwatches without GPS
+32	27	4	Фитнес-браслеты	Fitness bands
+33	27	4	Ремешки для часов и браслетов	Watch and band straps
+34	33	5	Силиконовые ремешки	Silicone straps
+37	2	3	Аксессуары для смартфонов	Smartphone accessories
+38	37	4	Чехлы для смартфонов	Smartphone cases
+39	38	5	Чехлы-накладки	Back covers
+40	39	6	Силиконовые чехлы-накладки	Silicone back covers
+41	39	6	Пластиковые чехлы-накладки	Plastic back covers
+42	39	6	Чехлы-накладки из кожи и ткани	Leather and fabric back covers
+43	38	5	Чехлы-книжки	Folio cases
+45	37	4	Защита экрана	Screen protection
+46	45	5	Защитные стёкла	Tempered glass
+47	46	6	Защитные стёкла 2.5D	2.5D tempered glass
+51	37	4	Зарядные устройства	Chargers
+52	51	5	Сетевые зарядные устройства	Wall chargers
+53	52	6	Сетевые зарядные устройства до 25 Вт	Wall chargers up to 25 W
+58	37	4	Кабели и переходники	Cables and adapters
+63	58	5	Переходники	Adapters
+68	37	4	Держатели для смартфонов	Phone holders
+71	68	5	Держатели в дефлектор	Vent clip holders
+73	37	4	Карты памяти	Memory cards
+75	73	5	Карты памяти 128–256 ГБ	Memory cards 128–256 GB
+82	1	2	Компьютеры и ноутбуки	Computers and laptops
+83	82	3	Ноутбуки	Laptops
+84	83	4	Ноутбуки для работы и учёбы	Laptops for work and study
+86	84	5	Ноутбуки для работы и учёбы 15–16 дюймов	Work and study laptops 15–16 inches
+87	84	5	Ноутбуки для работы и учёбы от 17 дюймов	Work and study laptops 17 inches and larger
+91	83	4	Ультрабуки	Ultrabooks
+93	91	5	Ультрабуки 15–16 дюймов	Ultrabooks 15–16 inches
+94	83	4	Ноутбуки-трансформеры	Convertible laptops
+97	82	3	Аксессуары для ноутбуков	Laptop accessories
+103	97	4	Блоки питания для ноутбуков	Laptop power adapters
+105	82	3	Компьютеры	Desktop computers
+106	105	4	Системные блоки	Desktop PCs
+108	106	5	Системные блоки с дискретной видеокартой	Desktop PCs with discrete graphics
+113	105	4	Мини-компьютеры	Mini PCs
+114	82	3	Мониторы	Monitors
+115	114	4	Мониторы для работы	Office monitors
+116	115	5	Мониторы для работы до 24 дюймов	Office monitors up to 24 inches
+117	115	5	Мониторы для работы 27 дюймов	Office monitors 27 inches
+123	114	4	Кронштейны для мониторов	Monitor arms
+125	123	5	Кронштейны для двух мониторов	Dual monitor arms
+126	82	3	Периферия	Peripherals
+127	126	4	Клавиатуры	Keyboards
+128	127	5	Механические клавиатуры	Mechanical keyboards
+131	128	6	Компактные механические клавиатуры	Compact mechanical keyboards
+145	126	4	Компьютерные гарнитуры	PC headsets
+146	145	5	Проводные компьютерные гарнитуры	Wired PC headsets
+148	126	4	Микрофоны	Microphones
+149	148	5	Конденсаторные микрофоны	Condenser microphones
+152	82	3	Комплектующие	PC components
+153	152	4	Накопители	Storage drives
+154	153	5	SSD-накопители M.2	M.2 SSDs
+156	154	6	SSD-накопители M.2 1 ТБ	M.2 SSDs 1 TB
+174	152	4	Системы охлаждения	CPU coolers
+176	174	5	Системы жидкостного охлаждения	Liquid coolers
+177	82	3	Сетевое оборудование	Networking
+182	177	4	Mesh-системы	Mesh systems
+183	177	4	Коммутаторы	Network switches
+185	82	3	Оргтехника	Office equipment
+186	185	4	Принтеры и МФУ	Printers and MFPs
+187	186	5	Лазерные принтеры	Laser printers
+191	186	5	Лазерные МФУ	Laser MFPs
+193	191	6	Чёрно-белые лазерные МФУ	Monochrome laser MFPs
+195	185	4	Картриджи	Cartridges
+199	82	3	Внешние накопители	External storage
+200	199	4	USB-флешки	USB flash drives
+201	200	5	USB-флешки до 32 ГБ	USB flash drives up to 32 GB
+202	200	5	USB-флешки 64–128 ГБ	USB flash drives 64–128 GB
+205	199	4	Внешние SSD	External SSDs
+206	1	2	ТВ, аудио и видео	TV, audio and video
+207	206	3	Телевизоры	TVs
+208	207	4	Телевизоры	Televisions
+209	208	5	Телевизоры LED	LED TVs
+213	209	6	Телевизоры LED 55 дюймов	LED TVs 55 inches
+216	208	5	Телевизоры OLED	OLED TVs
+218	216	6	Телевизоры OLED 65 дюймов	OLED TVs 65 inches
+223	207	4	Аксессуары для телевизоров	TV accessories
+224	223	5	Кронштейны для телевизоров	TV mounts
+226	224	6	Наклонные кронштейны	Tilting TV mounts
+229	223	5	ТВ-приставки	TV boxes
+231	223	5	Кабели HDMI	HDMI cables
+232	206	3	Аудиотехника	Audio
+233	232	4	Наушники	Headphones
+234	233	5	Беспроводные наушники TWS	True wireless earbuds
+236	234	6	Наушники TWS без шумоподавления	True wireless earbuds without ANC
+237	233	5	Накладные наушники	On-ear headphones
+238	237	6	Проводные накладные наушники	Wired on-ear headphones
+247	232	4	Портативные колонки	Portable speakers
+248	247	5	Портативные колонки до 10 Вт	Portable speakers up to 10 W
+249	247	5	Портативные колонки 16–30 Вт	Portable speakers 16–30 W
+252	232	4	Саундбары	Soundbars
+253	252	5	Саундбары 2.0	2.0 soundbars
+256	232	4	Музыкальные центры	Music systems
+257	232	4	Hi-Fi техника	Hi-Fi
+259	257	5	Акустические системы	Loudspeakers
+260	259	6	Полочная акустика	Bookshelf loudspeakers
+264	232	4	Радиоприёмники	Radios
+265	206	3	Видеотехника	Video
+266	265	4	Проекторы	Projectors
+267	266	5	Проекторы Full HD	Full HD projectors
+270	265	4	Домашние кинотеатры	Home theatre systems
+271	1	2	Фото и видео	Photo and video
+272	271	3	Фотоаппараты	Cameras
+273	272	4	Беззеркальные камеры	Mirrorless cameras
+277	271	3	Объективы	Lenses
+280	277	4	Длиннофокусные объективы	Telephoto lenses
+281	271	3	Экшн-камеры	Action cameras
+282	281	4	Экшн-камеры	Action cameras
+283	281	4	Крепления для экшн-камер	Action camera mounts
+286	271	3	Фотоаксессуары	Photo accessories
+287	286	4	Штативы	Tripods
+288	287	5	Алюминиевые штативы	Aluminium tripods
+291	286	4	Вспышки и свет	Flashes and lighting
+292	286	4	Аккумуляторы для камер	Camera batteries
+293	1	2	Игры и развлечения	Gaming and entertainment
+304	293	3	Игровая мебель	Gaming furniture
+305	304	4	Игровые кресла	Gaming chairs
+307	305	5	Игровые кресла из ткани	Fabric gaming chairs
+308	304	4	Игровые столы	Gaming desks
+309	293	3	Электротранспорт	E-mobility
+310	309	4	Электросамокаты	E-scooters
+311	310	5	Электросамокаты с запасом хода до 30 км	E-scooters with range up to 30 km
+315	1	2	Крупная бытовая техника	Large appliances
+316	315	3	Холодильники и морозильники	Refrigerators and freezers
+317	316	4	Холодильники	Refrigerators
+318	317	5	Двухкамерные холодильники	Two-door refrigerators
+321	318	6	Двухкамерные холодильники высотой от 190 см	Two-door refrigerators 190 cm and taller
+322	317	5	Однокамерные холодильники	Single-door refrigerators
+323	322	6	Однокамерные холодильники высотой до 85 см	Single-door refrigerators up to 85 cm
+327	317	5	Встраиваемые холодильники	Built-in refrigerators
+329	327	6	Встраиваемые холодильники высотой от 177 см	Built-in refrigerators 177 cm and taller
+336	315	3	Стиральные и сушильные машины	Washers and dryers
+337	336	4	Стиральные машины	Washing machines
+342	337	5	Узкие стиральные машины	Slim washing machines
+343	342	6	Узкие стиральные машины загрузкой до 6 кг	Slim washers up to 6 kg
+357	315	3	Плиты и духовые шкафы	Cookers and ovens
+361	357	4	Газовые плиты	Gas cookers
+363	361	5	Газовые плиты шириной 60 см	Gas cookers 60 cm
+364	357	4	Варочные панели	Hobs
+365	364	5	Индукционные варочные панели	Induction hobs
+366	365	6	Индукционные варочные панели шириной до 45 см	Induction hobs up to 45 cm
+369	364	5	Газовые варочные панели	Gas hobs
+371	369	6	Газовые варочные панели шириной от 60 см	Gas hobs 60 cm and wider
+372	357	4	Духовые шкафы	Built-in ovens
+373	372	5	Электрические духовые шкафы	Electric built-in ovens
+384	1	2	Техника для кухни	Kitchen appliances
+385	384	3	Приготовление пищи	Cooking
+394	385	4	Аэрогрили	Air fryers
+396	394	5	Аэрогрили от 5,5 л	Air fryers 5.5 l and more
+399	385	4	Вафельницы и сэндвичницы	Waffle and sandwich makers
+402	384	3	Приготовление напитков	Drinks
+403	402	4	Электрочайники	Electric kettles
+404	403	5	Электрочайники стеклянные	Glass electric kettles
+432	384	3	Прочая техника для кухни	Other kitchen appliances
+435	432	4	Сушилки для овощей и фруктов	Food dehydrators
+437	1	2	Техника для дома	Home appliances
+438	437	3	Уборка	Cleaning
+439	438	4	Пылесосы	Vacuum cleaners
+441	439	5	Пылесосы с мешком	Bagged vacuum cleaners
+442	439	5	Вертикальные пылесосы	Stick vacuum cleaners
+443	442	6	Вертикальные пылесосы до 45 минут работы	Stick vacuums up to 45 minutes
+445	439	5	Моющие пылесосы	Washing vacuum cleaners
+447	438	4	Роботы-пылесосы	Robot vacuums
+449	447	5	Роботы-пылесосы с влажной уборкой	Wet and dry robot vacuums
+452	438	4	Аксессуары для пылесосов	Vacuum accessories
+453	437	3	Уход за одеждой	Garment care
+457	453	4	Парогенераторы	Steam generator irons
+462	437	3	Климатическая техника	Climate control
+463	462	4	Кондиционеры	Air conditioners
+464	463	5	Сплит-системы	Split air conditioners
+466	464	6	Сплит-системы для помещений 26–35 м²	Split air conditioners for rooms 26–35 m²
+468	463	5	Мобильные кондиционеры	Portable air conditioners
+491	437	3	Фильтры для воды	Water filters
+494	491	4	Насадки на кран	Faucet water filters
+495	1	2	Красота и здоровье	Beauty and health
+496	495	3	Уход за волосами	Hair care
+497	496	4	Фены	Hair dryers
+503	495	3	Бритьё и стрижка	Shaving and grooming
+507	503	4	Триммеры	Trimmers
+510	495	3	Уход за полостью рта	Oral care
+511	510	4	Электрические зубные щётки	Electric toothbrushes
+512	511	5	Звуковые зубные щётки	Sonic toothbrushes
+515	510	4	Насадки для зубных щёток	Toothbrush heads
+528	1	2	Умный дом и освещение	Smart home and lighting
+529	528	3	Умный дом	Smart home
+530	529	4	Умные лампы	Smart bulbs
+532	530	5	Умные лампы E14	E14 smart bulbs
+535	529	4	Датчики	Sensors
+545	528	3	Освещение	Lighting
+546	545	4	Светодиодные лампы	LED bulbs
+548	546	5	Светодиодные лампы с цоколем E14	LED bulbs E14
+549	546	5	Светодиодные лампы с цоколем GU10	LED bulbs GU10
+550	545	4	Настольные лампы	Desk lamps
+551	545	4	Светильники	Ceiling lights
+556	545	4	Гирлянды	String lights
+557	556	5	Гирлянды-нити	String lights
+559	556	5	Гирлянды-бахрома и сетки	Icicle and net lights
+560	528	3	Электрика	Electrical
+561	560	4	Удлинители и сетевые фильтры	Extension cords and surge protectors
+563	561	5	Удлинители	Extension cords
+564	560	4	Батарейки	Batteries
+567	564	5	Батарейки других типоразмеров	Other batteries
+569	1	2	Инструменты	Tools
+570	569	3	Электроинструмент	Power tools
+571	570	4	Дрели и шуруповёрты	Drills and drivers
+572	571	5	Аккумуляторные дрели-шуруповёрты	Cordless drill drivers
+574	572	6	Аккумуляторные дрели-шуруповёрты 14–18 В	Cordless drill drivers 14–18 V
+580	570	4	Угловые шлифмашины	Angle grinders
+582	580	5	Угловые шлифмашины от 150 мм	Angle grinders 150 mm and larger
+583	570	4	Лобзики и пилы	Jigsaws and saws
+585	583	5	Циркулярные пилы	Circular saws
+588	569	3	Ручной инструмент	Hand tools
+590	588	4	Измерительный инструмент	Measuring tools
+598	1	2	Дом и кухня	Home and kitchen
+599	598	3	Посуда	Cookware
+600	599	4	Сковороды	Frying pans
+602	600	5	Сковороды 26–28 см	Frying pans 26–28 cm
+608	599	4	Наборы посуды	Cookware sets
+609	599	4	Ножи	Knives
+612	609	5	Универсальные ножи	Utility knives
+617	598	3	Хранение	Storage
+618	617	4	Контейнеры для еды	Food containers
+620	1	2	Автоэлектроника	Car electronics
+621	620	3	Видеорегистраторы	Dash cams
+623	621	4	Видеорегистраторы без GPS	Dash cams without GPS
+625	620	3	Автомобильные пылесосы	Car vacuum cleaners
+627	620	3	Автомобильные компрессоры	Tyre inflators
+628	1	2	Подарочные карты	Gift cards
+629	628	3	Подарочные карты на подписки	Subscription gift cards

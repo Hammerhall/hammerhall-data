@@ -1,0 +1,12 @@
+id	code	kind	basis	applies_to	department_id	valid_from	valid_to	rate_pct	fixed_amount	name_ru
+1	BP-2024	buyer_premium	hammer	all		2024-09-01	2026-08-31			Премия покупателя, шкала 2024
+2	BP-2026	buyer_premium	hammer	all		2026-09-01				Премия покупателя, шкала 2026
+3	BP-COIN	buyer_premium	hammer	all	3	2024-09-01		17		Премия покупателя, монеты и медали
+4	SC-2024	seller_commission	hammer	all		2024-09-01				Комиссия продавца
+5	PLT-2024	platform	hammer	live		2024-09-01		3.5		Сбор партнёрской площадки
+6	INS-2024	insurance	hammer	all		2024-09-01		1.5		Страхование проданного лота
+7	CAT-LIVE	catalogue	lot	live		2024-09-01			400.00	Каталог и фото, живые торги
+8	CAT-TIMED	catalogue	lot	timed		2024-09-01			150.00	Каталог и фото, онлайн-торги
+9	WDR-2024	withdrawal	low_estimate	all		2024-09-01		12		Снятие лота по просьбе комитента
+10	LATE-2024	late_payment	invoice_total_per_day	all		2024-09-01		0.1		Пени за просрочку оплаты, в день
+11	DEP-2024	deposit	low_estimate	all		2024-09-01		10		Депозит на дорогой лот

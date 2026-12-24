@@ -1,0 +1,5 @@
+id	employee_id	kind	date_from	date_to	days	avg_daily	paid	scheduled	flight_id
+1	4	vacation	2025-10-01	2025-10-07	7	13554.81	94883.67	t	
+2	71	business_trip	2025-10-01	2025-10-05	5		3500.00	f	9540130
+13960	2061	business_trip	2026-09-18	2026-09-20	3		2100.00	f	273213
+14945	508	vacation	2026-10-19	2026-11-01	14	2370.07	33180.98	t	

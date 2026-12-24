@@ -1,0 +1,29 @@
+table;role;person_key;owner_path;window;fallback;touch;rule;cross_links;expected_small_rows;expected_medium_rows;notes
+chains;ref;;;;;;;—;2;2;сети — справочник
+assets;ref;;;;;;;159 (assets.code RUB → wld.currencies);9;9;активы
+markets;ref;;;;;;;—;12;12;пары
+fee_schedule;ref;;;;;;;—;14;14;шкала комиссий
+limits;ref;;;;;;;—;19;19;правила по датам
+withdraw_fees;ref;;;;;;;—;817;817;комиссии вывода
+index_prices;world;;;;;;;154 (rub ← bnk.fx_rates USD — по дню, без ключа);1354464;1354464;индекс каждые 5 мин — целиком
+users;root;id;;;all;;;144 (city_id → wld) · 146–148 (≈ bnk.clients: semantic, verbatim ФИО, truth_sup) · 155 (дропперы bnk) · 170 (sup.mdm_records ← users);≈ 33841;≈ 69990;корень: учётки людей и P2P-мерчантов — записи grotti истины sup (224 248 в full) · партнёры площадки (маркетмейкеры 18 и алгоритмы 12 — id 1…30) вне истины — запасное all: целиком с денежной жизнью · касанием — сторона P2P и заявка второй стороны сделки (оценка: касаний ≈ 32318 / ≈ 63951)
+kyc_checks;own;;user_id>users;;;;;204 (sup.ticket_refs ← kyc_checks);≈ 1764;≈ 6882;своё пользователя
+bank_details;own;;user_id>users;;;;;149 (bank_name ≈ bnk.banks.name verbatim) · 150 (маска ≈ bnk.accounts) · 156 (currency → wld.currencies);≈ 19202;≈ 57670;своё · касанием — реквизиты второй стороны P2P и объявления (оценка: касаний ≈ 17636 / ≈ 51350)
+fee_tier_history;own;;user_id>users;;;;;—;≈ 2939;≈ 10971;SCD2 — своё пользователя (этап 3) · у касания истории нет — pg-check crp №28 «не одна версия на сейчас» — не для среза
+aml_alerts;own;;user_id>users;;;;;209 (sup.ticket_refs ← aml_alerts);≈ 6587;≈ 7167;своё · entity/entity_id — полиморфно на свою же строку (депозит, вывод, P2P, рубли, сделка): разрешима, связи схемы нет
+orders;rule;;;;;;CrpOrders;—;≈ 556519;≈ 1906079;своё людей и мерчантов (не партнёров) + касанием встречная заявка сделки зерна (оценка: касаний ≈ 276530 / ≈ 895084) · full: люди 37,1 млн, маркетмейкеры 26,4, алгоритмы 23,1 · у заявки-касания не все её сделки и номера seq с дырами: pg-check crp №4, №5 и №15 (самосделка без своей встречной у касания) — не для среза
+trades;pair;maker_order_id>orders, taker_order_id>orders;;;;;;hld (trades — читатель);≈ 281669;≈ 957001;событие на двоих: хоть одна заявка своя · сделки партнёр × партнёр (full 23,0 млн из 53,0) — нет · свечи ≠ сделкам среза
+book_snapshots;window;;;at: 30d;;;;—;≈ 155000;≈ 155000;стакан — 30 суток до «сейчас» (решение 22:52) · оценка: small за 30 суток 148 149 × 1,05
+candles;world;;;;;;;—;149349;149349;свечи целиком — агрегат всех сделок: pg-check crp №17 — не для среза
+p2p_ads;own;;merchant_id>users;;;;;152 (мерчант «Имя Ф.» ≈ bnk.transfers verbatim) · 157 (fiat → wld.currencies);≈ 10347;≈ 29482;своё мерчанта · касанием — объявление сделки P2P зерна (оценка: касаний ≈ 9956 / ≈ 27222)
+p2p_orders;pair;merchant_id>users, taker_id>users;;;;;;151 (≈ bnk.transfers по сумме и моменту) · 153 (amount_rub ← bnk.fx_rates) · 158 (fiat → wld) · 205 (sup.ticket_refs ← p2p_orders);≈ 18933;≈ 88994;событие на двоих: мерчант или откликнувшийся — зерно · вторая сторона — касанием
+fiat_transfers;own;;user_id>users;;;;;208 (sup.ticket_refs ← fiat_transfers) · hld;≈ 12876;≈ 21720;своё
+blocks;world;;;;;;;—;101481;101481;цепь биткоина целиком
+block_seen;world;;;;;;;145 (city_id → wld);405924;405924;наблюдения блоков целиком
+addresses;rule;;;;;;CrpAddresses;—;≈ 2943;≈ 11558;депозитный — за пользователем · hot, cold, treasury — целиком (6) · external — касанием депозита и вывода (оценка: касаний ≈ 1653 / ≈ 6485)
+deposits;own;;user_id>users;;;;;207 (sup.ticket_refs ← deposits);≈ 10866;≈ 34244;своё
+withdrawals;own;;user_id>users;;;;;206 (sup.ticket_refs ← withdrawals) · hld;≈ 62682;≈ 73795;своё · у партнёров full — 58 503 (маркетмейкеры 43 111)
+custody_moves;own;;from_address_id>addresses;;;;;hld (custody_moves — читатель);≈ 7389;≈ 20148;сбор (sweep) — за депозитным адресом · горячий ↔ холодный и собственные (321) — за кошельком площадки, целиком
+ledger_entries;own;;user_id>users;;;;;—;≈ 343463;≈ 933369;своё: остаток после — нарастающий по пользователю, держится (все проводки своего) · у партнёров full — 130 518
+reserves_daily;world;;;;;;;—;5778;5778;резервы целиком: pg-check crp №38 (обязательства = Σ остатков) — не для среза
+chain_payloads;own;;deposit_id>deposits | withdrawal_id>withdrawals;;;;;—;≈ 24402;≈ 58276;сырые JSON (этап 3) — своё своего депозита или вывода

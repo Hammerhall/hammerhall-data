@@ -1,0 +1,10 @@
+code	name	name_ru	kind	chain	scale	listed_at	delist_announced_at	delisted_at	liquid_from
+AAVE	Aave	Аave	token	ethereum	8	1805187600			
+BTC	Bitcoin	биткоин	coin	bitcoin	8	1759276800			2026-12-01
+ETH	Ether	эфир	coin	ethereum	8	1759276800			2026-12-01
+LINK	Chainlink	Чейнлинк	token	ethereum	8	1759276800			
+MKR	Maker	Мейкер	token	ethereum	8	1759276800	1785574800	1788166800	
+RUB	Russian ruble	рубль	fiat		2	1759276800			
+SHIB	Shiba Inu	Шиба-ину	token	ethereum	2	1759276800			
+UNI	Uniswap	Юнисвоп	token	ethereum	8	1759276800			
+USDT	Tether USD	тезер (доллар США)	stablecoin	ethereum	8	1759276800			2026-12-01

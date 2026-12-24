@@ -1,0 +1,4 @@
+id	host_id	source	at	ms	received_at	file	file_offset	request_id	line
+1	454	syslog	1759276866	193	1759276883	/var/log/syslog	0		Oct 01 00:01:06 cache-led1-0503 init[1]: started metrics collection agent
+58	229	syslog	1759283058	226	1759283060	/var/log/syslog	0		Oct 01 01:44:18 probe-isl9-0102 kernel: fs (sda1): remounted, journal mode ordered
+60	229	syslog	1759283198	523	1759283203	/var/log/syslog	83		Oct 01 01:46:38 probe-isl9-0102 CRON[25139]: (root) CMD (/usr/local/bin/rotate-logs)

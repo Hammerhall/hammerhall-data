@@ -1,0 +1,59 @@
+id	parent_id	kind	code	name_ru	name_en	city_id	lat	lon	opened_on	closed_on
+1		hub	HUB-ZIA	Федеральный хаб, Жуковский	Federal hub, Zhukovsky	148	55.568017	38.260030	2018-03-01	
+2	1	dc	DC-CKL	Распределительный центр Щёлково	Shchyolkovo distribution centre	104	55.930652	37.716047	2018-04-02	
+3	1	dc	DC-LED	Распределительный центр Санкт-Петербург	Saint Petersburg distribution centre	99	59.953468	30.246923	2018-05-14	
+4	1	dc	DC-KZN	Распределительный центр Казань	Kazan distribution centre	40	55.426925	49.356847	2018-08-01	
+5	1	dc	DC-ROV	Распределительный центр Ростов-на-Дону	Rostov-on-Don distribution centre	97	47.358587	39.675108	2018-09-03	
+6	1	dc	DC-SVX	Распределительный центр Екатеринбург	Yekaterinburg distribution centre	143	56.632461	60.865649	2018-10-15	
+7	2	warehouse	WH-MOW-1	Склад Москва-Север	Moscow North warehouse	67	55.715751	37.626267	2018-12-29	
+9	6	warehouse	WH-SVX-1	Склад Екатеринбург	Yekaterinburg warehouse	143	56.686587	60.889741	2019-01-30	
+10	1	dc	DC-OVB	Распределительный центр Новосибирск	Novosibirsk distribution centre	79	54.954629	82.360838	2019-02-04	
+11	10	warehouse	WH-OVB-1	Склад Новосибирск	Novosibirsk warehouse	79	55.004237	82.548846	2019-03-20	
+12	1	dc	DC-MRV	Распределительный центр Минеральные Воды	Mineralnye Vody distribution centre	65	44.268958	42.957577	2019-04-01	
+13	7	pickup_point	PVZ-MOW-0792	Пункт выдачи Москва № 792	Moscow pickup point #792	67	55.515262	37.656716	2019-06-01	
+15	1	dc	DC-KHV	Распределительный центр Хабаровск	Khabarovsk distribution centre	42	48.432763	135.274392	2019-06-03	
+32	10	warehouse	WH-KJA-1	Склад Красноярск	Krasnoyarsk warehouse	54	56.157826	92.374938	2019-06-22	
+33	3	pickup_point	PVZ-LED-0082	Пункт выдачи Санкт-Петербург № 82	Saint Petersburg pickup point #82	99	59.816116	30.494006	2019-06-23	
+65	5	warehouse	WH-ROV-1	Склад Ростов-на-Дону	Rostov-on-Don warehouse	97	47.297034	39.661942	2019-07-21	
+221	4	warehouse	WH-GOJ-1	Склад Нижний Новгород	Nizhny Novgorod warehouse	76	56.286902	43.626769	2019-12-26	
+233	6	warehouse	WH-CEK-1	Склад Челябинск	Chelyabinsk warehouse	22	55.212418	61.597994	2020-01-08	
+234	4	warehouse	WH-PEE-1	Склад Пермь	Perm warehouse	91	57.967636	55.853339	2020-01-08	
+259	3	warehouse	WH-MMK-1	Склад Мурманск	Murmansk warehouse	68	68.827881	32.937860	2020-01-31	
+302	5	warehouse	WH-KRR-1	Склад Краснодар	Krasnodar warehouse	53	44.994680	39.071706	2020-03-21	
+306	65	pickup_point	PVZ-ROV-0038	Пункт выдачи Ростов-на-Дону № 38	Rostov-on-Don pickup point #38	97	47.231056	39.861555	2020-03-23	
+308	32	pickup_point	PVZ-KJA-0082	Пункт выдачи Красноярск № 82	Krasnoyarsk pickup point #82	54	56.266104	92.447061	2020-03-25	
+351	9	pickup_point	PVZ-TJM-0002	Пункт выдачи Тюмень № 2	Tyumen pickup point #2	120	57.255680	65.237680	2020-05-09	
+367	15	warehouse	WH-VVO-1	Склад Владивосток	Vladivostok warehouse	136	43.298545	132.159045	2020-05-30	
+394	3	warehouse	WH-LED-2	Склад Санкт-Петербург-Юг	Saint Petersburg South warehouse	99	59.710250	30.277439	2020-07-05	
+400	12	warehouse	WH-MCX-1	Склад Махачкала	Makhachkala warehouse	63	42.923473	47.664789	2020-07-10	
+603	10	warehouse	WH-IKT-1	Склад Иркутск	Irkutsk warehouse	34	52.351294	104.427547	2021-02-25	
+612	7	pickup_point	PVZ-VOZ-0057	Пункт выдачи Воронеж № 57	Voronezh pickup point #57	140	51.840730	39.036551	2021-03-06	
+615	394	pickup_point	PVZ-LED-0398	Пункт выдачи Санкт-Петербург № 398	Saint Petersburg pickup point #398	99	59.877774	30.374978	2021-03-08	
+633	4	warehouse	WH-KUF-1	Склад Самара	Samara warehouse	101	53.565612	50.305291	2021-03-28	
+670	2	warehouse	WH-IAR-1	Склад Ярославль	Yaroslavl warehouse	142	57.633030	40.186825	2021-05-02	
+674	234	pickup_point	PVZ-PEE-0046	Пункт выдачи Пермь № 46	Perm pickup point #46	91	58.042227	56.031544	2021-05-06	
+713	2	warehouse	WH-VOZ-1	Склад Воронеж	Voronezh warehouse	140	51.862752	39.150760	2021-06-07	
+795	10	warehouse	WH-OMS-1	Склад Омск	Omsk warehouse	86	55.045113	73.346604	2021-09-08	
+810	2	warehouse	WH-MOW-2	Склад Москва-Юг	Moscow South warehouse	67	55.515143	37.603197	2021-09-21	
+890	65	pickup_point	PVZ-ROV-0048	Пункт выдачи Ростов-на-Дону № 48	Rostov-on-Don pickup point #48	97	47.264446	39.979309	2021-12-19	
+922	713	pickup_point	PVZ-TBW-0007	Пункт выдачи Тамбов № 7	Tambov pickup point #7	115	52.761940	41.543693	2022-02-05	
+1104	65	pickup_point	PVZ-ROV-0075	Пункт выдачи Ростов-на-Дону № 75	Rostov-on-Don pickup point #75	97	47.174635	39.693559	2022-08-01	
+1229	603	pickup_point	PVZ-IKT-0026	Пункт выдачи Иркутск № 26	Irkutsk pickup point #26	34	52.208370	104.380181	2022-11-23	
+1399	7	pickup_point	PVZ-MOW-0219	Пункт выдачи Москва № 219	Moscow pickup point #219	67	55.636145	37.831777	2023-05-10	
+1456	302	pickup_point	PVZ-KRR-0039	Пункт выдачи Краснодар № 39	Krasnodar pickup point #39	53	45.122581	39.224437	2023-07-03	2026-11-24
+1536	11	pickup_point	PVZ-KEJ-0051	Пункт выдачи Кемерово № 51	Kemerovo pickup point #51	41	55.267130	85.945915	2023-09-15	
+1540	9	pickup_point	PVZ-TJM-0038	Пункт выдачи Тюмень № 38	Tyumen pickup point #38	120	57.096835	65.361426	2023-09-21	
+1557	65	pickup_point	PVZ-ROV-0076	Пункт выдачи Ростов-на-Дону № 76	Rostov-on-Don pickup point #76	97	47.323220	39.711490	2023-10-05	
+1620	633	pickup_point	PVZ-BWO-0024	Пункт выдачи Балаково № 24	Balakovo pickup point #24	9	51.868977	47.705503	2023-11-26	
+1753	233	pickup_point	PVZ-KRO-0027	Пункт выдачи Курган № 27	Kurgan pickup point #27	55	55.385946	65.319677	2024-04-10	
+1843	670	pickup_point	PVZ-RYB-0004	Пункт выдачи Рыбинск № 4	Rybinsk pickup point #4	98	58.091195	38.854587	2024-06-13	
+2150	400	pickup_point	PVZ-MCX-0026	Пункт выдачи Махачкала № 26	Makhachkala pickup point #26	63	42.833565	47.514902	2025-05-07	
+2274	9	pickup_point	PVZ-TJM-0019	Пункт выдачи Тюмень № 19	Tyumen pickup point #19	120	57.228115	65.213594	2025-09-06	
+2350	7	pickup_point	PVZ-MOW-0292	Пункт выдачи Москва № 292	Moscow pickup point #292	67	55.654052	37.573745	2025-11-18	
+2364	65	pickup_point	PVZ-ROV-0087	Пункт выдачи Ростов-на-Дону № 87	Rostov-on-Don pickup point #87	97	47.183016	39.870871	2025-12-01	
+2412	233	pickup_point	PVZ-KRO-0033	Пункт выдачи Курган № 33	Kurgan pickup point #33	55	55.457862	65.373118	2026-01-12	
+2457	633	pickup_point	PVZ-BWO-0008	Пункт выдачи Балаково № 8	Balakovo pickup point #8	9	51.848238	47.615901	2026-02-16	
+2618	2	warehouse	WH-MOW-3	Склад Москва-Восток	Moscow East warehouse	67	55.626582	37.835753	2026-08-17	
+2764	7	pickup_point	PVZ-MOW-0639	Пункт выдачи Москва № 639	Moscow pickup point #639	67	55.789305	37.676892	2026-12-26	
+2835	6	warehouse	WH-TJM-1	Склад Тюмень	Tyumen warehouse	120	57.236278	65.311490	2027-03-15	
+3071	259	pickup_point	PVZ-KVK-0009	Пункт выдачи Апатиты № 9	Apatity pickup point #9	6	67.528517	33.463497	2027-10-17	

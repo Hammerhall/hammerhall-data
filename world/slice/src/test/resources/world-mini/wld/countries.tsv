@@ -1,0 +1,245 @@
+code	code2	name	name_ru	local_name	continent	region	region_ru	surface_area	population	life_expectancy	gnp	gnp_old	capital
+ABW	AW	Aruba	Аруба	Aruba	North America	Caribbean	Карибы	180	108785	76.5	3941.26	3430.97	3577154
+AFG	AF	Afghanistan	Афганистан	افغانستان	Asia	Southern Asia	Южная Азия	652870	43844111	66.289	17854.76	17234.57	1138958
+AGO	AO	Angola	Ангола	Angola	Africa	Middle Africa	Центральная Африка	1246700	39040039	64.805	117252.56	96490.83	2240449
+AIA	AI	Anguilla	Ангилья	Anguilla	North America	Caribbean	Карибы	102	13254				3573374
+ALA	AX	Åland Islands	Аландские о-ва	Åland	Europe	Northern Europe	Северная Европа	1580	26711				3041732
+ALB	AL	Albania	Албания	Shqipëri	Europe	Southern Europe	Южная Европа	28750	2349580	79.776	30481.96	26828.84	3183875
+AND	AD	Andorra	Андорра	Andorra	Europe	Southern Europe	Южная Европа	468	82904	84.188	4579.14	4106.2	3041563
+ARE	AE	United Arab Emirates	ОАЭ	الإمارات العربية المتحدة	Asia	Western Asia	Западная Азия	98647.9	11513149	83.069	568335.81	537244.46	292968
+ARG	AR	Argentina	Аргентина	Argentina	South America	South America	Южная Америка	2780400	45851378	77.543	669197.43	625195	3435910
+ARM	AM	Armenia	Армения	Հայաստան	Asia	Western Asia	Западная Азия	29740	3086700	78.32	28372.72	25043.57	616052
+ASM	AS	American Samoa	Американское Самоа	American Samoa	Oceania	Polynesia	Полинезия	199	46029	72.992	189.7	178.2	5881576
+ATA	AQ	Antarctica	Антарктида		Antarctica	Outlying Oceania	Внешняя Океания	14000000					
+ATF	TF	French Southern and Antarctic Lands	Французские Южные территории		Antarctica	Eastern Africa	Восточная Африка	7829	140				1546102
+ATG	AG	Antigua & Barbuda	Антигуа и Барбуда	Antigua & Barbuda	North America	Caribbean	Карибы	440.298	94209	77.766	2262.59	2066.24	3576022
+AUS	AU	Australia	Австралия	Australia	Oceania	Australasia	Австралазия	7741220	27614411	83.051	1748456.9	1695733.1	2172517
+AUT	AT	Austria	Австрия	Österreich	Europe	Western Europe	Западная Европа	83879	9208163	81.995	581195.73	533758.61	2761369
+AZE	AZ	Azerbaijan	Азербайджан	Azərbaycan	Asia	Western Asia	Западная Азия	86600	10246996	74.576	73951.17	71857.47	587084
+BDI	BI	Burundi	Бурунди	Uburundi	Africa	Eastern Africa	Восточная Африка	27834	14390003	63.818	3356.67	3030.53	426272
+BEL	BE	Belgium	Бельгия	België	Europe	Western Europe	Западная Европа	30689.17	11941781	82.3	734626.83	682334.16	2800866
+BEN	BJ	Benin	Бенин	Bénin	Africa	Western Africa	Западная Африка	114760	14814460	60.961	24286.35	21273	2392087
+BES	BQ	Caribbean Netherlands	Бонэйр, Синт-Эстатиус и Саба	Caribisch Nederland	North America	Caribbean	Карибы	328	18012				
+BFA	BF	Burkina Faso	Буркина-Фасо	Burkina Faso	Africa	Western Africa	Западная Африка	274200	24074580	61.292	26003.65	21778.03	2357048
+BGD	BD	Bangladesh	Бангладеш	বাংলাদেশ	Asia	Southern Asia	Южная Азия	147570	175686899	74.93	481373.98	469502.74	1185241
+BGR	BG	Bulgaria	Болгария	България	Europe	Eastern Europe	Восточная Европа	111000	6433302	75.761	124075.96	107618.55	727011
+BHR	BH	Bahrain	Бахрейн	البحرين	Asia	Western Asia	Западная Азия	800	1600366	81.423	45175.53	43893.62	290340
+BHS	BS	Bahamas	Багамы	Bahamas	North America	Caribbean	Карибы	13878	403033	74.71	15201.1	14524.1	3571824
+BIH	BA	Bosnia & Herzegovina	Босния и Герцеговина	Bosna i Hercegovina	Europe	Southern Europe	Южная Европа	51210	3140095	78.044	32600.17	29678.24	3191281
+BLM	BL	St. Barthélemy	Сен-Бартелеми	Saint-Barthélemy	North America	Caribbean	Карибы	21	8450				3579132
+BLR	BY	Belarus	Беларусь	Беларусь	Europe	Eastern Europe	Восточная Европа	207629	9085991	74.365	92292.54	76968.77	625144
+BLZ	BZ	Belize	Белиз	Belize	North America	Central America	Центральная Америка	22966	422924	73.739	3161.95	3073.7	3582672
+BMU	BM	Bermuda	Бермудские о-ва	Bermuda	North America	Northern America	Североамериканский регион	4290	64555	82.49	9489.25	8786.05	3573197
+BOL	BO	Bolivia	Боливия	Bolivia	South America	South America	Южная Америка	1098580	12581843	68.739	63063.37	53735.21	3903987
+BRA	BR	Brazil	Бразилия	Brasil	South America	South America	Южная Америка	8510420	212812405	76.023	2205743.18	2112836.2	3469058
+BRB	BB	Barbados	Барбадос	Barbados	North America	Caribbean	Карибы	431	282623	76.332	7689.75	7316.27	3374036
+BRN	BN	Brunei	Бруней	Brunei	Asia	Southeast Asia	Юго-Восточная Азия	5770	466330	75.501	15518.49	15831.42	1820906
+BTN	BT	Bhutan	Бутан	འབྲུག	Asia	Southern Asia	Южная Азия	38390	796682	73.262	3383.53	3155.91	1252416
+BVT	BV	Bouvet Island	о-в Буве		Antarctica	South America	Южная Америка	49					
+BWA	BW	Botswana	Ботсвана	Botswana	Africa	Southern Africa	Южная Африка	581730	2562122	69.293	19216.76	18959.81	933773
+CAF	CF	Central African Republic	Центрально-Африканская Республика	Ködörösêse tî Bêafrîka	Africa	Middle Africa	Центральная Африка	622980	5513282	57.671	3242.4	2917.12	2389853
+CAN	CA	Canada	Канада	Canada	North America	Northern America	Североамериканский регион	15634410	41651653	82.108	2322446.12	2234537.68	6094817
+CCK	CC	Cocos (Keeling) Islands	Кокосовые о-ва	Cocos (Keeling) Islands	Asia	Australasia	Австралазия	14	628				7304591
+CHE	CH	Switzerland	Швейцария	Schweiz	Europe	Western Europe	Западная Европа	41290.7	9092436	84.407	1035198	939732.42	2661552
+CHL	CL	Chile	Чили	Chile	South America	South America	Южная Америка	756556.4	19859921	81.359	338032.7	313876.53	3871336
+CHN	CN	China	Китай	中国	Asia	Eastern Asia	Восточная Азия	9562910	1406585000	78.017	19384278.97	18600888.84	1816670
+CIV	CI	Côte d’Ivoire	Кот-д’Ивуар	Côte d’Ivoire	Africa	Western Africa	Западная Африка	322460	32711547	62.11	94235.81	83292.12	2279755
+CMR	CM	Cameroon	Камерун	Cameroun	Africa	Middle Africa	Центральная Африка	475442	29879337	63.968	58012.38	52190.56	2220957
+COD	CD	Congo - Kinshasa	Конго - Киншаса	Congo-Kinshasa	Africa	Middle Africa	Центральная Африка	2345410	112832473	62.074	87661.65	73362.48	2314302
+COG	CG	Congo - Brazzaville	Конго - Браззавиль	Congo-Brazzaville	Africa	Middle Africa	Центральная Африка	342000	6484437	66.001	14601.08	14179.19	2260535
+COK	CK	Cook Islands	о-ва Кука	Cook Islands	Oceania	Polynesia	Полинезия	240	21388				4035715
+COL	CO	Colombia	Колумбия	Colombia	South America	South America	Южная Америка	1140619.1	53425635	77.913	449477.9	414121.31	3688689
+COM	KM	Comoros	Коморы	جزر القمر	Africa	Eastern Africa	Восточная Африка	1869.7	882847	67.023	1824.49	1619.13	921772
+CPV	CV	Cape Verde	Кабо-Верде	Cabo Verde	Africa	Western Africa	Западная Африка	4030	527326	76.224	3017.03	2667.51	3374333
+CRI	CR	Costa Rica	Коста-Рика	Costa Rica	North America	Central America	Центральная Америка	51100	5152950	80.996	93621.12	88843.66	3621849
+CUB	CU	Cuba	Куба	Cuba	North America	Caribbean	Карибы	109884.01	10937203	78.264	101873.6	98575.04	3553478
+CUW	CW	Curaçao	Кюрасао	Curaçao	North America	Caribbean	Карибы	444	156263	76.989	3625.32	3338.46	3513090
+CXR	CX	Christmas Island	о-в Рождества	Christmas Island	Oceania	Australasia	Австралазия	135	1500				2078127
+CYM	KY	Cayman Islands	о-ва Кайман	Cayman Islands	North America	Caribbean	Карибы	264	75844	80.54	6272.12	5480.41	3580661
+CYP	CY	Cyprus	Кипр	Κύπρος	Europe	Western Asia	Западная Азия	9250	1370754	81.821	36638.66	33571.56	146268
+CZE	CZ	Czechia	Чехия	Česko	Europe	Eastern Europe	Восточная Европа	78871.42	10886878	79.978	374129.56	335938.75	3067696
+DEU	DE	Germany	Германия	Deutschland	Europe	Western Europe	Западная Европа	357680	83491249	80.793	5233768.89	4847009.06	2950159
+DJI	DJ	Djibouti	Джибути	Djibouti	Africa	Eastern Africa	Восточная Африка	23200	1184076	66.202	4737.61	4268.07	223817
+DMA	DM	Dominica	Доминика	Dominica	North America	Caribbean	Карибы	751	65871	71.294	705.35	672.02	3575635
+DNK	DK	Denmark	Дания	Danmark	Europe	Northern Europe	Северная Европа	42920	6009169	82.254	474961.45	438096.62	2618425
+DOM	DO	Dominican Republic	Доминиканская Республика	República Dominicana	North America	Caribbean	Карибы	146839.46	11520487	73.868	119665.02	117856.25	3492908
+DZA	DZ	Algeria	Алжир	الجزائر	Africa	Northern Africa	Северная Африка	2381740	47435312	76.475	281607.54	264229.04	2507480
+ECU	EC	Ecuador	Эквадор	Ecuador	South America	South America	Южная Америка	256370	18289896	77.579	126715.54	120445.08	3652462
+EGY	EG	Egypt	Египет	مصر	Africa	Northern Africa	Северная Африка	1001450	118365995	71.806	349408.93	371522.71	360630
+ERI	ER	Eritrea	Эритрея	ኤርትራ	Africa	Eastern Africa	Восточная Африка	121630	3607003	68.893	2041.46	1569.89	343300
+ESP	ES	Spain	Испания	España	Europe	Southern Europe	Южная Европа	505981.25	49355143	83.888	1905176.47	1721317.24	3117735
+EST	EE	Estonia	Эстония	Eesti	Europe	Northern Europe	Северная Европа	45340	1366475	79.295	46370.24	42262.52	588409
+ETH	ET	Ethiopia	Эфиопия	ኢትዮጵያ	Africa	Eastern Africa	Восточная Африка	1129818.8	135472051	67.603	126143.24	149503.94	344979
+FIN	FI	Finland	Финляндия	Suomi	Europe	Northern Europe	Северная Европа	338485	5646436	82.337	319022.49	298494.56	658225
+FJI	FJ	Fiji	Фиджи	Fiji	Oceania	Melanesia	Меланезия	18333	933154	67.463	5827.51	5597.76	2198148
+FRA	FR	France	Франция	France	Europe	Western Europe	Западная Европа	606410	68720337	82.98	3425957.49	3221122.93	2988507
+FRO	FO	Faroe Islands	Фарерские о-ва	Føroyar	Europe	Northern Europe	Северная Европа	12960	54900	83.083	4121.46	3971.27	2611396
+FSM	FM	Micronesia	Федеративные Штаты Микронезии	Micronesia	Oceania	Micronesian Region	Микронезия	701	113683	67.357	553.7	539.02	2081986
+GAB	GA	Gabon	Габон	Gabon	Africa	Middle Africa	Центральная Африка	267670	2593130	68.511	20891.63	20010.68	2399697
+GBR	GB	United Kingdom	Великобритания	United Kingdom	Europe	Northern Europe	Северная Европа	243610	69487000	81.387	3977883.34	3659245.46	2643743
+GEO	GE	Georgia	Грузия	საქართველო	Asia	Western Asia	Западная Азия	69700	3935766	74.657	35750.34	31673.4	611717
+GGY	GG	Guernsey	Гернси	Guernsey	Europe	Northern Europe	Северная Европа	78	65228				3042287
+GHA	GH	Ghana	Гана	Ghana	Africa	Western Africa	Западная Африка	238539	35064272	65.695	107224.85	78009.87	2306104
+GIN	GN	Guinea	Гвинея	Guinée	Africa	Western Africa	Западная Африка	245857	15099727	60.904	27142.42	22639.39	2422465
+GLP	GP	Guadeloupe	Гваделупа	Guadeloupe	North America	Caribbean	Карибы	1780	443000				3579732
+GMB	GM	Gambia	Гамбия	Gambia	Africa	Western Africa	Западная Африка	11295	2822093	66.057	2559.75	2373.21	2413876
+GNB	GW	Guinea-Bissau	Гвинея-Бисау	Guiné-Bissau	Africa	Western Africa	Западная Африка	36125	2249515	64.254	2549.07	2215.13	2374775
+GNQ	GQ	Equatorial Guinea	Экваториальная Гвинея	Guinea Ecuatorial	Africa	Middle Africa	Центральная Африка	28051.5	1938431	63.906	11610.72	11799.22	12226438
+GRC	GR	Greece	Греция	Ελλάδα	Europe	Southern Europe	Южная Европа	131960	10413962	81.839	274738.21	248952.05	264371
+GRD	GD	Grenada	Гренада	Grenada	North America	Caribbean	Карибы	344	117303	75.367	1341.77	1271.87	3579925
+GRL	GL	Greenland	Гренландия	Kalaallit Nunaat	North America	Northern America	Североамериканский регион	410449	56831	70.273	2042.18	1657.47	3421319
+GTM	GT	Guatemala	Гватемала	Guatemala	North America	Central America	Центральная Америка	108889	18687881	72.746	121832.77	111597.58	3598132
+GUF	GF	French Guiana	Французская Гвиана	Guyane française	South America	South America	Южная Америка	91000	195506				3382160
+GUM	GU	Guam	Гуам	Guam	Oceania	Micronesian Region	Микронезия	541	168999	77.422			4044012
+GUY	GY	Guyana	Гайана	Guyana	South America	South America	Южная Америка	214970	835986	70.319	22226.01	21090.79	3378644
+HKG	HK	Hong Kong SAR China	Гонконг (САР)	中國香港特別行政區	Asia	Eastern Asia	Восточная Азия	1110	7498900	85.393	470204.43	448985.39	1819729
+HMD	HM	Heard Island & McDonald Islands	о-ва Херд и Макдональд		Antarctica	Australasia	Австралазия	412					
+HND	HN	Honduras	Гондурас	Honduras	North America	Central America	Центральная Америка	112492	11005850	73.044	36558.82	34162.96	3600949
+HRV	HR	Croatia	Хорватия	Hrvatska	Europe	Southern Europe	Южная Европа	88070	3876200	78.929	103952.35	93256.85	3186886
+HTI	HT	Haiti	Гаити	Haïti	North America	Caribbean	Карибы	27750	11906095	65.119	32083.82	24259.28	3718426
+HUN	HU	Hungary	Венгрия	Magyarország	Europe	Eastern Europe	Восточная Европа	93030	9514251	76.724	240541.26	218515.59	3054643
+IDN	ID	Indonesia	Индонезия	Indonesia	Asia	Southeast Asia	Юго-Восточная Азия	1916906.8	285721236	71.288	1407196.01	1360120.81	1642911
+IMN	IM	Isle of Man	о-в Мэн	Isle of Man	Europe	Northern Europe	Северная Европа	572.387	84118	81.091	7295.52	6503.79	3042237
+IND	IN	India	Индия	भारत	Asia	Southern Asia	Южная Азия	3287263	1463865525	72.235	3906711.84	3712418.56	1261481
+IOT	IO	British Indian Ocean Territory	Британская территория в Индийском океане	British Indian Ocean Territory	Asia	Eastern Africa	Восточная Африка	60	4000				7503195
+IRL	IE	Ireland	Ирландия	Ireland	Europe	Northern Europe	Северная Европа	70280	5484367	83.01	494710.01	457660.01	2964574
+IRN	IR	Iran	Иран	ایران	Asia	Southern Asia	Южная Азия	1745150	92417681	77.854	361889.14	474044.36	112931
+IRQ	IQ	Iraq	Ирак	العراق	Asia	Western Asia	Западная Азия	435050	47020774	72.424	254798.61	280972.26	98182
+ISL	IS	Iceland	Исландия	Ísland	Europe	Northern Europe	Северная Европа	103000	392404	82.81	38497.58	32890.68	3413829
+ISR	IL	Israel	Израиль	ישראל	Asia	Western Asia	Западная Азия	22070	10122800	83.198	602157.54	539301.71	281184
+ITA	IT	Italy	Италия	Italia	Europe	Southern Europe	Южная Европа	302070	58915656	83.951	2554479.2	2378271.53	3169070
+JAM	JM	Jamaica	Ямайка	Jamaica	North America	Caribbean	Карибы	10991	2837077	71.606	22357.11	21623.13	3489854
+JEY	JE	Jersey	Джерси	Jersey	Europe	Northern Europe	Северная Европа	116	90812				3042091
+JOR	JO	Jordan	Иордания	الأردن	Asia	Western Asia	Западная Азия	89318	11520684	77.981	60657.8	57399.34	250441
+JPN	JP	Japan	Япония	日本	Asia	Eastern Asia	Восточная Азия	377974.71	123366734	84.036	4715125.92	4445039.87	1850147
+KAZ	KZ	Kazakhstan	Казахстан	Казахстан	Asia	Central Asia	Центральная Азия	2724902	20843754	74.531	284104.93	268141.69	1526273
+KEN	KE	Kenya	Кения	Kenya	Africa	Eastern Africa	Восточная Африка	591970	57532493	63.834	133806.69	117674.48	184745
+KGZ	KG	Kyrgyzstan	Киргизия	Кыргызстан	Asia	Central Asia	Центральная Азия	199950	7343064	72.4	22369.75	17921.68	1528675
+KHM	KH	Cambodia	Камбоджа	កម្ពុជា	Asia	Southeast Asia	Юго-Восточная Азия	181035	17847982	70.817	50363.44	45994.76	1821306
+KIR	KI	Kiribati	Кирибати	Kiribati	Oceania	Micronesian Region	Микронезия	811	136488	66.6	539.4	529.22	2110257
+KNA	KN	St. Kitts & Nevis	Сент-Китс и Невис	St. Kitts & Nevis	North America	Caribbean	Карибы	261	46922	72.281	1172.41	1084.89	3575551
+KOR	KR	South Korea	Республика Корея	대한민국	Asia	Eastern Asia	Восточная Азия	100460	51684564	83.629	1904543.89	1902456.77	1835848
+KWT	KW	Kuwait	Кувейт	الكويت	Asia	Western Asia	Западная Азия	17820	4865298	84.58	193986.57	197745.16	285787
+LAO	LA	Laos	Лаос	ລາວ	Asia	Southeast Asia	Юго-Восточная Азия	236800	7873046	69.225	17278.05	15455.8	1651944
+LBN	LB	Lebanon	Ливан	لبنان	Asia	Western Asia	Западная Азия	10452	5849421	77.945	25703.87	19854.61	276781
+LBR	LR	Liberia	Либерия	Liberia	Africa	Western Africa	Западная Африка	111370	5731206	62.324	4881.94	4426.11	2274895
+LBY	LY	Libya	Ливия	ليبيا	Africa	Northern Africa	Северная Африка	1759540	7458555	71.121	49916.19	51442.22	2210247
+LCA	LC	St. Lucia	Сент-Люсия	St. Lucia	North America	Caribbean	Карибы	616	180149	72.846	2425.74	2345.65	3576812
+LIE	LI	Liechtenstein	Лихтенштейн	Liechtenstein	Europe	Western Europe	Западная Европа	160	41024	84.2	7759.57	6184.23	3042030
+LKA	LK	Sri Lanka	Шри-Ланка	ශ්‍රී ලංකාව	Asia	Southern Asia	Южная Азия	65610	21756000	77.672	106802.8	97018.47	1248991
+LSO	LS	Lesotho	Лесото	Lesotho	Africa	Southern Africa	Южная Африка	30360	2363325	57.798	3151.69	2903.9	932505
+LTU	LT	Lithuania	Литва	Lietuva	Europe	Northern Europe	Северная Европа	65290	2888774	77.195	92156.22	83406.47	593116
+LUX	LU	Luxembourg	Люксембург	Luxembourg	Europe	Western Europe	Западная Европа	2590	686970	83.195	68907.95	61005.45	2960316
+LVA	LV	Latvia	Латвия	Latvija	Europe	Northern Europe	Северная Европа	64590	1847785	76.429	48200.18	42778.5	456172
+MAC	MO	Macao SAR China	Макао (САР)	中國澳門特別行政區	Asia	Eastern Asia	Восточная Азия	33.3	685900	83.332	48876.62	44271.04	1821274
+MAF	MF	St. Martin	Сен-Мартен	Saint-Martin	North America	Caribbean	Карибы	53	24941	80.438			3578851
+MAR	MA	Morocco	Марокко	المغرب	Africa	Northern Africa	Северная Африка	446550	38430770	75.493	179878.25	158229.09	2538475
+MCO	MC	Monaco	Монако	Monaco	Europe	Western Europe	Западная Европа	74.9	38341	86.497			2993458
+MDA	MD	Moldova	Молдова	Republica Moldova	Europe	Eastern Europe	Восточная Европа	33849	2360527	71.332	20343.91	18300.4	618426
+MDG	MG	Madagascar	Мадагаскар	Madagasikara	Africa	Eastern Africa	Восточная Африка	591896	32740678	63.835	19165.45	17109.79	1070940
+MDV	MV	Maldives	Мальдивы		Asia	Southern Asia	Южная Азия	300	529676	81.285	6939.73	6255.63	1282027
+MEX	MX	Mexico	Мексика	México	North America	Central America	Центральная Америка	1957193.9	131946900	75.264	1776305.34	1779405.54	3530597
+MHL	MH	Marshall Islands	Маршалловы о-ва	Marshall Islands	Oceania	Micronesian Region	Микронезия	181	36282	67.075	364	337.57	2113779
+MKD	MK	North Macedonia	Северная Македония	Северна Македонија	Europe	Southern Europe	Южная Европа	25713	1820909	76.617	18183.14	16084.84	785842
+MLI	ML	Mali	Мали	Mali	Africa	Western Africa	Западная Африка	1241238	25198821	60.675	29216.35	26036.36	2460596
+MLT	MT	Malta	Мальта	Malta	Europe	Southern Europe	Южная Европа	315.15	579704	82.956	24959.13	21926.33	2562305
+MMR	MM	Myanmar (Burma)	Мьянма (Бирма)	မြန်မာ	Asia	Southeast Asia	Юго-Восточная Азия	676578	54850648	67.095	79987.77	72699.85	6611854
+MNE	ME	Montenegro	Черногория	Crna Gora	Europe	Southern Europe	Южная Европа	13883	623129	77.89	9303.87	8251.23	3193044
+MNG	MN	Mongolia	Монголия	Монгол	Asia	Eastern Asia	Восточная Азия	1564115.746	3568978	72.398	22522.24	21125.17	2028462
+MNP	MP	Northern Mariana Islands	Северные Марианские о-ва	Northern Mariana Islands	Oceania	Micronesian Region	Микронезия	457	43541	78.947			7828758
+MOZ	MZ	Mozambique	Мозамбик	Moçambique	Africa	Eastern Africa	Восточная Африка	799380	35631653	63.797	20298.58	20236.67	1040652
+MRT	MR	Mauritania	Мавритания	موريتانيا	Africa	Western Africa	Западная Африка	1030700	5315065	68.713	11621.32	10774.92	2377450
+MSR	MS	Montserrat	Монтсеррат	Montserrat	North America	Caribbean	Карибы	102	9341				3578069
+MTQ	MQ	Martinique	Мартиника	Martinique	North America	Caribbean	Карибы	1100	432900				3570675
+MUS	MU	Mauritius	Маврикий	Maurice	Africa	Eastern Africa	Восточная Африка	2010	1243741	73.789	17755.45	16468.48	934154
+MWI	MW	Malawi	Малави	Malawi	Africa	Eastern Africa	Восточная Африка	118484	22216120	67.561	14756.73	11126.02	927967
+MYS	MY	Malaysia	Малайзия	Malaysia	Asia	Southeast Asia	Юго-Восточная Азия	330534	35977838	76.821	455977.28	407781.09	1735161
+MYT	YT	Mayotte	Майотта	Mayotte	Africa	Eastern Africa	Восточная Африка	374	279471				921815
+NAM	NA	Namibia	Намибия	Namibia	Africa	Southern Africa	Южная Африка	824292	3092816	67.516	14170.88	13211.93	3352136
+NCL	NC	New Caledonia	Новая Каледония	Nouvelle-Calédonie	Oceania	Melanesia	Меланезия	18576	295333	78.921	8824.83	10056.76	2139521
+NER	NE	Niger	Нигер	Niger	Africa	Western Africa	Западная Африка	1267000	27917831	61.433	21330.59	19380.9	2440485
+NFK	NF	Norfolk Island	о-в Норфолк	Norfolk Island	Oceania	Australasia	Австралазия	34.6	1828				2161314
+NGA	NG	Nigeria	Нигерия	Nigeria	Africa	Western Africa	Западная Африка	923768	237527782	54.635	281704.19	246612.03	2352778
+NIC	NI	Nicaragua	Никарагуа	Nicaragua	North America	Central America	Центральная Америка	130370	7007502	75.1	21031.16	18705.08	3617763
+NIU	NU	Niue	Ниуэ	Niue	Oceania	Polynesia	Полинезия	260	2166				4036284
+NLD	NL	Netherlands	Нидерланды	Nederland	Europe	Western Europe	Западная Европа	41540	18087633	81.966	1304615.25	1203140.58	2759794
+NOR	NO	Norway	Норвегия	Norge	Europe	Northern Europe	Северная Европа	624500	5610870	83.161	549753.91	516519.92	3143244
+NPL	NP	Nepal	Непал	नेपाल	Asia	Southern Asia	Южная Азия	147181	29618118	70.636	46065.54	44006.01	1283240
+NRU	NR	Nauru	Науру	Nauru	Oceania	Micronesian Region	Микронезия	21	12025	62.279	250.47	257.32	7626461
+NZL	NZ	New Zealand	Новая Зеландия	New Zealand	Oceania	Australasia	Австралазия	267710	5324700	82.01	246810.03	254368.99	2179537
+OMN	OM	Oman	Оман	عُمان	Asia	Western Asia	Западная Азия	309500	5494691	80.246	100970.85	100336.79	287286
+PAK	PK	Pakistan	Пакистан	پاکستان	Asia	Southern Asia	Южная Азия	796100	255219554	67.799	398207.21	362584	1176615
+PAN	PA	Panama	Панама	Panamá	North America	Central America	Центральная Америка	75320	4571189	79.775	86074.83	81885.54	3703443
+PCN	PN	Pitcairn Islands	о-ва Питкэрн	Pitcairn Islands	Oceania	Polynesia	Полинезия	47	46				4030723
+PER	PE	Peru	Перу	Perú	South America	South America	Южная Америка	1285215.6	34576665	77.941	312161.55	274817.1	3936456
+PHL	PH	Philippines	Филиппины	Philippines	Asia	Southeast Asia	Юго-Восточная Азия	300000	116786962	69.946	559930.09	521596.78	1701668
+PLW	PW	Palau	Палау	Palau	Oceania	Micronesian Region	Микронезия	460	17663	69.383	351.4	317.72	8063361
+PNG	PG	Papua New Guinea	Папуа — Новая Гвинея	Papua New Guinea	Oceania	Melanesia	Меланезия	462840	10762817	66.256	30160.66	28900.97	2088122
+POL	PL	Poland	Польша	Polska	Europe	Eastern Europe	Восточная Европа	313940	36435861	78.41	997909.7	887015.37	756135
+PRI	PR	Puerto Rico	Пуэрто-Рико	Puerto Rico	North America	Caribbean	Карибы	8870	3184835	81.902	87571.2	85437.71	4568127
+PRK	KP	North Korea	КНДР	북한	Asia	Eastern Asia	Восточная Азия	120540	26571036	73.743			1871859
+PRT	PT	Portugal	Португалия	Portugal	Europe	Southern Europe	Южная Европа	92230	10804871	82.383	340748.71	307830.96	2267057
+PRY	PY	Paraguay	Парагвай	Paraguay	South America	South America	Южная Америка	406752	7013078	73.982	47346.59	42979.29	3439389
+PYF	PF	French Polynesia	Французская Полинезия	Polynésie française	Oceania	Polynesia	Полинезия	3521	282465	84.192	7013.87	6764.37	4033936
+QAT	QA	Qatar	Катар	قطر	Asia	Western Asia	Западная Азия	11636.8	2972215	82.522	211221.43	208843.68	290030
+REU	RE	Réunion	Реюньон	La Réunion	Africa	Eastern Africa	Восточная Африка	2517	776948				935264
+ROU	RO	Romania	Румыния	România	Europe	Eastern Europe	Восточная Европа	238397	19020271	76.459	417362.37	373571.12	683506
+RUS	RU	Russia	Россия	Россия	Europe	Eastern Europe	Восточная Европа	17125190	143513328	73.44	2543378.73	2158964	524901
+RWA	RW	Rwanda	Руанда	U Rwanda	Africa	Eastern Africa	Восточная Африка	26340	14569341	68.017	16011.15	14769.44	202061
+SAU	SA	Saudi Arabia	Саудовская Аравия	المملكة العربية السعودية	Asia	Western Asia	Западная Азия	2149690	36973555	78.982	1287606.53	1262850.32	108410
+SDN	SD	Sudan	Судан	السودان	Africa	Northern Africa	Северная Африка	1878000	51662147	66.521	58614.38	47966.74	379252
+SEN	SN	Senegal	Сенегал	Senegaal	Africa	Western Africa	Западная Африка	196710	18931966	68.924	34537.52	30361.13	2253354
+SGP	SG	Singapore	Сингапур	Singapore	Asia	Southeast Asia	Юго-Восточная Азия	735.6	6111175	83.346	501837.39	473625.93	1880252
+SGS	GS	South Georgia & South Sandwich Islands	Южная Георгия и Южные Сандвичевы о-ва	South Georgia & South Sandwich Islands	Antarctica	South America	Южная Америка	3903	30				3426466
+SHN	SH	St. Helena, Ascension & Tristan da Cunha	о-в Св. Елены	St. Helena, Ascension & Tristan da Cunha	Africa	Western Africa	Западная Африка	410	7460				3370903
+SJM	SJ	Svalbard & Jan Mayen	Шпицберген и Ян-Майен	Svalbard og Jan Mayen	Europe	Northern Europe	Северная Европа	62049	2550				2729907
+SLB	SB	Solomon Islands	Соломоновы о-ва	Solomon Islands	Oceania	Melanesia	Меланезия	28446	838645	70.694	1751.32	1583.2	2108502
+SLE	SL	Sierra Leone	Сьерра-Леоне	Sierra Leone	Africa	Western Africa	Западная Африка	72300	8819794	61.964	7413.96	6913.93	2409306
+SLV	SV	El Salvador	Сальвадор	El Salvador	North America	Central America	Центральная Америка	21040	6365503	72.302	34211.41	32621.8	3583361
+SMR	SM	San Marino	Сан-Марино	San Marino	Europe	Southern Europe	Южная Европа	61.2	34109	85.817	1849.92	1673.44	3168070
+SOM	SO	Somalia	Сомали	Soomaaliya	Africa	Eastern Africa	Восточная Африка	637657	19654739	58.967	12944.2	12210	53654
+SPM	PM	St. Pierre & Miquelon	Сен-Пьер и Микелон	Saint-Pierre-et-Miquelon	North America	Northern America	Североамериканский регион	242	7012				3424934
+SRB	RS	Serbia	Сербия	Србија	Europe	Southern Europe	Южная Европа	88490	6549143	75.968	93669.73	84440.67	792680
+SSD	SS	South Sudan	Южный Судан	South Sudan	Africa	Eastern Africa	Восточная Африка	646883	12188788	57.738	10522.8	11954.21	373303
+STP	ST	São Tomé & Príncipe	Сан-Томе и Принсипи	São Tomé e Príncipe	Africa	Middle Africa	Центральная Африка	960	240254	69.905	1062.33	838.33	2410763
+SUR	SR	Suriname	Суринам	Suriname	South America	South America	Южная Америка	163820	639850	73.757	4194.66	4051.88	3383330
+SVK	SK	Slovakia	Словакия	Slovensko	Europe	Eastern Europe	Восточная Европа	49030	5413813	78.371	150180.35	136349.56	3060972
+SVN	SI	Slovenia	Словения	Slovenija	Europe	Southern Europe	Южная Европа	20480	2130986	82.285	79156.03	72197.34	3196359
+SWE	SE	Sweden	Швеция	Sverige	Europe	Northern Europe	Северная Европа	528860	10596620	84.063	701846.61	633991.72	2673730
+SWZ	SZ	Eswatini	Эсватини	Eswatini	Africa	Southern Africa	Южная Африка	17364	1256174	64.264	4691.81	4243.8	934985
+SXM	SX	Sint Maarten	Синт-Мартен	Sint Maarten	North America	Caribbean	Карибы	34	43923	76.528	1738.3	1636.9	3513392
+SYC	SC	Seychelles	Сейшельские о-ва	Seychelles	Africa	Eastern Africa	Восточная Африка	457	122730	76.295	2325.75	2159.62	241131
+SYR	SY	Syria	Сирия	سوريا	Asia	Western Asia	Западная Азия	185180	25620427	72.56	22932.93	14371.47	170654
+TCA	TC	Turks & Caicos Islands	Тёркс и Кайкос	Turks & Caicos Islands	North America	Caribbean	Карибы	948.23	46855	78.181	1721.88	1641.45	3576994
+TCD	TD	Chad	Чад	تشاد	Africa	Middle Africa	Центральная Африка	1284000	21003705	55.238	20500.25	19174.45	2427123
+TGO	TG	Togo	Того	Togo	Africa	Western Africa	Западная Африка	56785	8591626	62.935	11915.67	10666.52	2365267
+THA	TH	Thailand	Таиланд	ไทย	Asia	Southeast Asia	Юго-Восточная Азия	513115	71619863	76.564	562095.01	512489.2	1609350
+TJK	TJ	Tajikistan	Таджикистан	Тоҷикистон	Asia	Central Asia	Центральная Азия	141379	10786734	71.927	24557.34	18865.59	1221874
+TKL	TK	Tokelau	Токелау	Tokelau	Oceania	Polynesia	Полинезия	10	1466				
+TKM	TM	Turkmenistan	Туркменистан	Türkmenistan	Asia	Central Asia	Центральная Азия	491209	7618847	70.201	50332.5	43783.25	162183
+TLS	TL	Timor-Leste	Восточный Тимор	Timor-Leste	Oceania	Southeast Asia	Юго-Восточная Азия	14870	1418517	67.904	2026.08	2126.88	1645457
+TON	TO	Tonga	Тонга	Tonga	Oceania	Polynesia	Полинезия	749	103742	73.07	723.35	694.02	4032402
+TTO	TT	Trinidad & Tobago	Тринидад и Тобаго	Trinidad & Tobago	North America	Caribbean	Карибы	5128	1367764	73.617	25216.15	25226.64	3573890
+TUN	TN	Tunisia	Тунис	تونس	Africa	Northern Africa	Северная Африка	163610	12348573	76.711	56113.42	50399.23	2464470
+TUR	TR	Türkiye	Турция	Türkiye	Asia	Western Asia	Западная Азия	785350	85878556	77.421	1574034.23	1340642.77	323786
+TUV	TV	Tuvalu	Тувалу	Tuvalu	Oceania	Polynesia	Полинезия	26	9492	67.259	93.35	78.61	2110394
+TZA	TZ	Tanzania	Танзания	Tanzania	Africa	Eastern Africa	Восточная Африка	945500	70545865	67.212	88069.15	77348.27	160196
+UGA	UG	Uganda	Уганда	Uganda	Africa	Eastern Africa	Восточная Африка	241551	51384894	68.487	60570.39	52423.2	232422
+UKR	UA	Ukraine	Украина	Україна	Europe	Eastern Europe	Восточная Европа	603550	38980376	74.692	212427.31	191360.84	703448
+UMI	UM	U.S. Outlying Islands	Внешние малые о-ва (США)	U.S. Outlying Islands	Oceania	Micronesian Region	Микронезия						
+URY	UY	Uruguay	Уругвай	Uruguay	South America	South America	Южная Америка	176215	3384688	78.287	80925.54	77306.2	3441575
+USA	US	United States	Соединенные Штаты	United States	North America	Northern America	Североамериканский регион	9831510	341784857	78.89	30585823	28993443	4140963
+UZB	UZ	Uzbekistan	Узбекистан	Oʻzbekiston	Asia	Central Asia	Центральная Азия	448923	37053428	72.528	147409.51	122504.67	1512569
+VAT	VA	Vatican City	Ватикан	Città del Vaticano	Europe	Southern Europe	Южная Европа	0.44	921				6691831
+VCT	VC	St. Vincent & Grenadines	Сент-Винсент и Гренадины	St. Vincent & Grenadines	North America	Caribbean	Карибы	389	99924	71.382	1230.17	1166.73	3577887
+VEN	VE	Venezuela	Венесуэла	Venezuela	South America	South America	Южная Америка	912050	28516896	72.673	98061.24	121566.11	3646738
+VGB	VG	British Virgin Islands	Виргинские о-ва (Великобритания)	British Virgin Islands	North America	Caribbean	Карибы	151	39732	77.431			3577430
+VIR	VI	U.S. Virgin Islands	Виргинские о-ва (США)	U.S. Virgin Islands	North America	Caribbean	Карибы	348	103792	80.771			4795467
+VNM	VN	Vietnam	Вьетнам	Việt Nam	Asia	Southeast Asia	Юго-Восточная Азия	331338.31	101598527	74.736	500206.16	460631.57	1581130
+VUT	VU	Vanuatu	Вануату	Vanuatu	Oceania	Melanesia	Меланезия	12189	335169	71.654	1486.45	1389.5	2135171
+WLF	WF	Wallis & Futuna	Уоллис и Футуна	Wallis-et-Futuna	Oceania	Polynesia	Полинезия	274	16025				4034821
+WSM	WS	Samoa	Самоа	Samoa	Oceania	Polynesia	Полинезия	2840	219306	71.826	1285.85	1160.39	4035413
+YEM	YE	Yemen	Йемен	اليمن	Asia	Western Asia	Западная Азия	527968	41773878	69.439	20996.36	26106	71137
+ZAF	ZA	South Africa	Южно-Африканская Республика	South Africa	Africa	Southern Africa	Южная Африка	1219602	64747319	66.312	418992.81	393257.79	964137
+ZMB	ZM	Zambia	Замбия	Zambia	Africa	Eastern Africa	Восточная Африка	752612	21913874	66.528	26313.12	22553.08	909137
+ZWE	ZW	Zimbabwe	Зимбабве	Zimbabwe	Africa	Eastern Africa	Восточная Африка	390760	16950795	63.064	50609.51	41104.99	890299

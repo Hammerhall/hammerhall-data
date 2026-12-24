@@ -1,0 +1,2 @@
+id	ticket_id	agent_id	reviewer_id	reviewed_at	scorecard	greeting	accuracy	process	empathy	total
+1	17272	337	121	1760989040	email_v1	4	5	4	4	88

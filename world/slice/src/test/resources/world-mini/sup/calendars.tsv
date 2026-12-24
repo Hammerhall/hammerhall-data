@@ -1,0 +1,11 @@
+calendar	day	working	opens_min	closes_min	timezone	holiday
+msk_8_22	2025-10-01	t	480	1320	Europe/Moscow	
+msk_8_22	2026-05-17	f			Europe/Moscow	
+msk_8_22	2026-12-31	f			Europe/Moscow	
+msk_8_22	2027-08-16	t	480	1320	Europe/Moscow	
+msk_9_18	2026-03-02	t	540	1080	Europe/Moscow	
+msk_9_18	2026-10-16	t	540	1080	Europe/Moscow	
+msk_9_18	2027-06-01	t	540	1080	Europe/Moscow	
+nsk_8_22	2025-12-16	t	480	1320	Asia/Novosibirsk	
+nsk_8_22	2026-08-01	f			Asia/Novosibirsk	
+nsk_8_22	2027-03-17	t	480	1320	Asia/Novosibirsk	

@@ -1,0 +1,8 @@
+id	code	name	monthly_rub	period_months	max_streams	max_quality	ads	introduced_on	retired_on
+1	free	Бесплатный	0.00	1	1	SD	t	2019-03-01	
+2	basic	Базовый	249.00	1	1	HD	f	2019-03-01	
+3	standard	Стандарт	379.00	1	2	FHD	f	2019-03-01	
+4	family	Семейный	549.00	1	4	UHD	f	2020-09-01	
+5	basic_year	Базовый на год	207.50	12	1	HD	f	2021-03-01	
+6	standard_year	Стандарт на год	315.83	12	2	FHD	f	2021-03-01	
+7	family_year	Семейный на год	457.50	12	4	UHD	f	2021-03-01	

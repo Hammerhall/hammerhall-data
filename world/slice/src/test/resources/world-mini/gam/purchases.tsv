@@ -1,0 +1,4 @@
+id	number	player_id	offer_id	channel	country_code	currency	amount	method	idempotency_key	platform_receipt	status	created_at	completed_at	refunded_at
+3	VG-0000000003	5170	7	platform	RUS	RUB	99.00	platform	59094d39226eedec69fa7a4a7701500c	MB-0D84E0E923E4BF06E5E6	succeeded	1759396533	1759396550	
+1961	VG-0000001961	15491	8	web	RUS	RUB	329.00	card	e30299b2846d24136ee521141cc7cb58		succeeded	1803930537	1803930557	
+2011	VG-0000002011	15491	1	web	RUS	RUB	109.00	card	1670d19e20b44b07eaefbae1b4dc3f0b		succeeded	1804965168	1804965197	

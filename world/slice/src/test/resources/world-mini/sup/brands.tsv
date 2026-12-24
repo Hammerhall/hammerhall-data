@@ -1,0 +1,9 @@
+code	name	kind	domain	support_email	dataset	served_since	second_line
+draupnir	Драупнир	brand	draupnir.example	help@draupnir.example	bnk-data-v1	2025-10-01	споры и антифрод
+grotti	Гротти	brand	grotti.example	help@grotti.example	crp-data-v1	2025-10-01	P2P и проверка личности
+hvergelmir	Хвергельмир	partner	hvergelmir.example	help@hvergelmir.example	net-data-v1	2025-10-01	
+kremen	Кременъ	brand	kremen.example	help@kremen.example	sto-data-v1	2025-10-01	возвраты и претензии
+nine	Девять миров	brand	nineworlds.example	help@nineworlds.example	spt-data-v1	2025-10-01	
+odin	Дом Одина	brand	odin.example	help@odin.example	auc-data-v1	2025-10-01	расчёты
+svartalfheim	Свартальвхейм	brand	svartalfheim.example	help@svartalfheim.example	mov-data-v1	2025-10-01	
+vigrid	Вигрид	brand	vigrid.example	help@vigrid.example	gam-data-v1	2025-10-01	апелляции

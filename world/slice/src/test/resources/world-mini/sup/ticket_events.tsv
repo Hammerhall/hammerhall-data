@@ -1,0 +1,31 @@
+ticket_id	seq	at	actor	agent_id	kind	old_value	new_value
+31	1	1759282696	system		status		new
+31	2	1759282696	system		queue		nine_email
+31	3	1759300943	agent	13	tag		spam
+133	1	1759291350	agent		status		new
+133	2	1759291350	system		queue		draupnir_chat
+133	3	1759291404	agent	49	assignee		49
+212	1	1759294237	system		status		new
+212	2	1759294237	system		queue		nine_app
+212	3	1759294447	agent	486	assignee		486
+939	1	1759309092	agent		status		new
+939	2	1759309092	system		queue		vigrid_chat
+939	3	1759309146	agent	464	assignee		464
+1203	1	1759314233	system		status		new
+1203	2	1759314233	system		queue		svartalfheim_form
+1203	3	1759314512	agent	9	assignee		9
+1640	1	1759323015	agent		status		new
+1640	2	1759323015	system		queue		odin_phone
+1640	3	1759323036	agent	326	assignee		326
+2673	1	1759353806	agent		status		new
+2673	2	1759353806	system		queue		vigrid_chat
+2673	3	1759353946	agent	467	assignee		467
+2784	1	1759365488	system		status		new
+2784	2	1759365488	system		queue		kremen_email
+2784	3	1759365744	agent	173	assignee		173
+9699	1	1759565938	system		status		new
+9699	2	1759565938	system		queue		grotti_email
+9699	3	1759566125	agent	135	assignee		135
+11788	1	1759633920	system		status		new
+11788	2	1759633920	system		queue		hvergelmir_l3_problems
+11788	3	1759726992	agent	187	assignee		187

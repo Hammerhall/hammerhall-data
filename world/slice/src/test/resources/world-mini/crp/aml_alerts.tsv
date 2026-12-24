@@ -1,0 +1,4 @@
+id	rule	entity	entity_id	user_id	created_at	decision	decided_at
+92	large_fiat_deposit	fiat_transfer	52	15	1796122141	dismissed	1796210594
+96	large_fiat_deposit	fiat_transfer	28	15	1796123991	dismissed	1796295471
+188	risky_address	deposit	5690	1748	1797615798	dismissed	1797864425

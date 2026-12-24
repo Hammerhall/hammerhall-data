@@ -1,0 +1,245 @@
+country_code	numeric_code	currency_code	phone_code	tld	postal_code_format	first_day	weekend_start	weekend_end	measurement_system	paper_size	flag
+ABW	533	AWG	297	.aw		mon	sat	sun	metric	A4	🇦🇼
+AFG	004	AFN	93	.af		sat	thu	fri	metric	A4	🇦🇫
+AGO	024	AOA	244	.ao		mon	sat	sun	metric	A4	🇦🇴
+AIA	660	XCD	+1-264	.ai	AI-####	mon	sat	sun	metric	A4	🇦🇮
+ALA	248	EUR	+358-18	.ax	#####	mon	sat	sun	metric	A4	🇦🇽
+ALB	008	ALL	355	.al	####	mon	sat	sun	metric	A4	🇦🇱
+AND	020	EUR	376	.ad	AD###	mon	sat	sun	metric	A4	🇦🇩
+ARE	784	AED	971	.ae	##### #####	mon	sat	sun	metric	A4	🇦🇪
+ARG	032	ARS	54	.ar	@####@@@	mon	sat	sun	metric	A4	🇦🇷
+ARM	051	AMD	374	.am	####	mon	sat	sun	metric	A4	🇦🇲
+ASM	016	USD	+1-684	.as	#####-####	sun	sat	sun	metric	A4	🇦🇸
+ATA	010			.aq		mon	sat	sun	metric	A4	🇦🇶
+ATF	260	EUR		.tf	#####	mon	sat	sun	metric	A4	🇹🇫
+ATG	028	XCD	+1-268	.ag		sun	sat	sun	metric	A4	🇦🇬
+AUS	036	AUD	61	.au	####	mon	sat	sun	metric	A4	🇦🇺
+AUT	040	EUR	43	.at	####	mon	sat	sun	metric	A4	🇦🇹
+AZE	031	AZN	994	.az	AZ ####	mon	sat	sun	metric	A4	🇦🇿
+BDI	108	BIF	257	.bi		mon	sat	sun	metric	A4	🇧🇮
+BEL	056	EUR	32	.be	####	mon	sat	sun	metric	A4	🇧🇪
+BEN	204	XOF	229	.bj		mon	sat	sun	metric	A4	🇧🇯
+BES	535	USD	599	.bq		mon	sat	sun	metric	A4	🇧🇶
+BFA	854	XOF	226	.bf		mon	sat	sun	metric	A4	🇧🇫
+BGD	050	BDT	880	.bd	####	sun	sat	sun	metric	A4	🇧🇩
+BGR	100	EUR	359	.bg	####	mon	sat	sun	metric	A4	🇧🇬
+BHR	048	BHD	973	.bh	####|###	sat	fri	sat	metric	A4	🇧🇭
+BHS	044	BSD	+1-242	.bs		sun	sat	sun	metric	A4	🇧🇸
+BIH	070	BAM	387	.ba	#####	mon	sat	sun	metric	A4	🇧🇦
+BLM	652	EUR	590	.gp	#####	mon	sat	sun	metric	A4	🇧🇱
+BLR	112	BYN	375	.by	######	mon	sat	sun	metric	A4	🇧🇾
+BLZ	084	BZD	501	.bz		sun	sat	sun	metric	US-Letter	🇧🇿
+BMU	060	BMD	+1-441	.bm	@@ ##	mon	sat	sun	metric	A4	🇧🇲
+BOL	068	BOB	591	.bo		mon	sat	sun	metric	A4	🇧🇴
+BRA	076	BRL	55	.br	#####-###	sun	sat	sun	metric	A4	🇧🇷
+BRB	052	BBD	+1-246	.bb	BB#####	mon	sat	sun	metric	A4	🇧🇧
+BRN	096	BND	673	.bn	@@####	mon	sat	sun	metric	A4	🇧🇳
+BTN	064	BTN	975	.bt	#####	sun	sat	sun	metric	A4	🇧🇹
+BVT	074	NOK		.bv		mon	sat	sun	metric	A4	🇧🇻
+BWA	072	BWP	267	.bw		sun	sat	sun	metric	A4	🇧🇼
+CAF	140	XAF	236	.cf		mon	sat	sun	metric	A4	🇨🇫
+CAN	124	CAD	1	.ca	@#@ #@#	sun	sat	sun	metric	US-Letter	🇨🇦
+CCK	166	AUD	61	.cc	####	mon	sat	sun	metric	A4	🇨🇨
+CHE	756	CHF	41	.ch	####	mon	sat	sun	metric	A4	🇨🇭
+CHL	152	CLP	56	.cl	#######	mon	sat	sun	metric	US-Letter	🇨🇱
+CHN	156	CNY	86	.cn	######	mon	sat	sun	metric	A4	🇨🇳
+CIV	384	XOF	225	.ci		mon	sat	sun	metric	A4	🇨🇮
+CMR	120	XAF	237	.cm		mon	sat	sun	metric	A4	🇨🇲
+COD	180	CDF	243	.cd	#######	mon	sat	sun	metric	A4	🇨🇩
+COG	178	XAF	242	.cg		mon	sat	sun	metric	A4	🇨🇬
+COK	184	NZD	682	.ck		mon	sat	sun	metric	A4	🇨🇰
+COL	170	COP	57	.co	######	sun	sat	sun	metric	US-Letter	🇨🇴
+COM	174	KMF	269	.km		mon	sat	sun	metric	A4	🇰🇲
+CPV	132	CVE	238	.cv	####	mon	sat	sun	metric	A4	🇨🇻
+CRI	188	CRC	506	.cr	#####	mon	sat	sun	metric	US-Letter	🇨🇷
+CUB	192	CUP	53	.cu	CP #####	mon	sat	sun	metric	A4	🇨🇺
+CUW	531	XCG	599	.cw		mon	sat	sun	metric	A4	🇨🇼
+CXR	162	AUD	61	.cx	####	mon	sat	sun	metric	A4	🇨🇽
+CYM	136	KYD	+1-345	.ky	KY#-####	mon	sat	sun	metric	A4	🇰🇾
+CYP	196	EUR	357	.cy	####	mon	sat	sun	metric	A4	🇨🇾
+CZE	203	CZK	420	.cz	### ##	mon	sat	sun	metric	A4	🇨🇿
+DEU	276	EUR	49	.de	#####	mon	sat	sun	metric	A4	🇩🇪
+DJI	262	DJF	253	.dj	#####	sat	sat	sun	metric	A4	🇩🇯
+DMA	212	XCD	+1-767	.dm		sun	sat	sun	metric	A4	🇩🇲
+DNK	208	DKK	45	.dk	####	mon	sat	sun	metric	A4	🇩🇰
+DOM	214	DOP	+1-809 and 1-829	.do	#####	sun	sat	sun	metric	A4	🇩🇴
+DZA	012	DZD	213	.dz	#####	sat	fri	sat	metric	A4	🇩🇿
+ECU	218	USD	593	.ec	######	mon	sat	sun	metric	A4	🇪🇨
+EGY	818	EGP	20	.eg	#####	sat	fri	sat	metric	A4	🇪🇬
+ERI	232	ERN	291	.er		mon	sat	sun	metric	A4	🇪🇷
+ESP	724	EUR	34	.es	#####	mon	sat	sun	metric	A4	🇪🇸
+EST	233	EUR	372	.ee	#####	mon	sat	sun	metric	A4	🇪🇪
+ETH	231	ETB	251	.et	####	sun	sat	sun	metric	A4	🇪🇹
+FIN	246	EUR	358	.fi	#####	mon	sat	sun	metric	A4	🇫🇮
+FJI	242	FJD	679	.fj		mon	sat	sun	metric	A4	🇫🇯
+FRA	250	EUR	33	.fr	#####	mon	sat	sun	metric	A4	🇫🇷
+FRO	234	DKK	298	.fo	###	mon	sat	sun	metric	A4	🇫🇴
+FSM	583	USD	691	.fm	#####	mon	sat	sun	metric	A4	🇫🇲
+GAB	266	XAF	241	.ga	##	mon	sat	sun	metric	A4	🇬🇦
+GBR	826	GBP	44	.uk	@# #@@|@## #@@|@@# #@@|@@## #@@|@#@ #@@|@@#@ #@@|GIR0AA	mon	sat	sun	UK	A4	🇬🇧
+GEO	268	GEL	995	.ge	####	mon	sat	sun	metric	A4	🇬🇪
+GGY	831	GBP	+44-1481	.gg	@# #@@|@## #@@|@@# #@@|@@## #@@|@#@ #@@|@@#@ #@@|GIR0AA	mon	sat	sun	metric	A4	🇬🇬
+GHA	288	GHS	233	.gh	@@-###-####|@@-###	mon	sat	sun	metric	A4	🇬🇭
+GIN	324	GNF	224	.gn	###	mon	sat	sun	metric	A4	🇬🇳
+GLP	312	EUR	590	.gp	#####	mon	sat	sun	metric	A4	🇬🇵
+GMB	270	GMD	220	.gm		mon	sat	sun	metric	A4	🇬🇲
+GNB	624	XOF	245	.gw	####	mon	sat	sun	metric	A4	🇬🇼
+GNQ	226	XAF	240	.gq		mon	sat	sun	metric	A4	🇬🇶
+GRC	300	EUR	30	.gr	### ##	mon	sat	sun	metric	A4	🇬🇷
+GRD	308	XCD	+1-473	.gd		mon	sat	sun	metric	A4	🇬🇩
+GRL	304	DKK	299	.gl	####	mon	sat	sun	metric	A4	🇬🇱
+GTM	320	GTQ	502	.gt	#####	sun	sat	sun	metric	US-Letter	🇬🇹
+GUF	254	EUR	594	.gf	#####	mon	sat	sun	metric	A4	🇬🇫
+GUM	316	USD	+1-671	.gu	969##	sun	sat	sun	metric	A4	🇬🇺
+GUY	328	GYD	592	.gy	#######	mon	sat	sun	metric	A4	🇬🇾
+HKG	344	HKD	852	.hk	######	sun	sat	sun	metric	A4	🇭🇰
+HMD	334	AUD	 	.hm	####	mon	sat	sun	metric	A4	🇭🇲
+HND	340	HNL	504	.hn	#####	sun	sat	sun	metric	A4	🇭🇳
+HRV	191	EUR	385	.hr	#####	mon	sat	sun	metric	A4	🇭🇷
+HTI	332	HTG	509	.ht	HT####	mon	sat	sun	metric	A4	🇭🇹
+HUN	348	HUF	36	.hu	####	mon	sat	sun	metric	A4	🇭🇺
+IDN	360	IDR	62	.id	#####	sun	sat	sun	metric	A4	🇮🇩
+IMN	833	GBP	+44-1624	.im	@# #@@|@## #@@|@@# #@@|@@## #@@|@#@ #@@|@@#@ #@@|GIR0AA	mon	sat	sun	metric	A4	🇮🇲
+IND	356	INR	91	.in	######	sun	sun	sun	metric	A4	🇮🇳
+IOT	086	USD	246	.io	BBND 1ZZ	mon	sat	sun	metric	A4	🇮🇴
+IRL	372	EUR	353	.ie	@@@ @@@@	mon	sat	sun	metric	A4	🇮🇪
+IRN	364	IRR	98	.ir	##########	sat	fri	fri	metric	A4	🇮🇷
+IRQ	368	IQD	964	.iq	#####	sat	fri	sat	metric	A4	🇮🇶
+ISL	352	ISK	354	.is	###	sun	sat	sun	metric	A4	🇮🇸
+ISR	376	ILS	972	.il	#######	sun	fri	sat	metric	A4	🇮🇱
+ITA	380	EUR	39	.it	#####	mon	sat	sun	metric	A4	🇮🇹
+JAM	388	JMD	+1-876	.jm		sun	sat	sun	metric	A4	🇯🇲
+JEY	832	GBP	+44-1534	.je	@# #@@|@## #@@|@@# #@@|@@## #@@|@#@ #@@|@@#@ #@@|GIR0AA	mon	sat	sun	metric	A4	🇯🇪
+JOR	400	JOD	962	.jo	#####	sat	fri	sat	metric	A4	🇯🇴
+JPN	392	JPY	81	.jp	###-####	sun	sat	sun	metric	A4	🇯🇵
+KAZ	398	KZT	7	.kz	######	mon	sat	sun	metric	A4	🇰🇿
+KEN	404	KES	254	.ke	#####	sun	sat	sun	metric	A4	🇰🇪
+KGZ	417	KGS	996	.kg	######	mon	sat	sun	metric	A4	🇰🇬
+KHM	116	KHR	855	.kh	######	sun	sat	sun	metric	A4	🇰🇭
+KIR	296	AUD	686	.ki	@@####	mon	sat	sun	metric	A4	🇰🇮
+KNA	659	XCD	+1-869	.kn	KN####	mon	sat	sun	metric	A4	🇰🇳
+KOR	410	KRW	82	.kr	#####	sun	sat	sun	metric	A4	🇰🇷
+KWT	414	KWD	965	.kw	#####	sat	fri	sat	metric	A4	🇰🇼
+LAO	418	LAK	856	.la	#####	sun	sat	sun	metric	A4	🇱🇦
+LBN	422	LBP	961	.lb	#### ####|####	mon	sat	sun	metric	A4	🇱🇧
+LBR	430	LRD	231	.lr	####	mon	sat	sun	US	A4	🇱🇷
+LBY	434	LYD	218	.ly		sat	fri	sat	metric	A4	🇱🇾
+LCA	662	XCD	+1-758	.lc	LC###-###	mon	sat	sun	metric	A4	🇱🇨
+LIE	438	CHF	423	.li	94##	mon	sat	sun	metric	A4	🇱🇮
+LKA	144	LKR	94	.lk	#####	mon	sat	sun	metric	A4	🇱🇰
+LSO	426	ZAR	266	.ls	###	mon	sat	sun	metric	A4	🇱🇸
+LTU	440	EUR	370	.lt	LT-#####	mon	sat	sun	metric	A4	🇱🇹
+LUX	442	EUR	352	.lu	L-####	mon	sat	sun	metric	A4	🇱🇺
+LVA	428	EUR	371	.lv	LV-####	mon	sat	sun	metric	A4	🇱🇻
+MAC	446	MOP	853	.mo	######	sun	sat	sun	metric	A4	🇲🇴
+MAF	663	EUR	590	.gp	#####	mon	sat	sun	metric	A4	🇲🇫
+MAR	504	MAD	212	.ma	#####	mon	sat	sun	metric	A4	🇲🇦
+MCO	492	EUR	377	.mc	#####	mon	sat	sun	metric	A4	🇲🇨
+MDA	498	MDL	373	.md	MD-####	mon	sat	sun	metric	A4	🇲🇩
+MDG	450	MGA	261	.mg	###	mon	sat	sun	metric	A4	🇲🇬
+MDV	462	MVR	960	.mv	#####	fri	sat	sun	metric	A4	🇲🇻
+MEX	484	MXN	52	.mx	#####	sun	sat	sun	metric	US-Letter	🇲🇽
+MHL	584	USD	692	.mh	#####-####	sun	sat	sun	metric	A4	🇲🇭
+MKD	807	MKD	389	.mk	####	mon	sat	sun	metric	A4	🇲🇰
+MLI	466	XOF	223	.ml		mon	sat	sun	metric	A4	🇲🇱
+MLT	470	EUR	356	.mt	@@@ ####	sun	sat	sun	metric	A4	🇲🇹
+MMR	104	MMK	95	.mm	#####	sun	sat	sun	UK	A4	🇲🇲
+MNE	499	EUR	382	.me	#####	mon	sat	sun	metric	A4	🇲🇪
+MNG	496	MNT	976	.mn	#####	mon	sat	sun	metric	A4	🇲🇳
+MNP	580	USD	+1-670	.mp	#####	mon	sat	sun	metric	A4	🇲🇵
+MOZ	508	MZN	258	.mz	####	sun	sat	sun	metric	A4	🇲🇿
+MRT	478	MRU	222	.mr		mon	sat	sun	metric	A4	🇲🇷
+MSR	500	XCD	+1-664	.ms	MSR####	mon	sat	sun	metric	A4	🇲🇸
+MTQ	474	EUR	596	.mq	#####	mon	sat	sun	metric	A4	🇲🇶
+MUS	480	MUR	230	.mu	#####	mon	sat	sun	metric	A4	🇲🇺
+MWI	454	MWK	265	.mw	######	mon	sat	sun	metric	A4	🇲🇼
+MYS	458	MYR	60	.my	#####	mon	sat	sun	metric	A4	🇲🇾
+MYT	175	EUR	262	.yt	#####	mon	sat	sun	metric	A4	🇾🇹
+NAM	516	NAD	264	.na	#####	mon	sat	sun	metric	A4	🇳🇦
+NCL	540	XPF	687	.nc	#####	mon	sat	sun	metric	A4	🇳🇨
+NER	562	XOF	227	.ne	####	mon	sat	sun	metric	A4	🇳🇪
+NFK	574	AUD	672	.nf	####	mon	sat	sun	metric	A4	🇳🇫
+NGA	566	NGN	234	.ng	######	mon	sat	sun	metric	A4	🇳🇬
+NIC	558	NIO	505	.ni	#####	sun	sat	sun	metric	US-Letter	🇳🇮
+NIU	570	NZD	683	.nu	####	mon	sat	sun	metric	A4	🇳🇺
+NLD	528	EUR	31	.nl	#### @@	mon	sat	sun	metric	A4	🇳🇱
+NOR	578	NOK	47	.no	####	mon	sat	sun	metric	A4	🇳🇴
+NPL	524	NPR	977	.np	#####	sun	sat	sun	metric	A4	🇳🇵
+NRU	520	AUD	674	.nr	NRU68	mon	sat	sun	metric	A4	🇳🇷
+NZL	554	NZD	64	.nz	####	mon	sat	sun	metric	A4	🇳🇿
+OMN	512	OMR	968	.om	###	sat	fri	sat	metric	A4	🇴🇲
+PAK	586	PKR	92	.pk	#####	sun	sat	sun	metric	A4	🇵🇰
+PAN	591	PAB	507	.pa	#####	sun	sat	sun	metric	US-Letter	🇵🇦
+PCN	612	NZD	870	.pn	PCRN 1ZZ	mon	sat	sun	metric	A4	🇵🇳
+PER	604	PEN	51	.pe	#####	sun	sat	sun	metric	A4	🇵🇪
+PHL	608	PHP	63	.ph	####	sun	sat	sun	metric	US-Letter	🇵🇭
+PLW	585	USD	680	.pw	96940	mon	sat	sun	metric	A4	🇵🇼
+PNG	598	PGK	675	.pg	###	mon	sat	sun	metric	A4	🇵🇬
+POL	616	PLN	48	.pl	##-###	mon	sat	sun	metric	A4	🇵🇱
+PRI	630	USD	+1-787 and 1-939	.pr	#####-####	sun	sat	sun	metric	US-Letter	🇵🇷
+PRK	408	KPW	850	.kp	###-###	mon	sat	sun	metric	A4	🇰🇵
+PRT	620	EUR	351	.pt	####-###	sun	sat	sun	metric	A4	🇵🇹
+PRY	600	PYG	595	.py	######	sun	sat	sun	metric	A4	🇵🇾
+PYF	258	XPF	689	.pf	#####	mon	sat	sun	metric	A4	🇵🇫
+QAT	634	QAR	974	.qa		sat	fri	sat	metric	A4	🇶🇦
+REU	638	EUR	262	.re	#####	mon	sat	sun	metric	A4	🇷🇪
+ROU	642	RON	40	.ro	######	mon	sat	sun	metric	A4	🇷🇴
+RUS	643	RUB	7	.ru	######	mon	sat	sun	metric	A4	🇷🇺
+RWA	646	RWF	250	.rw		mon	sat	sun	metric	A4	🇷🇼
+SAU	682	SAR	966	.sa	#####	sun	fri	sat	metric	A4	🇸🇦
+SDN	729	SDG	249	.sd	#####	sat	fri	sat	metric	A4	🇸🇩
+SEN	686	XOF	221	.sn	#####	mon	sat	sun	metric	A4	🇸🇳
+SGP	702	SGD	65	.sg	######	sun	sat	sun	metric	A4	🇸🇬
+SGS	239	GBP		.gs	SIQQ 1ZZ	mon	sat	sun	metric	A4	🇬🇸
+SHN	654	SHP	290	.sh	STHL 1ZZ	mon	sat	sun	metric	A4	🇸🇭
+SJM	744	NOK	47	.sj	####	mon	sat	sun	metric	A4	🇸🇯
+SLB	090	SBD	677	.sb		mon	sat	sun	metric	A4	🇸🇧
+SLE	694	SLE	232	.sl		mon	sat	sun	metric	A4	🇸🇱
+SLV	222	USD	503	.sv	CP ####	sun	sat	sun	metric	US-Letter	🇸🇻
+SMR	674	EUR	378	.sm	4789#	mon	sat	sun	metric	A4	🇸🇲
+SOM	706	SOS	252	.so	@@  #####	mon	sat	sun	metric	A4	🇸🇴
+SPM	666	EUR	508	.pm	#####	mon	sat	sun	metric	A4	🇵🇲
+SRB	688	RSD	381	.rs	#####	mon	sat	sun	metric	A4	🇷🇸
+SSD	728	SSP	211	.ss		mon	sat	sun	metric	A4	🇸🇸
+STP	678	STN	239	.st		mon	sat	sun	metric	A4	🇸🇹
+SUR	740	SRD	597	.sr		mon	sat	sun	metric	A4	🇸🇷
+SVK	703	EUR	421	.sk	### ##	mon	sat	sun	metric	A4	🇸🇰
+SVN	705	EUR	386	.si	####	mon	sat	sun	metric	A4	🇸🇮
+SWE	752	SEK	46	.se	### ##	mon	sat	sun	metric	A4	🇸🇪
+SWZ	748	SZL	268	.sz	@###	mon	sat	sun	metric	A4	🇸🇿
+SXM	534	XCG	599	.sx		mon	sat	sun	metric	A4	🇸🇽
+SYC	690	SCR	248	.sc		mon	sat	sun	metric	A4	🇸🇨
+SYR	760	SYP	963	.sy		sat	fri	sat	metric	A4	🇸🇾
+TCA	796	USD	+1-649	.tc	TKCA 1ZZ	mon	sat	sun	metric	A4	🇹🇨
+TCD	148	XAF	235	.td		mon	sat	sun	metric	A4	🇹🇩
+TGO	768	XOF	228	.tg		mon	sat	sun	metric	A4	🇹🇬
+THA	764	THB	66	.th	#####	sun	sat	sun	metric	A4	🇹🇭
+TJK	762	TJS	992	.tj	######	mon	sat	sun	metric	A4	🇹🇯
+TKL	772	NZD	690	.tk		mon	sat	sun	metric	A4	🇹🇰
+TKM	795	TMT	993	.tm	######	mon	sat	sun	metric	A4	🇹🇲
+TLS	626	USD	670	.tl	TL#####	mon	sat	sun	metric	A4	🇹🇱
+TON	776	TOP	676	.to		mon	sat	sun	metric	A4	🇹🇴
+TTO	780	TTD	+1-868	.tt	######	sun	sat	sun	metric	A4	🇹🇹
+TUN	788	TND	216	.tn	####	mon	sat	sun	metric	A4	🇹🇳
+TUR	792	TRY	90	.tr	#####	mon	sat	sun	metric	A4	🇹🇷
+TUV	798	AUD	688	.tv		mon	sat	sun	metric	A4	🇹🇻
+TZA	834	TZS	255	.tz	#####	mon	sat	sun	metric	A4	🇹🇿
+UGA	800	UGX	256	.ug	#####	mon	sun	sun	metric	A4	🇺🇬
+UKR	804	UAH	380	.ua	#####	mon	sat	sun	metric	A4	🇺🇦
+UMI	581	USD	1	.um		sun	sat	sun	metric	A4	🇺🇲
+URY	858	UYU	598	.uy	#####	mon	sat	sun	metric	A4	🇺🇾
+USA	840	USD	1	.us	#####-####	sun	sat	sun	US	US-Letter	🇺🇸
+UZB	860	UZS	998	.uz	######	mon	sat	sun	metric	A4	🇺🇿
+VAT	336	EUR	379	.va	#####	mon	sat	sun	metric	A4	🇻🇦
+VCT	670	XCD	+1-784	.vc	VC####	mon	sat	sun	metric	A4	🇻🇨
+VEN	862	VES	58	.ve	####	sun	sat	sun	metric	US-Letter	🇻🇪
+VGB	092	USD	+1-284	.vg	VG####	mon	sat	sun	metric	A4	🇻🇬
+VIR	850	USD	+1-340	.vi	#####-####	sun	sat	sun	metric	A4	🇻🇮
+VNM	704	VND	84	.vn	######	mon	sat	sun	metric	A4	🇻🇳
+VUT	548	VUV	678	.vu		mon	sat	sun	metric	A4	🇻🇺
+WLF	876	XPF	681	.wf	#####	mon	sat	sun	metric	A4	🇼🇫
+WSM	882	WST	685	.ws	AS 96799	sun	sat	sun	metric	A4	🇼🇸
+YEM	887	YER	967	.ye		sun	fri	sat	metric	A4	🇾🇪
+ZAF	710	ZAR	27	.za	####	sun	sat	sun	metric	A4	🇿🇦
+ZMB	894	ZMW	260	.zm	#####	mon	sat	sun	metric	A4	🇿🇲
+ZWE	716	ZWG	263	.zw		sun	sat	sun	metric	A4	🇿🇼

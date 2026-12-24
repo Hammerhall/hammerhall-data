@@ -1,0 +1,2 @@
+settlement_id	line_no	lot_id	outcome	price	commission	insurance_fee	catalogue_fee	withdrawal_fee	vat	net	payable_at	paid_at
+179	1	292	sold	35000.00	6750.00	525.00	150.00	0.00	1485.00	26090.00	1764104400	1764158925

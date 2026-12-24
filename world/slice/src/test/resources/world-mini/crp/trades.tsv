@@ -1,0 +1,2 @@
+id	market_id	seq	at	at_ms	price	qty	quote_amount	taker_side	maker_order_id	taker_order_id	buyer_fee	seller_fee
+1	6	1	1759291532	57	0.00001236	90265236	1115.67831696	sell	101	231	-4513.26	1.11567832

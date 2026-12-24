@@ -1,0 +1,3 @@
+id	order_id	line_no	qty	requested_at	received_at	reason	condition	decision	refund
+470	5488	2	1	1766581187	1766811269	wrong_item	new	refund	23682.00
+577	6194	1	1	1767539368	1767957894	not_as_described	used	refund	25387.92

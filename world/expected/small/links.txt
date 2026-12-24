@@ -1,0 +1,346 @@
+air.airports.city_id>wld.cities	validated	4894	4894	0	0
+air.airports.country_code>wld.countries	validated	5448	5448	0	0
+air.airports.timezone>wld.timezones	validated	5453	5453	0	0
+air.bookings.first_passenger_country_code>wld.countries	validated	110965	110965	0	0
+auc.cities.federal_district>wld.federal_districts	validated	149	149	0	0
+auc.cities.id>sto.cities	validated	149	149	0	0
+auc.cities.name_ru>sto.cities~copy	check				
+auc.cities.timezone>wld.timezones	validated	149	149	0	0
+auc.client_history_dwh.city_id>sto.cities	validated	5806	5806	0	0
+auc.clients.city_id>sto.cities	validated	139624	139624	0	0
+auc.clients_aud.city_id>sto.cities	validated	7917	7917	0	0
+auc.makers.country>wld.countries	validated	4208	4208	0	0
+bnk.accounts.currency>wld.currencies	validated	45789	45789	0	0
+bnk.banks.country_code>wld.countries	validated	14	14	0	0
+bnk.banks.currency>wld.currencies	validated	14	14	0	0
+bnk.card_operations.currency>wld.currencies	validated	894871	894871	0	0
+bnk.card_operations.original_currency>wld.currencies	validated	382	382	0	0
+bnk.card_operations.reference>air.bookings	bridge	477	477	0	0
+bnk.card_operations.reference>gam.purchases	bridge	10	10	0	0
+bnk.card_operations.reference>mov.payments	bridge	645	645	0	0
+bnk.card_operations.reference>spt.ticket_orders	bridge	854	854	0	0
+bnk.card_operations.reference>sto.orders	bridge	4017	4010	7	7
+bnk.card_operations.reference>sto.payments~rule	task				
+bnk.client_segments.currency>wld.currencies	validated	5886	5886	0	0
+bnk.clients.city_id>wld.cities	validated	42136	42136	0	0
+bnk.clients.id>air.bookings~rule	task				
+bnk.clients.id>air.bookings~truth	mdm	3183	95		
+bnk.clients.id>gam.players~rule	task				
+bnk.clients.id>mov.users~rule	task				
+bnk.clients.id>mov.users~truth	mdm	3183	215		
+bnk.clients.id>spt.fans~rule	task				
+bnk.clients.id>sto.customers~rule	task				
+bnk.clients.id>sto.customers~truth	mdm	3183	2408		
+bnk.clients.last_name>sto.customers~copy	check				
+bnk.fx_rates.currency>wld.currencies	validated	7600	7600	0	0
+bnk.logins.country_code>wld.countries	validated	153611	153611	0	0
+bnk.merchants.city_id>wld.cities	validated	52337	52337	0	0
+bnk.merchants.country_code>wld.countries	validated	59883	59883	0	0
+bnk.merchants.id>any.any~rule	task				
+bnk.merchants.id>spt.clubs~rule	task				
+bnk.merchants.name>spt.clubs~copy	check				
+bnk.organizations.city_id>wld.cities	validated	19999	19999	0	0
+bnk.organizations.country_code>wld.countries	validated	19999	19999	0	0
+bnk.transfers.currency>wld.currencies	validated	434056	434056	0	0
+bnk.transfers.recipient_currency>wld.currencies	validated	2107	2107	0	0
+bnk.transfers.reference>gam.purchases	bridge	2	2	0	0
+bnk.transfers.reference>mov.payments	bridge	230	230	0	0
+bnk.transfers.reference>spt.ticket_orders	bridge	291	291	0	0
+bnk.transfers.reference>sto.orders	bridge	1726	1726	0	0
+crp.assets.code>wld.currencies~nsi	check				
+crp.bank_details.account_mask>bnk.accounts~copy	task				
+crp.bank_details.bank_name>bnk.banks~copy	check				
+crp.bank_details.currency>wld.currencies	validated	19202	19202	0	0
+crp.block_seen.city_id>wld.cities	validated	405924	405924	0	0
+crp.index_prices.rub>bnk.fx_rates~rule	task				
+crp.p2p_ads.fiat>wld.currencies	validated	10347	10347	0	0
+crp.p2p_ads.row>bnk.transfers~copy	task				
+crp.p2p_orders.amount>bnk.transfers~rule	task				
+crp.p2p_orders.amount_rub>bnk.fx_rates~rule	task				
+crp.p2p_orders.fiat>wld.currencies	validated	18933	18933	0	0
+crp.users.blocked_at>bnk.fraud_checks~rule	task				
+crp.users.city_id>wld.cities	validated	33902	33902	0	0
+crp.users.id>bnk.clients~rule	task				
+crp.users.id>bnk.clients~truth	mdm	1493	482		
+crp.users.last_name>bnk.clients~copy	check				
+gam.account_links.movie_user_id>mov.users	validated	639	639	0	0
+gam.chat_messages.language>wld.languages	validated	396123	396123	0	0
+gam.clan_messages.language>wld.languages	validated	31671	31671	0	0
+gam.moderators.language>wld.languages	validated	48	48	0	0
+gam.offer_prices.currency>wld.currencies	validated	974	974	0	0
+gam.perk_claims.movie_subscription_id>mov.subscriptions	validated	452	452	0	0
+gam.platforms.platform>mov.devices~rule	task				
+gam.players.city_id>mov.users~copy	check				
+gam.players.city_id>wld.cities	validated	74193	74193	0	0
+gam.players.country_code>wld.countries	validated	76711	76711	0	0
+gam.players.id>mov.users~truth	mdm	9568	639		
+gam.players.language>wld.languages	validated	76711	76711	0	0
+gam.purchases.country_code>wld.countries	validated	1960	1960	0	0
+gam.purchases.currency>wld.currencies	validated	1960	1960	0	0
+gam.region_latency.city_id>wld.cities	validated	277040	277040	0	0
+gam.regions.city_id>wld.cities	validated	10	10	0	0
+gam.sessions.city_id>wld.cities	validated	216080	216080	0	0
+hld.absences.flight_id>air.flights	validated	1991	1991	0	0
+hld.bank_accounts.bank_id>bnk.banks	validated	15	15	0	0
+hld.bank_accounts.bank_name>bnk.banks~copy	check				
+hld.bank_accounts.currency>wld.currencies	validated	16	16	0	0
+hld.contracts.currency>wld.currencies	validated	66449	66449	0	0
+hld.counterparties.city_id>wld.cities	validated	66319	66319	0	0
+hld.counterparties.country_code>wld.countries	validated	66328	66328	0	0
+hld.counterparties.name>sto.suppliers~copy	check				
+hld.counterparties.source_key>bnk.merchants	bridge	1	1	0	0
+hld.counterparties.source_key>spt.clubs	bridge	38	38	0	0
+hld.counterparties.source_key>sto.carriers	bridge	7	7	0	0
+hld.counterparties.source_key>sto.customers	bridge	59741	59741	0	0
+hld.counterparties.source_key>sto.sellers	bridge	3014	3014	0	0
+hld.counterparties.source_key>sto.suppliers	bridge	300	300	0	0
+hld.counterparties.source_key>sto.warehouses	bridge	3039	3039	0	0
+hld.courier_deliveries.shipment_id>sto.shipments	validated	28599	28599	0	0
+hld.customer_invoice_lines.product_id>sto.products	validated	3597	3597	0	0
+hld.customer_invoices.row>net.service_metrics~ledger	task				
+hld.customer_invoices.row>sup.tickets~ledger	task				
+hld.documents.currency>wld.currencies	validated	911896	911896	0	0
+hld.documents.row>spt.broadcasts~ledger	task				
+hld.documents.row>sto.activation_codes~ledger	task				
+hld.documents.source_key>auc.invoices	bridge	4089	4089	0	0
+hld.documents.source_key>auc.payments	bridge	7462	7462	0	0
+hld.documents.source_key>auc.settlements	bridge	5199	5199	0	0
+hld.documents.source_key>gam.purchases	bridge	1979	1979	0	0
+hld.documents.source_key>mov.payments	bridge	7670	7670	0	0
+hld.documents.source_key>spt.clubs	bridge	2022	2022	0	0
+hld.documents.source_key>spt.ticket_orders	bridge	64211	64211	0	0
+hld.documents.source_key>sto.orders	bridge	65324	65324	0	0
+hld.documents.source_key>sto.payments	bridge	41453	41453	0	0
+hld.documents.source_key>sto.returns	bridge	2864	2864	0	0
+hld.documents.source_key>sto.sellers	bridge	139902	139902	0	0
+hld.documents.summary_count>bnk.account_entries~ledger	task				
+hld.documents.summary_count>crp.custody_moves~ledger	task				
+hld.documents.summary_count>crp.fiat_transfers~ledger	task				
+hld.documents.summary_count>crp.trades~ledger	task				
+hld.documents.summary_count>crp.withdrawals~ledger	task				
+hld.documents.summary_count>sto.stock_movements~ledger	task				
+hld.employees.city_id>wld.cities	validated	8147	8147	0	0
+hld.employees.source_key>auc.staff	bridge	234	234	0	0
+hld.employees.source_key>mov.crew	bridge	626	626	0	0
+hld.employees.source_key>net.engineers	bridge	155	155	0	0
+hld.employees.source_key>spt.referees	bridge	60	60	0	0
+hld.employees.source_key>sup.agents	bridge	2166	2166	0	0
+hld.entities.city_id>wld.cities	validated	12	12	0	0
+hld.entities.dataset>any.any~rule	task				
+hld.fixed_assets.source_key>bnk.merchants	bridge	668	668	0	0
+hld.fixed_assets.source_key>mov.originals	bridge	14	14	0	0
+hld.fixed_assets.source_key>net.hosts	bridge	576	576	0	0
+hld.fx_rates.currency>wld.currencies	validated	11400	11400	0	0
+hld.fx_rates.day>bnk.fx_rates~copy	check				
+hld.gl_lines.source_key>auc.invoices	bridge	11859	11859	0	0
+hld.gl_lines.source_key>auc.payments	bridge	25	25	0	0
+hld.gl_lines.source_key>auc.settlements	bridge	8958	8958	0	0
+hld.gl_lines.source_key>gam.purchases	bridge	1697	1697	0	0
+hld.gl_lines.source_key>mov.payments	bridge	8434	8434	0	0
+hld.gl_lines.source_key>spt.ticket_orders	bridge	64211	64211	0	0
+hld.gl_lines.source_key>sto.orders	bridge	237425	237425	0	0
+hld.gl_lines.source_key>sto.products	bridge	314076	314076	0	0
+hld.gl_lines.source_key>sto.returns	bridge	2864	2864	0	0
+hld.gl_lines.source_key>sto.sellers	bridge	48709	48709	0	0
+hld.leases.city_id>wld.cities	validated	43	43	0	0
+hld.org_units.city_id>wld.cities	validated	244	244	0	0
+hld.org_units.source_key>auc.departments	bridge	6	6	0	0
+hld.org_units.source_key>auc.offices	bridge	8	8	0	0
+hld.org_units.source_key>net.sites	bridge	3	3	0	0
+hld.org_units.source_key>net.teams	bridge	14	14	0	0
+hld.org_units.source_key>sto.warehouses	bridge	39	39	0	0
+hld.org_units.source_key>sup.sites	bridge	4	4	0	0
+hld.periods.month>wld.work_calendar~nsi	task				
+hld.supplier_invoice_lines.batch_id>sto.batches	validated	317235	317235	0	0
+hld.supplier_invoice_lines.product_id>sto.products	validated	317472	317472	0	0
+hld.timesheets.source_key>net.oncall_shifts	bridge	21029	21029	0	0
+hld.timesheets.source_key>sup.shifts	bridge	220646	220646	0	0
+mov.activation_attempts.code>sto.activation_codes	not_valid	387	372	15	15
+mov.activations.code>sto.activation_codes	validated	361	361	0	0
+mov.cdn_edges.city_id>wld.cities	validated	30	30	0	0
+mov.cdn_edges.code>air.airports~copy	check				
+mov.cdn_edges.country_code>wld.countries	validated	30	30	0	0
+mov.companies.country_code>wld.countries~rule	task				
+mov.companies.country_code>wld.country_codes	validated	4407	4407	0	0
+mov.companies.hq_city_id>wld.cities	validated	3371	3371	0	0
+mov.crew.city_id>wld.cities	validated	626	626	0	0
+mov.movies_countries.country_code>wld.countries~rule	task				
+mov.movies_countries.country_code>wld.country_codes	validated	77263	77263	0	0
+mov.movies_languages.language_code>wld.languages	not_valid	61586	61584	2	2
+mov.movies_locations.city_id>wld.cities	validated	15511	15511	0	0
+mov.movies_releases.country_code>wld.countries~rule	task				
+mov.movies_releases.country_code>wld.country_codes	validated	56652	56652	0	0
+mov.movies_settings.city_id>wld.cities	validated	17632	17632	0	0
+mov.movies_titles.lang>wld.languages	not_valid	350289	350288	1	1
+mov.people.birth_city_id>wld.cities	validated	131031	131031	0	0
+mov.people_countries.country_code>wld.countries~rule	task				
+mov.people_countries.country_code>wld.country_codes	validated	160059	160059	0	0
+mov.places.city_id>wld.cities	validated	27025	27025	0	0
+mov.places.country_code>wld.countries~rule	task				
+mov.places.country_code>wld.country_codes	validated	28072	28072	0	0
+mov.production_trips.flight_id>air.flights	validated	570	570	0	0
+mov.shoot_blocks.city_id>wld.cities	validated	51	51	0	0
+mov.users.city_id>wld.cities	validated	8750	8750	0	0
+mov.users.gender>sto.customers~copy	check				
+mov.users.id>sto.customers~rule	task				
+mov.users.id>sto.customers~truth	mdm	1628	270		
+net.cdn_trace.object>mov.movies	bridge	47848	47560	288	288
+net.cdn_trace.object>mov.original_episodes	bridge	3667	3667	0	0
+net.http_requests.at>sto.sessions~rule	task				
+net.http_requests.ref>bnk.logins	bridge	110847	110847	0	0
+net.http_requests.ref>mov.movies	bridge	1767	1658	109	109
+net.http_requests.ref>mov.originals	bridge	36	36	0	0
+net.http_requests.ref>mov.views	bridge	28995	28995	0	0
+net.http_requests.ref>sto.categories	bridge	7912	7912	0	0
+net.http_requests.ref>sto.orders	bridge	76628	76628	0	0
+net.http_requests.ref>sto.products	bridge	151500	151500	0	0
+net.http_requests.user_agent>mov.devices~rule	task				
+net.isps.country_code>wld.countries	validated	32	32	0	0
+net.playback_sessions.view_id>mov.player_sessions~rule	task				
+net.playback_sessions.view_id>mov.views	validated	14498	14498	0	0
+net.sites.airport_code>air.airports	validated	36	36	0	0
+net.sites.city_id>mov.cdn_edges~rule	task				
+net.sites.city_id>wld.cities	validated	36	36	0	0
+net.sites.country_code>wld.countries	validated	36	36	0	0
+net.subnets.city_id>wld.cities	validated	2491	2491	0	0
+net.subnets.country_code>wld.countries	validated	2556	2556	0	0
+net.tenants.dataset>any.any~rule	task				
+spt.broadcast_views.device_id>mov.devices	validated	11500	11500	0	0
+spt.broadcast_views.user_id>mov.subscriptions~rule	task				
+spt.broadcast_views.user_id>mov.users	validated	11500	11500	0	0
+spt.clubs.city_id>wld.cities	validated	38	38	0	0
+spt.coaches.country_code>wld.countries	validated	54	54	0	0
+spt.fans.city_id>wld.cities	validated	20935	20935	0	0
+spt.fans.first_name>sto.customers~copy	check				
+spt.fans.id>sto.customers~rule	task				
+spt.fans.id>sto.customers~truth	mdm	9866	2907		
+spt.players.country_code>wld.countries	validated	1543	1543	0	0
+spt.referees.city_id>wld.cities	validated	60	60	0	0
+spt.stadiums.city_id>wld.cities	validated	37	37	0	0
+spt.stadiums.timezone>wld.timezones	validated	37	37	0	0
+spt.team_trips.flight_id>air.flights	validated	992	992	0	0
+spt.team_trips.from_city_id>wld.cities	validated	2623	2623	0	0
+spt.team_trips.to_city_id>wld.cities	validated	2623	2623	0	0
+sto.activation_codes.plan_code>mov.plans~rule	task				
+sto.brands.origin_country>wld.countries	not_valid	151	149	2	2
+sto.cities.airport_code>air.airports	validated	149	149	0	0
+sto.cities.airport_code>wld.cities~rule	task				
+sto.cities.federal_district>wld.federal_districts	validated	149	149	0	0
+sto.cities.name_ru>air.airports~copy	check				
+sto.cities.region_ru>wld.subdivisions~nsi	task				
+sto.cities.timezone>wld.timezones	validated	149	149	0	0
+sto.order_items.product_id>mov.devices~rule	task				
+sto.orders.customer_id>mov.shoot_blocks~rule	task				
+sup.brands.dataset>any.any~rule	task				
+sup.calendars.day>wld.work_calendar~nsi	task				
+sup.golden_customers.city_id>wld.cities	validated	42951	42951	0	0
+sup.inbound_events.source_key>air.bookings	bridge	7	7	0	0
+sup.inbound_events.source_key>auc.invoices	bridge	139	139	0	0
+sup.inbound_events.source_key>auc.notifications	bridge	5	5	0	0
+sup.inbound_events.source_key>auc.payments	bridge	179	179	0	0
+sup.inbound_events.source_key>auc.registrations	bridge	190	190	0	0
+sup.inbound_events.source_key>auc.settlements	bridge	477	477	0	0
+sup.inbound_events.source_key>bnk.card_operations	bridge	101	101	0	0
+sup.inbound_events.source_key>bnk.cards	bridge	112	112	0	0
+sup.inbound_events.source_key>bnk.fraud_checks	bridge	47	47	0	0
+sup.inbound_events.source_key>bnk.logins	bridge	1	1	0	0
+sup.inbound_events.source_key>crp.aml_alerts	bridge	0	0	0	0
+sup.inbound_events.source_key>crp.deposits	bridge	29	29	0	0
+sup.inbound_events.source_key>crp.fiat_transfers	bridge	0	0	0	0
+sup.inbound_events.source_key>crp.kyc_checks	bridge	133	133	0	0
+sup.inbound_events.source_key>crp.p2p_orders	bridge	111	111	0	0
+sup.inbound_events.source_key>crp.withdrawals	bridge	154	154	0	0
+sup.inbound_events.source_key>gam.incidents	bridge	395	395	0	0
+sup.inbound_events.source_key>gam.purchases	bridge	16	16	0	0
+sup.inbound_events.source_key>gam.reports	bridge	204	204	0	0
+sup.inbound_events.source_key>gam.sanctions	bridge	11	11	0	0
+sup.inbound_events.source_key>mov.activation_attempts	task				
+sup.inbound_events.source_key>mov.payments	bridge	74	74	0	0
+sup.inbound_events.source_key>mov.subscriptions	bridge	64	64	0	0
+sup.inbound_events.source_key>net.http_requests	bridge	0	0	0	0
+sup.inbound_events.source_key>net.incidents	bridge	0	0	0	0
+sup.inbound_events.source_key>spt.entries	bridge	90	90	0	0
+sup.inbound_events.source_key>spt.schedule_changes	bridge	135	135	0	0
+sup.inbound_events.source_key>spt.ticket_orders	bridge	552	552	0	0
+sup.inbound_events.source_key>sto.orders	bridge	2477	2477	0	0
+sup.inbound_events.source_key>sto.returns	bridge	2558	2558	0	0
+sup.mdm_records.city_id>wld.cities	validated	47477	47477	0	0
+sup.mdm_records.country_code>wld.countries	validated	9643	9643	0	0
+sup.mdm_records.source_key>air.bookings	bridge	95	95	0	0
+sup.mdm_records.source_key>auc.clients	bridge	4084	4084	0	0
+sup.mdm_records.source_key>bnk.clients	bridge	3329	3329	0	0
+sup.mdm_records.source_key>crp.users	bridge	1603	1603	0	0
+sup.mdm_records.source_key>gam.players	bridge	9643	9643	0	0
+sup.mdm_records.source_key>mov.users	bridge	1696	1696	0	0
+sup.mdm_records.source_key>spt.fans	bridge	11291	11291	0	0
+sup.mdm_records.source_key>sto.customers	bridge	16119	16119	0	0
+sup.person_records.bank_air_ref>bnk.clients	mdm	95	95		
+sup.person_records.bank_movie_ref>bnk.clients	mdm	203	203		
+sup.person_records.bank_store_ref>bnk.clients	mdm	2563	2563		
+sup.person_records.crypto_rule>crp.users	mdm	482	482		
+sup.person_records.game_link>gam.players	mdm	639	639		
+sup.person_records.movie_code>mov.users	mdm	270	270		
+sup.person_records.sport_rule>spt.fans	mdm	3102	3102		
+sup.persons.city_id>wld.cities	validated	36852	36852	0	0
+sup.sites.city_id>wld.cities	validated	3	3	0	0
+sup.sites.timezone>wld.timezones	validated	4	4	0	0
+sup.ticket_refs.source_key>air.bookings	bridge	7	7	0	0
+sup.ticket_refs.source_key>auc.invoices	bridge	135	135	0	0
+sup.ticket_refs.source_key>auc.notifications	bridge	5	5	0	0
+sup.ticket_refs.source_key>auc.payments	bridge	171	171	0	0
+sup.ticket_refs.source_key>auc.registrations	bridge	184	184	0	0
+sup.ticket_refs.source_key>auc.settlements	bridge	463	462	1	1
+sup.ticket_refs.source_key>bnk.card_operations	bridge	98	98	0	0
+sup.ticket_refs.source_key>bnk.cards	bridge	109	109	0	0
+sup.ticket_refs.source_key>bnk.fraud_checks	bridge	46	46	0	0
+sup.ticket_refs.source_key>bnk.logins	bridge	1	1	0	0
+sup.ticket_refs.source_key>crp.aml_alerts	bridge	0	0	0	0
+sup.ticket_refs.source_key>crp.deposits	bridge	24	24	0	0
+sup.ticket_refs.source_key>crp.fiat_transfers	bridge	0	0	0	0
+sup.ticket_refs.source_key>crp.kyc_checks	bridge	125	125	0	0
+sup.ticket_refs.source_key>crp.p2p_orders	bridge	103	103	0	0
+sup.ticket_refs.source_key>crp.withdrawals	bridge	136	136	0	0
+sup.ticket_refs.source_key>gam.incidents	bridge	381	381	0	0
+sup.ticket_refs.source_key>gam.purchases	bridge	16	16	0	0
+sup.ticket_refs.source_key>gam.reports	bridge	190	190	0	0
+sup.ticket_refs.source_key>gam.sanctions	bridge	11	11	0	0
+sup.ticket_refs.source_key>mov.activation_attempts	task				
+sup.ticket_refs.source_key>mov.payments	bridge	71	71	0	0
+sup.ticket_refs.source_key>mov.subscriptions	bridge	64	63	1	1
+sup.ticket_refs.source_key>net.http_requests	bridge	0	0	0	0
+sup.ticket_refs.source_key>net.incidents	bridge	58	58	0	0
+sup.ticket_refs.source_key>spt.entries	bridge	78	78	0	0
+sup.ticket_refs.source_key>spt.schedule_changes	bridge	130	129	1	1
+sup.ticket_refs.source_key>spt.ticket_orders	bridge	504	504	0	0
+sup.ticket_refs.source_key>sto.orders	bridge	2350	2346	4	4
+sup.ticket_refs.source_key>sto.returns	bridge	2454	2443	11	11
+sup.ticket_truth.source_key>air.bookings	bridge	7	7	0	0
+sup.ticket_truth.source_key>auc.invoices	bridge	133	133	0	0
+sup.ticket_truth.source_key>auc.notifications	bridge	5	5	0	0
+sup.ticket_truth.source_key>auc.payments	bridge	161	161	0	0
+sup.ticket_truth.source_key>auc.registrations	bridge	181	181	0	0
+sup.ticket_truth.source_key>auc.settlements	bridge	444	444	0	0
+sup.ticket_truth.source_key>bnk.card_operations	bridge	97	97	0	0
+sup.ticket_truth.source_key>bnk.cards	bridge	109	109	0	0
+sup.ticket_truth.source_key>bnk.fraud_checks	bridge	46	46	0	0
+sup.ticket_truth.source_key>bnk.logins	bridge	1	1	0	0
+sup.ticket_truth.source_key>crp.aml_alerts	bridge	0	0	0	0
+sup.ticket_truth.source_key>crp.deposits	bridge	24	24	0	0
+sup.ticket_truth.source_key>crp.fiat_transfers	bridge	0	0	0	0
+sup.ticket_truth.source_key>crp.kyc_checks	bridge	125	125	0	0
+sup.ticket_truth.source_key>crp.p2p_orders	bridge	103	103	0	0
+sup.ticket_truth.source_key>crp.withdrawals	bridge	131	131	0	0
+sup.ticket_truth.source_key>gam.incidents	bridge	381	381	0	0
+sup.ticket_truth.source_key>gam.purchases	bridge	16	16	0	0
+sup.ticket_truth.source_key>gam.reports	bridge	190	190	0	0
+sup.ticket_truth.source_key>gam.sanctions	bridge	11	11	0	0
+sup.ticket_truth.source_key>mov.activation_attempts	task				
+sup.ticket_truth.source_key>mov.payments	bridge	71	71	0	0
+sup.ticket_truth.source_key>mov.subscriptions	bridge	63	63	0	0
+sup.ticket_truth.source_key>net.http_requests	bridge	0	0	0	0
+sup.ticket_truth.source_key>net.incidents	bridge	58	58	0	0
+sup.ticket_truth.source_key>spt.entries	bridge	75	75	0	0
+sup.ticket_truth.source_key>spt.schedule_changes	bridge	130	130	0	0
+sup.ticket_truth.source_key>spt.ticket_orders	bridge	503	503	0	0
+sup.ticket_truth.source_key>sto.orders	bridge	2307	2307	0	0
+sup.ticket_truth.source_key>sto.returns	bridge	2385	2385	0	0

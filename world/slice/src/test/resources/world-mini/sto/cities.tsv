@@ -1,0 +1,150 @@
+id	name_ru	name_en	region_ru	region_en	federal_district	lat	lon	timezone	population	airport_code
+1	Абакан	Abakan	Республика Хакасия	Republic of Khakassia	siberia	53.740000	91.385000	Asia/Krasnoyarsk	186000	ABA
+2	Алдан	Aldan	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	58.602800	125.409000	Asia/Yakutsk	20000	ADH
+3	Амдерма	Amderma	Ненецкий автономный округ	Nenets Autonomous Okrug	northwest	69.763300	61.556400	Europe/Moscow	500	AMV
+4	Анадырь	Anadyr	Чукотский автономный округ	Chukotka Autonomous Okrug	far_east	64.734900	177.741000	Asia/Anadyr	15000	DYR
+5	Анапа	Anapa	Краснодарский край	Krasnodar Krai	south	45.002100	37.347300	Europe/Moscow	90000	AAQ
+6	Апатиты	Apatity	Мурманская область	Murmansk Oblast	northwest	67.463300	33.588300	Europe/Moscow	54000	KVK
+7	Архангельск	Arkhangelsk	Архангельская область	Arkhangelsk Oblast	northwest	64.600300	40.716700	Europe/Moscow	300000	ARH
+8	Астрахань	Astrakhan	Астраханская область	Astrakhan Oblast	south	46.283300	48.006300	Europe/Samara	465000	ASF
+9	Балаково	Balakovo	Саратовская область	Saratov Oblast	volga	51.858300	47.745600	Europe/Saratov	180000	BWO
+10	Барнаул	Barnaul	Алтайский край	Altai Krai	siberia	53.363800	83.538500	Asia/Krasnoyarsk	625000	BAX
+11	Батагай	Batagay	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	67.648000	134.695000	Asia/Vladivostok	3500	BQJ
+12	Белгород	Belgorod	Белгородская область	Belgorod Oblast	central	50.643800	36.590100	Europe/Moscow	335000	EGO
+13	Белоярский	Beloyarsky	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	63.686900	66.698600	Asia/Yekaterinburg	20000	EYK
+14	Березово	Berezovo	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	63.921000	65.030500	Asia/Yekaterinburg	7000	EZV
+15	Благовещенск	Blagoveshchensk	Амурская область	Amur Oblast	far_east	50.425400	127.412000	Asia/Yakutsk	240000	BQS
+16	Бодайбо	Bodaibo	Иркутская область	Irkutsk Oblast	siberia	57.866100	114.243000	Asia/Irkutsk	12000	ODO
+17	Бор	Bor	Красноярский край	Krasnoyarsk Krai	siberia	61.589700	89.994000	Asia/Krasnoyarsk	1500	TGP
+18	Братск	Bratsk	Иркутская область	Irkutsk Oblast	siberia	56.370600	101.698000	Asia/Irkutsk	220000	BTK
+19	Брянск	Bryansk	Брянская область	Bryansk Oblast	central	53.214200	34.176400	Europe/Moscow	380000	BZK
+20	Бугульма	Bugulma	Республика Татарстан	Republic of Tatarstan	volga	54.640000	52.801700	Europe/Moscow	85000	UUA
+21	Чебоксары	Cheboksary	Чувашская Республика	Chuvash Republic	volga	56.090300	47.347300	Europe/Moscow	490000	CSY
+22	Челябинск	Chelyabinsk	Челябинская область	Chelyabinsk Oblast	ural	55.305800	61.503300	Asia/Yekaterinburg	1180000	CEK
+23	Череповец	Cherepovets	Вологодская область	Vologda Oblast	northwest	59.273600	38.015800	Europe/Moscow	300000	CEE
+24	Черский	Chersky	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	68.740600	161.338000	Asia/Srednekolymsk	2500	CYX
+25	Чита	Chita	Забайкальский край	Zabaykalsky Krai	far_east	52.026300	113.306000	Asia/Chita	330000	HTA
+26	Чокурдах	Chokurdakh	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	70.623100	147.902000	Asia/Srednekolymsk	2000	CKH
+27	Диксон	Dikson	Красноярский край	Krasnoyarsk Krai	siberia	73.517800	80.379700	Asia/Krasnoyarsk	500	DKS
+28	Элиста	Elista	Республика Калмыкия	Republic of Kalmykia	south	46.373900	44.330900	Europe/Moscow	102000	ESL
+29	Ейск	Eysk	Краснодарский край	Krasnodar Krai	south	46.680000	38.210000	Europe/Moscow	85000	EIK
+30	Геленджик	Gelendzhik	Краснодарский край	Krasnodar Krai	south	44.582100	38.012500	Europe/Moscow	77000	GDZ
+31	Горно-Алтайск	Gorno-Altaysk	Республика Алтай	Altai Republic	siberia	51.966700	85.833300	Asia/Krasnoyarsk	62000	RGK
+32	Грозный	Grozny	Чеченская Республика	Chechen Republic	north_caucasus	43.298100	45.784100	Europe/Moscow	330000	GRV
+33	Игарка	Igarka	Красноярский край	Krasnoyarsk Krai	siberia	67.437200	86.621900	Asia/Krasnoyarsk	4500	IAA
+34	Иркутск	Irkutsk	Иркутская область	Irkutsk Oblast	siberia	52.268000	104.389000	Asia/Irkutsk	610000	IKT
+35	Иваново	Ivanovo	Ивановская область	Ivanovo Oblast	central	56.939400	40.940800	Europe/Moscow	360000	IWA
+36	Ижевск	Izhevsk	Удмуртская Республика	Udmurt Republic	volga	56.828100	53.457500	Europe/Samara	620000	IJK
+37	Калининград	Kaliningrad	Калининградская область	Kaliningrad Oblast	northwest	54.890000	20.592600	Europe/Kaliningrad	490000	KGD
+38	Калуга	Kaluga	Калужская область	Kaluga Oblast	central	54.550000	36.366700	Europe/Moscow	330000	KLF
+39	Кавалерово	Kavalerovo	Приморский край	Primorsky Krai	far_east	44.272600	135.029000	Asia/Vladivostok	14000	KVR
+40	Казань	Kazan	Республика Татарстан	Republic of Tatarstan	volga	55.606200	49.278700	Europe/Moscow	1320000	KZN
+41	Кемерово	Kemerovo	Кемеровская область — Кузбасс	Kemerovo Oblast — Kuzbass	siberia	55.270100	86.107200	Asia/Novokuznetsk	540000	KEJ
+42	Хабаровск	Khabarovsk	Хабаровский край	Khabarovsk Krai	far_east	48.528000	135.188000	Asia/Vladivostok	610000	KHV
+43	Хандыга	Khandyga	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	62.789000	136.855000	Asia/Yakutsk	6000	KDY
+44	Ханты-Мансийск	Khanty-Mansiysk	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	61.028500	69.086100	Asia/Yekaterinburg	105000	HMA
+45	Хатанга	Khatanga	Красноярский край	Krasnoyarsk Krai	siberia	71.978100	102.491000	Asia/Krasnoyarsk	2500	HTG
+46	Хонуу	Khonuu	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	66.450900	143.261600	Asia/Srednekolymsk	2500	MQJ
+47	Киренск	Kirensk	Иркутская область	Irkutsk Oblast	siberia	57.773000	108.064000	Asia/Irkutsk	10000	KCK
+48	Киров	Kirov	Кировская область	Kirov Oblast	volga	58.503300	49.348300	Europe/Moscow	470000	KVX
+49	Когалым	Kogalym	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	62.190400	74.533800	Asia/Yekaterinburg	60000	KGP
+50	Комсомольск-на-Амуре	Komsomolsk-on-Amur	Хабаровский край	Khabarovsk Krai	far_east	50.409000	136.934000	Asia/Vladivostok	235000	KXK
+51	Кострома	Kostroma	Костромская область	Kostroma Oblast	central	57.796900	41.019400	Europe/Moscow	260000	KMW
+52	Котлас	Kotlas	Архангельская область	Arkhangelsk Oblast	northwest	61.235800	46.697500	Europe/Moscow	60000	KSZ
+53	Краснодар	Krasnodar	Краснодарский край	Krasnodar Krai	south	45.034700	39.170500	Europe/Moscow	1120000	KRR
+54	Красноярск	Krasnoyarsk	Красноярский край	Krasnoyarsk Krai	siberia	56.172900	92.493300	Asia/Krasnoyarsk	1190000	KJA
+55	Курган	Kurgan	Курганская область	Kurgan Oblast	ural	55.475300	65.415600	Asia/Yekaterinburg	300000	KRO
+56	Курск	Kursk	Курская область	Kursk Oblast	central	51.750600	36.295600	Europe/Moscow	440000	URS
+57	Кызыл	Kyzyl	Республика Тыва	Tuva Republic	siberia	51.669400	94.400600	Asia/Krasnoyarsk	125000	KYZ
+58	Ленск	Lensk	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	60.720600	114.826000	Asia/Yakutsk	22000	ULK
+59	Липецк	Lipetsk	Липецкая область	Lipetsk Oblast	central	52.702800	39.537800	Europe/Moscow	500000	LPK
+60	Магадан	Magadan	Магаданская область	Magadan Oblast	far_east	59.911000	150.720000	Asia/Magadan	90000	GDX
+61	Магас	Magas	Республика Ингушетия	Republic of Ingushetia	north_caucasus	43.322300	45.012600	Europe/Moscow	15000	IGT
+62	Магнитогорск	Magnitogorsk	Челябинская область	Chelyabinsk Oblast	ural	53.393100	58.755700	Asia/Yekaterinburg	410000	MQF
+63	Махачкала	Makhachkala	Республика Дагестан	Republic of Dagestan	north_caucasus	42.816800	47.652300	Europe/Moscow	625000	MCX
+64	Марково	Markovo	Чукотский автономный округ	Chukotka Autonomous Okrug	far_east	64.667000	170.417000	Asia/Anadyr	700	KVM
+65	Минеральные Воды	Mineralnye Vody	Ставропольский край	Stavropol Krai	north_caucasus	44.225100	43.081900	Europe/Moscow	70000	MRV
+66	Мирный	Mirny	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	62.534700	114.039000	Asia/Yakutsk	35000	MJZ
+67	Москва	Moscow	Москва	Moscow	central	55.620360	37.629920	Europe/Moscow	13100000	SVO
+68	Мурманск	Murmansk	Мурманская область	Murmansk Oblast	northwest	68.781700	32.750800	Europe/Moscow	270000	MMK
+69	Надым	Nadym	Ямало-Ненецкий автономный округ	Yamalo-Nenets Autonomous Okrug	ural	65.480900	72.698900	Asia/Yekaterinburg	45000	NYM
+70	Нальчик	Nalchik	Кабардино-Балкарская Республика	Kabardino-Balkarian Republic	north_caucasus	43.512900	43.636600	Europe/Moscow	245000	NAL
+71	Нарьян-Мар	Naryan-Mar	Ненецкий автономный округ	Nenets Autonomous Okrug	northwest	67.640000	53.121900	Europe/Moscow	22000	NNM
+72	Нефтеюганск	Nefteyugansk	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	61.108300	72.650000	Asia/Yekaterinburg	125000	NFG
+73	Нерюнгри	Neryungri	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	56.913900	124.914000	Asia/Yakutsk	55000	NER
+74	Нижнекамск	Nizhnekamsk	Республика Татарстан	Republic of Tatarstan	volga	55.564700	52.092500	Europe/Moscow	240000	NBC
+75	Нижневартовск	Nizhnevartovsk	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	60.949300	76.483600	Asia/Yekaterinburg	285000	NJC
+76	Нижний Новгород	Nizhny Novgorod	Нижегородская область	Nizhny Novgorod Oblast	volga	56.230100	43.784000	Europe/Moscow	1210000	GOJ
+77	Норильск	Norilsk	Красноярский край	Krasnoyarsk Krai	siberia	69.311100	87.332200	Asia/Krasnoyarsk	175000	NSK
+78	Новокузнецк	Novokuznetsk	Кемеровская область — Кузбасс	Kemerovo Oblast — Kuzbass	siberia	53.811400	86.877200	Asia/Novokuznetsk	535000	NOZ
+79	Новосибирск	Novosibirsk	Новосибирская область	Novosibirsk Oblast	siberia	55.012600	82.650700	Asia/Novosibirsk	1640000	OVB
+80	Новый Уренгой	Novy Urengoy	Ямало-Ненецкий автономный округ	Yamalo-Nenets Autonomous Okrug	ural	66.069400	76.520300	Asia/Yekaterinburg	105000	NUX
+81	Ноябрьск	Noyabrsk	Ямало-Ненецкий автономный округ	Yamalo-Nenets Autonomous Okrug	ural	63.183300	75.270000	Asia/Yekaterinburg	105000	NOJ
+82	Нягань	Nyagan	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	62.110000	65.615000	Asia/Yekaterinburg	50000	NYA
+83	Охотск	Okhotsk	Хабаровский край	Khabarovsk Krai	far_east	59.410100	143.056500	Asia/Vladivostok	3500	OHO
+84	Олёкминск	Olekminsk	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	60.397500	120.471000	Asia/Yakutsk	9000	OLZ
+85	Оленёк	Olenyok	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	68.515000	112.480000	Asia/Yakutsk	2500	ONK
+86	Омск	Omsk	Омская область	Omsk Oblast	siberia	54.967000	73.310500	Asia/Omsk	1110000	OMS
+87	Оренбург	Orenburg	Оренбургская область	Orenburg Oblast	volga	51.795800	55.456700	Asia/Yekaterinburg	545000	REN
+88	Орск	Orsk	Оренбургская область	Orenburg Oblast	volga	51.072500	58.595600	Asia/Yekaterinburg	220000	OSW
+89	Печора	Pechora	Республика Коми	Komi Republic	northwest	65.121100	57.130800	Europe/Moscow	37000	PEX
+90	Пенза	Penza	Пензенская область	Penza Oblast	volga	53.110600	45.021100	Europe/Moscow	495000	PEZ
+91	Пермь	Perm	Пермский край	Perm Krai	volga	57.914500	56.021200	Asia/Yekaterinburg	1030000	PEE
+92	Петропавловск-Камчатский	Petropavlovsk-Kamchatsky	Камчатский край	Kamchatka Krai	far_east	53.167900	158.454000	Asia/Kamchatka	160000	PKC
+93	Петрозаводск	Petrozavodsk	Республика Карелия	Republic of Karelia	northwest	61.885200	34.154700	Europe/Moscow	225000	PES
+94	Провидения	Provideniya	Чукотский автономный округ	Chukotka Autonomous Okrug	far_east	64.378100	-173.243000	Asia/Anadyr	2000	PVS
+95	Псков	Pskov	Псковская область	Pskov Oblast	northwest	57.783900	28.395600	Europe/Moscow	190000	PKV
+96	Радужный	Raduzhny	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	62.158600	77.328900	Asia/Yekaterinburg	43000	RAT
+97	Ростов-на-Дону	Rostov-on-Don	Ростовская область	Rostov Oblast	south	47.258200	39.818100	Europe/Moscow	1140000	ROV
+98	Рыбинск	Rybinsk	Ярославская область	Yaroslavl Oblast	central	58.104200	38.929400	Europe/Moscow	175000	RYB
+99	Санкт-Петербург	Saint Petersburg	Санкт-Петербург	Saint Petersburg	northwest	59.800300	30.262500	Europe/Moscow	5600000	LED
+100	Салехард	Salekhard	Ямало-Ненецкий автономный округ	Yamalo-Nenets Autonomous Okrug	ural	66.590800	66.611000	Asia/Yekaterinburg	52000	SLY
+101	Самара	Samara	Самарская область	Samara Oblast	volga	53.504900	50.164300	Europe/Samara	1160000	KUF
+102	Саранск	Saransk	Республика Мордовия	Republic of Mordovia	volga	54.125100	45.212300	Europe/Moscow	295000	SKX
+103	Саскылах	Saskylakh	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	71.927900	114.080000	Asia/Yakutsk	2000	SYS
+104	Щёлково	Shchyolkovo	Московская область	Moscow Oblast	central	55.878300	38.061700	Europe/Moscow	130000	CKL
+105	Сочи	Sochi	Краснодарский край	Krasnodar Krai	south	43.449900	39.956600	Europe/Moscow	450000	AER
+106	Соловецкие острова	Solovetsky Islands	Архангельская область	Arkhangelsk Oblast	northwest	65.030000	35.733300	Europe/Moscow	800	CSH
+107	Советский	Sovetsky	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	61.326600	63.601900	Asia/Yekaterinburg	30000	OVS
+108	Среднеколымск	Srednekolymsk	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	67.480500	153.736400	Asia/Srednekolymsk	3500	SEK
+109	Ставрополь	Stavropol	Ставропольский край	Stavropol Krai	north_caucasus	45.109200	42.112800	Europe/Moscow	550000	STW
+110	Стрежевой	Strezhevoy	Томская область	Tomsk Oblast	siberia	60.709400	77.660000	Asia/Krasnoyarsk	40000	SWT
+111	Сунтар	Suntar	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	62.185000	117.635000	Asia/Yakutsk	10000	SUY
+112	Сургут	Surgut	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	61.343700	73.401800	Asia/Yekaterinburg	410000	SGC
+113	Сыктывкар	Syktyvkar	Республика Коми	Komi Republic	northwest	61.647000	50.845100	Europe/Moscow	220000	SCW
+114	Таганрог	Taganrog	Ростовская область	Rostov Oblast	south	47.198300	38.849200	Europe/Moscow	245000	TGK
+115	Тамбов	Tambov	Тамбовская область	Tambov Oblast	central	52.806100	41.482800	Europe/Moscow	260000	TBW
+116	Тикси	Tiksi	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	71.697700	128.903000	Asia/Yakutsk	4500	IKS
+117	Томск	Tomsk	Томская область	Tomsk Oblast	siberia	56.380300	85.208300	Asia/Krasnoyarsk	570000	TOF
+118	Туруханск	Turukhansk	Красноярский край	Krasnoyarsk Krai	siberia	65.797200	87.935300	Asia/Krasnoyarsk	4500	THX
+119	Тверь	Tver	Тверская область	Tver Oblast	central	56.824700	35.757700	Europe/Moscow	400000	KLD
+120	Тюмень	Tyumen	Тюменская область	Tyumen Oblast	ural	57.189600	65.324300	Asia/Yekaterinburg	850000	TJM
+121	Удачный	Udachny	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	66.400400	112.030000	Asia/Yakutsk	11000	PYJ
+122	Уфа	Ufa	Республика Башкортостан	Republic of Bashkortostan	volga	54.557500	55.874400	Asia/Yekaterinburg	1160000	UFA
+123	Ухта	Ukhta	Республика Коми	Komi Republic	northwest	63.566900	53.804700	Europe/Moscow	95000	UCT
+124	Улан-Удэ	Ulan-Ude	Республика Бурятия	Republic of Buryatia	far_east	51.807800	107.438000	Asia/Irkutsk	435000	UUD
+125	Ульяновск	Ulyanovsk	Ульяновская область	Ulyanovsk Oblast	volga	54.334650	48.514700	Europe/Samara	610000	ULV
+126	Урай	Uray	Ханты-Мансийский автономный округ — Югра	Khanty-Mansi Autonomous Okrug — Yugra	ural	60.103300	64.826700	Asia/Yekaterinburg	40000	URJ
+127	Усинск	Usinsk	Республика Коми	Komi Republic	northwest	66.004700	57.367200	Europe/Moscow	38000	USK
+128	Усть-Илимск	Ust-Ilimsk	Иркутская область	Irkutsk Oblast	siberia	58.136100	102.565000	Asia/Irkutsk	75000	UIK
+129	Усть-Кут	Ust-Kut	Иркутская область	Irkutsk Oblast	siberia	56.856700	105.730000	Asia/Irkutsk	40000	UKX
+130	Усть-Мая	Ust-Maya	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	60.357000	134.435000	Asia/Yakutsk	2500	UMS
+131	Усть-Нера	Ust-Nera	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	64.550000	143.115000	Asia/Vladivostok	6000	USR
+132	Усть-Цильма	Ust-Tsylma	Республика Коми	Komi Republic	northwest	65.437300	52.200300	Europe/Moscow	4500	UTS
+133	Великие Луки	Velikiye Luki	Псковская область	Pskov Oblast	northwest	56.381100	30.608100	Europe/Moscow	85000	VLU
+134	Великий Устюг	Veliky Ustyug	Вологодская область	Vologda Oblast	northwest	60.788300	46.260000	Europe/Moscow	30000	VUS
+135	Владикавказ	Vladikavkaz	Республика Северная Осетия — Алания	Republic of North Ossetia — Alania	north_caucasus	43.205100	44.606600	Europe/Moscow	295000	OGZ
+136	Владивосток	Vladivostok	Приморский край	Primorsky Krai	far_east	43.399000	132.148000	Asia/Vladivostok	600000	VVO
+137	Волгоград	Volgograd	Волгоградская область	Volgograd Oblast	south	48.782500	44.345500	Europe/Volgograd	1020000	VOG
+138	Вологда	Vologda	Вологодская область	Vologda Oblast	northwest	59.282500	39.944400	Europe/Moscow	310000	VGD
+139	Воркута	Vorkuta	Республика Коми	Komi Republic	northwest	67.488600	63.993100	Europe/Moscow	55000	VKT
+140	Воронеж	Voronezh	Воронежская область	Voronezh Oblast	central	51.814200	39.229600	Europe/Moscow	1050000	VOZ
+141	Якутск	Yakutsk	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	62.098400	129.658150	Asia/Yakutsk	360000	YKS
+142	Ярославль	Yaroslavl	Ярославская область	Yaroslavl Oblast	central	57.560700	40.157400	Europe/Moscow	570000	IAR
+143	Екатеринбург	Yekaterinburg	Свердловская область	Sverdlovsk Oblast	ural	56.743100	60.802700	Asia/Yekaterinburg	1540000	SVX
+144	Енисейск	Yeniseysk	Красноярский край	Krasnoyarsk Krai	siberia	58.474200	92.112500	Asia/Krasnoyarsk	17000	EIE
+145	Ербогачен	Yerbogachen	Иркутская область	Irkutsk Oblast	siberia	61.275000	108.030000	Asia/Irkutsk	1500	ERG
+146	Йошкар-Ола	Yoshkar-Ola	Республика Марий Эл	Mari El Republic	volga	56.700600	47.904700	Europe/Moscow	280000	JOK
+147	Южно-Сахалинск	Yuzhno-Sakhalinsk	Сахалинская область	Sakhalin Oblast	far_east	46.888700	142.718000	Asia/Sakhalin	180000	UUS
+148	Жуковский	Zhukovsky	Московская область	Moscow Oblast	central	55.553300	38.150000	Europe/Moscow	110000	ZIA
+149	Зырянка	Zyryanka	Республика Саха (Якутия)	Sakha (Yakutia) Republic	far_east	65.748500	150.888900	Asia/Srednekolymsk	3000	ZKP

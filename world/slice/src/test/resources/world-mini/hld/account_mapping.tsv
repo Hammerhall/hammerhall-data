@@ -1,0 +1,191 @@
+id	account	framework	balance	report_line_id
+1	01.01	ras_bs		4
+2	01.01	ifrs_bs		40
+3	01.09	ras_bs		4
+4	01.09	ifrs_bs		40
+5	02.01	ras_bs		4
+6	02.01	ifrs_bs		40
+7	04.01	ras_bs		3
+8	04.01	ifrs_bs		42
+9	05	ras_bs		3
+10	05	ifrs_bs		42
+11	07	ras_bs		4
+12	07	ifrs_bs		40
+13	08.04	ras_bs		4
+14	08.04	ifrs_bs		40
+15	08.05	ras_bs		3
+16	08.05	ifrs_bs		42
+17	10.01	ras_bs		8
+18	10.01	ifrs_bs		48
+19	10.06	ras_bs		8
+20	10.06	ifrs_bs		48
+21	10.09	ras_bs		8
+22	10.09	ifrs_bs		48
+23	19.01	ras_bs		9
+24	19.01	ifrs_bs		50
+25	19.03	ras_bs		9
+26	19.03	ifrs_bs		50
+27	19.04	ras_bs		9
+28	19.04	ifrs_bs		50
+29	20.01	ras_bs		8
+30	20.01	ifrs_bs		48
+31	26	ras_bs		8
+32	26	ifrs_bs		48
+33	41.01	ras_bs		8
+34	41.01	ifrs_bs		48
+35	41.02	ras_bs		8
+36	41.02	ifrs_bs		48
+37	44.01	ras_bs		8
+38	44.01	ifrs_bs		48
+39	44.31	ras_bs		8
+40	44.31	ifrs_bs		48
+41	47.01	ras_bs		24
+42	47.01	ifrs_bs		59
+43	47.02	ras_bs		24
+44	47.02	ifrs_bs		59
+45	47.03	ras_bs		24
+46	47.03	ifrs_bs		59
+47	47.04	ras_bs		24
+48	47.04	ifrs_bs		59
+49	50.01	ras_bs		12
+50	50.01	ifrs_bs		52
+51	50.31	ras_bs		12
+52	50.31	ifrs_bs		52
+53	51	ras_bs		12
+54	51	ifrs_bs		52
+55	52	ras_bs		12
+56	52	ifrs_bs		52
+57	55.31	ras_bs		12
+58	55.31	ifrs_bs		52
+59	55.41	ras_bs		12
+60	55.41	ifrs_bs		52
+61	57.03	ras_bs		12
+62	57.03	ifrs_bs		52
+63	57.31	ras_bs		12
+64	57.31	ifrs_bs		52
+65	58.01	ras_bs		5
+66	58.01	ifrs_bs		43
+67	58.03	ras_bs		5
+68	58.03	ifrs_bs		45
+69	58.31	ras_bs		11
+70	58.31	ifrs_bs		44
+71	58.32	ras_bs		11
+72	58.32	ifrs_bs		44
+73	58.41	ras_bs		13
+74	58.41	ifrs_bs		47
+75	59.31	ras_bs		11
+76	59.31	ifrs_bs		44
+77	60.01	ras_bs	debit	10
+78	60.01	ras_bs	credit	22
+79	60.01	ifrs_bs	debit	49
+80	60.01	ifrs_bs	credit	63
+81	60.02	ras_bs	debit	10
+82	60.02	ras_bs	credit	22
+83	60.02	ifrs_bs	debit	49
+84	60.02	ifrs_bs	credit	63
+85	60.21	ras_bs	debit	10
+86	60.21	ras_bs	credit	22
+87	60.21	ifrs_bs	debit	49
+88	60.21	ifrs_bs	credit	63
+89	62.01	ras_bs	debit	10
+90	62.01	ras_bs	credit	22
+91	62.01	ifrs_bs	debit	49
+92	62.01	ifrs_bs	credit	63
+93	62.02	ras_bs	debit	10
+94	62.02	ras_bs	credit	22
+95	62.02	ifrs_bs	debit	49
+96	62.02	ifrs_bs	credit	64
+97	62.21	ras_bs	debit	10
+98	62.21	ras_bs	credit	22
+99	62.21	ifrs_bs	debit	49
+100	62.21	ifrs_bs	credit	63
+101	66.03	ras_bs		21
+102	66.03	ifrs_bs		61
+103	66.04	ras_bs		21
+104	66.04	ifrs_bs		61
+105	67.03	ras_bs		19
+106	67.03	ifrs_bs		61
+107	67.04	ras_bs		19
+108	67.04	ifrs_bs		61
+109	68.01	ras_bs	debit	10
+110	68.01	ras_bs	credit	22
+111	68.01	ifrs_bs	debit	51
+112	68.01	ifrs_bs	credit	66
+113	68.02	ras_bs	debit	10
+114	68.02	ras_bs	credit	22
+115	68.02	ifrs_bs	debit	51
+116	68.02	ifrs_bs	credit	66
+117	68.04	ras_bs	debit	10
+118	68.04	ras_bs	credit	22
+119	68.04	ifrs_bs	debit	51
+120	68.04	ifrs_bs	credit	66
+121	68.90	ras_bs	debit	10
+122	68.90	ras_bs	credit	22
+123	68.90	ifrs_bs	debit	51
+124	68.90	ifrs_bs	credit	66
+125	69.01	ras_bs	debit	10
+126	69.01	ras_bs	credit	22
+127	69.01	ifrs_bs	debit	51
+128	69.01	ifrs_bs	credit	66
+129	69.30	ras_bs	debit	10
+130	69.30	ras_bs	credit	22
+131	69.30	ifrs_bs	debit	51
+132	69.30	ifrs_bs	credit	66
+133	70	ras_bs	debit	10
+134	70	ras_bs	credit	22
+135	70	ifrs_bs	debit	49
+136	70	ifrs_bs	credit	65
+137	71	ras_bs	debit	10
+138	71	ras_bs	credit	22
+139	71	ifrs_bs	debit	49
+140	71	ifrs_bs	credit	63
+141	75.02	ras_bs	debit	10
+142	75.02	ras_bs	credit	22
+143	75.02	ifrs_bs	debit	49
+144	75.02	ifrs_bs	credit	67
+145	76.09	ras_bs	debit	10
+146	76.09	ras_bs	credit	22
+147	76.09	ifrs_bs	debit	49
+148	76.09	ifrs_bs	credit	63
+149	76.10	ras_bs	debit	10
+150	76.10	ras_bs	credit	22
+151	76.10	ifrs_bs	debit	49
+152	76.10	ifrs_bs	credit	65
+153	76.41	ras_bs		24
+154	76.41	ifrs_bs		60
+155	80	ras_bs		16
+156	80	ifrs_bs		55
+157	84.01	ras_bs		17
+158	84.01	ifrs_bs		56
+159	84.02	ras_bs		17
+160	84.02	ifrs_bs		56
+161	90.01.1	ras_pl		29
+162	90.01.1	ifrs_pl		69
+163	90.01.2	ras_pl		29
+164	90.01.2	ifrs_pl		69
+165	90.01.3	ras_pl		33
+166	90.01.3	ifrs_pl		69
+167	90.01.4	ras_pl		29
+168	90.01.4	ifrs_pl		69
+169	90.02.1	ras_pl		30
+170	90.02.1	ifrs_pl		70
+171	90.02.2	ras_pl		30
+172	90.02.2	ifrs_pl		70
+173	90.02.3	ras_pl		34
+174	90.02.3	ifrs_pl		71
+175	90.03	ras_pl		29
+176	90.03	ifrs_pl		69
+177	90.07	ras_pl		31
+178	90.07	ifrs_pl		72
+179	90.08	ras_pl		32
+180	90.08	ifrs_pl		73
+181	91.01	ras_pl		35
+182	91.01	ifrs_pl		75
+183	91.02	ras_pl		36
+184	91.02	ifrs_pl		76
+185	94	ras_bs		8
+186	94	ifrs_bs		48
+187	98.01	ras_bs		23
+188	98.01	ifrs_bs		64
+189	99.02	ras_pl		37
+190	99.02	ifrs_pl		78

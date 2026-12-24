@@ -1,0 +1,5 @@
+match_id	seat	seq	client_tick	server_tick	rollback_ms	hit	hit_without_rollback
+9	1	1	1	5	80	f	f
+48668	2	278	556	557	20	f	f
+113060	1	273	545	547	40	f	f
+175879	2	1154	2458	2460	40	f	f

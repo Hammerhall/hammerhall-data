@@ -112,6 +112,51 @@ class GraphTest(unittest.TestCase):
         self.assertIn("auc/dataset.properties:3: ключ version — второй раз", out)
         self.assertIn("auc/dataset.properties: code=auk, а папка — auc", out)
 
+    def leaf(self, root, *inputs, version="world-db-v1"):
+        lines = ["code=world", "title=Мир в одной базе", f"version={version}", "inputs=" + " ".join(i[0] for i in inputs)]
+        for name, release, kind in inputs:
+            lines += [f"input.{name}.file=manifest.json", f"input.{name}.release={release}", f"input.{name}.{kind}={SUM}"]
+        (root / "world").mkdir()
+        (root / "world" / "world.properties").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    def test_leaf_world(self):
+        # общая база — лист: последней в порядке, --after любого её входа называет её, в README — цилиндр с пунктиром
+        root = self.repo(self.chain())
+        self.leaf(root, *[(c, f"{c}-data-v1", "sha256") for c in ("wld", "air", "sto", "mov", "auc")])
+        self.assertEqual(0, self.run_main(root, "--readme")[0])
+        rc, out = self.run_main(root)
+        self.assertEqual(0, rc, out)
+        self.assertIn("порядок сборки: wld → air → mov → sto → auc → world", out)
+        self.assertIn("4 связи, кругов нет; лист — общая база мира world-db-v1 (5 входов из выпусков наборов)", out)
+        rc, out = self.run_main(root, "--after", "sto")
+        self.assertEqual(0, rc, out)
+        self.assertIn("1. auc — вход cities", out)
+        self.assertIn("2. world — общая база мира world-db-v1: входы sto, auc (manifest.json выпусков)", out)
+        rc, out = self.run_main(root, "--after", "world")
+        self.assertEqual((0, True), (rc, "лист графа: ничей не вход" in out))
+        ds, _ = graph.load(root)
+        g = graph.Graph(ds, graph.load_leaf(root)[0])
+        self.assertEqual(["sto", "auc", "world"], g.after("air"))
+        self.assertEqual(["world"], g.after("auc"))
+        m = g.mermaid()
+        self.assertIn('  world[("world · Мир в одной базе")]', m)
+        self.assertIn("  auc -.-> world\n```", m)
+        self.assertEqual(graph.Graph(ds).mermaid(), m.replace(m[m.index("  world[("):m.index("```\n", 10)], ""))
+
+    def test_leaf_rules(self):
+        p = self.chain()
+        p["auc"] = passport("auc", ("cities", "sto-data-v1", "sha256_tsv"), ("db", "world-db-v1", "sha256_tsv"))
+        root = self.repo(p)
+        self.leaf(root, ("wld", "wld-data-v1", "sha256_tsv"), ("x", "xyz-data-v1", "sha256"),
+                  ("s", "world-slice-20261224", "sha256"), version="world-v1")
+        rc, out = self.run_main(root)
+        self.assertEqual(1, rc)
+        self.assertIn("auc/dataset.properties: вход db: выпуск world-db-v1 — общей базы мира: она лист графа", out)
+        self.assertIn("world/world.properties: version=world-v1 — нужно world-db-v<N>", out)
+        self.assertIn("world/world.properties: вход wld: сумма файла как есть — input.wld.sha256", out)
+        self.assertIn("world/world.properties: вход x: выпуск xyz-data-v1 — ни выпуск набора", out)
+        self.assertNotIn("вход s:", out)  # свой снимок среза — вход листа
+
     def test_this_repository(self):
         rc, out = self.run_main(graph.ROOT)
         self.assertEqual(0, rc, out)

@@ -1,0 +1,116 @@
+code	parent_code	name	nature	section	subconto1	subconto2	subconto3	is_currency	is_quantity	is_bank	postable
+001		Арендованные основные средства	active	off_balance	cp			f	f	f	f
+002		Товарно-материальные ценности, принятые на ответственное хранение	active	off_balance	cp			f	t	f	f
+004		Товары, принятые на комиссию	active	off_balance	cp			f	t	f	f
+007		Списанная в убыток задолженность неплатёжеспособных дебиторов	active	off_balance	cp			f	f	f	f
+01		Основные средства	active	I	asset			f	f	f	f
+01.01	01	Основные средства в организации	active	I	asset	cfo		f	f	f	t
+01.09	01	Выбытие основных средств	active	I	asset			f	f	f	t
+02		Амортизация основных средств	passive	I	asset			f	f	f	f
+02.01	02	Амортизация основных средств, учитываемых на счёте 01	passive	I	asset			f	f	f	t
+04		Нематериальные активы	active	I	asset			f	f	f	f
+04.01	04	Нематериальные активы организации	active	I	asset	cfo		f	f	f	t
+05		Амортизация нематериальных активов	passive	I	asset			f	f	f	t
+07		Оборудование к установке	active	I	prod			f	t	f	t
+08		Вложения во внеоборотные активы	active	I	asset			f	f	f	f
+08.04	08	Приобретение основных средств	active	I	asset	cp		f	f	f	t
+08.05	08	Создание нематериальных активов (собственное кино)	active	I	asset	item		f	f	f	t
+10		Материалы	active	II	prod			f	t	f	f
+10.01	10	Сырьё и материалы	active	II	prod	cfo		f	t	f	t
+10.06	10	Прочие материалы	active	II	prod	cfo		f	t	f	t
+10.09	10	Инвентарь и хозяйственные принадлежности	active	II	prod	cfo		f	t	f	t
+19		НДС по приобретённым ценностям	active	II	cp	doc		f	f	f	f
+19.01	19	НДС при приобретении основных средств	active	II	cp	doc		f	f	f	t
+19.03	19	НДС по приобретённым материально-производственным запасам	active	II	cp	doc		f	f	f	t
+19.04	19	НДС по приобретённым услугам	active	II	cp	doc		f	f	f	t
+20		Основное производство	active	III	cfo	item		f	f	f	f
+20.01	20	Основное производство	active	III	cfo	item		f	f	f	t
+26		Общехозяйственные расходы	active	III	cfo	item		f	f	f	t
+41		Товары	active	IV	prod			f	t	f	f
+41.01	41	Товары на складах	active	IV	prod	cfo		f	t	f	t
+41.02	41	Товары в розничной торговле	active	IV	prod	cfo		f	t	f	t
+44		Расходы на продажу	active	IV	cfo	item		f	f	f	f
+44.01	44	Издержки обращения	active	IV	cfo	item		f	f	f	t
+44.31	44	Кешбэк клиентам (банк)	active	IV	item			f	f	t	t
+47		Средства клиентов банка	passive	V				f	f	t	f
+47.01	47	Средства клиентов — текущие счета физических лиц	passive	V	item			f	f	t	t
+47.02	47	Средства клиентов — накопительные счета и вклады	passive	V	item			f	f	t	t
+47.03	47	Средства клиентов — счета юрлиц группы	passive	V	cp			f	f	t	t
+47.04	47	Средства клиентов — валютные счета физических лиц	passive	V	item			t	f	t	t
+50		Касса	active	V	item			f	f	f	f
+50.01	50	Касса организации	active	V	item			f	f	f	t
+50.31	50	Касса и банкоматы (банк)	active	V	item			f	f	t	t
+51		Расчётные счета	active	V	item			f	f	f	t
+52		Валютные счета	active	V	item			t	f	f	t
+55		Специальные счета в банках	active	V	item			f	f	f	f
+55.31	55	Корреспондентский счёт (банк)	active	V	item			f	f	t	t
+55.41	55	Специальный счёт биржи — рубли клиентов	active	V	item			f	f	f	t
+57		Переводы в пути	active	V	item			f	f	f	f
+57.03	57	Продажи по платёжным картам	active	V	cp			f	f	f	t
+57.31	57	Внутрибанковские переводы в пути (банк)	active	V	item			f	f	t	t
+58		Финансовые вложения	active	V	cp			f	f	f	f
+58.01	58	Паи и акции	active	V	cp			f	f	f	t
+58.03	58	Предоставленные займы	active	V	cp	ct		f	f	f	t
+58.31	58	Кредиты физическим лицам (банк)	active	V	item			f	f	t	t
+58.32	58	Задолженность по кредитным картам (банк)	active	V	item			f	f	t	t
+58.41	58	Цифровая валюта (собственная)	active	V	item			t	t	f	t
+59		Резервы под обесценение финансовых вложений	passive	V	cp			f	f	f	f
+59.31	59	Резерв на возможные потери по ссудам (банк)	passive	V	item			f	f	t	t
+60		Расчёты с поставщиками и подрядчиками	active_passive	VI	cp	ct	doc	f	f	f	f
+60.01	60	Расчёты с поставщиками и подрядчиками	passive	VI	cp	ct	doc	f	f	f	t
+60.02	60	Расчёты по авансам выданным	active	VI	cp	ct	doc	f	f	f	t
+60.21	60	Расчёты с поставщиками и подрядчиками (в валюте)	passive	VI	cp	ct	doc	t	f	f	t
+62		Расчёты с покупателями и заказчиками	active_passive	VI	cp	ct	doc	f	f	f	f
+62.01	62	Расчёты с покупателями и заказчиками	active	VI	cp	ct	doc	f	f	f	t
+62.02	62	Расчёты по авансам полученным	passive	VI	cp	ct	doc	f	f	f	t
+62.21	62	Расчёты с покупателями и заказчиками (в валюте)	active	VI	cp	ct	doc	t	f	f	t
+66		Расчёты по краткосрочным кредитам и займам	passive	VI	cp	ct		f	f	f	f
+66.03	66	Краткосрочные займы	passive	VI	cp	ct		f	f	f	t
+66.04	66	Проценты по краткосрочным займам	passive	VI	cp	ct		f	f	f	t
+67		Расчёты по долгосрочным кредитам и займам	passive	VI	cp	ct		f	f	f	f
+67.03	67	Долгосрочные займы	passive	VI	cp	ct		f	f	f	t
+67.04	67	Проценты по долгосрочным займам	passive	VI	cp	ct		f	f	f	t
+68		Расчёты по налогам и сборам	active_passive	VI	item			f	f	f	f
+68.01	68	Налог на доходы физических лиц	active_passive	VI	item			f	f	f	t
+68.02	68	Налог на добавленную стоимость	active_passive	VI	item			f	f	f	t
+68.04	68	Налог на прибыль	active_passive	VI	item			f	f	f	t
+68.90	68	Единый налоговый счёт	active_passive	VI	item			f	f	f	t
+69		Расчёты по социальному страхованию и обеспечению	active_passive	VI	item			f	f	f	f
+69.01	69	Расчёты по страхованию от несчастных случаев и профзаболеваний	active_passive	VI	item			f	f	f	t
+69.30	69	Страховые взносы по единому тарифу	active_passive	VI	item			f	f	f	t
+70		Расчёты с персоналом по оплате труда	passive	VI	emp			f	f	f	t
+71		Расчёты с подотчётными лицами	active_passive	VI	emp			f	f	f	t
+75		Расчёты с учредителями	active_passive	VI	cp			f	f	f	f
+75.02	75	Расчёты по выплате доходов	passive	VI	cp			f	f	f	t
+76		Расчёты с разными дебиторами и кредиторами	active_passive	VI	cp	ct	doc	f	f	f	f
+76.09	76	Прочие расчёты с разными дебиторами и кредиторами	active_passive	VI	cp	ct	doc	f	f	f	t
+76.10	76	Расчёты по договорам гражданско-правового характера	passive	VI	emp	ct		f	f	f	t
+76.41	76	Средства клиентов биржи в рублях	passive	VI	item			f	f	f	t
+80		Уставный капитал	passive	VII	cp			f	f	f	t
+84		Нераспределённая прибыль (непокрытый убыток)	active_passive	VII	item			f	f	f	f
+84.01	84	Прибыль, подлежащая распределению	passive	VII	item			f	f	f	t
+84.02	84	Убыток, подлежащий покрытию	active	VII	item			f	f	f	t
+90		Продажи	active_passive	VIII	item			f	f	f	f
+90.01	90	Выручка	passive	VIII	item			f	f	f	f
+90.01.1	90.01	Выручка от продажи товаров	passive	VIII	item	cfo		f	f	f	t
+90.01.2	90.01	Выручка от услуг и вознаграждения	passive	VIII	item	cfo		f	f	f	t
+90.01.3	90.01	Процентные доходы (банк)	passive	VIII	item			f	f	t	t
+90.01.4	90.01	Комиссионные доходы	passive	VIII	item	cfo		f	f	f	t
+90.02	90	Себестоимость продаж	active	VIII	item			f	f	f	f
+90.02.1	90.02	Себестоимость товаров	active	VIII	item	cfo		f	f	f	t
+90.02.2	90.02	Себестоимость услуг	active	VIII	item	cfo		f	f	f	t
+90.02.3	90.02	Процентные расходы (банк)	active	VIII	item			f	f	t	t
+90.03	90	Налог на добавленную стоимость	active	VIII	item			f	f	f	t
+90.07	90	Расходы на продажу	active	VIII	item			f	f	f	t
+90.08	90	Управленческие расходы	active	VIII	item			f	f	f	t
+90.09	90	Прибыль / убыток от продаж	active_passive	VIII	item			f	f	f	t
+91		Прочие доходы и расходы	active_passive	VIII	item			f	f	f	f
+91.01	91	Прочие доходы	passive	VIII	item			f	f	f	t
+91.02	91	Прочие расходы	active	VIII	item			f	f	f	t
+91.09	91	Сальдо прочих доходов и расходов	active_passive	VIII	item			f	f	f	t
+94		Недостачи и потери от порчи ценностей	active	VIII	cfo			f	f	f	t
+98		Доходы будущих периодов	passive	VIII	cp			f	f	f	f
+98.01	98	Доходы, полученные в счёт будущих периодов	passive	VIII	cp			f	f	f	t
+99		Прибыли и убытки	active_passive	VIII	item			f	f	f	f
+99.01	99	Прибыли и убытки (кроме налога на прибыль)	active_passive	VIII	item			f	f	f	t
+99.02	99	Налог на прибыль	active_passive	VIII	item			f	f	f	t

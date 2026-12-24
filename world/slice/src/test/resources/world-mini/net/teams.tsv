@@ -1,0 +1,15 @@
+id	code	name	tenant_id	kind	ack_target_min
+1	kremen-storefront	Витрина «Кременъ»	3	product	5
+2	kremen-checkout	Оформление и оплата «Кременъ»	3	product	5
+3	kremen-catalog	Каталог и поиск «Кременъ»	3	product	5
+4	svart-playback	Воспроизведение «Свартальвхейма»	2	product	5
+5	svart-content	Каталог и аккаунты «Свартальвхейма»	2	product	5
+6	draupnir-online	Онлайн-банк «Драупнира»	4	product	5
+7	edge	Край и CDN	1	platform	5
+8	security	Защита	1	platform	5
+9	network	Сеть и DNS	1	platform	5
+10	compute	Вычисления и Kubernetes	1	platform	30
+11	data	Данные: базы, кэш, очередь, хранилище	1	platform	30
+12	observability	Наблюдаемость	1	platform	30
+13	delivery	Доставка кода	1	platform	30
+14	access	Доступ и бастионы	1	platform	30

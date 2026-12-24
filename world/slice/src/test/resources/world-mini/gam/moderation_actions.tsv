@@ -1,0 +1,5 @@
+case_id	seq	at	action	actor	moderator_id	report_id	sanction_id	verdict	note
+1237	1	1806248335	opened	rule					Дело по жалобам открыто правилом
+1237	2	1806248335	report	rule		741			
+1351	1	1808655430	opened	rule					Фильтр чата: в очередь
+1351	2	1808660385	assigned	moderator	5				Взято из очереди

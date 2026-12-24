@@ -1,0 +1,130 @@
+id	code	format	tier	department_id	office_id	title_ru	title_en	published_at	bidding_opens_at	preview_from	preview_to	starts_at	ends_at	lots_per_group	group_interval_s	extension_window_s	extension_s	extension_cap_s	buyer_premium_schedule_id	payment_due_days	status
+1	T-2025-0316	timed	regular	4	1	Книги, рукописи, карты. Онлайн-торги № 316	Books, Manuscripts and Maps. Online Auction No. 316	1759334400	1759593600			1760457600	1760458020	5	60	120	120	3600	1	10	closed
+9	L-2025-044	live	regular	3	1	Монеты и медали. Торги № 44	Coins and Medals. Auction No. 44	1759654800	1759654800	2025-10-25	2025-10-30	1761901200	1761901522						3	10	closed
+10	T-2025-0317	timed	regular	2	1	Ювелирные украшения и часы. Онлайн-торги № 317	Jewellery and Watches. Online Auction No. 317	1759680000	1759939200			1760544000	1760544292	5	60	120	120	3600	1	10	closed
+14	T-2025-0325	timed	regular	2	1	Ювелирные украшения и часы. Онлайн-торги № 325	Jewellery and Watches. Online Auction No. 325	1760025600	1760284800			1761148800	1761149552	5	60	120	120	3600	1	10	closed
+17	L-2025-045	live	regular	4	1	Книги, рукописи, карты. Торги № 45	Books, Manuscripts and Maps. Auction No. 45	1760346000	1760346000	2025-10-26	2025-10-31	1761987600	1761988079						1	10	closed
+21	L-2025-047	live	regular	2	1	Ювелирные украшения и часы. Торги № 47	Jewellery and Watches. Auction No. 47	1760432400	1760432400	2025-11-01	2025-11-06	1762506000	1762506472						1	10	closed
+23	L-2025-049	live	major	2	1	Ювелирные украшения и часы. Главные торги сезона № 49	Jewellery and Watches. Major Season Sale No. 49	1760778000	1760778000	2025-11-12	2025-11-17	1763456400	1763457267						1	10	closed
+25	L-2025-052	live	major	1	1	Живопись и графика. Главные торги сезона № 52	Paintings and Works on Paper. Major Season Sale No. 52	1760864400	1760864400	2025-11-14	2025-11-19	1763629200	1763630051						1	10	closed
+28	L-2025-046	live	regular	1	1	Живопись и графика. Торги № 46	Paintings and Works on Paper. Auction No. 46	1760950800	1760950800	2025-10-30	2025-11-04	1762333200	1762333679						1	10	closed
+29	L-2025-051	live	evening	1	1	Вечерние торги. Живопись и графика. Торги № 51	Evening Sale. Paintings and Works on Paper. Auction No. 51	1760950800	1760950800	2025-11-13	2025-11-18	1763568000	1763568870						1	10	closed
+33	L-2025-048	live	regular	3	1	Монеты и медали. Торги № 48	Coins and Medals. Auction No. 48	1761210000	1761210000	2025-11-09	2025-11-14	1763211600	1763211924						3	10	closed
+37	L-2025-050	live	regular	4	1	Книги, рукописи, карты. Торги № 50	Books, Manuscripts and Maps. Auction No. 50	1761296400	1761296400	2025-11-13	2025-11-18	1763542800	1763543279						1	10	closed
+38	L-2025-053	live	major	5	1	Декоративно-прикладное искусство. Главные торги сезона № 53	Decorative Arts. Major Season Sale No. 53	1761296400	1761296400	2025-11-15	2025-11-20	1763715600	1763716418						1	10	closed
+42	T-2025-0342	timed	regular	5	1	Декоративно-прикладное искусство. Онлайн-торги № 342	Decorative Arts. Online Auction No. 342	1761494400	1761753600			1762358400	1762358578	5	60	120	120	3600	1	10	closed
+54	L-2025-055	live	regular	6	2	Коллекционные предметы. Торги № 55	Collectibles. Auction No. 55	1762246800	1762246800	2025-11-21	2025-11-26	1764234000	1764234294						1	10	closed
+57	L-2025-054	live	regular	1	1	Живопись и графика. Торги № 54	Paintings and Works on Paper. Auction No. 54	1762506000	1762506000	2025-11-21	2025-11-26	1764234000	1764234441						1	10	closed
+62	L-2025-056	live	regular	2	1	Ювелирные украшения и часы. Торги № 56	Jewellery and Watches. Auction No. 56	1762765200	1762765200	2025-11-28	2025-12-03	1764838800	1764839279						1	10	closed
+68	L-2025-057	live	regular	5	1	Декоративно-прикладное искусство. Торги № 57	Decorative Arts. Auction No. 57	1763197200	1763197200	2025-11-29	2025-12-04	1764925200	1764925598						1	10	closed
+69	L-2025-058	live	regular	1	1	Живопись и графика. Торги № 58	Paintings and Works on Paper. Auction No. 58	1763197200	1763197200	2025-11-30	2025-12-05	1765011600	1765012040						1	10	closed
+70	L-2025-059	live	regular	3	2	Монеты и медали. Торги № 59	Coins and Medals. Auction No. 59	1763197200	1763197200	2025-12-03	2025-12-08	1765270800	1765271094						3	10	closed
+77	L-2025-060	live	regular	4	1	Книги, рукописи, карты. Торги № 60	Books, Manuscripts and Maps. Auction No. 60	1763715600	1763715600	2025-12-05	2025-12-10	1765443600	1765444044						1	10	closed
+83	T-2025-0376	timed	regular	6	1	Коллекционные предметы. Онлайн-торги № 376	Collectibles. Online Auction No. 376	1764000000	1764259200			1764864000	1764864239	5	60	120	120	3600	1	10	closed
+99	T-2025-0393	timed	thematic	4	1	Рукописи и автографы. Онлайн-торги № 393	Manuscripts and Autographs. Online Auction No. 393	1765468800	1765728000			1766332800	1766333054	5	60	120	120	3600	1	10	closed
+104	T-2025-0397	timed	regular	2	1	Ювелирные украшения и часы. Онлайн-торги № 397	Jewellery and Watches. Online Auction No. 397	1765728000	1765987200			1766592000	1766592234	5	60	120	120	3600	1	10	closed
+126	T-2026-0015	timed	regular	1	1	Живопись и графика. Онлайн-торги № 15	Paintings and Works on Paper. Online Auction No. 15	1767974400	1768233600			1769097600	1769098521	5	60	120	120	3600	1	10	closed
+134	L-2026-001	live	regular	4	1	Книги, рукописи, карты. Торги № 1	Books, Manuscripts and Maps. Auction No. 1	1768726800	1768726800	2026-02-04	2026-02-09	1770714000	1770714451						1	10	closed
+138	L-2026-002	live	regular	1	1	Живопись и графика. Торги № 2	Paintings and Works on Paper. Auction No. 2	1768986000	1768986000	2026-02-05	2026-02-10	1770800400	1770800865						1	10	closed
+157	L-2026-005	live	regular	2	1	Ювелирные украшения и часы. Торги № 5	Jewellery and Watches. Auction No. 5	1770195600	1770195600	2026-02-21	2026-02-26	1772197200	1772197648						1	10	closed
+159	L-2026-003	live	regular	1	1	Живопись и графика. Торги № 3	Paintings and Works on Paper. Auction No. 3	1770282000	1770282000	2026-02-18	2026-02-23	1771938000	1771938439						1	10	closed
+164	L-2026-004	live	regular	3	1	Монеты и медали. Торги № 4	Coins and Medals. Auction No. 4	1770454800	1770454800	2026-02-20	2026-02-25	1772096400	1772096727						3	10	closed
+165	L-2026-006	live	regular	4	1	Книги, рукописи, карты. Торги № 6	Books, Manuscripts and Maps. Auction No. 6	1770454800	1770454800	2026-02-22	2026-02-27	1772269200	1772269667						1	10	closed
+177	L-2026-007	live	regular	5	2	Декоративно-прикладное искусство. Торги № 7	Decorative Arts. Auction No. 7	1771318800	1771318800	2026-02-28	2026-03-05	1772802000	1772802452						1	10	closed
+184	L-2026-008	live	regular	2	1	Ювелирные украшения и часы. Торги № 8	Jewellery and Watches. Auction No. 8	1772096400	1772096400	2026-03-08	2026-03-13	1773478800	1773479267						1	10	closed
+188	L-2026-010	live	regular	4	2	Книги, рукописи, карты. Торги № 10	Books, Manuscripts and Maps. Auction No. 10	1772182800	1772182800	2026-03-14	2026-03-19	1773997200	1773997669						1	10	closed
+192	L-2026-009	live	regular	1	1	Живопись и графика. Торги № 9	Paintings and Works on Paper. Auction No. 9	1772442000	1772442000	2026-03-13	2026-03-18	1773910800	1773911254						1	10	closed
+194	L-2026-011	live	regular	3	1	Монеты и медали. Торги № 11	Coins and Medals. Auction No. 11	1772528400	1772528400	2026-03-15	2026-03-20	1774083600	1774083927						3	10	closed
+197	T-2026-0074	timed	thematic	1	1	Эстамп. Онлайн-торги № 74	Prints. Online Auction No. 74	1772726400	1772985600			1773590400	1773590558	5	60	120	120	3600	1	10	closed
+201	L-2026-012	live	regular	6	1	Коллекционные предметы. Торги № 12	Collectibles. Auction No. 12	1772874000	1772874000	2026-03-19	2026-03-24	1774429200	1774429527						1	10	closed
+204	L-2026-013	live	regular	5	1	Декоративно-прикладное искусство. Торги № 13	Decorative Arts. Auction No. 13	1772960400	1772960400	2026-03-27	2026-04-01	1775134800	1775135250						1	10	closed
+212	L-2026-014	live	regular	2	1	Ювелирные украшения и часы. Торги № 14	Jewellery and Watches. Auction No. 14	1773565200	1773565200	2026-03-28	2026-04-02	1775206800	1775207247						1	10	closed
+213	L-2026-018	live	major	1	1	Живопись и графика. Главные торги сезона № 18	Paintings and Works on Paper. Major Season Sale No. 18	1773651600	1773651600	2026-04-10	2026-04-15	1776330000	1776330780						1	10	closed
+215	L-2026-015	live	regular	1	1	Живопись и графика. Торги № 15	Paintings and Works on Paper. Auction No. 15	1773738000	1773738000	2026-04-01	2026-04-06	1775552400	1775552861						1	10	closed
+216	L-2026-016	live	major	2	1	Ювелирные украшения и часы. Главные торги сезона № 16	Jewellery and Watches. Major Season Sale No. 16	1773824400	1773824400	2026-04-08	2026-04-13	1776157200	1776158036						1	10	closed
+217	L-2026-017	live	evening	1	1	Вечерние торги. Живопись и графика. Торги № 17	Evening Sale. Paintings and Works on Paper. Auction No. 17	1773824400	1773824400	2026-04-09	2026-04-14	1776268800	1776269646						1	10	closed
+222	L-2026-019	live	major	5	1	Декоративно-прикладное искусство. Главные торги сезона № 19	Decorative Arts. Major Season Sale No. 19	1774083600	1774083600	2026-04-11	2026-04-16	1776416400	1776417216						1	10	closed
+234	L-2026-020	live	regular	3	1	Монеты и медали. Торги № 20	Coins and Medals. Auction No. 20	1774688400	1774688400	2026-04-15	2026-04-20	1776762000	1776762327						3	10	closed
+235	L-2026-022	live	regular	4	1	Книги, рукописи, карты. Торги № 22	Books, Manuscripts and Maps. Auction No. 22	1774861200	1774861200	2026-04-22	2026-04-27	1777366800	1777367279						1	10	closed
+243	L-2026-023	live	regular	2	2	Ювелирные украшения и часы. Торги № 23	Jewellery and Watches. Auction No. 23	1775293200	1775293200	2026-04-23	2026-04-28	1777453200	1777453679						1	10	closed
+248	L-2026-021	live	regular	1	1	Живопись и графика. Торги № 21	Paintings and Works on Paper. Auction No. 21	1775552400	1775552400	2026-04-17	2026-04-22	1776934800	1776935237						1	10	closed
+271	L-2026-024	live	regular	4	2	Книги, рукописи, карты. Торги № 24	Books, Manuscripts and Maps. Auction No. 24	1777280400	1777280400	2026-05-09	2026-05-14	1778835600	1778836054						1	10	closed
+276	L-2026-025	live	regular	5	1	Декоративно-прикладное искусство. Торги № 25	Decorative Arts. Auction No. 25	1777712400	1777712400	2026-05-20	2026-05-25	1779786000	1779786439						1	10	closed
+281	L-2026-029	live	regular	2	1	Ювелирные украшения и часы. Торги № 29	Jewellery and Watches. Auction No. 29	1778058000	1778058000	2026-05-24	2026-05-29	1780131600	1780132079						1	10	closed
+286	L-2026-028	live	regular	1	2	Живопись и графика. Торги № 28	Paintings and Works on Paper. Auction No. 28	1778317200	1778317200	2026-05-23	2026-05-28	1780045200	1780045655						1	10	closed
+289	L-2026-027	live	regular	3	2	Монеты и медали. Торги № 27	Coins and Medals. Auction No. 27	1778403600	1778403600	2026-05-21	2026-05-26	1779872400	1779872720						3	10	closed
+291	L-2026-026	live	regular	6	2	Коллекционные предметы. Торги № 26	Collectibles. Auction No. 26	1778490000	1778490000	2026-05-20	2026-05-25	1779786000	1779786321						1	10	closed
+295	T-2026-0153	timed	thematic	6	1	Игрушки и модели. Онлайн-торги № 153	Toys and Models. Online Auction No. 153	1778774400	1779033600			1779638400	1779638838	5	60	120	120	3600	1	10	closed
+316	L-2026-031	live	regular	2	2	Ювелирные украшения и часы. Торги № 31	Jewellery and Watches. Auction No. 31	1780218000	1780218000	2026-06-24	2026-06-29	1782810000	1782810455						1	10	closed
+324	L-2026-030	live	regular	3	1	Монеты и медали. Торги № 30	Coins and Medals. Auction No. 30	1780650000	1780650000	2026-06-17	2026-06-22	1782205200	1782205514						3	10	closed
+340	L-2026-032	live	regular	5	2	Декоративно-прикладное искусство. Торги № 32	Decorative Arts. Auction No. 32	1781859600	1781859600	2026-07-04	2026-07-09	1783674000	1783674399						1	10	closed
+393	T-2026-0249	timed	thematic	6	1	Игрушки и модели. Онлайн-торги № 249	Toys and Models. Online Auction No. 249	1786032000	1786291200			1786896000	1786896180	5	60	120	120	3600	1	10	closed
+411	L-2026-033	live	regular	1	1	Живопись и графика. Торги № 33	Paintings and Works on Paper. Auction No. 33	1787043600	1787043600	2026-09-03	2026-09-08	1788944400	1788944841						2	10	closed
+419	L-2026-034	live	regular	3	1	Монеты и медали. Торги № 34	Coins and Medals. Auction No. 34	1787734800	1787734800	2026-09-12	2026-09-17	1789736400	1789736694						3	10	closed
+425	L-2026-035	live	regular	4	1	Книги, рукописи, карты. Торги № 35	Books, Manuscripts and Maps. Auction No. 35	1788080400	1788080400	2026-09-16	2026-09-21	1790067600	1790068079						2	10	closed
+428	L-2026-038	live	regular	6	1	Коллекционные предметы. Торги № 38	Collectibles. Auction No. 38	1788166800	1788166800	2026-09-18	2026-09-23	1790240400	1790240677						2	10	closed
+430	L-2026-039	live	regular	1	1	Живопись и графика. Торги № 39	Paintings and Works on Paper. Auction No. 39	1788253200	1788253200	2026-09-23	2026-09-28	1790686800	1790687250						2	10	closed
+432	L-2026-036	live	regular	2	1	Ювелирные украшения и часы. Торги № 36	Jewellery and Watches. Auction No. 36	1788598800	1788598800	2026-09-17	2026-09-22	1790154000	1790154472						2	10	closed
+438	L-2026-037	live	regular	5	2	Декоративно-прикладное искусство. Торги № 37	Decorative Arts. Auction No. 37	1788944400	1788944400	2026-09-17	2026-09-22	1790154000	1790154461						2	10	closed
+450	L-2026-041	live	regular	4	1	Книги, рукописи, карты. Торги № 41	Books, Manuscripts and Maps. Auction No. 41	1789549200	1789549200	2026-10-09	2026-10-14	1792054800	1792055252						2	10	closed
+459	L-2026-042	live	regular	1	1	Живопись и графика. Торги № 42	Paintings and Works on Paper. Auction No. 42	1790326800	1790326800	2026-10-10	2026-10-15	1792141200	1792141667						2	10	closed
+460	L-2026-043	live	regular	2	1	Ювелирные украшения и часы. Торги № 43	Jewellery and Watches. Auction No. 43	1790326800	1790326800	2026-10-17	2026-10-22	1792746000	1792746392						2	10	closed
+467	L-2026-044	live	regular	4	1	Книги, рукописи, карты. Торги № 44	Books, Manuscripts and Maps. Auction No. 44	1790672400	1790672400	2026-10-22	2026-10-27	1793178000	1793178466						2	10	closed
+468	L-2026-040	live	regular	3	2	Монеты и медали. Торги № 40	Coins and Medals. Auction No. 40	1790758800	1790758800	2026-10-09	2026-10-14	1792054800	1792055100						3	10	closed
+485	L-2026-047	live	regular	3	1	Монеты и медали. Торги № 47	Coins and Medals. Auction No. 47	1791882000	1791882000	2026-10-30	2026-11-04	1793869200	1793869690						3	10	closed
+487	L-2026-045	live	regular	1	1	Живопись и графика. Торги № 45	Paintings and Works on Paper. Auction No. 45	1792054800	1792054800	2026-10-24	2026-10-29	1793350800	1793351274						2	10	closed
+491	T-2026-0336	timed	regular	6	1	Коллекционные предметы. Онлайн-торги № 336	Collectibles. Online Auction No. 336	1792166400	1792425600			1793289600	1793289731	5	60	120	120	3600	2	10	closed
+492	L-2026-046	live	regular	2	1	Ювелирные украшения и часы. Торги № 46	Jewellery and Watches. Auction No. 46	1792227600	1792227600	2026-10-28	2026-11-02	1793696400	1793696879						2	10	closed
+493	L-2026-051	live	evening	1	1	Вечерние торги. Живопись и графика. Торги № 51	Evening Sale. Paintings and Works on Paper. Auction No. 51	1792227600	1792227600	2026-11-12	2026-11-17	1795017600	1795018440						2	10	closed
+496	L-2026-053	live	major	5	1	Декоративно-прикладное искусство. Главные торги сезона № 53	Decorative Arts. Major Season Sale No. 53	1792314000	1792314000	2026-11-14	2026-11-19	1795165200	1795166099						2	10	closed
+499	L-2026-049	live	major	2	1	Ювелирные украшения и часы. Главные торги сезона № 49	Jewellery and Watches. Major Season Sale No. 49	1792659600	1792659600	2026-11-11	2026-11-16	1794906000	1794906826						2	10	closed
+504	L-2026-048	live	regular	1	1	Живопись и графика. Торги № 48	Paintings and Works on Paper. Auction No. 48	1792832400	1792832400	2026-11-05	2026-11-10	1794387600	1794388044						2	10	closed
+509	L-2026-052	live	major	1	1	Живопись и графика. Главные торги сезона № 52	Paintings and Works on Paper. Major Season Sale No. 52	1793005200	1793005200	2026-11-13	2026-11-18	1795078800	1795079667						2	10	closed
+513	L-2026-050	live	regular	3	1	Монеты и медали. Торги № 50	Coins and Medals. Auction No. 50	1793264400	1793264400	2026-11-12	2026-11-17	1794992400	1794992727						3	10	closed
+518	L-2026-055	live	regular	5	1	Декоративно-прикладное искусство. Торги № 55	Decorative Arts. Auction No. 55	1793523600	1793523600	2026-11-21	2026-11-26	1795770000	1795770478						2	10	closed
+520	L-2026-054	live	regular	4	2	Книги, рукописи, карты. Торги № 54	Books, Manuscripts and Maps. Auction No. 54	1793696400	1793696400	2026-11-18	2026-11-23	1795510800	1795511250						2	10	closed
+525	L-2026-056	live	regular	1	1	Живопись и графика. Торги № 56	Paintings and Works on Paper. Auction No. 56	1794128400	1794128400	2026-11-26	2026-12-01	1796216400	1796216872						2	10	closed
+526	L-2026-060	live	regular	4	1	Книги, рукописи, карты. Торги № 60	Books, Manuscripts and Maps. Auction No. 60	1794128400	1794128400	2026-11-29	2026-12-04	1796461200	1796461657						2	10	closed
+527	T-2026-0357	timed	regular	2	1	Ювелирные украшения и часы. Онлайн-торги № 357	Jewellery and Watches. Online Auction No. 357	1794153600	1794412800			1795017600	1795017890	5	60	120	120	3600	2	10	closed
+533	L-2026-057	live	regular	2	1	Ювелирные украшения и часы. Торги № 57	Jewellery and Watches. Auction No. 57	1794560400	1794560400	2026-11-27	2026-12-02	1796288400	1796288879						2	10	closed
+534	L-2026-059	live	regular	6	2	Коллекционные предметы. Торги № 59	Collectibles. Auction No. 59	1794560400	1794560400	2026-11-28	2026-12-03	1796374800	1796375127						2	10	closed
+539	L-2026-058	live	regular	3	1	Монеты и медали. Торги № 58	Coins and Medals. Auction No. 58	1794819600	1794819600	2026-11-28	2026-12-03	1796374800	1796375109						3	10	closed
+589	T-2027-0007	timed	thematic	2	1	Часы. Онлайн-торги № 7	Watches. Online Auction No. 7	1799337600	1799596800			1800201600	1800201882	5	60	120	120	3600	2	10	closed
+597	L-2027-001	live	regular	1	1	Живопись и графика. Торги № 1	Paintings and Works on Paper. Auction No. 1	1799830800	1799830800	2027-01-30	2027-02-04	1801832400	1801832845						2	10	closed
+618	L-2027-002	live	regular	5	1	Декоративно-прикладное искусство. Торги № 2	Decorative Arts. Auction No. 2	1801472400	1801472400	2027-02-19	2027-02-24	1803546000	1803546455						2	10	closed
+624	L-2027-004	live	regular	2	2	Ювелирные украшения и часы. Торги № 4	Jewellery and Watches. Auction No. 4	1801818000	1801818000	2027-02-20	2027-02-25	1803632400	1803632821						2	10	closed
+627	L-2027-005	live	regular	6	2	Коллекционные предметы. Торги № 5	Collectibles. Auction No. 5	1802077200	1802077200	2027-02-21	2027-02-26	1803718800	1803719127						2	10	closed
+630	L-2027-003	live	regular	1	1	Живопись и графика. Торги № 3	Paintings and Works on Paper. Auction No. 3	1802163600	1802163600	2027-02-20	2027-02-25	1803632400	1803632856						2	10	closed
+631	L-2027-006	live	regular	4	1	Книги, рукописи, карты. Торги № 6	Books, Manuscripts and Maps. Auction No. 6	1802250000	1802250000	2027-02-24	2027-03-01	1803978000	1803978479						2	10	closed
+639	T-2027-0059	timed	regular	2	1	Ювелирные украшения и часы. Онлайн-торги № 59	Jewellery and Watches. Online Auction No. 59	1802620800	1802880000			1804089600	1804089660	5	60	120	120	3600	2	10	closed
+644	L-2027-007	live	regular	3	1	Монеты и медали. Торги № 7	Coins and Medals. Auction No. 7	1803027600	1803027600	2027-03-03	2027-03-08	1804582800	1804583102						3	10	closed
+647	L-2027-008	live	regular	1	2	Живопись и графика. Торги № 8	Paintings and Works on Paper. Auction No. 8	1803200400	1803200400	2027-03-06	2027-03-11	1804842000	1804842450						2	10	closed
+655	L-2027-009	live	regular	2	2	Ювелирные украшения и часы. Торги № 9	Jewellery and Watches. Auction No. 9	1803805200	1803805200	2027-03-17	2027-03-22	1805792400	1805792840						2	10	closed
+668	L-2027-010	live	regular	4	2	Книги, рукописи, карты. Торги № 10	Books, Manuscripts and Maps. Auction No. 10	1804755600	1804755600	2027-03-24	2027-03-29	1806397200	1806397667						2	10	closed
+669	L-2027-012	live	regular	2	2	Ювелирные украшения и часы. Торги № 12	Jewellery and Watches. Auction No. 12	1804755600	1804755600	2027-03-28	2027-04-02	1806757200	1806757657						2	10	closed
+670	L-2027-015	live	major	2	1	Ювелирные украшения и часы. Главные торги сезона № 15	Jewellery and Watches. Major Season Sale No. 15	1804755600	1804755600	2027-04-07	2027-04-12	1807606800	1807607682						2	10	closed
+678	L-2027-011	live	regular	3	2	Монеты и медали. Торги № 11	Coins and Medals. Auction No. 11	1805014800	1805014800	2027-03-27	2027-04-01	1806656400	1806656709						3	10	closed
+681	L-2027-014	live	regular	5	1	Декоративно-прикладное искусство. Торги № 14	Decorative Arts. Auction No. 14	1805101200	1805101200	2027-04-03	2027-04-08	1807261200	1807261679						2	10	closed
+682	L-2027-017	live	major	1	1	Живопись и графика. Главные торги сезона № 17	Paintings and Works on Paper. Major Season Sale No. 17	1805101200	1805101200	2027-04-09	2027-04-14	1807779600	1807780453						2	10	closed
+684	L-2027-013	live	regular	1	2	Живопись и графика. Торги № 13	Paintings and Works on Paper. Auction No. 13	1805274000	1805274000	2027-04-01	2027-04-06	1807088400	1807088866						2	10	closed
+685	L-2027-016	live	evening	1	1	Вечерние торги. Живопись и графика. Торги № 16	Evening Sale. Paintings and Works on Paper. Auction No. 16	1805360400	1805360400	2027-04-08	2027-04-13	1807718400	1807719279						2	10	closed
+687	L-2027-018	live	major	5	1	Декоративно-прикладное искусство. Главные торги сезона № 18	Decorative Arts. Major Season Sale No. 18	1805446800	1805446800	2027-04-10	2027-04-15	1807866000	1807866822						2	10	closed
+708	L-2027-020	live	regular	4	1	Книги, рукописи, карты. Торги № 20	Books, Manuscripts and Maps. Auction No. 20	1806915600	1806915600	2027-04-21	2027-04-26	1808830800	1808831279						2	10	closed
+710	L-2027-019	live	regular	3	1	Монеты и медали. Торги № 19	Coins and Medals. Auction No. 19	1807002000	1807002000	2027-04-14	2027-04-19	1808211600	1808211927						3	10	closed
+711	L-2027-022	live	regular	2	1	Ювелирные украшения и часы. Торги № 22	Jewellery and Watches. Auction No. 22	1807174800	1807174800	2027-04-23	2027-04-28	1809003600	1809004061						2	10	closed
+716	L-2027-021	live	regular	1	2	Живопись и графика. Торги № 21	Paintings and Works on Paper. Auction No. 21	1807347600	1807347600	2027-04-23	2027-04-28	1809003600	1809004079						2	10	closed
+731	L-2027-023	live	regular	5	1	Декоративно-прикладное искусство. Торги № 23	Decorative Arts. Auction No. 23	1808384400	1808384400	2027-05-08	2027-05-13	1810285200	1810285642						2	10	closed
+735	L-2027-024	live	regular	6	1	Коллекционные предметы. Торги № 24	Collectibles. Auction No. 24	1808557200	1808557200	2027-05-14	2027-05-19	1810803600	1810803917						2	10	closed
+740	L-2027-025	live	regular	4	1	Книги, рукописи, карты. Торги № 25	Books, Manuscripts and Maps. Auction No. 25	1808989200	1808989200	2027-05-15	2027-05-20	1810890000	1810890467						2	10	closed
+750	L-2027-027	live	regular	1	1	Живопись и графика. Торги № 27	Paintings and Works on Paper. Auction No. 27	1809594000	1809594000	2027-05-22	2027-05-27	1811494800	1811495268						2	10	closed
+755	L-2027-028	live	regular	3	1	Монеты и медали. Торги № 28	Coins and Medals. Auction No. 28	1809766800	1809766800	2027-05-23	2027-05-28	1811581200	1811581527						3	10	closed
+757	L-2027-026	live	regular	2	1	Ювелирные украшения и часы. Торги № 26	Jewellery and Watches. Auction No. 26	1809853200	1809853200	2027-05-21	2027-05-26	1811408400	1811408831						2	10	closed
+785	T-2027-0181	timed	regular	1	1	Живопись и графика. Онлайн-торги № 181	Paintings and Works on Paper. Online Auction No. 181	1812124800	1812384000			1813248000	1813248105	5	60	120	120	3600	2	10	closed
+791	L-2027-030	live	regular	5	2	Декоративно-прикладное искусство. Торги № 30	Decorative Arts. Auction No. 30	1812531600	1812531600	2027-06-26	2027-07-01	1814518800	1814519236						2	10	closed
+795	L-2027-032	live	regular	3	1	Монеты и медали. Торги № 32	Coins and Medals. Auction No. 32	1812704400	1812704400	2027-07-02	2027-07-07	1815037200	1815037521						3	10	closed
+801	L-2027-029	live	regular	4	2	Книги, рукописи, карты. Торги № 29	Books, Manuscripts and Maps. Auction No. 29	1812963600	1812963600	2027-06-23	2027-06-28	1814259600	1814260010						2	10	closed
+807	L-2027-031	live	regular	2	2	Ювелирные украшения и часы. Торги № 31	Jewellery and Watches. Auction No. 31	1813309200	1813309200	2027-06-30	2027-07-05	1814864400	1814864879						2	10	closed
+880	L-2027-033	live	regular	1	1	Живопись и графика. Торги № 33	Paintings and Works on Paper. Auction No. 33	1818752400	1818752400	2027-08-28	2027-09-02	1819962000							2	10	open
+883	T-2027-0269	timed	regular	1	1	Живопись и графика. Онлайн-торги № 269	Paintings and Works on Paper. Online Auction No. 269	1819036800	1819296000			1819900800		5	60	120	120	3600	2	10	open
+889	L-2027-035	live	regular	6	1	Коллекционные предметы. Торги № 35	Collectibles. Auction No. 35	1819443600	1819443600	2027-09-19	2027-09-24	1821862800							2	10	open
+981	T-2027-0346	timed	regular	4	1	Книги, рукописи, карты. Онлайн-торги № 346	Books, Manuscripts and Maps. Online Auction No. 346					1825776000		5	60	120	120	3600	2	10	scheduled

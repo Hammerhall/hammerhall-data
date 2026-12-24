@@ -1,0 +1,11 @@
+match_id	seq	body_part	situation	distance_m	angle_deg	xg	outcome	goalkeeper_id
+1	54	right_foot	open_play	12.5	31	0.144	saved	710
+1	315	right_foot	set_piece	15.9	22	0.077	saved	683
+144	35	head	open_play	18.1	14.5	0.03	blocked	352
+144	38	head	set_piece	15.1	25.7	0.044	off_target	352
+287	98	right_foot	open_play	14.6	25.7	0.107	off_target	684
+287	129	right_foot	open_play	16.8	23.7	0.084	off_target	684
+430	58	head	open_play	12.7	31.4	0.073	saved	435
+430	226	right_foot	open_play	6.7	46.5	0.304	blocked	684
+573	33	right_foot	open_play	19.2	20.4	0.062	saved	758
+573	299	right_foot	open_play	4.1	82.7	0.559	goal	758

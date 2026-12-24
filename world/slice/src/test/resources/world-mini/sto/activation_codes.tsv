@@ -1,0 +1,3 @@
+id	code	order_id	line_no	customer_id	kind	plan_code	months	promo_id	issued_at	valid_to	cancelled_at
+218	TTFZ-TETM-F64C-ACWK	21350	1	213	gift_card	standard	3		1789312822	1820848822	
+401	QUAT-5TW3-2JDD-LMCT	35318	1	6041	box	standard	12		1803281803	1834817803	

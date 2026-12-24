@@ -1,0 +1,41 @@
+table;role;person_key;owner_path;window;fallback;touch;rule;in_slice;cross_links;touches_out;expected_small_rows;expected_medium_rows;notes
+entities;hld;;;;;;;= full побайтно;city_id → wld.cities (опись, строка 213), dataset → набор (219, semantic);wld.cities;12;12;12 юрлиц, не люди
+ownership;hld;;;;;;;= full побайтно;—;—;12;12;внутреннее
+bank_accounts;hld;;;;;;;= full побайтно;bank_name → bnk.banks.name (269, verbatim), bank_id → bnk.banks (270), currency → wld.currencies (274);bnk.banks 1 (справочник);16;16;корсчёт — без bank_id
+org_units;hld;;;;;;;= full побайтно;city_id → wld.cities (214), source → sto.warehouses (248), net.teams (249), net.sites (250), auc.offices (251), auc.departments (252), sup.sites (253);sto.warehouses 39, net.teams 14, net.sites 3, auc.offices 8, auc.departments 6, sup.sites 4 — справочники/мир соседей;244;244;тройка источника
+counterparties;hld;;;;;;;= full побайтно;city_id → wld.cities (215), country_code → wld.countries (218), source → sto.suppliers (235), sto.sellers (236), sto.carriers (237), sto.warehouses (238), sto.customers (239), spt.clubs (240), bnk.merchants (241), name → sto.suppliers.name_ru (242, verbatim);⚠️ sto.customers 59 741 (B2B-покупатели, корень людей sto → касание: строка как в full), sto.suppliers 300, sellers 3 014, carriers 7, warehouses 3 039, spt.clubs 38, bnk.merchants 1 — справочники;66 328;66 328;покупатель группы «Свартальвхейм Продакшн» — не по тройке (контрагент-юрлицо группы), касания — из выпуска hld small (таблица та же)
+contracts;hld;;;;;;;= full побайтно;currency → wld.currencies (273);—;66 449;66 449;договоры B2B — по counterparties
+gl_accounts;hld;;;;;;;= full побайтно;—;—;115;115;план счетов
+report_lines;hld;;;;;;;= full побайтно;—;—;97;97;
+account_mapping;hld;;;;;;;= full побайтно;—;—;190;190;
+budget_items;hld;;;;;;;= full побайтно;—;—;72;72;
+fx_rates;hld;;;;;;;= full побайтно;day, currency, rub_per_unit → bnk.fx_rates (268, verbatim), currency → wld.currencies (275);— (копия значений, bnk.fx_rates — справочник целиком);11 400;11 400;пять валют игры — свои
+tax_rates;hld;;;;;;;= full побайтно;—;—;32;32;
+documents;hld;;;;;;;по срезу: hld --slice;source → sto.orders (220), sto.payments (221), sto.returns (222), sto.sellers (223), auc.invoices (224), auc.payments (225), auc.settlements (226), mov.payments (227), gam.purchases (228), spt.ticket_orders (229), spt.clubs (230), сводные без ключа → sto.stock_movements (231), bnk.account_entries/crp.* (232), агрегаты → sto/mov коды (266), spt.broadcasts (267), currency → wld.currencies (272);10 таблиц среза — не касание: срез замкнут по владению (README hld, «Срез мира»), sto.sellers 2 541, spt.clubs 38 — справочники;≈ 852 229 (оценка);≈ 1 266 700 (оценка);«по одному» ⇔ строка источника в срезе, прочее — сводные дня (свои id, summary_count), ВГО «Продакшн» — по одному всегда, B2B вне группы — по срезу, id документов — свои (не подмножество full)
+gl_lines;hld;;;;;;;по срезу: hld --slice;source → 10 таблиц среза + sto.products, sto.sellers (233, 234);sto.products 38 868, sto.sellers 2 314 — справочники;≈ 6 997 329 (оценка);≈ 9 171 265 (оценка);у сводного документа строки без ключа
+document_events;hld;;;;;;;строк = full, номера документов среза;—;—;823 879;823 879;строк = full, document_id — номера документов среза (sha ≠ full)
+supplier_invoices;hld;;;;;;;строк = full, номера документов среза;—;—;111 078;111 078;строк = full, ссылки на документы — номера среза (sha ≠ full)
+supplier_invoice_lines;hld;;;;;;;= full побайтно;product_id → sto.products (259), batch_id → sto.batches (260);sto.products 39 063, sto.batches 317 235 — каталог и партии целиком;385 111;385 111;= full побайтно
+customer_invoices;hld;;;;;;;по срезу: hld --slice;акты ВГО «Хвергельмира» → net metrics (264), «Фенсалира» → sup.tickets бренд×месяц (265) — агрегаты без ключа;—;≈ 3 637 (оценка);≈ 5 727 (оценка);УПД B2B — только у заказов B2B вне группы в срезе, акты ВГО — целиком, ⚠️ агрегаты актов — от full соседей: «сводка мира ≠ сумма строк среза» — в список «не для среза»
+customer_invoice_lines;hld;;;;;;;по срезу: hld --slice;product_id → sto.products (261);sto.products (справочник);≈ 5 090 (оценка);≈ 11 343 (оценка);строки УПД среза + актов ВГО
+bank_statement_lines;hld;;;;;;;по срезу: hld --slice;—;—;≈ 275 472 (оценка);≈ 293 202 (оценка);выписки: строка на документ «по одному» с банком, сводная строка дня — прочее
+payment_allocations;hld;;;;;;;строк = full, номера документов среза;—;—;113 610;113 610;строк = full, ссылки на строки выписок — номера среза
+purchase_requests;hld;;;;;;;= full побайтно;—;—;8 552;8 552;
+approvals;hld;;;;;;;= full побайтно;—;—;101 809;101 809;
+positions;hld;;;;;;;= full побайтно;—;—;167;167;
+employees;hld;;;;;;;= full побайтно;city_id → wld.cities (216), source → auc.staff (243), net.engineers (244), mov.crew (245), spt.referees (246), sup.agents (247);auc.staff 234, mov.crew 626, net.engineers 155, spt.referees 60, sup.agents 2 166 — мир соседей целиком (подтвердить ролям auc, mov, net, spt, sup);8 147;8 147;сотрудники — не люди истины sup
+employment_history;hld;;;;;;;= full побайтно;—;—;16 523;16 523;SCD2 кадров
+timesheets;hld;;;;;;;= full побайтно;source → net.oncall_shifts (262), sup.shifts (263), день курьера → sto.shipments без ключа;sup.shifts 220 646, net.oncall_shifts 2 828 — мир целиком (подтвердить ролям net, sup);1 735 155;1 735 155;день курьера — целиком, не по срезу
+courier_deliveries;hld;;;;;;;по срезу: hld --slice;shipment_id → sto.shipments (257);sto.shipments — ⊆ срез по построению;≈ 25 728 (оценка);≈ 102 362 (оценка);только отправления среза: перевозчик 1, отгружено с 01.10.2025 до «сейчас»
+absences;hld;;;;;;;= full побайтно;flight_id → air.flights (258);air.flights 1 820 — рейсы целиком;29 888;29 888;
+payroll_lines;hld;;;;;;;= full побайтно;—;—;722 078;722 078;
+fixed_assets;hld;;;;;;;= full побайтно;source → net.hosts (254), bnk.merchants (255), mov.originals (256);net.hosts 576, bnk.merchants 668, mov.originals 14 — справочники;1 653;1 653;
+leases;hld;;;;;;;= full побайтно;city_id → wld.cities (217);wld.cities;43;43;
+lease_schedule;hld;;;;;;;= full побайтно;—;—;912;912;
+budget_versions;hld;;;;;;;= full побайтно;—;—;9;9;
+budget_lines;hld;;;;;;;= full побайтно;—;—;19 566;19 566;
+periods;hld;;;;;;;= full побайтно;month, work_days, work_hours → wld.work_calendar (271, future_wld);—;300;300;
+close_tasks;hld;;;;;;;= full побайтно;—;—;3 251;3 251;
+reconciliation_acts;hld;;;;;;;= full побайтно;—;—;1 006;1 006;ВГО — целиком
+consolidation_entries;hld;;;;;;;= full побайтно;—;—;1 493;1 493;
+reported_figures;hld;;;;;;;= full побайтно;—;—;1 500;1 500;

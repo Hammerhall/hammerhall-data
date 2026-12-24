@@ -1,0 +1,10 @@
+match_id	seq	player_id	team	channel	at	ms	language	text	filter	status	score
+27063	1	9024	1	team	1769708205	453	ru	жду респа	none	delivered	3
+100191	1	13766	1	team	1794220898	15	ru	это что, Медвежья Шкура?	none	delivered	8
+100316	1	13766	1	team	1794253676	257	ru	слишком рано зашёл	none	delivered	6
+108421	1	14240	1	all	1797074924	914	ru	кто ведёт?	none	delivered	59
+108421	2	14240	1	quick_team	1797075700	187	ru	Вперёд, викинги!	none	delivered	36
+130225	1	15491	1	team	1803660107	959	ru	кто щит?	none	delivered	78
+130232	1	15491	1	all	1803662704	839	ru	точка наша	none	delivered	131
+133614	1	15675	1	team	1804686496	566	ru	у меня упал пинг до 222	none	delivered	4
+135630	1	15675	1	team	1805303008	930	ru	нуб	none	delivered	270

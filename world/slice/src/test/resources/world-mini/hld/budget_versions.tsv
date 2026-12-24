@@ -1,0 +1,10 @@
+id	year	kind	name	status	approved_by	approved_at
+1	2025	budget	Бюджет 2025 (IV квартал в окне)	approved	2084	1734705000
+2	2026	budget	Бюджет 2026	approved	2084	1766154600
+3	2026	forecast_3_9	Прогноз 2026: 3 + 9	approved	2084	1776436200
+4	2026	forecast_6_6	Прогноз 2026: 6 + 6	approved	2084	1784298600
+5	2026	forecast_9_3	Прогноз 2026: 9 + 3	approved	2084	1792161000
+6	2027	budget	Бюджет 2027	approved	2084	1797604200
+7	2027	forecast_3_9	Прогноз 2027: 3 + 9	approved	2084	1807885800
+8	2027	forecast_6_6	Прогноз 2027: 6 + 6	approved	2084	1815748200
+9	2027	forecast_9_3	Прогноз 2027: 9 + 3 (проект)	draft		

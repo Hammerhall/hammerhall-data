@@ -1,0 +1,37 @@
+table;role;person_key;owner_path;window;fallback;touch;rule;cross_links;expected_small_rows;expected_medium_rows;notes
+tenants;ref;;;;;;;141 (dataset → набор-сосед, semantic);4;4;клиенты провайдера
+teams;ref;;;;;;;249 (hld.org_units ← teams);14;14;команды
+engineers;ref;;;;;;;244 (hld.employees ← engineers);155;155;инженеры — выдуманные «Имя Ф.» — справочник
+sites;ref;;;;;;;123 (city_id → wld) · 125 (country_code ≈ wld) · 128 (airport_code → air.airports) · 140 (≈ mov.cdn_edges) · 250 (hld.org_units ← sites);36;36;площадки
+isps;ref;;;;;;;126 (country_code ≈ wld);32;32;операторы
+subnets;ref;;;;;;;124 (city_id → wld) · 127 (country_code ≈ wld);2556;2556;геобаза целиком — pg-check адресов и префиксов держится
+hosts;ref;;;;;;;254 (hld.fixed_assets ← hosts);576;576;все узлы — справочник
+services;ref;;;;;;;264 (hld — акты ВГО);55;55;сервисы
+service_deps;ref;;;;;;;—;133;133;граф вызовов
+routes;ref;;;;;;;129–135 (ref по ref_kind);238;238;маршруты
+slos;ref;;;;;;;—;40;40;цели SLO
+alert_rules;ref;;;;;;;—;215;215;правила тревог
+certificates;ref;;;;;;;—;118;118;сертификаты
+oncall_shifts;world;;;;;;;262 (hld.timesheets ← oncall_shifts);3052;3052;дежурства целиком (и после «сейчас»)
+deploys;world;;;;;;;—;18762;18762;выкатки целиком
+changes;world;;;;;;;—;7328;7328;изменения целиком
+pods;world;;;;;;;—;254182;254182;поды целиком
+host_metrics;window;;;at: 2d;;;;—;≈ 26832;≈ 26832;узел × час — у всех узлов за 2 суток сырья (как минутный ряд · pg-check net №14 держится) · вариант «парк small за всё окно» — правило NetHostRows: ≈ 959 010 (+0,93 млн · целиком было бы 9 072 956)
+host_metrics_1m;window;;;at: 2d;;;;—;≈ 1609486;≈ 1609486;сырьё — 2 суток до «сейчас» у всех узлов (решение 22:52) · окон вокруг SEV1–2 full нет
+service_metrics;world;;;;;;;264 (hld — акты ВГО);924000;924000;сводка всех запросов — мир · сумма sample_rate строк среза ≠ requests (самопроверка генератора «строки с весом = сводке») — не для среза
+service_metrics_1m;window;;;at: 2d;;;;—;≈ 158400;≈ 158400;сырьё 2 суток · pg-check net №17 (тревоги в окне сырья = правилам по минутам) держится
+pop_metrics;world;;;;;;;264 (hld — акты ВГО);481128;481128;точки CDN по часам — мир (потоки и запросы ≠ сессиям среза — не для среза)
+probes;window;;;at: 2d;;;;—;≈ 86400;≈ 86400;сырьё опроса 2 суток
+probe_hourly;world;;;;;;;—;504000;504000;опрос по часам целиком
+probe_attempts;window;;;at: 2d;;;;—;≈ 8210;≈ 8210;попытки — то же окно, что у опросов (FK на probes и pg-check net №16 держатся)
+http_requests;rule;;;;;;NetRequests;129–131 (ref → mov.views, sto.orders, bnk.logins — своё) · 132–135 (ref → каталог sto, mov — касанием по описи) · 142–143 (≈ sto.sessions, mov.devices — semantic) · 211 (sup.ticket_refs ← http_requests);≈ 399034;≈ 1632988;строка с номером просмотра, заказа, входа — своя, если он в срезе (чужой — никогда) · прочие — жребием slice.net.visits по (client_ip, user_agent, сутки UTC) · посещение зерна (тот же client_ip и user_agent в окне −2 ч…+1 ч у своей строки с номером) — с якорями (RuleContext.scan в bind): ≈ 477106 · ≈ 1966632 · ⚠️ без scan неудачные попытки перед итоговой зерна приходят только жребием: pg-check net №6 — не для среза
+playback_sessions;rule;;;;;;NetSessions;136 (view_id → mov.views — своё) · 139 (≈ mov.player_sessions) · hld (акты ВГО, байты);≈ 19016;≈ 79643;у просмотра — по view_id · брошенные, неудачные, превью — посещение своего просмотра (с якорями: ≈ 25895 · ≈ 108073) или тот же жребий посещения, что у запросов
+cdn_trace;own;;session_id>playback_sessions;;;;;137 (object m<id> → mov.movies) · 138 (object o<id>e<n> → mov.original_episodes);≈ 66177;≈ 204157;за своей сессией (трасса — последние сутки, одна точка · число — с якорями, без них чуть меньше)
+log_lines;window;;request_id>http_requests;received_at: 2d;;;;—;≈ 33440;≈ 56846;с request_id — за своим запросом (access и app · pg-check net №28 держится) · прочие (syslog, k8s, старт и стоп подов) — у всех узлов за 2 суток по приходу в хранилище · строки app запросов в дыре журнала (заложено) — нет · вариант «парк small за всё окно» — правило NetLogs: ≈ 647 104 · 670 510 (+0,61 млн)
+alerts;world;;;;;;;—;45176;45176;тревоги целиком
+notifications;world;;;;;;;—;10088;10088;вызовы целиком
+incidents;world;;;;;;;210 (sup.ticket_refs ← incidents) · 264 (hld);1162;1162;инциденты целиком
+incident_services;world;;;;;;;—;2326;2326;
+incident_events;world;;;;;;;—;8907;8907;
+action_items;world;;;;;;;—;471;471;
+alert_webhooks;world;;;;;;;—;110604;110604;вебхуки тревог (этап 3, сырые JSON) — своё тревог мира, целиком · pg-check net №35–39 держатся

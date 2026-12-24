@@ -1,0 +1,14 @@
+id	quality	width	height	kbps	codec	hdr
+1	SD	416	234	145	avc	f
+2	SD	640	360	365	avc	f
+3	SD	768	432	730	avc	f
+4	SD	768	432	1100	avc	f
+5	SD	960	540	2000	avc	f
+6	HD	1280	720	3000	avc	f
+7	HD	1280	720	4500	avc	f
+8	FHD	1920	1080	6000	avc	f
+9	FHD	1920	1080	7800	avc	f
+10	HD	1280	720	2300	hevc	f
+11	FHD	1920	1080	4500	hevc	f
+12	UHD	3840	2160	11600	hevc	f
+13	UHD	3840	2160	16800	hevc	t

@@ -1,0 +1,7 @@
+client_sk	client_id	city_id	language	is_dealer	verification	marketing_consent	is_blocked	block_reason	valid_from	valid_to	is_current	load_batch	loaded_at
+163	107	67	ru	f	basic	t	f		2012-10-22		t	1	1759361740
+977	620	99	ru	f	basic	t	f		2015-12-06		t	1	1759361740
+5945	3637	42	ru	f	basic	t	f		2023-04-30	2024-07-09	f	1	1759361740
+5946	3637	67	ru	f	basic	t	f		2024-07-09		t	1	1759361740
+8853	5447	137	ru	f	basic	t	f		2025-09-22	2025-09-25	f	1	1759361740
+8854	5447	137	ru	f	basic	f	f		2025-09-25	2025-09-28	f	1	1759361740

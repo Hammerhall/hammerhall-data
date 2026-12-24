@@ -1,0 +1,16 @@
+match_id	player_id	club_id	shirt_no	position	role	captain	on_minute	off_minute	minutes	rating
+1	483	19	1	GK	bench	f			0	
+1	486	19	6	DF	start	f	0		90	5.5
+144	272	11	35	GK	bench	f			0	
+144	273	11	16	GK	start	f	0		90	8.3
+287	81	27	18	FW	bench	f			0	
+287	318	19	25	FW	bench	f	86		4	
+430	81	27	18	FW	start	f	0	37	37	3.6
+430	297	17	4	FW	bench	f			0	
+573	22	26	12	MF	start	f	0	74	74	8.1
+573	130	20	19	MF	bench	f	69	87	18	6.6
+716	33	2	17	DF	start	f	0	73	73	7.2
+716	41	2	23	MF	start	f	0		90	8
+859	509	20	1	GK	bench	f			0	
+859	512	20	28	DF	bench	f			0	
+1002	268	35	27	MF	bench	f	71		19	6

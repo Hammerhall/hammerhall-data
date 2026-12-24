@@ -1,0 +1,11 @@
+id	user_id	subscription_id	purchase_id	amount_rub	method	status	created_at	refunded_at
+404	702	28		2990.00	card	succeeded	1765295387	
+621	974	291		449.00	sbp	failed	1767849113	
+628	974	291		449.00	sbp	succeeded	1767935341	
+2135	1072	431		499.00	card	succeeded	1781363921	
+2516	1072	431		499.00	card	succeeded	1783955685	
+4478	702	28		3290.00	card	succeeded	1796831407	
+4920	953		482	149.00	card	succeeded	1799472348	
+5446	953		512	119.00	card	succeeded	1802592248	
+6374	1457	1067		499.00	sbp	succeeded	1807616111	
+6894	1457	1067		499.00	sbp	succeeded	1810207663	
